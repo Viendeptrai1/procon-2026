@@ -1,0 +1,193 @@
+"""API Client for Procon Vietnam 2026 (Hexudon & Team Manager)."""
+
+from __future__ import annotations
+import os
+import json
+from typing import Any, Optional
+import requests
+from dotenv import load_dotenv
+
+from ..core.models import BoardConfig, TeamConfig, DayState
+
+
+class ProconClient:
+    """HTTP Client interacting with both the Team Manager API and Game Engine API."""
+
+    def __init__(
+        self,
+        base_url: Optional[str] = None,
+        account: Optional[str] = None,
+        password: Optional[str] = None,
+        token: Optional[str] = None,
+        team_id: Optional[int] = None,
+    ):
+        load_dotenv()
+        self.base_url = (base_url or os.getenv("PROCON_BASE_URL", "https://hexudon.hairbui76.id.vn")).rstrip("/")
+        self.account = account or os.getenv("PROCON_ACCOUNT")
+        self.password = password or os.getenv("PROCON_PASSWORD")
+        self.token: Optional[str] = token or os.getenv("PROCON_TOKEN")
+        self.team_id: Optional[int] = team_id or (int(os.getenv("PROCON_TEAM_ID")) if os.getenv("PROCON_TEAM_ID") else None)
+
+        self.session = requests.Session()
+        self.session.headers.update({
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        })
+
+    def ensure_authenticated(self) -> str:
+        """Ensure client has a valid token, auto-signing in if needed."""
+        if not self.token or not self.team_id:
+            self.signin()
+        assert self.token is not None
+        return self.token
+
+    def signin(self, account: Optional[str] = None, password: Optional[str] = None) -> dict[str, Any]:
+        """Sign in via /manager/api/team/signin to obtain JWT Token."""
+        acc = account or self.account
+        pwd = password or self.password
+        if not acc or not pwd:
+            raise ValueError("Account and password are required to sign in.")
+
+        url = f"{self.base_url}/manager/api/team/signin"
+        resp = self.session.post(url, json={"account": acc, "password": pwd})
+        resp.raise_for_status()
+
+        data = resp.json()
+        self.token = data.get("token")
+        self.team_id = data.get("id")
+        return data
+
+    def _get_manager_headers(self) -> dict[str, str]:
+        token = self.ensure_authenticated()
+        return {"Authorization": token}
+
+    def _get_game_headers(self) -> dict[str, str]:
+        token = self.ensure_authenticated()
+        return {"Authorization": f"Bearer {token}"}
+
+    def get_matches(self) -> list[dict[str, Any]]:
+        """Fetch list of all active matches."""
+        url = f"{self.base_url}/manager/api/match"
+        resp = self.session.get(url, headers=self._get_manager_headers())
+        resp.raise_for_status()
+        res_json = resp.json()
+        if isinstance(res_json, dict) and "data" in res_json:
+            return res_json["data"]
+        return res_json
+
+    def get_questions(self, match_id: int) -> list[dict[str, Any]]:
+        """Fetch all questions for a given match."""
+        url = f"{self.base_url}/manager/api/question"
+        resp = self.session.get(
+            url,
+            params={"match[eq_id]": match_id},
+            headers=self._get_manager_headers(),
+        )
+        resp.raise_for_status()
+        res_json = resp.json()
+        if isinstance(res_json, dict) and "data" in res_json:
+            return res_json["data"]
+        return res_json
+
+    def format_game_id(self, question_id: str) -> str:
+        """Format game_id with team_id suffix (e.g., '{question_id}:{team_id}')."""
+        if ":" in question_id:
+            return question_id
+        if self.team_id:
+            return f"{question_id}:{self.team_id}"
+        return question_id
+
+    def get_board(self, game_id: str) -> BoardConfig:
+        """Fetch board configuration from game engine."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/board"
+        resp = self.session.get(
+            url,
+            params={"game_id": formatted_id},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return BoardConfig.from_dict(data)
+
+    def get_config(self, game_id: str) -> TeamConfig:
+        """Fetch team-specific configuration (e.g. agent starting positions)."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/config"
+        resp = self.session.get(
+            url,
+            params={"game_id": formatted_id},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return TeamConfig.from_dict(data)
+
+    def select_agent_types(self, game_id: str, types: list[int]) -> dict[str, Any]:
+        """Select types for each agent: 0 for Patrol, 1 for Refuel."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/agent-types"
+        resp = self.session.post(
+            url,
+            json={"game_id": formatted_id, "types": types},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_day(self, game_id: str) -> DayState:
+        """Fetch day status, agent positions, fuels, and traffics."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/day"
+        resp = self.session.get(
+            url,
+            params={"game_id": formatted_id},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return DayState.from_dict(data)
+
+    def submit_actions(
+        self,
+        game_id: str,
+        day: int,
+        actions: list[list[int]],
+        is_practice: bool = True,
+    ) -> dict[str, Any]:
+        """Submit actions for all agents for a given day."""
+        formatted_id = self.format_game_id(game_id)
+        endpoint = "/api/game/practice/actions" if is_practice else "/api/game/actions"
+        url = f"{self.base_url}{endpoint}"
+        resp = self.session.post(
+            url,
+            json={"game_id": formatted_id, "day": day, "actions": actions},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def practice_reset(self, game_id: str) -> dict[str, Any]:
+        """Reset a practice game session back to Day 1."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/practice/reset"
+        resp = self.session.post(
+            url,
+            json={"game_id": formatted_id},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_score(self, game_id: str) -> dict[str, Any]:
+        """Read final or current practice score."""
+        formatted_id = self.format_game_id(game_id)
+        url = f"{self.base_url}/api/game/practice/score"
+        resp = self.session.get(
+            url,
+            params={"game_id": formatted_id},
+            headers=self._get_game_headers(),
+        )
+        resp.raise_for_status()
+        return resp.json()

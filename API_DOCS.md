@@ -164,11 +164,11 @@ Lấy trạng thái đầu ngày hiện tại: vị trí tác nhân, lượng nh
 - **Response trả về:**
   ```json
   {
-    "day": 1,
+    "day": 0, // 0-indexed (0 .. N-1): Ngày đầu tiên là day = 0
     "endsAt": 1792404030.0, // Thời điểm hết hạn nộp lệnh cho ngày này
     "agents": [
       { "kind": 0, "pos": 12, "fuel": 150 },
-      { "kind": 1, "pos": 45, "fuel": 150 }
+      { "kind": 1, "pos": 45, "fuel": 0 }
     ],
     "others": [], // Tác nhân của các đội đối thủ
     "traffics": [
@@ -186,7 +186,7 @@ Nộp kế hoạch di chuyển trong ngày của đội.
   ```json
   {
     "game_id": "game-uuid",
-    "day": 1,
+    "day": 0,
     "actions": [
       [2, 2, 3, 1, -10],   // Chuỗi hành động cho tác nhân #0 (tổng steps phải đúng bằng daySteps[day])
       [1, 0, 5, -20]       // Chuỗi hành động cho tác nhân #1
@@ -321,17 +321,16 @@ def submit_actions(day, actions):
 if __name__ == "__main__":
     print("1. Đang tải thông tin bàn cờ...")
     board = get_board()
-    num_agents = board["players"]
     day_steps = board["daySteps"]
     print(f"Bản đồ {board['map']['width']}x{board['map']['height']}, số ngày: {len(day_steps)}")
 
     # Bước chọn xe: ví dụ 3 xe patrol và 1 xe refuel
     # select_agent_types([0, 0, 0, 1])
 
-    # Lấy thông tin ngày 1
+    # Lấy thông tin ngày hiện tại (0-indexed: ngày đầu tiên là day = 0)
     day_info = get_day_info()
     current_day = day_info["day"]
-    steps_needed = day_steps[current_day - 1]
+    steps_needed = day_steps[current_day]
     print(f"Ngày {current_day}, cần lập lịch tiêu tốn đúng {steps_needed} steps.")
 
     # Tạo hành động đứng chờ cho tất cả agents: [-steps_needed]

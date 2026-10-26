@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procon 2026 HEXUDON — Solution Lab Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">⬢</div>
+        <div class="brand-text">
+          <div class="brand-title">HEXUDON <span>LAB 2026</span></div>
+          <div class="brand-subtitle">Procon Vietnam Strategy & Simulation Visualizer</div>
+        </div>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="header-controls">
+        <div class="control-group">
+          <label for="mapSelect">Bản đồ (Map):</label>
+          <select id="mapSelect" class="styled-select"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="solverSelect">Thuật toán (Solver):</label>
+          <select id="solverSelect" class="styled-select">
+            <option value="GreedyBFS">GreedyBFS (Heuristic)</option>
+            <option value="WaitBaseline">WaitBaseline (Mốc)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="modeSelect">Chế độ:</label>
+          <select id="modeSelect" class="styled-select">
+            <option value="offline">Offline Simulation (Tức thì)</option>
+            <option value="online">Live Server Practice</option>
+          </select>
+        </div>
+
+        <button id="btnRun" class="btn btn-primary">
+          <span class="btn-icon">▶</span> Chạy & Chấm Điểm
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="app-main">
+      <!-- Left Column: Hex Canvas Viewer -->
+      <section class="canvas-panel">
+        <div class="canvas-header">
+          <div class="map-badge" id="mapBadge">Map: Loading...</div>
+          <div class="canvas-tools">
+            <button id="btnZoomIn" class="icon-btn" title="Phóng to">+</button>
+            <button id="btnZoomOut" class="icon-btn" title="Thu nhỏ">-</button>
+            <button id="btnResetView" class="icon-btn" title="Căn giữa">⛶</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="hexCanvas"></canvas>
+          <div id="cellTooltip" class="cell-tooltip hidden"></div>
+        </div>
+
+        <!-- Timeline & Playback Bar -->
+        <div class="playback-bar">
+          <div class="day-tabs" id="dayTabs">
+            <!-- Populated dynamically: Day 1, Day 2 ... -->
+          </div>
+
+          <div class="timeline-controls">
+            <button id="btnPlayPause" class="btn btn-circle" title="Phát / Dừng">▶</button>
+            <div class="step-slider-container">
+              <span class="step-label">Bước (Step): <strong id="lblCurrentStep">0</strong> / <span id="lblTotalSteps">0</span></span>
+              <input type="range" id="stepSlider" min="0" max="0" value="0" class="styled-slider">
+            </div>
+            <div class="speed-selector">
+              <label>Tốc độ:</label>
+              <select id="speedSelect" class="styled-select-sm">
+                <option value="1">1x</option>
+                <option value="2" selected>2x</option>
+                <option value="5">5x</option>
+                <option value="10">10x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Scoreboard & Telemetry Sidebar -->
+      <aside class="sidebar-panel">
+        <!-- Criteria Score Cards -->
+        <div class="card score-card">
+          <div class="card-title">Kết Quả Chấm Điểm (Official Ranking)</div>
+          <div class="score-grid">
+            <div class="score-metric primary">
+              <div class="metric-label">1. Loại Udon (Brands)</div>
+              <div class="metric-value" id="valDistinctBrands">--</div>
+              <div class="metric-sub">Ưu tiên 1 (Toàn trận)</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-label">2. Lũy Kế Ngày</div>
+              <div class="metric-value" id="valCumulativeBrands">--</div>
+              <div class="metric-sub">Ưu tiên 2 (Tổng ngày)</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-label">3. Số Tô (Servings)</div>
+              <div class="metric-value" id="valTotalServings">--</div>
+              <div class="metric-sub">Ưu tiên 3 (Tổng phần)</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-label">4. Thời Gian Chạy</div>
+              <div class="metric-value" id="valRuntime">--</div>
+              <div class="metric-sub">Ưu tiên 4 (Càng nhỏ càng tốt)</div>
+            </div>
+          </div>
+          <div id="statusBadge" class="status-badge success hidden">Hợp lệ (VALID)</div>
+        </div>
+
+        <!-- Agent Telemetry -->
+        <div class="card telemetry-card">
+          <div class="card-title">Trạng Thái Tác Nhân (Agents)</div>
+          <div class="agents-list" id="agentsList">
+            <div class="empty-state">Chưa chạy thuật toán</div>
+          </div>
+        </div>
+
+        <!-- Legend / Guidance -->
+        <div class="card legend-card">
+          <div class="card-title">Chú Giải Địa Hình & Điểm Udon</div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-box terrain-plain"></span> Đồng bằng (Plain: 2s, 1f)</div>
+            <div class="legend-item"><span class="legend-box terrain-road"></span> Đường bộ (Road: 1-4s, 2f)</div>
+            <div class="legend-item"><span class="legend-box terrain-mountain"></span> Núi (Mountain: 3s, 2f)</div>
+            <div class="legend-item"><span class="legend-box terrain-pond"></span> Ao (Pond: Không thể vào)</div>
+            <div class="legend-item"><span class="legend-icon spot-icon">🍜</span> Điểm Udon (Spot)</div>
+            <div class="legend-item"><span class="legend-icon patrol-icon">🚙</span> Xe Tuần Tra (Patrol)</div>
+            <div class="legend-item"><span class="legend-icon refuel-icon">⛽</span> Xe Tiếp Xăng (Refuel)</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
