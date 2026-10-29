@@ -1,0 +1,14 @@
+{
+ "cmd": "tournament",
+ "questions": null,
+ "teams": null,
+ "num_teams": 0,
+ "cap": 1.5,
+ "count": "per_agent",
+ "divisor": "players",
+ "seed": 0,
+ "out": "giai_dau_v1",
+ "no_plans": false,
+ "rounds": 1,
+ "jobs": 2
+}

@@ -19,6 +19,8 @@ from src.solvers.baseline_wait import WaitSolver
 from src.solvers.greedy_bfs import GreedyBfsSolver
 from src.core.simulator import HexudonSimulator
 from src.lab.runner import LabRunner
+from src.arena import replay as arena_replay
+from urllib.parse import urlparse, parse_qs
 
 WEB_DIR = REPO_ROOT / "web"
 
@@ -82,6 +84,10 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": str(e)}, status=404)
             return
 
+        if path.startswith("/api/arena/"):
+            self._handle_arena(path)
+            return
+
         if path == "/api/solvers":
             self._send_json(["GreedyBFS", "WaitBaseline"])
             return
@@ -106,6 +112,36 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
             self.wfile.write(b"404 Not Found")
+
+    def _handle_arena(self, path: str):
+        """Xem lại trận đấu trường: /api/arena/runs | /api/arena/match | /api/arena/replay"""
+        q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+        try:
+            if path == "/api/arena/runs":
+                self._send_json(arena_replay.list_runs())
+            elif path == "/api/arena/match":
+                m = arena_replay.load_match(q["run"], q["match"])
+                self._send_json(arena_replay.match_summary(m))
+            elif path == "/api/arena/replay":
+                m = arena_replay.load_match(q["run"], q["match"])
+                data = arena_replay.build_replay(m, q["team"])
+                if q.get("compare") and q["compare"] != q["team"]:
+                    other = arena_replay.build_replay(m, q["compare"])
+                    data["compare"] = {
+                        "name": q["compare"], "rank": other["rank"], "agent_types": other["agent_types"],
+                        "score": other["score"],
+                        "days": [
+                            {"positions": [[a["pos"] for a in f["agents"]] for f in d["timeline_trace"]],
+                             "servings": [f["servings"] for f in d["timeline_trace"]],
+                             "types": [f["types"] for f in d["timeline_trace"]]}
+                            for d in other["days"]
+                        ],
+                    }
+                self._send_json(data)
+            else:
+                self._send_json({"error": "không có API này"}, status=404)
+        except (KeyError, FileNotFoundError, ValueError) as e:
+            self._send_json({"error": str(e)}, status=404)
 
     def do_POST(self):
         content_len = int(self.headers.get("Content-Length", 0))

@@ -1,0 +1,72 @@
+CỜ ĐỎ — hạn chế tự phát hiện theo từng chiến lược
+(ngưỡng nằm trong src/arena/report.py: compute_flags)
+
+[anneal:k=0]  (130 đội-ngày)
+  - 85% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 15)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 80% step
+  - 75% số ngày BỎ LỠ loại tới kịp được (TB 12.1 loại/ngày)
+  - lấy được 12% mức trần số phần
+  - luyện kim: 82% số ngày KHÔNG cải thiện được lời giải tham lam
+  - luyện kim: TB 15917 vòng/ngày; so với tham lam: +1.2 phần/ngày, +0.01 loại/ngày
+
+[anneal:k=1]  (140 đội-ngày)
+  - mất 7% step vì ĐƯỜNG ĐÔNG/TẮC
+  - lấy được 53% mức trần số phần
+  - luyện kim: 54% số ngày còn tốt lên ở 20% thời gian cuối -> cho thêm thời gian / tăng tốc đánh giá sẽ có lợi
+  - luyện kim: TB 1434 vòng/ngày; so với tham lam: +4.0 phần/ngày, +0.05 loại/ngày
+
+[anneal:k=auto]  (140 đội-ngày)
+  - mất 6% step vì ĐƯỜNG ĐÔNG/TẮC
+  - lấy được 55% mức trần số phần
+  - luyện kim: 59% số ngày còn tốt lên ở 20% thời gian cuối -> cho thêm thời gian / tăng tốc đánh giá sẽ có lợi
+  - luyện kim: TB 1412 vòng/ngày; so với tham lam: +4.0 phần/ngày, +0.01 loại/ngày
+
+[dijkstra:k=0,prio=servings]  (140 đội-ngày)
+  - 84% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 18)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 78% step
+  - 86% số ngày BỎ LỠ loại tới kịp được (TB 12.4 loại/ngày)
+  - tổng 3 lần bỏ lỡ loại CHƯA CÓ trong trận dù tới kịp
+  - lấy được 14% mức trần số phần
+
+[dijkstra:k=0,prio=types]  (150 đội-ngày)
+  - 86% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 14)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 80% step
+  - 76% số ngày BỎ LỠ loại tới kịp được (TB 12.3 loại/ngày)
+  - lấy được 11% mức trần số phần
+
+[dijkstra:k=1,prio=servings]  (140 đội-ngày)
+  - mất 8% step vì ĐƯỜNG ĐÔNG/TẮC
+  - 74% số ngày BỎ LỠ loại tới kịp được (TB 2.6 loại/ngày)
+  - tổng 17 lần bỏ lỡ loại CHƯA CÓ trong trận dù tới kịp
+  - lấy được 58% mức trần số phần
+  - xe tiếp nhiên liệu RẢNH 71% step
+
+[dijkstra:k=1,prio=types]  (140 đội-ngày)
+  - mất 7% step vì ĐƯỜNG ĐÔNG/TẮC
+  - lấy được 50% mức trần số phần
+
+[dijkstra:k=2,prio=types]  (140 đội-ngày)
+  - mất 7% step vì ĐƯỜNG ĐÔNG/TẮC
+  - lấy được 49% mức trần số phần
+  - xe tiếp nhiên liệu RẢNH 72% step
+
+[greedy_bfs:k=0]  (140 đội-ngày)
+  - 81% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 22)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 74% step
+  - 71% số ngày BỎ LỠ loại tới kịp được (TB 11.5 loại/ngày)
+  - lấy được 12% mức trần số phần
+
+[greedy_bfs:k=1]  (140 đội-ngày)
+  - 34% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 121)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 21% step
+  - mất 9% step vì ĐƯỜNG ĐÔNG/TẮC
+  - lấy được 35% mức trần số phần
+  - xe tiếp nhiên liệu RẢNH 76% step
+
+[greedy_bfs:k=auto]  (150 đội-ngày)
+  - 68% số ngày có xe tuần tra kết thúc vì HẾT XĂNG (xăng min TB 30)
+  - xe tuần tra ĐỨNG YÊN CUỐI NGÀY trung bình 51% step
+  - mất 5% step vì ĐƯỜNG ĐÔNG/TẮC
+  - 45% số ngày BỎ LỠ loại tới kịp được (TB 5.1 loại/ngày)
+  - lấy được 20% mức trần số phần
+  - xe tiếp nhiên liệu RẢNH 77% step

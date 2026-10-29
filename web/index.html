@@ -41,6 +41,7 @@
           <select id="modeSelect" class="styled-select">
             <option value="offline">Offline Simulation (Tức thì)</option>
             <option value="online">Live Server Practice</option>
+            <option value="arena">Xem lại trận đấu trường</option>
           </select>
         </div>
 
@@ -49,6 +50,28 @@
         </button>
       </div>
     </header>
+
+    <!-- Xem lại trận đấu trường (web/arena.js) -->
+    <div id="arenaBar" class="arena-bar ui-hidden">
+      <div class="control-group">
+        <label for="arenaRunSelect">Lần chạy (results/):</label>
+        <select id="arenaRunSelect" class="styled-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="arenaMatchSelect">Trận:</label>
+        <select id="arenaMatchSelect" class="styled-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="arenaTeamSelect">Đội xem (xe tròn):</label>
+        <select id="arenaTeamSelect" class="styled-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="arenaCompareSelect">So sánh với (xe thoi tím):</label>
+        <select id="arenaCompareSelect" class="styled-select"></select>
+      </div>
+      <label class="arena-check"><input type="checkbox" id="arenaTrail" checked> Vệt đường đi</label>
+      <div id="arenaInfo" class="arena-info"></div>
+    </div>
 
     <!-- Main Workspace Grid -->
     <main class="app-main">
@@ -123,6 +146,12 @@
           <div id="statusBadge" class="status-badge success hidden">Hợp lệ (VALID)</div>
         </div>
 
+        <!-- Chẩn đoán ngày (chỉ ở chế độ xem lại đấu trường) -->
+        <div class="card ui-hidden" id="diagCard">
+          <div class="card-title">Chẩn Đoán Ngày</div>
+          <div id="diagBody" class="diag-body"></div>
+        </div>
+
         <!-- Agent Telemetry -->
         <div class="card telemetry-card">
           <div class="card-title">Trạng Thái Tác Nhân (Agents)</div>
@@ -142,6 +171,11 @@
             <div class="legend-item"><span class="legend-icon spot-icon">🍜</span> Điểm Udon (Spot)</div>
             <div class="legend-item"><span class="legend-icon patrol-icon">🚙</span> Xe Tuần Tra (Patrol)</div>
             <div class="legend-item"><span class="legend-icon refuel-icon">⛽</span> Xe Tiếp Xăng (Refuel)</div>
+            <div class="legend-item"><span class="legend-box" style="background:#78350f"></span> Đường đông</div>
+            <div class="legend-item"><span class="legend-box" style="background:#7f1d1d"></span> Đường tắc</div>
+            <div class="legend-item"><span class="legend-icon" style="color:#a855f7">◆</span> Xe đội so sánh</div>
+            <div class="legend-item"><span class="legend-icon" style="color:#fde047">◯</span> Vừa lấy udon</div>
+            <div class="legend-item"><span class="legend-icon" style="color:#22c55e">◯</span> Vừa đổ xăng</div>
           </div>
         </div>
       </aside>
@@ -149,5 +183,6 @@
   </div>
 
   <script src="/app.js"></script>
+  <script src="/arena.js"></script>
 </body>
 </html>
