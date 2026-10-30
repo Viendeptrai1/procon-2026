@@ -1,4 +1,4 @@
-"""Search index over books, project rules (context/), official docs and evidence — SQLite FTS5, stdlib only.
+"""Search index over books, project rules (context/), official docs, evidence and experiment reports — SQLite FTS5, stdlib only.
 
 python3 scripts/kb/kb.py search "simulated annealing" [--corpus books] [--limit 8]
 python3 scripts/kb/kb.py read 123 [--context 1]
@@ -23,6 +23,7 @@ CORPORA = {
     "official": [ROOT / "docs/official"],
     "evidence": [ROOT / "docs/evidence"],
     "books": [ROOT / "docs/books"],
+    "experiments": [ROOT / "experiments"],
 }
 MAX_CHARS = 3000
 

@@ -19,7 +19,7 @@ Start at [context/README.md](context/README.md), the only map of the docs, and t
 - **Official sources:** `docs/official/` holds the problem statement (md and pdf), figures, and `API_DOCS.md`. They are read-only.
 - **Evidence:** `docs/evidence/` holds dated server experiments. Resolving an open question means writing evidence, retagging the rule, fixing the simulator plus a test, and deleting the question.
 
-Books for algorithm theory live in `docs/books/` (AIMA 4e, Poole & Mackworth 1e). The full text is gitignored; only the README and `notes/` are versioned. [notes/hexudon_reading_map.md](docs/books/notes/hexudon_reading_map.md) maps parts of the problem to book sections.
+Books and papers for algorithm theory live in `docs/books/`: AIMA 4e, Poole & Mackworth 1e, Luke's *Essentials of Metaheuristics*, Brownlee's *Clever Algorithms*, an orienteering-problem survey (arXiv 2512.16865), and a VRP-variants guide (arXiv 1906.06750). The full text is gitignored; only the README and `notes/` are versioned. [notes/hexudon_reading_map.md](docs/books/notes/hexudon_reading_map.md) maps parts of the problem to book sections.
 
 Search books, rules, official docs, and evidence with the KB index, which is diacritic-insensitive:
 
@@ -42,8 +42,12 @@ pytest -v                                            # all tests
 pytest tests/test_simulator.py -v                    # one file
 pytest tests/test_hex_grid.py::test_hex_distance -v  # one test
 
-python scripts/run_lab.py bench                      # all solvers × all cached questions
-python scripts/run_lab.py bench -q Q01 -s greedy -v  # one question, one solver, per-day output
+python scripts/run_lab.py bench                      # all registered solvers × practice set
+python scripts/run_lab.py bench -q Q01 -s greedy -v  # one instance, one solver, per-day output
+python scripts/run_lab.py bench --set dev -s greedy --out experiments/E00N_x/results   # save result JSON
+python scripts/run_lab.py compare BASE.json CAND.json                # paired lexicographic comparison
+python scripts/run_lab.py bench --set holdout ... --reason "..."     # holdout: logged, only for promotion
+python scripts/gen_instances.py                      # (re)create missing dev/holdout instances; never overwrites
 python scripts/run_lab.py list-maps                  # cached questions in data/questions/
 python scripts/run_lab.py test-conn                  # verify server credentials
 python scripts/run_lab.py fetch                      # re-download questions from the practice match
@@ -51,7 +55,7 @@ python scripts/run_lab.py submit -q Q01 -s greedy    # LIVE: resets the practice
 python scripts/web_server.py 8000                    # visualizer at http://127.0.0.1:8000
 ```
 
-There is no linter or formatter configured. `-s` only accepts `wait` or `greedy`. Any other value is silently ignored, and `bench` then runs every solver.
+There is no linter or formatter configured. `-s` takes keys from the solver registry and can be repeated.
 
 `fetch`, `submit`, `test-conn`, and the web UI's live submit all hit the real competition server; ask before running them. Everything else runs offline.
 
@@ -65,18 +69,27 @@ Layered as `core` ← `solvers` ← `lab` ← `scripts`/`web`, with `infra` used
   - `simulator.py`: `HexudonSimulator` is the offline ground truth. The flow is `initialize_match(agent_types)`, then for each day `get_day_state()` → `simulate_day(actions)`, then `get_match_result()`. `simulate_day` expands each agent's actions into a per-step position timeline, then for each step t = 1..S checks fuel at move initiation, applies arrivals, collects udon, and refuels. After the day it records road occupancy and computes the next day's traffic, assuming a single team.
   - `scorer.py`: ranks results lexicographically by distinct brands over the whole match, then the sum of daily distinct brands, then total servings, then response time (lower is better).
 - **`src/solvers/`**: subclass `BaseSolver` and implement `select_agent_types(board, initial_agents) -> list[int]` (0 = patrol, 1 = refuel) and `solve_day(day, day_state, board, team_config) -> list[list[int]]`. Each action is a direction 0–5 or a wait `-k`.
-- **`src/lab/`**: `LabRunner.run_offline` drives a solver through the simulator. `LabRunner.run_online` drives the same solver against the live server through `ProconClient`. `BenchmarkHarness` runs a solvers × questions grid.
+- **`src/lab/`**: `LabRunner.run_offline` drives a solver through the simulator. `LabRunner.run_online` drives the same solver against the live server through `ProconClient`.
+  - `run_benchmark` builds a fresh solver per (instance, seed) and records scores, loose ceilings, per-day runtime and a git fingerprint.
+  - `compare` pairs two results per instance under the official lexicographic order and adds a sign test.
+  - `instances.load_set` loads `practice` (`data/questions/`, skipping the Q02 = Q01 duplicate), `dev` or `holdout` (`data/instances/`, made by `generator.py`).
 - **`src/infra/`**: `ProconClient` handles JWT sign-in and the game endpoints, with game IDs formatted as `{question_id}:{team_id}`. `QuestionStorage` reads `data/questions/<Name>_<uuid>.json`, and `load_question` matches by filename substring, so `"Q01"` works.
 - **`scripts/web_server.py` + `web/`**: a stdlib HTTP server. `POST /api/simulate` returns a per-step `timeline_trace` that `web/app.js` animates.
 
 ### Adding a solver
 
-Solvers aren't discovered automatically. A new one must be wired in by hand in:
-1. `src/solvers/__init__.py`
-2. `scripts/run_lab.py`: the solver list and the `-s` name matching in `cmd_bench` and `cmd_submit`
-3. `scripts/web_server.py`: the `/api/solvers` list and the two `GreedyBfsSolver() if solver_name == "GreedyBFS" else WaitSolver()` ternaries
+Add the class to `SOLVERS` in `src/solvers/__init__.py`. The CLI (`-s`) and the web UI read that dict. Constructor keyword arguments come from `bench --param key=value`, and a `seed` argument is passed from `--seeds` when the constructor accepts one. Stochastic or time-bounded solvers should take `seed` and `time_limit`.
 
-`BenchmarkHarness` reuses one solver instance across all questions. Any per-match state must be reset in `select_agent_types`, which is called once at the start of every match.
+## Developing a solution
+
+Every score-affecting change follows [context/solution_process.md](context/solution_process.md):
+1. Write a hypothesis and pre-registered accept/reject criteria in `experiments/ENNN_<slug>/PROTOCOL.md` before running.
+2. Compare the candidate against the champion on `dev`.
+3. Open `holdout` once, and only to confirm a promotion.
+4. Confirm the score on the server.
+5. Write `REPORT.md`.
+
+The champion, ledger and rejected ideas live in [experiments/README.md](experiments/README.md). Baseline finding (E000): GreedyBFS already collects 100% of brands on every instance, so the contest is decided by `cumulative_daily_types`, where it reaches only 62–73% of the loose ceiling.
 
 ## Plan validity
 

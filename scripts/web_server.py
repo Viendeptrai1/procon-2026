@@ -15,8 +15,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from src.infra.storage import QuestionStorage
 from src.infra.client import ProconClient
-from src.solvers.baseline_wait import WaitSolver
-from src.solvers.greedy_bfs import GreedyBfsSolver
+from src.solvers import SOLVERS, make_solver
 from src.core.simulator import HexudonSimulator
 from src.lab.runner import LabRunner
 
@@ -83,7 +82,7 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/solvers":
-            self._send_json(["GreedyBFS", "WaitBaseline"])
+            self._send_json([{"key": k, "name": cls().name} for k, cls in SOLVERS.items()])
             return
 
         # Static files in web/
@@ -114,7 +113,7 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
 
         if self.path == "/api/simulate":
             question_id = payload.get("question_id")
-            solver_name = payload.get("solver", "GreedyBFS")
+            solver_name = payload.get("solver", "greedy")
 
             if not question_id:
                 self._send_json({"error": "question_id is required"}, status=400)
@@ -126,7 +125,11 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": f"Failed to load map: {e}"}, status=404)
                 return
 
-            solver = GreedyBfsSolver() if solver_name == "GreedyBFS" else WaitSolver()
+            try:
+                solver = make_solver(solver_name)
+            except KeyError as e:
+                self._send_json({"error": str(e)}, status=400)
+                return
             sim = HexudonSimulator(board, team_config)
             agent_types = solver.select_agent_types(board, team_config.agents)
             sim.initialize_match(agent_types)
@@ -168,14 +171,14 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
 
         if self.path == "/api/submit-live":
             question_id = payload.get("question_id")
-            solver_name = payload.get("solver", "GreedyBFS")
+            solver_name = payload.get("solver", "greedy")
             if not question_id:
                 self._send_json({"error": "question_id is required"}, status=400)
                 return
 
             try:
                 client = ProconClient()
-                solver = GreedyBfsSolver() if solver_name == "GreedyBFS" else WaitSolver()
+                solver = make_solver(solver_name)
                 res = LabRunner.run_online(
                     solver=solver,
                     client=client,

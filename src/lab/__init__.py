@@ -1,6 +1,6 @@
-"""Lab package: Experiment runners, offline simulation, and benchmarking harness."""
+"""Lab package: Experiment runners, offline simulation, benchmarking and comparison."""
 
 from .runner import LabRunner
-from .benchmark import BenchmarkHarness
+from .benchmark import run_benchmark
 
-__all__ = ["LabRunner", "BenchmarkHarness"]
+__all__ = ["LabRunner", "run_benchmark"]

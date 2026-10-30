@@ -43,6 +43,7 @@ class HexudonApp {
     this.initDOM();
     this.initCanvasEvents();
     this.loadMaps();
+    this.loadSolvers();
   }
 
   initDOM() {
@@ -147,6 +148,22 @@ class HexudonApp {
     this.offsetX = (rect.width - totalPixelW * this.scale) / 2;
     this.offsetY = (rect.height - totalPixelH * this.scale) / 2;
     this.render();
+  }
+
+  async loadSolvers() {
+    try {
+      const res = await fetch("/api/solvers");
+      const solvers = await res.json();
+      this.solverSelect.innerHTML = "";
+      solvers.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.key;
+        opt.textContent = s.name;
+        this.solverSelect.appendChild(opt);
+      });
+    } catch (err) {
+      console.error("Failed to load solvers:", err);
+    }
   }
 
   async loadMaps() {

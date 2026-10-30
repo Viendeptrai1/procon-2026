@@ -5,12 +5,14 @@ Commands:
   test-conn               Verify connection, credentials, and server ping.
   fetch                   Download all questions from active match to local disk.
   list-maps               List all downloaded questions with dimensions and player counts.
-  bench                   Run offline benchmark comparing solvers on cached questions.
+  bench                   Run offline benchmark of solvers on an instance set (practice, dev, holdout).
+  compare BASE CAND       Paired lexicographic comparison of two saved bench results.
   submit --question Q01   Execute a solver and submit actions live to the practice server.
 """
 
 from __future__ import annotations
 import sys
+import json
 import argparse
 from pathlib import Path
 
@@ -19,10 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.infra.client import ProconClient
 from src.infra.storage import QuestionStorage
-from src.solvers.baseline_wait import WaitSolver
-from src.solvers.greedy_bfs import GreedyBfsSolver
+from src.solvers import SOLVERS, make_solver
 from src.lab.runner import LabRunner
-from src.lab.benchmark import BenchmarkHarness
+from src.lab.benchmark import run_benchmark, format_table, summary_line
+from src.lab.compare import compare, format_comparison
+from src.lab.instances import load_set, SETS
 
 
 def cmd_test_conn(args):
@@ -61,36 +64,54 @@ def cmd_list_maps(args):
     print(tabulate(rows, headers=["Name", "Question ID", "Dimensions", "Players", "File"], tablefmt="github"))
 
 
+def _parse_params(items):
+    params = {}
+    for item in items or []:
+        k, _, v = item.partition("=")
+        try:
+            params[k] = json.loads(v)
+        except json.JSONDecodeError:
+            params[k] = v
+    return params
+
+
 def cmd_bench(args):
-    storage = QuestionStorage()
-    maps = storage.list_saved_questions()
-    if not maps:
+    if args.set == "practice" and not QuestionStorage().list_saved_questions():
         print("No maps found in local storage. Running fetch first...")
         cmd_fetch(args)
-        maps = storage.list_saved_questions()
+    if args.set == "holdout" and not args.reason:
+        print("Error: --set holdout needs --reason (every look at holdout is logged in experiments/HOLDOUT_LOG.md)")
+        sys.exit(1)
 
-    solvers = [WaitSolver(), GreedyBfsSolver()]
-    if args.solver:
-        if args.solver.lower() == "wait":
-            solvers = [WaitSolver()]
-        elif args.solver.lower() == "greedy":
-            solvers = [GreedyBfsSolver()]
+    instances, fingerprint, skipped = load_set(args.set, args.question)
+    if skipped:
+        print(f"Skipped duplicate instances: {', '.join(skipped)}")
+    solvers = args.solver or list(SOLVERS)
+    seeds = [int(x) for x in args.seeds.split(",")] if args.seeds else [None]
+    params = _parse_params(args.param)
+    print(f"\nRunning benchmark on {len(instances)} instance(s) of set '{args.set}' with {len(solvers)} solver(s)...\n")
 
-    # Filter target questions if specified
-    target_names = [args.question] if args.question else [m["name"] for m in maps]
-    loaded_questions = []
+    for name in solvers:
+        result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds, verbose=args.verbose)
+        print(format_table(result))
+        print(summary_line(result) + "\n")
+        if args.out:
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            path = out / f"{args.set}__{result['solver']}.json"
+            path.write_text(json.dumps(result, indent=1), encoding="utf-8")
+            print(f"Saved {path}")
+        if args.set == "holdout":
+            log = Path(__file__).resolve().parent.parent / "experiments" / "HOLDOUT_LOG.md"
+            with log.open("a", encoding="utf-8") as f:
+                f.write(f"| {result['created']} | {result['git']['sha']}{'+dirty' if result['git']['dirty'] else ''} "
+                        f"| {result['solver']} | {json.dumps(params)} | {args.reason} |\n")
 
-    for name in target_names:
-        try:
-            board, team_config = storage.load_question(name)
-            loaded_questions.append((name, board, team_config))
-        except Exception as e:
-            print(f"Warning: could not load question '{name}': {e}")
 
-    print(f"\nRunning Benchmark on {len(loaded_questions)} questions with {len(solvers)} solver(s)...\n")
-    harness = BenchmarkHarness(solvers)
-    records = harness.run_suite(loaded_questions, verbose=args.verbose)
-    print(harness.format_table(records, fmt="github"))
+def cmd_compare(args):
+    base = json.loads(Path(args.base).read_text(encoding="utf-8"))
+    cand = json.loads(Path(args.cand).read_text(encoding="utf-8"))
+    print(format_comparison(compare(base, cand)))
 
 
 def cmd_submit(args):
@@ -99,9 +120,7 @@ def cmd_submit(args):
         sys.exit(1)
 
     client = ProconClient()
-    solver = GreedyBfsSolver()
-    if args.solver and args.solver.lower() == "wait":
-        solver = WaitSolver()
+    solver = make_solver(args.solver or "greedy")
 
     storage = QuestionStorage()
     target_id = args.question
@@ -134,13 +153,23 @@ def main():
     subparsers.add_parser("list-maps", help="List cached questions and map dimensions")
 
     bench_parser = subparsers.add_parser("bench", help="Run offline benchmarks")
-    bench_parser.add_argument("-q", "--question", help="Specific question name or ID (e.g. Q01)")
-    bench_parser.add_argument("-s", "--solver", help="Solver to benchmark (wait, greedy)")
+    bench_parser.add_argument("--set", default="practice", choices=sorted(SETS), help="Instance set (default practice)")
+    bench_parser.add_argument("-q", "--question", help="Only this instance name or ID (e.g. Q01, DEV_P03)")
+    bench_parser.add_argument("-s", "--solver", action="append", choices=sorted(SOLVERS),
+                              help="Solver key; repeat for several (default: all registered)")
+    bench_parser.add_argument("--seeds", help="Comma-separated seeds, e.g. 0,1,2 (passed to solvers that take `seed`)")
+    bench_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Solver constructor parameter (JSON value)")
+    bench_parser.add_argument("--out", help="Directory for <set>__<solver>.json result files")
+    bench_parser.add_argument("--reason", help="Required for --set holdout; recorded in experiments/HOLDOUT_LOG.md")
     bench_parser.add_argument("-v", "--verbose", action="store_true", help="Print per-day simulation details")
+
+    compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
+    compare_parser.add_argument("base", help="Baseline result JSON")
+    compare_parser.add_argument("cand", help="Candidate result JSON")
 
     submit_parser = subparsers.add_parser("submit", help="Run solver live on practice server")
     submit_parser.add_argument("-q", "--question", required=True, help="Question name or ID (e.g. Q01)")
-    submit_parser.add_argument("-s", "--solver", help="Solver to run (wait, greedy)")
+    submit_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Solver key (default greedy)")
     submit_parser.add_argument("--no-reset", action="store_true", help="Do not reset practice session before run")
 
     args = parser.parse_args()
@@ -153,6 +182,8 @@ def main():
         cmd_list_maps(args)
     elif args.command == "bench":
         cmd_bench(args)
+    elif args.command == "compare":
+        cmd_compare(args)
     elif args.command == "submit":
         cmd_submit(args)
     else:

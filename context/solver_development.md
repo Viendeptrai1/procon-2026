@@ -119,17 +119,15 @@ Theo 4 tiêu chí xếp hạng của BTC:
 ## 5. Quy trình Kiểm thử Thuật toán Mới
 
 1. Lưu solver của bạn vào: `src/solvers/my_solver.py`.
-2. Đăng ký solver. Solver chưa được tự động nhận diện, nên phải sửa tay ở 3 nơi:
-   - `src/solvers/__init__.py`: `from .my_solver import MyCustomSolver`.
-   - `scripts/run_lab.py`: thêm vào danh sách solver và phần khớp tên `-s` trong `cmd_bench` và `cmd_submit`. Tên `-s` không khớp sẽ bị bỏ qua mà không báo lỗi.
-   - `scripts/web_server.py`: thêm vào danh sách `/api/solvers` và hai chỗ chọn solver theo tên.
-3. Chạy kiểm tra offline trên 1 đề thi (`-s` là tên ngắn bạn vừa đăng ký, ví dụ `greedy`):
+2. Đăng ký solver: thêm vào `SOLVERS` trong `src/solvers/__init__.py`, ví dụ `"my": MyCustomSolver`. CLI và web UI đều đọc từ đây. Tham số của constructor truyền qua `bench --param key=value`; `--seeds` truyền `seed` nếu constructor có nhận tham số này.
+3. Chạy kiểm tra offline trên 1 đề thi (`-s` là tên ngắn bạn vừa đăng ký):
    ```bash
    python scripts/run_lab.py bench -q Q01 -s my -v
    ```
-4. So sánh hiệu năng với toàn bộ các solver khác trên cả 9 bài thi:
+4. Đánh giá nghiêm túc theo [quy trình](solution_process.md): viết PROTOCOL trước, chạy trên `dev` với `--out`, rồi `compare` với champion:
    ```bash
-   python scripts/run_lab.py bench
+   python scripts/run_lab.py bench --set dev -s greedy -s my --out experiments/ENNN_my/results
+   python scripts/run_lab.py compare experiments/ENNN_my/results/dev__greedy.json experiments/ENNN_my/results/dev__my.json
    ```
 5. Mở Web Dashboard để xem xe di chuyển trực quan:
    ```bash
@@ -140,4 +138,4 @@ Theo 4 tiêu chí xếp hạng của BTC:
    python scripts/run_lab.py submit -q Q01 -s my
    ```
 
-Một solver dùng chung một instance cho mọi đề trong `bench`. Trạng thái của từng trận phải được reset trong `select_agent_types`.
+`bench` tạo một solver mới cho mỗi trận. Còn `submit` và web UI chỉ chạy một trận, nên solver không cần tự reset trạng thái giữa các trận.

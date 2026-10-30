@@ -1,0 +1,85 @@
+"""Tests for the instance generator, instance sets, and the paired comparison."""
+
+from collections import deque
+
+import pytest
+
+from src.core.hex_grid import HexGrid
+from src.core.models import BoardConfig
+from src.lab.compare import compare, lexi, sign_test_p
+from src.lab.generator import generate
+from src.lab.instances import load_set
+
+
+def _passable_connected(board: BoardConfig) -> bool:
+    w = board.width
+    grid = HexGrid(w, board.height, board.cells)
+    passable = [p for p in range(w * board.height) if board.cells[p // w][p % w] != 3]
+    seen, q = {passable[0]}, deque([passable[0]])
+    while q:
+        u = q.popleft()
+        for _, v in grid.get_all_neighbors(u, check_passable=True):
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return len(seen) == len(passable)
+
+
+@pytest.mark.parametrize("profile", ["practice", "rules"])
+@pytest.mark.parametrize("seed", range(8))
+def test_generated_instance_follows_statement(profile, seed):
+    data = generate(profile, seed)
+    board = BoardConfig.from_dict(data)
+    agents = data["teams"][0]["agents"]
+    w = board.width
+    terrain = lambda p: board.cells[p // w][p % w]
+
+    assert 8 <= board.width <= 32 and 8 <= board.height <= 32
+    assert 4 <= len(board.day_steps) <= 10
+    assert 3 <= len(agents) <= 8
+    assert _passable_connected(board)
+    spot_cells = {s.pos for s in board.spots}
+    assert len(spot_cells) == len(board.spots)
+    assert all(terrain(s.pos) == 0 for s in board.spots)
+    assert all(1 <= s.max_stocks <= len(agents) for s in board.spots)
+    brands = {s.brand for s in board.spots}
+    assert brands == set(range(len(brands)))
+    assert len(set(agents)) == len(agents)
+    assert all(terrain(a) == 0 and a not in spot_cells for a in agents)
+
+
+def test_generator_is_deterministic():
+    assert generate("rules", 3) == generate("rules", 3)
+    assert generate("rules", 3) != generate("rules", 4)
+
+
+def test_practice_set_skips_duplicate_maps():
+    instances, _, skipped = load_set("practice")
+    names = [n for n, _, _ in instances]
+    if "Q01" in names:
+        assert "Q02" not in names
+        assert any(s.startswith("Q02") for s in skipped)
+
+
+def _rec(inst, d, c, s, valid=True):
+    return {"instance": inst, "valid": valid, "distinct": d, "cumulative": c, "servings": s, "runtime_max_day": 0.0}
+
+
+def test_lexicographic_order_and_validity():
+    a = {"valid": True, "distinct": 10, "cumulative": 50, "servings": 1}
+    b = {"valid": True, "distinct": 10, "cumulative": 49, "servings": 999}
+    assert lexi(a, b) == (1, "cumulative")
+    assert lexi({**a, "valid": False}, b) == (-1, "valid")
+
+
+def test_compare_counts_and_sign_test():
+    base = {"solver": "b", "set": "x", "set_fingerprint": "f",
+            "records": [_rec("I1", 5, 10, 10), _rec("I2", 5, 10, 10), _rec("I3", 5, 10, 10)]}
+    cand = {"solver": "c", "set": "x", "set_fingerprint": "f",
+            "records": [_rec("I1", 6, 0, 0), _rec("I2", 5, 10, 10), _rec("I3", 5, 10, 9)]}
+    c = compare(base, cand)
+    assert (c["wins"], c["losses"], c["ties"]) == (1, 1, 1)
+    assert c["decided_by"] == {"distinct": 1, "servings": 1}
+    assert sign_test_p(6, 0) == pytest.approx(2 / 64)
+    with pytest.raises(ValueError):
+        compare(base, {**cand, "set_fingerprint": "other"})

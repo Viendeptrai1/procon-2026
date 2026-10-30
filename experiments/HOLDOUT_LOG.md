@@ -1,0 +1,8 @@
+# Nhật ký mở holdout
+
+Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa hay xoá dòng nào.
+
+| Thời điểm | Git | Solver | Tham số | Lý do |
+|---|---|---|---|---|
+| 2026-10-30T19:35:40 | a7f4ecb+dirty | wait | {} | E000: hiệu chuẩn baseline, lần mở đầu tiên |
+| 2026-10-30T19:35:41 | a7f4ecb+dirty | greedy | {} | E000: hiệu chuẩn baseline, lần mở đầu tiên |

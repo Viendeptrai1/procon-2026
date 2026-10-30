@@ -16,7 +16,8 @@ Nền tảng kiểm thử, mô phỏng ngoại tuyến (Offline Simulator), ch�
 | ❓ **[Điểm chưa thống nhất](context/OPEN_QUESTIONS.md)** | Chỗ đề không rõ hoặc simulator hiểu khác đề, kèm cách kiểm chứng trên server. |
 | 🏗️ **[Kiến trúc Hệ thống (Architecture)](context/architecture.md)** | Thiết kế Clean Architecture (Domain, Infra, Solvers, Lab, Presentation) và sequence diagrams. |
 | 💡 **[Hướng dẫn Phát triển Solver](context/solver_development.md)** | Hướng dẫn tạo chiến thuật mới kế thừa `BaseSolver`, các API helper tìm đường, và mẹo tối ưu điểm. |
-| 📚 **[Sách tham khảo](docs/books/README.md)** | AIMA 4e, Poole & Mackworth; tra cứu bằng `python3 scripts/kb/kb.py search "…"`. |
+| 🧪 **[Quy trình phát triển solution](context/solution_process.md)** | Giả thuyết → dev → holdout → server → báo cáo; champion và nhật ký ở [experiments/](experiments/README.md). |
+| 📚 **[Sách tham khảo](docs/books/README.md)** | AIMA 4e, Poole & Mackworth, Essentials of Metaheuristics, Clever Algorithms, survey Orienteering Problem, VRP variants; tra cứu bằng `python3 scripts/kb/kb.py search "…"`. |
 
 ---
 
@@ -39,7 +40,10 @@ procon/
 │   │   └── storage.py         # Quản lý lưu trữ/cache đề bài, kết quả offline
 │   └── lab/                   # Module thực thi thí nghiệm
 │       ├── runner.py          # Engine chạy 1 trận đấu offline
-│       └── benchmark.py       # Harness chạy batch benchmark & tổng hợp bảng xếp hạng
+│       ├── benchmark.py       # Chạy solver trên một bộ đề, ghi kết quả JSON kèm git sha
+│       ├── compare.py         # So cặp hai kết quả theo thứ tự xếp hạng của BTC
+│       ├── instances.py       # Các bộ đề: practice / dev / holdout
+│       └── generator.py       # Sinh đề hợp lệ theo luật cho dev/holdout
 ├── scripts/
 │   ├── run_lab.py             # CLI runner chính (test-conn, fetch, list-maps, bench, submit)
 │   ├── fetch_questions.py     # Tự động tải và cache 9 đề thi chính thức (Q01 -> Q10)

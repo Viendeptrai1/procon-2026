@@ -1,76 +1,94 @@
-"""Benchmarking harness: Compares multiple solvers across diverse map configurations."""
+"""Benchmark runner: one fresh solver per (instance, seed), results recorded with a code fingerprint."""
 
 from __future__ import annotations
-from typing import Sequence
+import datetime as dt
+import subprocess
+from pathlib import Path
+from typing import Any, Optional, Sequence
+
 from tabulate import tabulate
 
-from ..core.models import BoardConfig, TeamConfig, SimulationMatchResult
-from ..solvers.base import BaseSolver
+from ..solvers import make_solver, solver_key
+from .instances import Instance
 from .runner import LabRunner
 
+ROOT = Path(__file__).resolve().parents[2]
 
-class BenchmarkHarness:
-    """Runs solvers across test maps and produces comparison tables."""
 
-    def __init__(self, solvers: Sequence[BaseSolver]):
-        self.solvers = list(solvers)
+def git_fingerprint() -> dict[str, Any]:
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return {"sha": git("rev-parse", "--short", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "src", "scripts"))}
 
-    def run_suite(
-        self,
-        questions: list[tuple[str, BoardConfig, TeamConfig]],
-        verbose: bool = False,
-    ) -> list[dict[str, any]]:
-        """Run all registered solvers on a list of questions (question_name, board, team_config)."""
-        records = []
 
-        for q_name, board, team_config in questions:
-            for solver in self.solvers:
-                res: SimulationMatchResult = LabRunner.run_offline(
-                    solver=solver,
-                    board=board,
-                    team_config=team_config,
-                    verbose=verbose,
-                )
-                records.append({
-                    "question": q_name,
-                    "solver": solver.name,
-                    "valid": "YES" if res.valid else "NO",
-                    "distinct_brands": res.score.distinct_types,
-                    "cumulative_brands": res.score.cumulative_daily_types,
-                    "servings": res.score.total_servings,
-                    "runtime_sec": round(res.score.cumulative_response_time, 4),
-                    "error": res.error_message or "",
-                })
+def run_benchmark(
+    solver: str,
+    instances: Sequence[Instance],
+    set_name: str,
+    set_fingerprint: str,
+    params: Optional[dict[str, Any]] = None,
+    seeds: Sequence[Optional[int]] = (None,),
+    verbose: bool = False,
+) -> dict[str, Any]:
+    """Run `solver` on every instance for every seed and return a result document."""
+    params = params or {}
+    records = []
+    for q_name, board, team_config in instances:
+        for seed in seeds:
+            kw = dict(params, **({"seed": seed} if seed is not None else {}))
+            s = make_solver(solver, **kw)
+            res = LabRunner.run_offline(solver=s, board=board, team_config=team_config, verbose=verbose)
+            brands = len({sp.brand for sp in board.spots})
+            days = len(board.day_steps)
+            records.append({
+                "instance": q_name,
+                "seed": seed,
+                "valid": res.valid,
+                "error": res.error_message or "",
+                "distinct": res.score.distinct_types,
+                "cumulative": res.score.cumulative_daily_types,
+                "servings": res.score.total_servings,
+                "runtime_total": round(res.score.cumulative_response_time, 4),
+                "runtime_max_day": round(max((d.day_duration_sec for d in res.day_results), default=0.0), 4),
+                "day_seconds_min": min(board.day_seconds) if board.day_seconds else None,
+                # Loose ceilings: every brand every day; every stock every day.
+                "brands_total": brands,
+                "days": days,
+                "cumulative_ceiling": brands * days,
+                "servings_ceiling": sum(sp.max_stocks for sp in board.spots) * days,
+            })
+    return {
+        "created": dt.datetime.now().isoformat(timespec="seconds"),
+        "git": git_fingerprint(),
+        "set": set_name,
+        "set_fingerprint": set_fingerprint,
+        "solver": solver_key(solver),
+        "params": params,
+        "seeds": list(seeds),
+        "records": records,
+    }
 
-        return records
 
-    @staticmethod
-    def format_table(records: list[dict[str, any]], fmt: str = "github") -> str:
-        """Format benchmark records into a GitHub markdown or terminal table."""
-        if not records:
-            return "No benchmark records available."
+def format_table(result: dict[str, Any], fmt: str = "github") -> str:
+    headers = ["Instance", "Seed", "Valid", "Distinct", "Cumulative", "Servings", "Max day (s)", "Notes"]
+    rows = [
+        [r["instance"], "-" if r["seed"] is None else r["seed"], "YES" if r["valid"] else "NO",
+         f"{r['distinct']}/{r['brands_total']}", f"{r['cumulative']}/{r['cumulative_ceiling']}",
+         r["servings"], r["runtime_max_day"], r["error"] or "-"]
+        for r in result["records"]
+    ]
+    return tabulate(rows, headers=headers, tablefmt=fmt)
 
-        headers = [
-            "Question",
-            "Solver",
-            "Valid",
-            "Distinct Brands",
-            "Cumulative Brands",
-            "Total Servings",
-            "Runtime (s)",
-            "Notes",
-        ]
-        rows = [
-            [
-                r["question"],
-                r["solver"],
-                r["valid"],
-                r["distinct_brands"],
-                r["cumulative_brands"],
-                r["servings"],
-                r["runtime_sec"],
-                r["error"] if r["error"] else "-",
-            ]
-            for r in records
-        ]
-        return tabulate(rows, headers=headers, tablefmt=fmt)
+
+def summary_line(result: dict[str, Any]) -> str:
+    recs = result["records"]
+    n = len(recs)
+    if not n:
+        return "no records"
+    valid = sum(r["valid"] for r in recs)
+    d = sum(r["distinct"] / r["brands_total"] for r in recs) / n
+    c = sum(r["cumulative"] / r["cumulative_ceiling"] for r in recs) / n
+    worst = max(r["runtime_max_day"] / (r["day_seconds_min"] or 1) for r in recs)
+    return (f"[{result['solver']}] set={result['set']} ({result['set_fingerprint']}) runs={n} valid={valid}/{n} "
+            f"distinct/brands={d:.3f} cumulative/ceiling={c:.3f} worst day time/limit={worst:.3f} "
+            f"git={result['git']['sha']}{'+dirty' if result['git']['dirty'] else ''}")

@@ -1,7 +1,36 @@
-"""Solvers package: Base solver interface and algorithm implementations."""
+"""Solvers package: Base solver interface, algorithm implementations, and the solver registry."""
+
+from __future__ import annotations
+import inspect
+from typing import Any
 
 from .base import BaseSolver
 from .baseline_wait import WaitSolver
 from .greedy_bfs import GreedyBfsSolver
 
-__all__ = ["BaseSolver", "WaitSolver", "GreedyBfsSolver"]
+# Short CLI key -> solver class. Register new solvers here only; the CLI and web UI read this dict.
+SOLVERS: dict[str, type[BaseSolver]] = {
+    "wait": WaitSolver,
+    "greedy": GreedyBfsSolver,
+}
+
+
+def solver_key(name: str) -> str:
+    """Resolve a registry key or a solver display name (case-insensitive) to its registry key."""
+    wanted = name.lower()
+    for key, cls in SOLVERS.items():
+        if wanted in (key, cls().name.lower()):
+            return key
+    raise KeyError(f"Unknown solver '{name}'. Available: {', '.join(SOLVERS)}")
+
+
+def make_solver(name: str, **params: Any) -> BaseSolver:
+    """Build a fresh solver. `seed` is dropped for solvers whose constructor does not take one."""
+    cls = SOLVERS[solver_key(name)]
+    accepted = inspect.signature(cls.__init__).parameters
+    if "seed" in params and "seed" not in accepted:
+        params = {k: v for k, v in params.items() if k != "seed"}
+    return cls(**params)
+
+
+__all__ = ["BaseSolver", "WaitSolver", "GreedyBfsSolver", "SOLVERS", "solver_key", "make_solver"]

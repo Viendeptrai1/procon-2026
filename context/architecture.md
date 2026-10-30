@@ -23,7 +23,7 @@ graph TD
 
     subgraph Application & Lab Layer
         RUNNER["LabRunner (src/lab/runner.py)"]
-        BENCH["BenchmarkHarness (src/lab/benchmark.py)"]
+        BENCH["run_benchmark + compare (src/lab/benchmark.py, compare.py)"]
     end
 
     subgraph Infrastructure Layer
@@ -93,7 +93,9 @@ Chịu trách nhiệm giao tiếp với thế giới bên ngoài (mạng, đĩa 
 
 ### 2.4. Application & Lab Layer (`src/lab/`)
 - **`runner.py`:** Chạy một solver ở chế độ Offline (qua `HexudonSimulator`) hoặc Online (qua `ProconClient`).
-- **`benchmark.py`:** Chạy đồng loạt nhiều solver trên danh sách nhiều bài thi, xuất bảng so sánh chi tiết dạng Markdown.
+- **`benchmark.py`:** Chạy một solver trên một bộ đề (`practice` / `dev` / `holdout`, nạp bởi `instances.py`). Mỗi trận dùng một solver mới; kết quả ghi kèm git sha và fingerprint của bộ đề.
+- **`compare.py`:** So cặp hai kết quả trên từng đề theo thứ tự xếp hạng của BTC, kèm sign test.
+- **`generator.py`:** Sinh đề hợp lệ theo luật cho bộ `dev` và `holdout`. Quy trình sử dụng: [solution_process.md](solution_process.md).
 
 ### 2.5. Presentation Layer (`scripts/` & `web/`)
 - **`scripts/run_lab.py`:** Giao diện dòng lệnh (CLI) tiện lợi hỗ trợ: `test-conn`, `fetch`, `list-maps`, `bench`, `submit`.
