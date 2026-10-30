@@ -69,14 +69,14 @@ def clean(pages: list[str], number: int, sections: dict[str, int]) -> str:
     while i < len(lines):
         t = lines[i].strip()
         # Section number alone on its line ("5.1" then "MOTIVATION"): join with the next text line.
-        if re.fullmatch(rf"{number}\.\d+(\.\d+)?", t):
+        if re.fullmatch(rf"{number}\.\d+(\.\d+)?\.?", t):
             j = i + 1
             while j < len(lines) and not lines[j].strip():
                 j += 1
             if j < len(lines) and 0 < len(lines[j].strip()) < 90:
                 t, i = f"{t} {lines[j].strip()}", j
         level = sections.get(_norm(t))
-        numbered = re.match(rf"^{number}\.\d+(\.\d+)?\s+[A-Z][^.]{{0,90}}$", t)
+        numbered = re.match(rf"^{number}\.\d+(\.\d+)?\.?\s+[A-Z(][^.]{{0,90}}$", t)   # "3.2 Title" or "3.2. Title"
         if level or numbered:
             if _norm(t) not in seen:               # later repeats are running page titles
                 seen.add(_norm(t))
