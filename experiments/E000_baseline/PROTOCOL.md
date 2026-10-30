@@ -36,4 +36,4 @@ python scripts/run_lab.py compare $E/dev__wait.json $E/dev__greedy.json
 
 ## Sửa đổi
 
-- 2026-10-30: lần chạy đầu tiên (ghi trong HOLDOUT_LOG) dùng code chưa commit (`+dirty`). Phần chưa commit chỉ là công cụ đo; simulator và solver không đổi. Sẽ chạy lại trên commit sạch, theo nguyên tắc 1.
+- 2026-10-30: lần chạy đầu tiên (ghi trong HOLDOUT_LOG) dùng code chưa commit (`+dirty`). Phần chưa commit chỉ là công cụ đo; simulator và solver không đổi. Đã chạy lại trên commit sạch `01873ed`, theo nguyên tắc 1, và được cùng mọi điểm số. Holdout đã bị mở 2 lần cho E000; cả hai lần đều không dẫn tới lựa chọn nào.

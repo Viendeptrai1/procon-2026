@@ -1,7 +1,7 @@
 # E000: Hiệu chuẩn baseline, báo cáo
 
 - **Trạng thái:** done (hiệu chuẩn). `greedy` trở thành champion ban đầu.
-- **Commit đo:** `a7f4ecb+dirty`. Phần chưa commit là công cụ đo (registry, benchmark, compare, generator); simulator và hai solver giống hệt `a7f4ecb`. Theo nguyên tắc 1, sẽ chạy lại trên commit sạch ngay sau khi commit bộ công cụ.
+- **Commit đo:** `01873ed` (sạch). Lần chạy đầu tiên trên `a7f4ecb+dirty` cho cùng mọi điểm số; chỉ thời gian chạy dao động trong mức nhiễu.
 - **Fingerprint bộ đề:** practice `a8ca2020c80d9330` (8 đề, đã bỏ Q02 vì trùng Q01), dev `325228b9f124dc54`, holdout `03d38f34dcea3ba9`.
 
 ## Kết quả
