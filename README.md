@@ -8,12 +8,15 @@ Nền tảng kiểm thử, mô phỏng ngoại tuyến (Offline Simulator), ch�
 
 | Tài liệu | Mô tả |
 | :--- | :--- |
-| 📖 **[Đề bài chi tiết (Tiếng Việt)](2026_Procon_Problem%20VI.md)** | Quy tắc đề bài, bản đồ lưới lục giác, các loại địa hình, xe tuần tra, trạm tiếp nhiên liệu, udon, và tiêu chí tính điểm. |
-| 📑 **[Đề bài bản PDF gốc](2026_Procon_Problem%20VI.pdf)** | Bản PDF chính thức từ Ban tổ chức OLP. |
-| 🔌 **[Tài liệu & Đặc tả API](API_DOCS.md)** | Chi tiết endpoints server chấm thi, schema JSON, mã hóa 6 hướng di chuyển. |
-| ⚖️ **[Simulator Rules & Ground Truth](docs/SIMULATOR_RULES.md)** | Quy tắc mô phỏng chi tiết, giải thuật lục giác odd-r, tiêu thụ nhiên liệu, tải đường bộ 2 ngày, và 4 tiêu chí chấm điểm. |
-| 🏗️ **[Kiến trúc Hệ thống (Architecture)](docs/ARCHITECTURE.md)** | Thiết kế Clean Architecture (Domain, Infra, Solvers, Lab, Presentation) và sequence diagrams. |
-| 💡 **[Hướng dẫn Phát triển Solver](docs/SOLVER_DEVELOPMENT.md)** | Hướng dẫn tạo chiến thuật mới kế thừa `BaseSolver`, các API helper tìm đường, và mẹo tối ưu điểm. |
+| 🗺️ **[Bản đồ tài liệu](context/README.md)** | Điểm bắt đầu: ba tầng tài liệu (luật / gốc / bằng chứng), chọn module theo việc, cách tra cứu. |
+| 📖 **[Đề bài chi tiết (Tiếng Việt)](docs/official/2026_Procon_Problem%20VI.md)** | Quy tắc đề bài, bản đồ lưới lục giác, các loại địa hình, xe tuần tra, trạm tiếp nhiên liệu, udon, và tiêu chí tính điểm. |
+| 📑 **[Đề bài bản PDF gốc](docs/official/2026_Procon_Problem%20VI.pdf)** | Bản PDF chính thức từ Ban tổ chức OLP. |
+| 🔌 **[Tài liệu & Đặc tả API](docs/official/API_DOCS.md)** | Chi tiết endpoints server chấm thi, schema JSON, mã hóa 6 hướng di chuyển. |
+| ⚖️ **[Luật trò chơi](context/rules.md)** | Luật mà simulator dựa vào, mỗi luật ghi rõ nguồn (đề / API / simulator / server). |
+| ❓ **[Điểm chưa thống nhất](context/OPEN_QUESTIONS.md)** | Chỗ đề không rõ hoặc simulator hiểu khác đề, kèm cách kiểm chứng trên server. |
+| 🏗️ **[Kiến trúc Hệ thống (Architecture)](context/architecture.md)** | Thiết kế Clean Architecture (Domain, Infra, Solvers, Lab, Presentation) và sequence diagrams. |
+| 💡 **[Hướng dẫn Phát triển Solver](context/solver_development.md)** | Hướng dẫn tạo chiến thuật mới kế thừa `BaseSolver`, các API helper tìm đường, và mẹo tối ưu điểm. |
+| 📚 **[Sách tham khảo](docs/books/README.md)** | AIMA 4e, Poole & Mackworth; tra cứu bằng `python3 scripts/kb/kb.py search "…"`. |
 
 ---
 
@@ -23,7 +26,7 @@ Nền tảng kiểm thử, mô phỏng ngoại tuyến (Offline Simulator), ch�
 procon/
 ├── src/
 │   ├── core/                  # Core Domain & Simulator độc lập
-│   │   ├── models.py          # Data models Pydantic (Map, Day, Action, Turn, Result)
+│   │   ├── models.py          # Data models dạng dataclass (Board, Day, Agent, Score, Result)
 │   │   ├── hex_grid.py        # Toán học lưới lục giác "odd-r" offset coordinates & BFS
 │   │   ├── simulator.py       # Game Engine mô phỏng từng bước chính xác với server
 │   │   └── scorer.py          # Bộ tính 4 tiêu chí điểm số xếp hạng theo đề thi
@@ -38,7 +41,7 @@ procon/
 │       ├── runner.py          # Engine chạy 1 trận đấu offline
 │       └── benchmark.py       # Harness chạy batch benchmark & tổng hợp bảng xếp hạng
 ├── scripts/
-│   ├── run_lab.py             # CLI runner chính (bench, run, fetch, submit)
+│   ├── run_lab.py             # CLI runner chính (test-conn, fetch, list-maps, bench, submit)
 │   ├── fetch_questions.py     # Tự động tải và cache 9 đề thi chính thức (Q01 -> Q10)
 │   └── web_server.py          # Web backend API phục vụ visualizer
 ├── web/                       # Giao diện trực quan hóa trận đấu (HTML5/Vanilla CSS/Canvas)
@@ -46,7 +49,12 @@ procon/
 │   ├── styles.css             # Dark-mode UI hiện đại
 │   └── app.js                 # Vẽ lưới lục giác, xe, udon, trạm xăng, đường đi
 ├── data/questions/            # Cache dữ liệu 9 câu hỏi chính thức (Q01 -> Q10)
-├── docs/                      # Tài liệu kỹ thuật chi tiết
+├── context/                   # Luật hiện hành, điểm chưa thống nhất, hướng dẫn solver (bắt đầu từ README.md)
+├── docs/
+│   ├── official/              # Đề bài (md, pdf, hình) và API_DOCS — chỉ đọc
+│   ├── evidence/              # Bằng chứng kiểm chứng trên server, có ngày
+│   └── books/                 # Sách tham khảo dạng Markdown (toàn văn gitignored) + notes/
+├── scripts/kb/                # kb.py (tìm kiếm SQLite FTS5) và pdf_to_md.py (chuyển sách PDF)
 └── tests/                     # Bộ unit tests tự động cho HexGrid và Simulator
 ```
 
@@ -60,13 +68,13 @@ Dự án yêu cầu **Python >= 3.10**.
 ```bash
 python3 -m pip install -r requirements.txt
 ```
-*(Các thư viện chính: `pydantic`, `requests`, `python-dotenv`, `tabulate`, `pytest`)*
+*(Các thư viện chính: `requests`, `python-dotenv`, `tabulate`, `pytest`; `pypdf` và `pdftotext` (`brew install poppler`) chỉ cần khi chuyển sách PDF)*
 
 ### 2. Cấu hình biến môi trường
-Tạo file `.env` tại thư mục gốc (đã được cấu hình tài khoản thi đấu):
+Tạo file `.env` tại thư mục gốc theo mẫu `.env.example` (đã được cấu hình tài khoản thi đấu):
 ```ini
-BASE_URL="https://hexudon.hairbui76.id.vn"
-PROCON_USERNAME="hcmute_2"
+PROCON_BASE_URL="https://hexudon.hairbui76.id.vn"
+PROCON_ACCOUNT="hcmute_2"
 PROCON_PASSWORD="procon_2026"
 ```
 
@@ -84,7 +92,7 @@ pytest -v
 ### Bước 2: Chạy Benchmark Offline trên Đề thi Thực tế
 Chạy thuật toán `GreedyBfsSolver` trên đề thi mẫu `Q01`:
 ```bash
-python scripts/run_lab.py run -q Q01 -s greedy -v
+python scripts/run_lab.py bench -q Q01 -s greedy -v
 ```
 
 Chạy so sánh Benchmark tất cả Solvers trên một hoặc nhiều đề thi:
@@ -94,10 +102,10 @@ python scripts/run_lab.py bench -q Q01
 
 *Ví dụ bảng kết quả hiển thị:*
 ```
-Question   Solver       Valid    Udon (D0..D4)   Stays (D0..D4)   Avg Consump%   Rank (U/S/C/V)
----------  -----------  -------  --------------  ---------------  --------------  ----------------
-Q01        greedy_bfs   True     35/33/27/31/33  30/30/30/30/30   29.7%           (35, -30, 29.7, 1)
-Q01        wait         True     0/0/0/0/0       30/30/30/30/30   0.0%            (0, -30, 0.0, 1)
+| Question   | Solver       | Valid   |   Distinct Brands |   Cumulative Brands |   Total Servings |   Runtime (s) | Notes   |
+|------------|--------------|---------|-------------------|---------------------|------------------|---------------|---------|
+| Q01        | WaitBaseline | YES     |                 0 |                   0 |                0 |        0      | -       |
+| Q01        | GreedyBFS    | YES     |                20 |                  85 |              211 |        0.0302 | -       |
 ```
 
 ### Bước 3: Khởi chạy Web Visualizer Trực quan
@@ -107,16 +115,16 @@ python scripts/web_server.py 8000
 ```
 Mở trình duyệt tại: **`http://127.0.0.1:8000`**
 - Chọn đề thi trong danh sách (`Q01` đến `Q10`).
-- Chọn Solver (`greedy_bfs` hoặc `wait`).
+- Chọn Solver (`GreedyBFS` hoặc `WaitBaseline`).
 - Bấm **"Run Simulation"** để xem đường đi chuyển động của từng xe trên lưới lục giác, mức tiêu hao nhiên liệu và điểm số Udon theo từng step.
 - Hỗ trợ Play/Pause, tua step, xem chi tiết thuộc tính từng ô bản đồ khi click.
 
 ### Bước 4: Nộp thử nghiệm lên Máy chủ Thi đấu (Practice Mode)
 Nộp câu trả lời trực tiếp lên server BTC ở chế độ Practice Match:
 ```bash
-python scripts/run_lab.py submit -m 11 -q 1 -s greedy
+python scripts/run_lab.py submit -q Q01 -s greedy
 ```
-*Hệ thống sẽ tự động xác thực token, chạy mô phỏng sinh chuỗi hành động và nộp payload về endpoint `/api/game/practice/actions`.*
+*Lệnh này reset bàn tập của đề trên server (thêm `--no-reset` để bỏ qua). Hệ thống sẽ tự động xác thực token, chạy solver sinh chuỗi hành động và nộp payload về endpoint `/api/game/practice/actions`.*
 
 ---
 

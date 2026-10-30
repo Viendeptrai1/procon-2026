@@ -184,3 +184,21 @@ def test_road_traffic_transitions():
     assert res1.valid is True
     assert sim.traffics[0] == TrafficStatus.JAMMED
 
+
+def test_road_traffic_counts_each_agent():
+    board, team_config = create_dummy_board()
+    board.cells[0][0] = TerrainType.ROAD
+    board.day_steps = [2, 2]
+    board.busy_threshold = 2
+    board.jammed_threshold = 4
+
+    sim = HexudonSimulator(board, team_config)
+    sim.initialize_match([AgentKind.PATROL, AgentKind.REFUEL], start_positions=[1, 0])
+
+    # Agent 0 moves 1 -> 0 (plain, 2 steps) and arrives at t=2; the refueler waits on road cell 0 for t=1..2.
+    # Per-agent stays on cell 0: refuel 2 + patrol 1 = 3 -> CONGESTED. Counting the cell once per step would give 2.
+    res = sim.simulate_day([[5], [-2]])
+    assert res.valid is True
+    assert sim.road_stays[0][0] == 3
+    assert sim.traffics[0] == TrafficStatus.CONGESTED
+

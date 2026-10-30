@@ -6,7 +6,7 @@ Tài liệu này hướng dẫn chi tiết cách lập trình, thử nghiệm v�
 
 ## 1. Cấu trúc Căn bản của Một Solver
 
-Mọi thuật toán đều là một lớp kế thừa từ [`BaseSolver`](file:///Users/kotori/Documents/procon/src/solvers/base.py) và cài đặt 2 phương thức bắt buộc:
+Mọi thuật toán đều là một lớp kế thừa từ [`BaseSolver`](../src/solvers/base.py) và cài đặt 2 phương thức bắt buộc:
 
 ```python
 from src.solvers.base import BaseSolver
@@ -48,37 +48,23 @@ class MyCustomSolver(BaseSolver):
 
 ## 2. Các Ràng buộc Bắt buộc phải Tuân thủ
 
-Khi lập kế hoạch cho mỗi xe trong ngày, bạn phải đảm bảo:
+Luật đầy đủ, kèm nguồn của từng luật, nằm ở [rules.md](rules.md). Có 4 điều mà vi phạm thì **cả câu trả lời của ngày đó bị loại**:
 
-1. **Tổng số bước đi khớp 100%:**
-   - Với mỗi xe $i$: $\sum \text{duration}(\text{action}) == \text{board.day\_steps}[day]$.
-   - Nếu đường đi kết thúc trước khi hết giờ, hãy chèn thêm lệnh chờ âm:
-     ```python
-     if steps_used < steps_needed:
-         agent_plan.append(-(steps_needed - steps_used))
-     ```
-2. **Không bao giờ đi vào ô Ao (`POND` = 3):**
-   - Lệnh di chuyển vào ô Ao sẽ khiến lượt nộp bị loại ngay lập tức.
-3. **Kiểm tra đủ nhiên liệu trước khi xuất phát bước đi:**
-   - Tại ô xuất phát, xe tuần tra phải có `curr_fuel >= fuel_cost`.
-   - Chi phí nhiên liệu:
-     - Đồng bằng (`Plain` = 0): 1 fuel
-     - Đường bộ (`Road` = 1): 2 fuel
-     - Núi (`Mountain` = 2): 2 fuel
-4. **Thời gian bước đi thay đổi theo địa hình:**
-   - Đồng bằng (`Plain`): 2 steps
-   - Đường bộ (`Road`):
-     - Thông thoáng (`SMOOTH` = 0): 1 step
-     - Đông đúc (`CONGESTED` = 1): 2 steps
-     - Ùn tắc (`JAMMED` = 2): 4 steps
-   - Núi (`Mountain`): 3 steps
-   - Chờ âm $-k$: $k$ steps (0 fuel)
+1. Tổng số bước của mỗi xe phải bằng đúng `board.day_steps[day]`. Nếu xong sớm, bù lệnh chờ ở cuối: `agent_plan.append(-(steps_needed - steps_used))`.
+2. Không đi vào Ao và không đi ra ngoài bản đồ.
+3. Xe tuần tra phải đủ nhiên liệu ở ô xuất phát của mỗi nước đi.
+4. Không có nước đi nào vắt qua cuối ngày.
+
+Thời gian và nhiên liệu của một nước đi tính theo ô xuất phát: Đồng bằng mất 2 bước và 1 nhiên liệu; Đường bộ mất 1, 2 hoặc 4 bước và 2 nhiên liệu; Núi mất 3 bước và 2 nhiên liệu.
+
+Một hành vi đã được kiểm chứng trên server và đáng khai thác: xe tuần tra đậu trên spot ở cuối ngày sẽ thu thêm 1 phần ở bước 1 của ngày hôm sau mà không cần di chuyển. Trước khi xây chiến thuật dựa trên một hành vi khác của simulator, hãy xem [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
 ---
 
 ## 3. Các Công cụ Hỗ trợ Sẵn có trong `HexGrid`
 
-Module [`HexGrid`](file:///Users/kotori/Documents/procon/src/core/hex_grid.py) cung cấp đầy đủ các hàm hình học để bạn không phải tự tính toạ độ:
+Module [`HexGrid`](../src/core/hex_grid.py) cung cấp đầy đủ các hàm hình học để bạn không phải tự tính toạ độ.
+Lưu ý: hai hàm tìm đường dùng BFS nên tối ưu **số ô đi qua**, không tối ưu số bước hay nhiên liệu. Muốn tối ưu thời gian thật thì cần Dijkstra với chi phí theo địa hình và tình trạng giao thông.
 
 ```python
 from src.core.hex_grid import HexGrid
@@ -104,7 +90,8 @@ path = grid.find_shortest_path(start_pos, target_pos, avoid_ponds=True)
 # Trả về chuỗi hướng đi [2, 3, 1, 0] hoặc None nếu không có đường
 
 # 6. Tìm đường đi ngắn nhất đến BẤT KỲ ô nào trong tập hợp đích
-target_found, path = grid.find_path_to_any(start_pos, target_set, avoid_ponds=True)
+res = grid.find_path_to_any(start_pos, target_set, avoid_ponds=True)
+# Trả về (target_found, path), hoặc None nếu không tới được đích nào
 ```
 
 ---
@@ -132,13 +119,13 @@ Theo 4 tiêu chí xếp hạng của BTC:
 ## 5. Quy trình Kiểm thử Thuật toán Mới
 
 1. Lưu solver của bạn vào: `src/solvers/my_solver.py`.
-2. Đăng ký solver trong `src/solvers/__init__.py`:
-   ```python
-   from .my_solver import MyCustomSolver
-   ```
-3. Chạy kiểm tra offline trên 1 đề thi:
+2. Đăng ký solver. Solver chưa được tự động nhận diện, nên phải sửa tay ở 3 nơi:
+   - `src/solvers/__init__.py`: `from .my_solver import MyCustomSolver`.
+   - `scripts/run_lab.py`: thêm vào danh sách solver và phần khớp tên `-s` trong `cmd_bench` và `cmd_submit`. Tên `-s` không khớp sẽ bị bỏ qua mà không báo lỗi.
+   - `scripts/web_server.py`: thêm vào danh sách `/api/solvers` và hai chỗ chọn solver theo tên.
+3. Chạy kiểm tra offline trên 1 đề thi (`-s` là tên ngắn bạn vừa đăng ký, ví dụ `greedy`):
    ```bash
-   python scripts/run_lab.py bench -q Q01 -s MyCustomSolver -v
+   python scripts/run_lab.py bench -q Q01 -s my -v
    ```
 4. So sánh hiệu năng với toàn bộ các solver khác trên cả 9 bài thi:
    ```bash
@@ -148,7 +135,9 @@ Theo 4 tiêu chí xếp hạng của BTC:
    ```bash
    python scripts/web_server.py 8000
    ```
-6. Khi thuật toán đạt điểm cao ổn định, nộp thử lên server BTC:
+6. Khi thuật toán đạt điểm cao ổn định, nộp thử lên server BTC. Lệnh này reset bàn tập và gửi dữ liệu thật:
    ```bash
-   python scripts/run_lab.py submit -q Q01 -s MyCustomSolver
+   python scripts/run_lab.py submit -q Q01 -s my
    ```
+
+Một solver dùng chung một instance cho mọi đề trong `bench`. Trạng thái của từng trận phải được reset trong `select_agent_types`.

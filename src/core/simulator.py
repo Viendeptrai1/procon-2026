@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 import copy
-from typing import Optional
+from typing import Any, Optional
 from .models import (
     BoardConfig,
     TeamConfig,
@@ -322,18 +322,17 @@ class HexudonSimulator:
             self.agents[i].pos = curr_positions[i]
             self.agents[i].fuel = curr_fuels[i]
 
-        # 5. Record road stay steps for traffic calculation (across steps t = 1..expected_steps)
+        # 5. Record road stay steps for traffic calculation (across steps t = 1..expected_steps).
+        # Each agent (refuel agents included) adds one per step it is on a road cell, so two agents
+        # sharing a cell for one step add 2 (verified on the practice server, docs/evidence/2026-10-30_q10_rules_probe.md).
         for t in range(1, expected_steps + 1):
-            occupied_roads: set[int] = set()
             for i in range(len(self.agents)):
                 pos = timeline[i][t]
                 r, c = self.grid.pos_to_coord(pos)
                 if self.board.cells[r][c] == TerrainType.ROAD:
-                    occupied_roads.add(pos)
-            for pos in occupied_roads:
-                if pos not in self.road_stays:
-                    self.road_stays[pos] = [0] * len(self.board.day_steps)
-                self.road_stays[pos][day_index] += 1
+                    if pos not in self.road_stays:
+                        self.road_stays[pos] = [0] * len(self.board.day_steps)
+                    self.road_stays[pos][day_index] += 1
 
         # 6. Update traffic for tomorrow (based on last 2 days for the simulated team(s))
         next_day = day_index + 1

@@ -26,3 +26,11 @@ Thumbs.db
 # Local data cache
 data/cache/
 data/results/
+
+# Book full text and PDFs stay local; only the README and notes/ are versioned
+docs/books/*
+!docs/books/README.md
+!docs/books/notes/
+
+# Search index (scripts/kb), rebuilt automatically
+.kb/
