@@ -257,31 +257,40 @@ class GreedyBfsSolver(BaseSolver):
 
         # Plan for Refuel Agent if present
         if refuel_agent_idx is not None:
-            refuel_plan: list[int] = []
-            rf_agent = day_state.agents[refuel_agent_idx]
-            curr_pos = rf_agent.pos
-            steps_used = 0
-
-            # Target the patrol agent that ends with the lowest fuel at its ending/waiting position
-            if patrol_end_pos:
-                target_patrol_idx = min(patrol_end_pos.keys(), key=lambda idx: patrol_end_fuel[idx])
-                target_dest = patrol_end_pos[target_patrol_idx]
-                res = self._path_to_any(grid, board, curr_pos, {target_dest}, day_state.traffics)
-                path = res[1] if res else []
-                for direction in path:
-                    duration = self._get_step_duration(grid, board, curr_pos, day_state.traffics)
-                    if steps_used + duration > day_steps_required:
-                        break
-                    next_pos = grid.get_neighbor_pos(curr_pos, direction)
-                    if next_pos is None or not grid.is_passable(next_pos):
-                        break
-                    refuel_plan.append(direction)
-                    steps_used += duration
-                    curr_pos = next_pos
-
-            if steps_used < day_steps_required:
-                refuel_plan.append(-(day_steps_required - steps_used))
-
-            plans[refuel_agent_idx] = refuel_plan
+            plans[refuel_agent_idx] = self._plan_refuel(grid, board, day_state, day_steps_required,
+                                                        refuel_agent_idx, patrol_end_pos, patrol_end_fuel)
 
         return plans
+
+    def _plan_refuel(
+        self,
+        grid: HexGrid,
+        board: BoardConfig,
+        day_state: DayState,
+        day_steps_required: int,
+        refuel_agent_idx: int,
+        patrol_end_pos: dict[int, int],
+        patrol_end_fuel: dict[int, int],
+    ) -> list[int]:
+        """Refuel agent heads for the end cell of the patrol that ends the day with the least fuel."""
+        refuel_plan: list[int] = []
+        curr_pos = day_state.agents[refuel_agent_idx].pos
+        steps_used = 0
+        if patrol_end_pos:
+            target_patrol_idx = min(patrol_end_pos.keys(), key=lambda idx: patrol_end_fuel[idx])
+            target_dest = patrol_end_pos[target_patrol_idx]
+            res = self._path_to_any(grid, board, curr_pos, {target_dest}, day_state.traffics)
+            path = res[1] if res else []
+            for direction in path:
+                duration = self._get_step_duration(grid, board, curr_pos, day_state.traffics)
+                if steps_used + duration > day_steps_required:
+                    break
+                next_pos = grid.get_neighbor_pos(curr_pos, direction)
+                if next_pos is None or not grid.is_passable(next_pos):
+                    break
+                refuel_plan.append(direction)
+                steps_used += duration
+                curr_pos = next_pos
+        if steps_used < day_steps_required:
+            refuel_plan.append(-(day_steps_required - steps_used))
+        return refuel_plan
