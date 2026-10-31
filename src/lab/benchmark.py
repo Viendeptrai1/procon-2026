@@ -10,6 +10,7 @@ from tabulate import tabulate
 
 from ..solvers import make_solver, solver_key
 from .instances import Instance
+from .bounds import bounds
 from .runner import LabRunner
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +35,7 @@ def run_benchmark(
     params = params or {}
     records = []
     for q_name, board, team_config in instances:
+        bnd = bounds(board, team_config)
         for seed in seeds:
             kw = dict(params, **({"seed": seed} if seed is not None else {}))
             s = make_solver(solver, **kw)
@@ -56,6 +58,9 @@ def run_benchmark(
                 "days": days,
                 "cumulative_ceiling": brands * days,
                 "servings_ceiling": sum(sp.max_stocks for sp in board.spots) * days,
+                # Tight bounds no valid plan can exceed (src/lab/bounds.py, E004).
+                "cumulative_bound": bnd["cumulative_bound"],
+                "servings_bound": bnd["servings_bound"],
             })
     return {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
