@@ -18,13 +18,14 @@ class GreedyBfsSolver(BaseSolver):
     """Heuristic solver that prioritizes distinct Udon brands via Hexagonal BFS pathfinding."""
 
     REFUEL_POLICIES = ("threshold", "need")
-    PATH_METRICS = ("hops", "steps")
+    PATH_METRICS = ("hops", "steps", "steps_fuel")
 
     def __init__(self, name: str = "GreedyBFS", refuel_policy: str = "threshold", path_metric: str = "hops"):
         """refuel_policy: "threshold" = one refuel agent iff >= 4 agents and fuelLimits < 250 (original rule);
         "need" = one refuel agent iff a patrol moving all match would need more fuel than fuelLimits (E001).
         path_metric: "hops" = BFS by number of cells (original); "steps" = Dijkstra by step duration under
-        today's traffic (E003a)."""
+        today's traffic (E003a); "steps_fuel" = Dijkstra by steps + lambda * fuel for patrols, with
+        lambda = daySteps[day] * patrols / fuelLimits (each resource relative to its daily budget, E003c)."""
         super().__init__(name=name)
         if refuel_policy not in self.REFUEL_POLICIES:
             raise ValueError(f"refuel_policy must be one of {self.REFUEL_POLICIES}")
@@ -78,8 +79,10 @@ class GreedyBfsSolver(BaseSolver):
         return 2
 
     def _path_to_any(self, grid: HexGrid, board: BoardConfig, start: int, targets: set[int],
-                     traffics: dict[int, TrafficStatus]):
-        """(target, directions) to the nearest target under path_metric, or None if none is reachable."""
+                     traffics: dict[int, TrafficStatus], fuel_weight: float = 0.0):
+        """(target, directions) to the nearest target under path_metric, or None if none is reachable.
+
+        fuel_weight adds lambda * fuel to each move's step cost ("steps_fuel" only)."""
         if self.path_metric == "hops":
             return grid.find_path_to_any(start, targets, avoid_ponds=True)
         dist = {start: 0}
@@ -96,7 +99,7 @@ class GreedyBfsSolver(BaseSolver):
                     direction, v = prev[v]
                     path.append(direction)
                 return u, path[::-1]
-            cost = self._get_step_duration(grid, board, u, traffics)
+            cost = self._get_step_duration(grid, board, u, traffics) + fuel_weight * self._get_fuel_cost(grid, board, u)
             for direction, v in grid.get_all_neighbors(u, check_passable=True):
                 if d + cost < dist.get(v, 1 << 30):
                     dist[v] = d + cost
@@ -135,6 +138,9 @@ class GreedyBfsSolver(BaseSolver):
         }
         patrol_end_pos: dict[int, int] = {}
         patrol_end_fuel: dict[int, int] = {}
+
+        patrols = sum(1 for a in day_state.agents if a.kind == AgentKind.PATROL)
+        fuel_weight = day_steps_required * patrols / board.fuel_limits if self.path_metric == "steps_fuel" else 0.0
 
         # Find refuel agent if any
         refuel_agent_idx = next(
@@ -193,7 +199,7 @@ class GreedyBfsSolver(BaseSolver):
 
                 for candidate_set in [cand_p1, cand_p2, cand_p3]:
                     if candidate_set:
-                        res = self._path_to_any(grid, board, curr_pos, candidate_set, day_state.traffics)
+                        res = self._path_to_any(grid, board, curr_pos, candidate_set, day_state.traffics, fuel_weight)
                         if res is not None:
                             target_pos, path = res
                             break
