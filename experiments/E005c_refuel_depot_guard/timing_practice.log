@@ -1,0 +1,25 @@
+  [guard_serial] 1/8 runs, 11s elapsed, ~79s left
+  [guard_serial] 2/8 runs, 21s elapsed, ~64s left
+  [guard_serial] 3/8 runs, 31s elapsed, ~52s left
+  [guard_serial] 4/8 runs, 42s elapsed, ~42s left
+  [guard_serial] 5/8 runs, 54s elapsed, ~32s left
+  [guard_serial] 6/8 runs, 65s elapsed, ~22s left
+  [guard_serial] 7/8 runs, 75s elapsed, ~11s left
+  [guard_serial] 8/8 runs, 86s elapsed, ~0s left
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 198/200      |        594 |        1.4254 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        1.3257 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        620 |        1.1505 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        708 |        1.472  | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        785 |        1.4232 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        685 |        1.4909 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        666 |        1.2577 | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        677 |        1.5368 | -       |
+[guard_serial] set=practice (a8ca2020c80d9330) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.998 worst day time/limit=0.048 git=7081c05
+
+Saved experiments/E005c_refuel_depot_guard/results/timing/practice__guard_serial.json

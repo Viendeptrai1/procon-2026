@@ -73,3 +73,8 @@ python scripts/run_lab.py compare $E/holdout__planner_rr200.json $E/holdout__pla
 ```
 
 ## Sửa đổi
+- **2026-11-01, đo lại 6 lần chạy bị khựng (trước khi mở holdout).**
+  - Lần bench dev đầu tiên của ứng viên có `capped_days` = 6: DEV_A17 và DEV_A18, mỗi đề 3 seed, mỗi lần chạy có một ngày mất 37–38 giây. Đó đúng là 6 tiến trình chạy cùng lúc trong nhóm 6 tiến trình, khoảng 02:00 sáng.
+  - Chạy lại riêng DEV_A17 thì không ngày nào quá 1,6 giây. Chạy lại cả 6 lần (cùng tham số, `--jobs 6`, lưu ở `results/rerun/`) thì mất 1,6–3,0 giây mỗi ngày, `capped_days` = 0, điểm gần như giống hệt: A17 819/817/817 → 816/813/817, A18 893/897/874 → 893/892/874.
+  - Kết luận: cả máy bị khựng khoảng 36 giây, không phải lỗi code. Cổng `capped_days = 0` được xét trên 6 lần chạy lại. Kết quả thắng thua không đổi: A17 và A18 vẫn thắng champion (805,3 và 868).
+  - Lần đầu ghi lệnh chạy bằng zsh, không tách được `$P`, nên không chạy gì. Đã chạy lại bằng `bash -c` đúng như mục 5.

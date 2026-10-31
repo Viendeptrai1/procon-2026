@@ -1,0 +1,90 @@
+{
+ "created": "2026-11-01T02:45:43",
+ "git": {
+  "sha": "7081c05",
+  "dirty": false
+ },
+ "set": "dev",
+ "set_fingerprint": "964119f9b1ac8e5f",
+ "solver": "planner",
+ "label": "planner_rr200_depot_guard_DEV_A18",
+ "params": {
+  "iterations": 200,
+  "depot": true,
+  "guard": true,
+  "rescue": true
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "records": [
+  {
+   "instance": "DEV_A18",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 893,
+   "runtime_total": 17.1952,
+   "runtime_max_day": 2.4349,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1290,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 1
+  },
+  {
+   "instance": "DEV_A18",
+   "seed": 1,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 892,
+   "runtime_total": 17.4077,
+   "runtime_max_day": 2.9837,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1290,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 2
+  },
+  {
+   "instance": "DEV_A18",
+   "seed": 2,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 874,
+   "runtime_total": 16.7503,
+   "runtime_max_day": 2.4754,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1290,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 3
+  }
+ ]
+}

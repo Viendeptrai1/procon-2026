@@ -1,0 +1,90 @@
+{
+ "created": "2026-11-01T02:45:25",
+ "git": {
+  "sha": "7081c05",
+  "dirty": false
+ },
+ "set": "dev",
+ "set_fingerprint": "43218928f02bc64e",
+ "solver": "planner",
+ "label": "planner_rr200_depot_guard_DEV_A17",
+ "params": {
+  "iterations": 200,
+  "depot": true,
+  "guard": true,
+  "rescue": true
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "records": [
+  {
+   "instance": "DEV_A17",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 816,
+   "runtime_total": 11.6048,
+   "runtime_max_day": 1.6448,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1160,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 2
+  },
+  {
+   "instance": "DEV_A17",
+   "seed": 1,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 813,
+   "runtime_total": 11.7641,
+   "runtime_max_day": 1.6348,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1160,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 0
+  },
+  {
+   "instance": "DEV_A17",
+   "seed": 2,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 817,
+   "runtime_total": 11.7376,
+   "runtime_max_day": 1.6908,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1160,
+   "fallback_days": 0,
+   "capped_days": 0,
+   "depot_fallback_days": 0,
+   "guard_days": 1
+  }
+ ]
+}

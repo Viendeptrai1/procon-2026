@@ -1,0 +1,45 @@
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+  [planner_rr200_depot_guard] 2/24 runs, 18s elapsed, ~193s left
+  [planner_rr200_depot_guard] 4/24 runs, 20s elapsed, ~98s left
+  [planner_rr200_depot_guard] 6/24 runs, 20s elapsed, ~60s left
+  [planner_rr200_depot_guard] 8/24 runs, 36s elapsed, ~71s left
+  [planner_rr200_depot_guard] 10/24 runs, 38s elapsed, ~53s left
+  [planner_rr200_depot_guard] 12/24 runs, 38s elapsed, ~38s left
+  [planner_rr200_depot_guard] 14/24 runs, 55s elapsed, ~40s left
+  [planner_rr200_depot_guard] 16/24 runs, 57s elapsed, ~28s left
+  [planner_rr200_depot_guard] 18/24 runs, 57s elapsed, ~19s left
+  [planner_rr200_depot_guard] 20/24 runs, 73s elapsed, ~15s left
+  [planner_rr200_depot_guard] 22/24 runs, 75s elapsed, ~7s left
+  [planner_rr200_depot_guard] 24/24 runs, 75s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 198/200      |        594 |        2.6544 | -       |
+| Q01        |      1 | YES     | 20/20      | 199/200      |        591 |        2.7549 | -       |
+| Q01        |      2 | YES     | 20/20      | 199/200      |        582 |        2.6459 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        2.1755 | -       |
+| Q03        |      1 | YES     | 20/20      | 200/200      |        624 |        2.0426 | -       |
+| Q03        |      2 | YES     | 20/20      | 200/200      |        627 |        2.2441 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        620 |        2.4291 | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        619 |        2.1137 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        617 |        2.2214 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        708 |        2.3544 | -       |
+| Q06        |      1 | YES     | 15/15      | 150/150      |        707 |        2.4478 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        707 |        2.5609 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        785 |        2.3798 | -       |
+| Q07        |      1 | YES     | 15/15      | 150/150      |        789 |        2.4622 | -       |
+| Q07        |      2 | YES     | 15/15      | 150/150      |        801 |        2.4488 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        685 |        2.421  | -       |
+| Q08        |      1 | YES     | 15/15      | 150/150      |        671 |        2.4644 | -       |
+| Q08        |      2 | YES     | 15/15      | 150/150      |        676 |        2.3804 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        666 |        2.1606 | -       |
+| Q09        |      1 | YES     | 15/15      | 150/150      |        674 |        2.2126 | -       |
+| Q09        |      2 | YES     | 15/15      | 150/150      |        661 |        2.3945 | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        677 |        2.6238 | -       |
+| Q10        |      1 | YES     | 15/15      | 150/150      |        686 |        2.6161 | -       |
+| Q10        |      2 | YES     | 15/15      | 150/150      |        678 |        2.5819 | -       |
+[planner_rr200_depot_guard] set=practice (a8ca2020c80d9330) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.092 git=7081c05
+
+Saved experiments/E005c_refuel_depot_guard/results/practice__planner_rr200_depot_guard.json

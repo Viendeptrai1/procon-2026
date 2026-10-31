@@ -1,0 +1,24 @@
+  [guard_serial] 1/8 runs, 12s elapsed, ~82s left
+  [guard_serial] 2/8 runs, 25s elapsed, ~74s left
+  [guard_serial] 3/8 runs, 35s elapsed, ~59s left
+  [guard_serial] 4/8 runs, 45s elapsed, ~45s left
+  [guard_serial] 5/8 runs, 57s elapsed, ~34s left
+  [guard_serial] 6/8 runs, 67s elapsed, ~22s left
+  [guard_serial] 7/8 runs, 70s elapsed, ~10s left
+  [guard_serial] 8/8 runs, 73s elapsed, ~0s left
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 198/200      |        594 |        1.5129 | -       |
+| Q02        |      0 | YES     | 20/20      | 200/200      |        639 |        1.6292 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        1.4539 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        620 |        1.1762 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        788 |        1.4237 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        708 |        1.302  | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        284 |        0.4794 | -       |
+| Q18        |      0 | YES     | 16/16      | 112/112      |        253 |        0.4284 | -       |
+[guard_serial] set=mock (687e21d900f38b56) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.998 worst day time/limit=0.054 git=7081c05
+
+Saved experiments/E005c_refuel_depot_guard/results/timing/mock__guard_serial.json
