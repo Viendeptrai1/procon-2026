@@ -10,3 +10,5 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-10-30T20:12:55 | 01873ed | greedy | {} | E000: chạy lại trên commit sạch 01873ed (không có lựa chọn nào dựa trên lần mở này) |
 | 2026-10-31T10:49:09 | 18b996b | wait | {} | E000: mốc ban đầu trên holdout v2 (lần mở đầu tiên của bộ này) |
 | 2026-10-31T10:49:10 | 18b996b | greedy | {} | E000: mốc ban đầu trên holdout v2 (lần mở đầu tiên của bộ này) |
+| 2026-10-31T10:56:04 | 47e10e7 | wait | {} | E000: mốc ban đầu trên holdout v3 (lần mở đầu tiên của bộ này) |
+| 2026-10-31T10:56:06 | 47e10e7 | greedy | {} | E000: mốc ban đầu trên holdout v3 (lần mở đầu tiên của bộ này) |

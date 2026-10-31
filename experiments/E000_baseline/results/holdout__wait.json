@@ -1,11 +1,11 @@
 {
- "created": "2026-10-31T10:49:09",
+ "created": "2026-10-31T10:56:04",
  "git": {
-  "sha": "18b996b",
+  "sha": "47e10e7",
   "dirty": false
  },
  "set": "holdout",
- "set_fingerprint": "67cda72bc07d1a27",
+ "set_fingerprint": "447779938e8baec4",
  "solver": "wait",
  "params": {},
  "seeds": [
@@ -13,7 +13,7 @@
  ],
  "records": [
   {
-   "instance": "HO_O01",
+   "instance": "HO_A01",
    "seed": null,
    "valid": true,
    "error": "",
@@ -22,46 +22,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
+   "day_seconds_min": 30.0,
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
-   "servings_ceiling": 1280
-  },
-  {
-   "instance": "HO_O02",
-   "seed": null,
-   "valid": true,
-   "error": "",
-   "distinct": 0,
-   "cumulative": 0,
-   "servings": 0,
-   "runtime_total": 0.0,
-   "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 20,
-   "days": 10,
-   "cumulative_ceiling": 200,
    "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O03",
-   "seed": null,
-   "valid": true,
-   "error": "",
-   "distinct": 0,
-   "cumulative": 0,
-   "servings": 0,
-   "runtime_total": 0.0,
-   "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 15,
-   "days": 10,
-   "cumulative_ceiling": 150,
-   "servings_ceiling": 1500
-  },
-  {
-   "instance": "HO_O04",
+   "instance": "HO_A02",
    "seed": null,
    "valid": true,
    "error": "",
@@ -74,10 +42,42 @@
    "brands_total": 20,
    "days": 10,
    "cumulative_ceiling": 200,
-   "servings_ceiling": 1500
+   "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O05",
+   "instance": "HO_A03",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600
+  },
+  {
+   "instance": "HO_A04",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1390
+  },
+  {
+   "instance": "HO_A05",
    "seed": null,
    "valid": true,
    "error": "",
@@ -93,7 +93,7 @@
    "servings_ceiling": 1800
   },
   {
-   "instance": "HO_O06",
+   "instance": "HO_A06",
    "seed": null,
    "valid": true,
    "error": "",
@@ -109,7 +109,7 @@
    "servings_ceiling": 1920
   },
   {
-   "instance": "HO_O07",
+   "instance": "HO_A07",
    "seed": null,
    "valid": true,
    "error": "",
@@ -118,14 +118,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
+   "day_seconds_min": 45.0,
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
-   "servings_ceiling": 1150
+   "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O08",
+   "instance": "HO_A08",
    "seed": null,
    "valid": true,
    "error": "",
@@ -134,14 +134,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
+   "day_seconds_min": 45.0,
    "brands_total": 20,
    "days": 10,
    "cumulative_ceiling": 200,
    "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O09",
+   "instance": "HO_A09",
    "seed": null,
    "valid": true,
    "error": "",
@@ -150,14 +150,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
+   "day_seconds_min": 45.0,
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
    "servings_ceiling": 1500
   },
   {
-   "instance": "HO_O10",
+   "instance": "HO_A10",
    "seed": null,
    "valid": true,
    "error": "",
@@ -173,7 +173,7 @@
    "servings_ceiling": 1500
   },
   {
-   "instance": "HO_O11",
+   "instance": "HO_A11",
    "seed": null,
    "valid": true,
    "error": "",
@@ -186,10 +186,26 @@
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
+   "servings_ceiling": 1800
+  },
+  {
+   "instance": "HO_A12",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
    "servings_ceiling": 1920
   },
   {
-   "instance": "HO_O12",
+   "instance": "HO_A13",
    "seed": null,
    "valid": true,
    "error": "",
@@ -198,30 +214,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
-   "brands_total": 20,
-   "days": 10,
-   "cumulative_ceiling": 200,
-   "servings_ceiling": 1650
-  },
-  {
-   "instance": "HO_O13",
-   "seed": null,
-   "valid": true,
-   "error": "",
-   "distinct": 0,
-   "cumulative": 0,
-   "servings": 0,
-   "runtime_total": 0.0,
-   "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
+   "day_seconds_min": 45.0,
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
-   "servings_ceiling": 1090
+   "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O14",
+   "instance": "HO_A14",
    "seed": null,
    "valid": true,
    "error": "",
@@ -237,7 +237,7 @@
    "servings_ceiling": 1200
   },
   {
-   "instance": "HO_O15",
+   "instance": "HO_A15",
    "seed": null,
    "valid": true,
    "error": "",
@@ -253,7 +253,7 @@
    "servings_ceiling": 1500
   },
   {
-   "instance": "HO_O16",
+   "instance": "HO_A16",
    "seed": null,
    "valid": true,
    "error": "",
@@ -262,14 +262,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
+   "day_seconds_min": 30.0,
    "brands_total": 20,
    "days": 10,
    "cumulative_ceiling": 200,
    "servings_ceiling": 1600
   },
   {
-   "instance": "HO_O17",
+   "instance": "HO_A17",
    "seed": null,
    "valid": true,
    "error": "",
@@ -278,14 +278,14 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
+   "day_seconds_min": 45.0,
    "brands_total": 15,
    "days": 10,
    "cumulative_ceiling": 150,
    "servings_ceiling": 1800
   },
   {
-   "instance": "HO_O18",
+   "instance": "HO_A18",
    "seed": null,
    "valid": true,
    "error": "",
@@ -298,7 +298,103 @@
    "brands_total": 20,
    "days": 10,
    "cumulative_ceiling": 200,
-   "servings_ceiling": 1920
+   "servings_ceiling": 1800
+  },
+  {
+   "instance": "HO_B01",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
+  },
+  {
+   "instance": "HO_B02",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
+  },
+  {
+   "instance": "HO_B03",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
+  },
+  {
+   "instance": "HO_B04",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
+  },
+  {
+   "instance": "HO_B05",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
+  },
+  {
+   "instance": "HO_B06",
+   "seed": null,
+   "valid": true,
+   "error": "",
+   "distinct": 0,
+   "cumulative": 0,
+   "servings": 0,
+   "runtime_total": 0.0,
+   "runtime_max_day": 0.0,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560
   },
   {
    "instance": "HO_S01",
@@ -310,11 +406,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 3,
-   "days": 8,
-   "cumulative_ceiling": 24,
-   "servings_ceiling": 336
+   "day_seconds_min": 30.0,
+   "brands_total": 6,
+   "days": 7,
+   "cumulative_ceiling": 42,
+   "servings_ceiling": 707
   },
   {
    "instance": "HO_S02",
@@ -327,10 +423,10 @@
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
    "day_seconds_min": 45.0,
-   "brands_total": 3,
-   "days": 6,
-   "cumulative_ceiling": 18,
-   "servings_ceiling": 60
+   "brands_total": 11,
+   "days": 9,
+   "cumulative_ceiling": 99,
+   "servings_ceiling": 486
   },
   {
    "instance": "HO_S03",
@@ -343,10 +439,10 @@
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
    "day_seconds_min": 45.0,
-   "brands_total": 18,
-   "days": 5,
-   "cumulative_ceiling": 90,
-   "servings_ceiling": 705
+   "brands_total": 1,
+   "days": 6,
+   "cumulative_ceiling": 6,
+   "servings_ceiling": 156
   },
   {
    "instance": "HO_S04",
@@ -358,11 +454,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 12,
-   "days": 9,
-   "cumulative_ceiling": 108,
-   "servings_ceiling": 990
+   "day_seconds_min": 30.0,
+   "brands_total": 7,
+   "days": 7,
+   "cumulative_ceiling": 49,
+   "servings_ceiling": 119
   },
   {
    "instance": "HO_S05",
@@ -374,11 +470,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
-   "brands_total": 13,
-   "days": 7,
-   "cumulative_ceiling": 91,
-   "servings_ceiling": 441
+   "day_seconds_min": 45.0,
+   "brands_total": 1,
+   "days": 10,
+   "cumulative_ceiling": 10,
+   "servings_ceiling": 120
   },
   {
    "instance": "HO_S06",
@@ -390,11 +486,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 25,
-   "days": 10,
-   "cumulative_ceiling": 250,
-   "servings_ceiling": 1540
+   "day_seconds_min": 30.0,
+   "brands_total": 1,
+   "days": 4,
+   "cumulative_ceiling": 4,
+   "servings_ceiling": 352
   },
   {
    "instance": "HO_S07",
@@ -406,11 +502,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 6,
-   "days": 8,
-   "cumulative_ceiling": 48,
-   "servings_ceiling": 432
+   "day_seconds_min": 30.0,
+   "brands_total": 2,
+   "days": 7,
+   "cumulative_ceiling": 14,
+   "servings_ceiling": 84
   },
   {
    "instance": "HO_S08",
@@ -422,11 +518,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 8,
-   "days": 10,
-   "cumulative_ceiling": 80,
-   "servings_ceiling": 1370
+   "day_seconds_min": 30.0,
+   "brands_total": 33,
+   "days": 6,
+   "cumulative_ceiling": 198,
+   "servings_ceiling": 708
   },
   {
    "instance": "HO_S09",
@@ -439,10 +535,10 @@
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
    "day_seconds_min": 45.0,
-   "brands_total": 3,
-   "days": 6,
-   "cumulative_ceiling": 18,
-   "servings_ceiling": 432
+   "brands_total": 6,
+   "days": 4,
+   "cumulative_ceiling": 24,
+   "servings_ceiling": 164
   },
   {
    "instance": "HO_S10",
@@ -454,11 +550,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 45.0,
-   "brands_total": 6,
-   "days": 6,
-   "cumulative_ceiling": 36,
-   "servings_ceiling": 102
+   "day_seconds_min": 30.0,
+   "brands_total": 5,
+   "days": 8,
+   "cumulative_ceiling": 40,
+   "servings_ceiling": 128
   },
   {
    "instance": "HO_S11",
@@ -470,11 +566,11 @@
    "servings": 0,
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
-   "day_seconds_min": 30.0,
-   "brands_total": 7,
-   "days": 8,
-   "cumulative_ceiling": 56,
-   "servings_ceiling": 360
+   "day_seconds_min": 45.0,
+   "brands_total": 10,
+   "days": 5,
+   "cumulative_ceiling": 50,
+   "servings_ceiling": 160
   },
   {
    "instance": "HO_S12",
@@ -487,10 +583,10 @@
    "runtime_total": 0.0,
    "runtime_max_day": 0.0,
    "day_seconds_min": 45.0,
-   "brands_total": 2,
-   "days": 10,
-   "cumulative_ceiling": 20,
-   "servings_ceiling": 130
+   "brands_total": 22,
+   "days": 8,
+   "cumulative_ceiling": 176,
+   "servings_ceiling": 1064
   }
  ]
 }

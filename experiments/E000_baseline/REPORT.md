@@ -1,48 +1,53 @@
 # E000: Hiệu chuẩn baseline, báo cáo
 
 - **Trạng thái:** done (hiệu chuẩn). `greedy` là champion ban đầu.
-- **Commit đo:** `18b996b` (sạch), trên bộ đề v2.
-- **Fingerprint bộ đề:** practice `a8ca2020c80d9330` (8 đề, đã bỏ Q02 vì trùng Q01), dev `4e32e6d7022444ab`, holdout `67cda72bc07d1a27`.
-- **Lịch sử:** lần đo đầu tiên (30/10, commit `01873ed`) dùng bộ đề v1. Bộ v1 đã bị thay ngày 31/10 vì lệch đề thật ([bằng chứng](../../docs/evidence/2026-10-31_instance_realism.md)); kết quả cũ chỉ còn trong lịch sử git. Holdout v2 được mở lần đầu ở lần đo này.
+- **Commit đo:** `47e10e7` (sạch), trên bộ đề v3 và bộ `mock`.
+- **Fingerprint bộ đề:** practice `a8ca2020c80d9330` (8 đề, đã bỏ Q02 vì trùng Q01), mock `687e21d900f38b56` (8 đề), dev `2d82b50941c62751`, holdout `447779938e8baec4`.
+- **Lịch sử:** đo lần đầu ngày 30/10 trên bộ đề v1, đo lại ngày 31/10 trên v2, rồi trên v3. Mỗi lần thay bộ đề đều có lý do ghi ở mục "Thay đổi bộ đề" trong [nhật ký](../README.md) và trong [bằng chứng](../../docs/evidence/2026-10-31_instance_realism.md). Kết quả cũ chỉ còn trong lịch sử git. Holdout v3 được mở lần đầu ở lần đo này.
 
 ## Kết quả
 
 | Bộ | Solver | Hợp lệ | distinct/brands | cumulative/ceiling | Thời gian ngày tối đa / daySeconds |
 |---|---|---|---|---|---|
 | practice | wait | 8/8 | 0.000 | 0.000 | 0.000 |
-| practice | greedy | 8/8 | **1.000** | 0.669 | 0.001 |
-| dev | wait | 48/48 | 0.000 | 0.000 | 0.000 |
-| dev | greedy | 48/48 | **1.000** | 0.630 | 0.001 |
-| holdout | wait | 30/30 | 0.000 | 0.000 | 0.000 |
-| holdout | greedy | 30/30 | **1.000** | 0.688 | 0.001 |
+| practice | greedy | 8/8 | **1.000** | 0.669 | < 0.001 |
+| mock | wait | 8/8 | 0.000 | 0.000 | 0.000 |
+| mock | greedy | 8/8 | **1.000** | 0.683 | < 0.001 |
+| dev | wait | 60/60 | 0.000 | 0.000 | 0.000 |
+| dev | greedy | 60/60 | **1.000** | 0.654 | 0.001 |
+| holdout | wait | 36/36 | 0.000 | 0.000 | 0.000 |
+| holdout | greedy | 36/36 | **1.000** | 0.763 | 0.001 |
 
-`compare` greedy vs wait: 36 thắng / 0 thua trên `DEV_O`, 12 / 0 trên `DEV_S`. Tất cả đều do `distinct` quyết định. Chuỗi công cụ hoạt động đúng.
+Tách theo mức và tầng nhiên liệu (greedy):
 
-Tách theo phần bộ đề và theo tầng nhiên liệu (greedy):
-
-| Bộ | Phần | n | cumulative/ceiling: trung bình (min) | Theo khoảng nhiên liệu 160–249 / 250–359 / 360–470 | servings/ceiling |
+| Bộ | Phần | n | cumulative/ceiling: trung bình (min) | Theo khoảng nhiên liệu | servings/ceiling |
 |---|---|---|---|---|---|
-| practice | Q | 8 | 0.669 (0.35) | — | 0.177 |
-| dev | O | 36 | **0.557** (0.20) | **0.955** / 0.298 / 0.419 | 0.183 |
-| dev | S | 12 | 0.849 (0.55) | — | 0.622 |
-| holdout | O | 18 | **0.581** (0.21) | **0.974** / 0.352 / 0.416 | 0.180 |
-| holdout | S | 12 | 0.848 (0.58) | — | 0.599 |
+| practice | — | 8 | 0.669 (0.35) | — | 0.177 |
+| mock | — | 8 | 0.683 (0.30) | — | 0.190 |
+| dev | A | 36 | **0.505** (0.20) | 160–282 / 283–406 / 407–530: 0.693 / **0.348** / 0.475 | 0.169 |
+| dev | B | 12 | 0.922 (0.68) | 60–149 / 150–240: 0.863 / 0.981 | 0.293 |
+| dev | S | 12 | 0.834 (0.40) | — | 0.556 |
+| holdout | A | 18 | **0.561** (0.30) | 0.912 / **0.345** / 0.428 | 0.185 |
+| holdout | B | 6 | 0.996 (0.97) | 0.991 / 1.000 | 0.429 |
+| holdout | S | 12 | 0.950 (0.76) | — | 0.764 |
 
 ## So với dự đoán
 
-Đúng: cả hai solver hợp lệ 100%, và thời gian chạy không đáng kể (≤ 0,1% `daySeconds`).
+Đúng: cả hai solver hợp lệ 100% trên mọi bộ, và thời gian chạy không đáng kể (≤ 0,1% `daySeconds`).
 
 ## Phân tích
 
-1. **Tiêu chí 1 đã bão hoà.** Greedy gom đủ mọi loại udon trên mọi đề.
-2. **Điểm tiêu chí 2 do quyết định chọn xe chi phối, không do độ khó bản đồ.**
-   - Greedy chỉ dùng xe tiếp nhiên liệu khi `fuelLimits < 250`.
-   - Ở khoảng nhiên liệu thấp, nó có xe tiếp nhiên liệu và đạt 0,96–0,97 trần.
-   - Ở hai khoảng cao hơn, nó không có xe tiếp nhiên liệu, các xe tuần tra cạn nhiên liệu sau 2–3 ngày, nên chỉ đạt 0,30–0,42.
-   - Nghịch lý: **nhiều nhiên liệu hơn lại ra điểm thấp hơn**, vì ngưỡng 250 tắt mất xe tiếp nhiên liệu. Đây là mục tiêu của E001.
-3. **Dev và holdout nhất quán.** Ở từng tầng nhiên liệu, hai bộ cho kết quả gần nhau (0,955 so với 0,974; 0,298 so với 0,352; 0,419 so với 0,416). Bộ đề đang đo đúng thứ cần đo, chứ không phải nhiễu của từng đề.
-4. **Số phần còn rất xa trần** (khoảng 18% trên đề giống thật). Khi tiêu chí 2 bão hoà, đây sẽ là nơi các đội mạnh được phân định.
-5. **Thời gian gần như chưa dùng tới.** Khoảng 0,01 giây mỗi ngày trên ngân sách 30–45 giây.
+1. **Tiêu chí 1 đã bão hoà.** Greedy gom đủ mọi loại udon trên mọi đề, kể cả mức B.
+2. **Điểm tiêu chí 2 do quyết định chọn xe chi phối.**
+   - Greedy chỉ dùng xe tiếp nhiên liệu khi `fuelLimits < 250`. Ở mức A, các đề có nhiên liệu từ 250 trở lên chỉ đạt 0,33–0,48 trần, vì các xe tuần tra cạn nhiên liệu sau 2–3 ngày.
+   - Mức B có nhiên liệu ≤ 240, nên greedy luôn có xe tiếp nhiên liệu và đạt 0,86–1,00. Riêng đề nhiên liệu thấp nhất (mock Q18, 68) chỉ đạt 0,69.
+3. **Dev và holdout nhất quán khi so đúng chỗ.**
+   - Ở tầng nhiên liệu thấp của mức A, dev 0,693 khác holdout 0,912, vì tầng 160–282 bao trùm ngưỡng 250 của greedy. Tách theo ngưỡng thì khớp: các đề dưới 250 đạt 0,948 (dev, 7 đề) và 0,912 (holdout, 6 đề); 5 đề dev từ 250 trở lên đạt 0,335, còn holdout không có đề nào trong khoảng này.
+   - Các tầng khác gần nhau: 0,348 so với 0,345; 0,475 so với 0,428.
+   - Bài học cho các experiment sau: khi một solver có ngưỡng cứng, cần đọc kết quả theo đúng ngưỡng đó chứ không chỉ theo tầng của bộ đề.
+4. **Bộ đề thật khớp bộ sinh.** Practice (0,669) và mock (0,683) nằm giữa mức A và mức B của bộ sinh, đúng như hỗn hợp đề của chúng.
+5. **Số phần còn rất xa trần** (khoảng 17–19% trên mức A). Khi tiêu chí 2 bão hoà, đây sẽ là nơi các đội mạnh được phân định.
+6. **Thời gian gần như chưa dùng tới.** Khoảng 0,01 giây mỗi ngày trên ngân sách 30–45 giây.
 
 ## Quyết định
 
