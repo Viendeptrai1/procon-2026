@@ -22,6 +22,39 @@ def git_fingerprint() -> dict[str, Any]:
     return {"sha": git("rev-parse", "--short", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "src", "scripts"))}
 
 
+def _run_one(solver: str, q_name: str, board, team_config, params: dict[str, Any], seed: Optional[int],
+             bnd: dict[str, Any], verbose: bool) -> dict[str, Any]:
+    kw = dict(params, **({"seed": seed} if seed is not None else {}))
+    s = make_solver(solver, **kw)
+    res = LabRunner.run_offline(solver=s, board=board, team_config=team_config, verbose=verbose)
+    brands = len({sp.brand for sp in board.spots})
+    days = len(board.day_steps)
+    rec = {
+        "instance": q_name,
+        "seed": seed,
+        "valid": res.valid,
+        "error": res.error_message or "",
+        "distinct": res.score.distinct_types,
+        "cumulative": res.score.cumulative_daily_types,
+        "servings": res.score.total_servings,
+        "runtime_total": round(res.score.cumulative_response_time, 4),
+        "runtime_max_day": round(max((d.day_duration_sec for d in res.day_results), default=0.0), 4),
+        "day_seconds_min": min(board.day_seconds) if board.day_seconds else None,
+        # Loose ceilings: every brand every day; every stock every day.
+        "brands_total": brands,
+        "days": days,
+        "cumulative_ceiling": brands * days,
+        "servings_ceiling": sum(sp.max_stocks for sp in board.spots) * days,
+        # Tight bounds no valid plan can exceed (src/lab/bounds.py, E004).
+        "cumulative_bound": bnd["cumulative_bound"],
+        "servings_bound": bnd["servings_bound"],
+    }
+    for attr in ("fallback_days", "capped_days"):
+        if hasattr(s, attr):
+            rec[attr] = getattr(s, attr)
+    return rec
+
+
 def run_benchmark(
     solver: str,
     instances: Sequence[Instance],
@@ -30,38 +63,24 @@ def run_benchmark(
     params: Optional[dict[str, Any]] = None,
     seeds: Sequence[Optional[int]] = (None,),
     verbose: bool = False,
+    jobs: int = 1,
 ) -> dict[str, Any]:
-    """Run `solver` on every instance for every seed and return a result document."""
+    """Run `solver` on every instance for every seed and return a result document.
+
+    jobs > 1 runs (instance, seed) pairs in parallel processes; records keep the sequential order.
+    Per-day runtimes are then measured under load, which only makes the time check stricter."""
     params = params or {}
-    records = []
+    tasks = []
     for q_name, board, team_config in instances:
         bnd = bounds(board, team_config)
         for seed in seeds:
-            kw = dict(params, **({"seed": seed} if seed is not None else {}))
-            s = make_solver(solver, **kw)
-            res = LabRunner.run_offline(solver=s, board=board, team_config=team_config, verbose=verbose)
-            brands = len({sp.brand for sp in board.spots})
-            days = len(board.day_steps)
-            records.append({
-                "instance": q_name,
-                "seed": seed,
-                "valid": res.valid,
-                "error": res.error_message or "",
-                "distinct": res.score.distinct_types,
-                "cumulative": res.score.cumulative_daily_types,
-                "servings": res.score.total_servings,
-                "runtime_total": round(res.score.cumulative_response_time, 4),
-                "runtime_max_day": round(max((d.day_duration_sec for d in res.day_results), default=0.0), 4),
-                "day_seconds_min": min(board.day_seconds) if board.day_seconds else None,
-                # Loose ceilings: every brand every day; every stock every day.
-                "brands_total": brands,
-                "days": days,
-                "cumulative_ceiling": brands * days,
-                "servings_ceiling": sum(sp.max_stocks for sp in board.spots) * days,
-                # Tight bounds no valid plan can exceed (src/lab/bounds.py, E004).
-                "cumulative_bound": bnd["cumulative_bound"],
-                "servings_bound": bnd["servings_bound"],
-            })
+            tasks.append((solver, q_name, board, team_config, params, seed, bnd, verbose))
+    if jobs > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=jobs) as ex:
+            records = list(ex.map(_run_one, *zip(*tasks)))
+    else:
+        records = [_run_one(*t) for t in tasks]
     return {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "git": git_fingerprint(),

@@ -92,7 +92,8 @@ def cmd_bench(args):
     print(f"\nRunning benchmark on {len(instances)} instance(s) of set '{args.set}' with {len(solvers)} solver(s)...\n")
 
     for name in solvers:
-        result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds, verbose=args.verbose)
+        result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds,
+                               verbose=args.verbose, jobs=args.jobs)
         result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
@@ -172,6 +173,7 @@ def main():
     bench_parser.add_argument("--label", help="Name for this configuration in files and reports (default: solver key); "
                                               "use it when the same solver runs with different --param")
     bench_parser.add_argument("--reason", help="Required for --set holdout; recorded in experiments/HOLDOUT_LOG.md")
+    bench_parser.add_argument("--jobs", type=int, default=1, help="Parallel processes (per-day times are then measured under load)")
     bench_parser.add_argument("-v", "--verbose", action="store_true", help="Print per-day simulation details")
 
     compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
