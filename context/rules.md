@@ -99,21 +99,24 @@ So sánh lần lượt từng tiêu chí, chỉ xét tiêu chí sau khi tiêu ch
 
 Simulator đo tiêu chí 4 bằng thời gian chạy `solve_day`, không phải thời điểm nộp lên server. [Sim]
 
-## 9. Tham số các đề luyện tập
+## 9. Tham số các đề chính thức đã thấy
 
-Lấy từ `data/questions/` (trận luyện tập #11, tải về 10/2026). Đề thật có thể khác.
+Lấy từ `data/questions/` (trận luyện tập #11) và `data/mock/` (Mock Contest #14, tải về 31/10/2026). Đề thi có thể có mức khác. Phân tích chi tiết, gồm các ràng buộc đặt spot và đặt xe của generator BTC: [bằng chứng 31/10](../docs/evidence/2026-10-31_instance_realism.md).
 
-| | Giá trị |
-|---|---|
-| Kích thước bản đồ | 30×30 đến 32×32 |
-| Số ngày | 10 |
-| `daySteps` | 61–255 bước mỗi ngày |
-| `daySeconds` | 30 hoặc 45 |
-| Số tác nhân mỗi đội | 4–6 |
-| Spot | 30–32 spot, thuộc 15–20 chuỗi |
-| `fuelLimits` | 161–468 |
-| `busyThreshold` / `jammedThreshold` | từ 2/3 đến 5/9 |
+| | Mức A (luyện tập, mock Q01–Q06) | Mức B (mock Q11, Q18) |
+|---|---|---|
+| Kích thước bản đồ | 30×30 đến 32×32 | 25×25, 25×30 |
+| Đường / núi / ao | chính xác 34% / 20% / 25% | chính xác 24% / 15% / 15% |
+| Số ngày | 10 | 7 |
+| `daySteps` | 61–255 bước mỗi ngày | 59–206 |
+| `daySeconds` | 30 hoặc 45 | 45 |
+| Số tác nhân mỗi đội | 4–6 | 4 |
+| Spot | 30–32 spot (= chiều rộng), thuộc 15–20 chuỗi | 20 spot, 16 chuỗi |
+| `fuelLimits` | 161–526 | 68, 233 |
+| `busyThreshold` / `jammedThreshold` | từ 2/3 đến 5/9 | 4/10, 1/6 |
 
-Trường `players` của board là 19–20, còn `teams` liệt kê 47 đội có cùng vị trí xuất phát. Server practice không dùng `players` làm mẫu số giao thông ([Q4](OPEN_QUESTIONS.md#q4)).
+Ràng buộc chung: mọi spot nằm cạnh ít nhất một ô đường; các xe xuất phát cách nhau ≥ 9 ô.
+
+Trường `players` của board là 19–20, còn `teams` liệt kê 46–47 đội có cùng vị trí xuất phát. Server practice không dùng `players` làm mẫu số giao thông ([Q4](OPEN_QUESTIONS.md#q4)).
 
 Ở chế độ practice, ngày được xử lý ngay khi nộp, và `cumulative_response_time` luôn là 0.

@@ -48,7 +48,7 @@ python scripts/run_lab.py bench --set dev -s greedy --out experiments/E00N_x/res
 python scripts/run_lab.py compare BASE.json CAND.json                # paired lexicographic comparison
 python scripts/run_lab.py bench --set holdout ... --reason "..."     # holdout: logged, only for promotion
 python scripts/gen_instances.py                      # create missing dev/holdout instances; --replace SET regenerates
-python scripts/check_instances.py --set dev --prefix DEV_O [--plot DIR]   # realism vs the official practice maps
+python scripts/check_instances.py --set dev --prefix DEV_A --tier A [--plot DIR]   # realism vs official maps of a tier
 python scripts/run_lab.py list-maps                  # cached questions in data/questions/
 python scripts/run_lab.py test-conn                  # verify server credentials
 python scripts/run_lab.py fetch                      # re-download questions from the practice match
@@ -93,14 +93,14 @@ Every score-affecting change follows [context/solution_process.md](context/solut
 The champion, ledger and rejected ideas live in [experiments/README.md](experiments/README.md).
 
 Instance sets (details in solution_process.md):
-- `dev`/`holdout` `O*` instances reproduce the official generator as measured on the practice maps ([evidence](docs/evidence/2026-10-31_instance_realism.md)):
-  - exact terrain counts;
-  - every spot adjacent to a road;
-  - agents start ≥ 9 hex apart;
-  - stratified by fuel bin × agents × brands.
+- The official generator has at least two difficulty tiers, measured on 12 official maps (practice set + Mock Contest #14 in `data/mock/`, set `mock`; [evidence](docs/evidence/2026-10-31_instance_realism.md)):
+  - Tier A: 30–32 cells per side, 10 days, 34/20/25% road/mountain/pond.
+  - Tier B: 25 cells, 7 days, 24/15/15%, fuel as low as 68. Only 2 maps seen, so its parameters are a guess.
+  - Both tiers: exact terrain counts, every spot adjacent to a road, agents start ≥ 9 hex apart.
+- `DEV_A*` (stratified fuel bin × agents × brands) and `DEV_B*` (fuel bin) reproduce these tiers and decide promotion.
 - `S*` instances are rule-range stress tests, used only to check validity and robustness.
-- Re-check realism with `python scripts/check_instances.py --set dev --prefix DEV_O` after touching the generator or when new official maps arrive.
-- Compare with `compare --prefix DEV_O --by fuel_bin`.
+- Re-check realism with `check_instances.py --tier A|B` after touching the generator or when new official maps arrive. A new terrain mix means a new tier in `TIERS`.
+- Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
 - Criterion 1 saturates for GreedyBFS.

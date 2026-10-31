@@ -43,9 +43,9 @@ def sign_test_p(wins: int, losses: int) -> float:
     return min(1.0, p)
 
 
-def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str = "",
+def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str | tuple[str, ...] = "",
             groups: Optional[dict[str, str]] = None) -> dict[str, Any]:
-    """Paired comparison on instances starting with `prefix`; `groups` maps instance -> stratum label."""
+    """Paired comparison on instances starting with `prefix` (one or several); `groups` maps instance -> stratum."""
     if base["set_fingerprint"] != cand["set_fingerprint"]:
         raise ValueError(f"Different instance sets: {base['set_fingerprint']} vs {cand['set_fingerprint']}")
     A, B = _per_instance(base), _per_instance(cand)
@@ -66,7 +66,7 @@ def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str = "",
                      *(f"{A[name][k]:g} → {B[name][k]:g}" for k in CRITERIA),
                      f"{B[name]['runtime_max_day']:g}"])
     return {
-        "base": base["solver"], "cand": cand["solver"], "set": base["set"] + (f"/{prefix}*" if prefix else ""),
+        "base": base["solver"], "cand": cand["solver"], "set": base["set"] + ("/" + "+".join(f"{p}*" for p in ((prefix,) if isinstance(prefix, str) else prefix)) if prefix else ""),
         "strata": {k: tuple(v) for k, v in sorted(strata.items())},
         "wins": wins, "losses": losses, "ties": ties, "p": sign_test_p(wins, losses),
         "decided_by": dict(decided), "rows": rows,

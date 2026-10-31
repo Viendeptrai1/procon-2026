@@ -13,6 +13,7 @@ SETS = {
     "practice": ROOT / "data" / "questions",
     "dev": ROOT / "data" / "instances" / "dev",
     "holdout": ROOT / "data" / "instances" / "holdout",
+    "mock": ROOT / "data" / "mock",          # Mock Contest #14 questions (official, read-only)
 }
 
 Instance = tuple[str, BoardConfig, TeamConfig]

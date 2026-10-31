@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tabulate import tabulate
 
 from src.lab.instances import load_set
-from src.lab.realism import set_stats, compare_sets
+from src.lab.realism import set_stats, compare_sets, official_maps
 
 INK, INK2, SURFACE, GRID = "#0b0b0b", "#52514e", "#fcfcfb", "#e4e3df"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]          # practice, candidate, (third)
@@ -75,6 +75,9 @@ def plot(ref_inst, cand_inst, ref, cand, out: Path, cand_label: str, extra=None,
         draw_map(ax, b, t, f"Đề thật {name}  {b.width}×{b.height}, {len({s.brand for s in b.spots})} chuỗi, {len(t.agents)} xe")
     for ax, (name, b, t) in zip(axes[1], cand_inst[:4]):
         draw_map(ax, b, t, f"Đề sinh {name}  {b.width}×{b.height}, {len({s.brand for s in b.spots})} chuỗi, {len(t.agents)} xe")
+    for row, items in ((axes[0], ref_inst), (axes[1], cand_inst)):
+        for ax in row[len(items):]:
+            ax.axis("off")
     from matplotlib.patches import Patch
     from matplotlib.lines import Line2D
     handles = [Patch(facecolor=TERRAIN[k], label=v) for k, v in [(0, "Đồng bằng"), (1, "Đường"), (2, "Núi"), (3, "Ao")]]
@@ -94,7 +97,7 @@ def plot(ref_inst, cand_inst, ref, cand, out: Path, cand_label: str, extra=None,
     fig, ax = plt.subplots(figsize=(10, 5.2), facecolor=SURFACE)
     _style(ax)
     for i, k in enumerate(keys):
-        for j, (data, lab) in enumerate([(ref, "Đề thật (8)"), (cand, cand_label)]):
+        for j, (data, lab) in enumerate([(ref, f"Đề thật ({len(ref)})"), (cand, cand_label)]):
             ys = [m[k] for m in data]
             xs = [i + (j - 0.5) * 0.3] * len(ys)
             ax.scatter(xs, ys, s=22, color=SERIES[j], alpha=0.75, edgecolor=SURFACE, linewidth=0.8,
@@ -113,7 +116,7 @@ def plot(ref_inst, cand_inst, ref, cand, out: Path, cand_label: str, extra=None,
     # 3. agent min pair distance histogram
     fig, ax = plt.subplots(figsize=(7, 3.6), facecolor=SURFACE)
     _style(ax)
-    groups = [(ref, "Đề thật (8)"), (cand, cand_label)] + ([(extra, extra_label)] if extra else [])
+    groups = [(ref, f"Đề thật ({len(ref)})"), (cand, cand_label)] + ([(extra, extra_label)] if extra else [])
     lo = min(m["agent_min_pair_hex"] for d, _ in groups for m in d)
     hi = max(m["agent_min_pair_hex"] for d, _ in groups for m in d)
     xs = list(range(lo, hi + 1))
@@ -136,19 +139,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
     ap.add_argument("--prefix", default="", help="only instances whose name starts with this")
+    ap.add_argument("--tier", default="A", choices=["A", "B"], help="official tier used as reference (default A)")
     ap.add_argument("--plot", help="directory for figures")
     ap.add_argument("--null", type=int, default=200, help="null-model samples per map")
     a = ap.parse_args()
-    ref_inst, _, _ = load_set("practice")
+    ref_inst = official_maps(a.tier)
     cand_inst = [x for x in load_set(a.set)[0] if x[0].startswith(a.prefix)]
     ref, cand = set_stats(ref_inst, a.null), set_stats(cand_inst, a.null)
     rows = compare_sets(ref, cand)
     tested = sum(r["p"] is not None for r in rows)
-    print(f"Verdict: MISMATCH below the Bonferroni threshold p < {0.05 / tested:.4f} ({tested} tests); WATCH if p < 0.05.")
-    print(f"practice ({len(ref)} maps) vs {a.set}{'/' + a.prefix if a.prefix else ''} ({len(cand)} maps)\n")
+    if tested:
+        print(f"Verdict: MISMATCH below the Bonferroni threshold p < {0.05 / tested:.4f} ({tested} tests); WATCH if p < 0.05.")
+    else:
+        print("Too few official maps of this tier for statistical tests: only hard constraints are judged.")
+    print(f"official tier {a.tier} ({len(ref)} maps: {', '.join(n for n, _, _ in ref_inst)}) vs {a.set}{'/' + a.prefix if a.prefix else ''} ({len(cand)} maps)\n")
     print(tabulate([[r["stat"], r["kind"], f"{r['ref']:.2f}", f"{r['cand']:.2f}",
                      "-" if r["p"] is None else f"{r['p']:.3f}", r["verdict"]] for r in rows],
-                   headers=["Statistic", "Kind", "Practice", "Candidate", "p", "Verdict"], tablefmt="github"))
+                   headers=["Statistic", "Kind", "Official", "Candidate", "p", "Verdict"], tablefmt="github"))
     if a.plot:
         plot(ref_inst, cand_inst, ref, cand, Path(a.plot), f"{a.set}/{a.prefix or 'all'} ({len(cand)})")
         print(f"\nFigures written to {a.plot}")

@@ -4,8 +4,8 @@
 python scripts/gen_instances.py                    # writes missing files, never overwrites
 python scripts/gen_instances.py --replace dev      # delete and regenerate a whole set
 
-Official-like instances are stratified over the factors that drive scores: fuel bin × agents × brands
-(see src/lab/generator.py). The sets are committed to git. Replacing one changes what every past
+Official-tier instances are stratified over the factors that drive scores: tier A by fuel bin × agents
+× brands, tier B by fuel bin (see src/lab/generator.py). The sets are committed to git. Replacing one changes what every past
 result was measured on, so do it only with a line in the "Thay đổi bộ đề" table of experiments/README.md.
 """
 
@@ -18,26 +18,34 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.lab.generator import generate, GENERATOR_VERSION, FUEL_BINS
+from src.lab.generator import generate, GENERATOR_VERSION, TIERS
 from src.lab.instances import SETS
 
-STRATA = list(itertools.product(range(len(FUEL_BINS)), [4, 5, 6], [15, 20]))   # 18 cells
+# Tier A: fuel bin x agents x brands (18 cells). Tier B: fuel bin only (its maps fix agents/brands).
+STRATA_A = list(itertools.product(range(len(TIERS["A"]["fuel_bins"])), [4, 5, 6], [15, 20]))
+STRATA_B = list(range(len(TIERS["B"]["fuel_bins"])))
+COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
+    "dev": (2, 6, 12, 1),
+    "holdout": (1, 3, 12, 1001),
+}
 
 
 def plan(set_name: str):
     """Yield (name, profile, seed, pins)."""
-    if set_name == "dev":
-        reps, seed0, stress = 2, 1, range(1, 13)
-    else:
-        reps, seed0, stress = 1, 1001, range(1001, 1013)
+    reps_a, reps_b, n_stress, seed0 = COUNTS[set_name]
+    tag = "DEV" if set_name == "dev" else "HO"
     i = 0
-    for rep in range(reps):
-        for fuel_bin, agents, brands in STRATA:
+    for rep in range(reps_a):
+        for fuel_bin, agents, brands in STRATA_A:
             i += 1
-            yield (f"{'DEV' if set_name == 'dev' else 'HO'}_O{i:02d}", "official", seed0 + rep,
-                   {"fuel_bin": fuel_bin, "agents": agents, "brands": brands})
-    for j, seed in enumerate(stress, 1):
-        yield f"{'DEV' if set_name == 'dev' else 'HO'}_S{j:02d}", "stress", seed, {}
+            yield f"{tag}_A{i:02d}", "A", seed0 + rep, {"fuel_bin": fuel_bin, "agents": agents, "brands": brands}
+    i = 0
+    for rep in range(reps_b):
+        for fuel_bin in STRATA_B:
+            i += 1
+            yield f"{tag}_B{i:02d}", "B", seed0 + rep, {"fuel_bin": fuel_bin}
+    for j in range(1, n_stress + 1):
+        yield f"{tag}_S{j:02d}", "stress", seed0 + j - 1, {}
 
 
 def main():

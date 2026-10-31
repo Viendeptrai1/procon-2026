@@ -117,8 +117,9 @@ def cmd_compare(args):
         groups = {}
         for name, m in meta.items():
             pins = m.get("pins", {})
-            groups[name] = ",".join(f"{k}={pins.get(k, '-')}" for k in args.by) if pins else m.get("profile", "-")
-    print(format_comparison(compare(base, cand, prefix=args.prefix or "", groups=groups)))
+            label = ",".join(f"{k}={pins[k]}" for k in args.by if k in pins)
+            groups[name] = f"{m.get('profile', '-')} {label}".strip()
+    print(format_comparison(compare(base, cand, prefix=tuple(args.prefix or ()), groups=groups)))
 
 
 def cmd_submit(args):
@@ -173,7 +174,8 @@ def main():
     compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
     compare_parser.add_argument("base", help="Baseline result JSON")
     compare_parser.add_argument("cand", help="Candidate result JSON")
-    compare_parser.add_argument("--prefix", help="Only instances whose name starts with this (e.g. DEV_O, DEV_S)")
+    compare_parser.add_argument("--prefix", action="append",
+                                help="Only instances whose name starts with this; repeatable (e.g. DEV_A, DEV_B, DEV_S)")
     compare_parser.add_argument("--by", action="append", choices=["fuel_bin", "agents", "brands"],
                                 help="Also report W/L per stratum of the generated sets; repeatable")
 

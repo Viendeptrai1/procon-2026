@@ -1,16 +1,19 @@
-"""Rule-valid HEXUDON instance generator, calibrated against the official practice maps.
+"""Rule-valid HEXUDON instance generator, calibrated against the official maps.
 
-Constraints measured on the 8 distinct practice maps (docs/evidence/2026-10-31_instance_realism.md):
-  - terrain counts are exact: road/mountain/pond = floor(0.34/0.20/0.25 × cells), the rest plain;
-    cells are shuffled independently (no clustering) and the map is redrawn until it is connected;
+Constraints measured on the 12 distinct official maps (practice + Mock Contest #14,
+docs/evidence/2026-10-31_instance_realism.md), identical in both difficulty tiers seen so far:
+  - terrain counts are exact: road/mountain/pond = floor(fraction × cells), the rest plain;
+    cells are shuffled independently and the map is redrawn until it is connected (the official
+    maps show a very weak extra clustering, +0.005 same-type neighbour pairs, not modelled);
   - every spot is a plain cell with at least one road neighbour;
   - agents start on plain non-spot cells, pairwise hex distance >= 9;
   - brands: each brand has >= 1 spot, the remaining spots get uniform random brands;
-  - stocks = agent count; daySteps ~ U[61, 255]; spots = map width.
+  - stocks = agent count.
 
-Profiles:
-  - "official": the practice-map generator as measured (30/32 per side, 10 days, 4–6 agents,
-    15 or 20 brands, fuel 160–470). `fuel`, `agents`, `brands` can be pinned for stratified sets.
+Profiles (tier parameters in TIERS; `fuel_bin`, `agents`, `brands` can be pinned for stratified sets):
+  - "A": practice tier and mock Q01–Q06: 30/32 per side, 10 days, 34/20/25% road/mountain/pond,
+    spots = width, 4–6 agents, 15 or 20 brands, fuel 160–530.
+  - "B": mock Q11/Q18: 25 × 25–30, 7 days, 24/15/15%, 20 spots, 16 brands, 4 agents, fuel 60–240.
   - "stress": the full ranges the statement allows (8–32 per side, 4–10 days, 3–8 agents, any
     brand count, stocks 1..agents), with the official placement constraints where they fit.
 Output uses the server's question JSON schema so QuestionStorage can load it unchanged.
@@ -23,11 +26,15 @@ from typing import Any, Optional
 
 from ..core.hex_grid import HexGrid
 
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 PLAIN, ROAD, MOUNTAIN, POND = 0, 1, 2, 3
-OFFICIAL_FRACS = {ROAD: 0.34, MOUNTAIN: 0.20, POND: 0.25}
 AGENT_MIN_SPACING = 9
-FUEL_BINS = [(160, 249), (250, 359), (360, 470)]
+TIERS = {
+    "A": {"fracs": {ROAD: 0.34, MOUNTAIN: 0.20, POND: 0.25},
+          "fuel_bins": [(160, 282), (283, 406), (407, 530)]},
+    "B": {"fracs": {ROAD: 0.24, MOUNTAIN: 0.15, POND: 0.15},
+          "fuel_bins": [(60, 149), (150, 240)]},
+}
 
 
 def _connected(cells: list[list[int]], w: int, h: int) -> bool:
@@ -72,19 +79,32 @@ def _place_agents(rng: random.Random, grid: HexGrid, pool: list[int], k: int) ->
 
 
 def _params(rng: random.Random, profile: str, pins: dict[str, Any]) -> dict[str, Any]:
-    if profile == "official":
+    if profile in TIERS:
+        bins = TIERS[profile]["fuel_bins"]
+        lo, hi = bins[pins["fuel_bin"]] if "fuel_bin" in pins else (bins[0][0], bins[-1][1])
+    if profile == "A":
         w, h = rng.choice([(32, 32), (32, 30), (30, 30), (30, 30)])
         agents = pins.get("agents") or rng.choice([4, 5, 5, 6])
-        lo, hi = FUEL_BINS[pins["fuel_bin"]] if "fuel_bin" in pins else (160, 470)
         busy = rng.randint(2, 5)
-        mixed = rng.random() < 1 / 8   # one practice map mixes stocks agents-1 / agents
+        mixed = rng.random() < 1 / 8   # one official map mixes stocks agents-1 / agents
         return {
-            "w": w, "h": h, "fracs": OFFICIAL_FRACS,
-            "agents": agents, "days": 10, "day_steps": (61, 255), "day_seconds": rng.choice([30, 30, 45]),
+            "w": w, "h": h, "fracs": TIERS["A"]["fracs"],
+            "agents": agents, "days": 10, "day_steps": (61, 255), "day_seconds": rng.choice([30, 45]),
             "fuel": rng.randint(lo, hi),
             "spots": w, "brands": pins.get("brands") or rng.choice([15, 20]),
             "stocks": (lambda: rng.choice([agents - 1, agents])) if mixed else (lambda: agents),
             "busy": busy, "jammed": busy + rng.randint(1, 6),
+        }
+    if profile == "B":
+        agents = pins.get("agents") or 4
+        busy = rng.randint(1, 4)
+        return {
+            "w": 25, "h": rng.randint(25, 30), "fracs": TIERS["B"]["fracs"],
+            "agents": agents, "days": 7, "day_steps": (59, 210), "day_seconds": 45,
+            "fuel": rng.randint(lo, hi),
+            "spots": 20, "brands": pins.get("brands") or 16,
+            "stocks": lambda: agents,
+            "busy": busy, "jammed": busy + rng.randint(2, 6),
         }
     if profile == "stress":
         w, h = rng.randint(8, 32), rng.randint(8, 32)
@@ -108,7 +128,7 @@ def _params(rng: random.Random, profile: str, pins: dict[str, Any]) -> dict[str,
 def generate(profile: str, seed: int, **pins: Any) -> dict[str, Any]:
     """Return a question payload (server schema), deterministic in (profile, seed, pins).
 
-    pins (official profile only): fuel_bin (index into FUEL_BINS), agents, brands.
+    pins (tier profiles only): fuel_bin (index into TIERS[profile]["fuel_bins"]), agents, brands.
     """
     tag = ",".join(f"{k}={v}" for k, v in sorted(pins.items()))
     rng = random.Random(f"{profile}:{seed}:{tag}:v{GENERATOR_VERSION}")

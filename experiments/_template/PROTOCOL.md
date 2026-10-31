@@ -12,7 +12,7 @@ Viết và commit file này **trước khi** chạy trên dev. Sau đó không s
 
 ## 3. Dự đoán
 
-<Định lượng, ví dụ: "cumulative/ceiling trên DEV_O tăng từ 0.63 lên ≥ 0.80; distinct không giảm ở đề nào; thắng chủ yếu ở tầng fuel_bin=1–2 của DEV_O".>
+<Định lượng, ví dụ: "cumulative/ceiling trên DEV_A tăng từ 0.51 lên ≥ 0.80; distinct không giảm ở đề nào; thắng chủ yếu ở tầng A fuel_bin=1–2".>
 
 ## 4. Tiêu chí
 

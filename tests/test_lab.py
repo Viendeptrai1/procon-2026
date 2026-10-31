@@ -25,7 +25,7 @@ def _passable_connected(board: BoardConfig) -> bool:
     return len(seen) == len(passable)
 
 
-@pytest.mark.parametrize("profile", ["official", "stress"])
+@pytest.mark.parametrize("profile", ["A", "B", "stress"])
 @pytest.mark.parametrize("seed", range(8))
 def test_generated_instance_follows_statement(profile, seed):
     data = generate(profile, seed)
@@ -53,7 +53,7 @@ def test_generated_instance_follows_statement(profile, seed):
 
 @pytest.mark.parametrize("seed", range(6))
 def test_official_profile_matches_measured_generator(seed):
-    data = generate("official", seed, fuel_bin=seed % 3, agents=4 + seed % 3, brands=15)
+    data = generate("A", seed, fuel_bin=seed % 3, agents=4 + seed % 3, brands=15)
     board = BoardConfig.from_dict(data)
     agents = data["teams"][0]["agents"]
     n = board.width * board.height
@@ -65,10 +65,19 @@ def test_official_profile_matches_measured_generator(seed):
     assert len(board.spots) == board.width and len(board.day_steps) == 10
 
 
+@pytest.mark.parametrize("seed", range(4))
+def test_tier_b_matches_mock_maps(seed):
+    from src.lab.realism import tier_of
+    board = BoardConfig.from_dict(generate("B", seed, fuel_bin=seed % 2))
+    assert tier_of(board) == "B"
+    assert board.width == 25 and 25 <= board.height <= 30
+    assert len(board.spots) == 20 and len({s.brand for s in board.spots}) == 16 and len(board.day_steps) == 7
+
+
 def test_generator_is_deterministic():
     assert generate("stress", 3) == generate("stress", 3)
     assert generate("stress", 3) != generate("stress", 4)
-    assert generate("official", 3, fuel_bin=0) != generate("official", 3, fuel_bin=1)
+    assert generate("A", 3, fuel_bin=0) != generate("A", 3, fuel_bin=1)
 
 
 def test_practice_set_skips_duplicate_maps():

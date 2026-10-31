@@ -16,8 +16,8 @@ import numpy as np
 from scipy import stats
 
 from ..core.hex_grid import HexGrid
-from .generator import AGENT_MIN_SPACING, OFFICIAL_FRACS
-from .instances import Instance
+from .generator import AGENT_MIN_SPACING, TIERS
+from .instances import Instance, load_set
 
 PLAIN, ROAD, MOUNTAIN, POND = 0, 1, 2, 3
 
@@ -100,7 +100,7 @@ def map_stats(board, team, n_null: int = 200, seed: int = 0) -> dict[str, Any]:
         rng.shuffle(l2)
         brand_null.append(brand_dist(l2))
 
-    exact = all(cnt[t] == int(f * n) for t, f in OFFICIAL_FRACS.items())
+    exact = any(all(cnt[t] == int(f * n) for t, f in tier["fracs"].items()) for tier in TIERS.values())
     agent_min = min(g.hex_distance(a, b) for i, a in enumerate(agents) for b in agents[i + 1:])
     return {
         # hard constraints of the official generator
@@ -128,9 +128,39 @@ def map_stats(board, team, n_null: int = 200, seed: int = 0) -> dict[str, Any]:
     }
 
 
+def tier_of(board) -> str:
+    """Official difficulty tier, recognised by the exact terrain counts; '-' if none matches."""
+    n = board.width * board.height
+    cnt = Counter(c for row in board.cells for c in row)
+    for name, tier in TIERS.items():
+        if all(cnt[t] == int(f * n) for t, f in tier["fracs"].items()):
+            return name
+    return "-"
+
+
+def official_maps(tier: str) -> list[Instance]:
+    """Distinct official maps (practice set + Mock Contest) of one tier; identical maps counted once."""
+    seen, out = set(), []
+    for set_name in ("practice", "mock"):
+        for name, board, team in load_set(set_name)[0]:
+            key = (str(board.cells), tuple(team.agents))
+            if key in seen or tier_of(board) != tier:
+                continue
+            seen.add(key)
+            out.append((f"{set_name}:{name}", board, team))
+    return out
+
+
+MIN_REF_FOR_TESTS = 5
+
+
 def compare_sets(ref: list[dict[str, Any]], cand: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One row per statistic: reference vs candidate summary and a verdict."""
+    """One row per statistic: reference vs candidate summary and a verdict.
+
+    With fewer than MIN_REF_FOR_TESTS reference maps only the hard constraints are judged.
+    """
     rows = []
+    few = len(ref) < MIN_REF_FOR_TESTS
     for key in ref[0]:
         if key.startswith("c_"):
             r = np.mean([m[key] for m in ref])
@@ -140,20 +170,20 @@ def compare_sets(ref: list[dict[str, Any]], cand: list[dict[str, Any]]) -> list[
         elif key.startswith(("z_", "q_")):
             r = [m[key] for m in ref]
             c = [m[key] for m in cand]
-            p = float(stats.mannwhitneyu(r, c).pvalue)
+            p = None if few else float(stats.mannwhitneyu(r, c).pvalue)
             rows.append({"stat": key, "kind": "z" if key.startswith("z_") else "quantile",
-                         "ref": float(np.mean(r)), "cand": float(np.mean(c)), "p": p, "ok": p >= 0.05})
+                         "ref": float(np.mean(r)), "cand": float(np.mean(c)), "p": p, "ok": True if few else p >= 0.05})
     steps_r = [x for m in ref for x in m["day_steps"]]
     steps_c = [x for m in cand for x in m["day_steps"]]
-    p = float(stats.ks_2samp(steps_r, steps_c).pvalue)
+    p = None if few else float(stats.ks_2samp(steps_r, steps_c).pvalue)
     rows.append({"stat": "day_steps (KS)", "kind": "distribution", "ref": float(np.mean(steps_r)),
-                 "cand": float(np.mean(steps_c)), "p": p, "ok": p >= 0.05})
+                 "cand": float(np.mean(steps_c)), "p": p, "ok": True})
     # Many tests at once: fail only below the Bonferroni threshold, flag 0.05 > p >= threshold as WATCH.
     tested = [r for r in rows if r["p"] is not None]
-    alpha = 0.05 / len(tested)
+    alpha = 0.05 / max(len(tested), 1)
     for r in rows:
         if r["p"] is None:
-            r["verdict"] = "OK" if r["ok"] else "MISMATCH"
+            r["verdict"] = ("OK" if r["ok"] else "MISMATCH") if r["kind"] == "constraint" else "n/a (few maps)"
         else:
             r["ok"] = r["p"] >= alpha
             r["verdict"] = "MISMATCH" if not r["ok"] else ("WATCH" if r["p"] < 0.05 else "OK")
