@@ -16,3 +16,5 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-10-31T11:40:28 | 88da50d | greedy_need | {"refuel_policy": "need"} | E001: thăng hạng |
 | 2026-10-31T12:14:05 | 89eb046 | greedy_need | {"refuel_policy": "need"} | E003c: thăng hạng |
 | 2026-10-31T12:14:14 | 89eb046 | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | E003c: thăng hạng |
+| 2026-10-31T12:24:07 | c3c51ae | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | E003b: thăng hạng |
+| 2026-10-31T12:24:31 | c3c51ae | planner | {} | E003b: thăng hạng |

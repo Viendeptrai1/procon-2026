@@ -98,15 +98,17 @@ Instance sets (details in solution_process.md):
   - Tier B: 25 cells, 7 days, 24/15/15%, fuel as low as 68. Only 2 maps seen, so its parameters are a guess.
   - Both tiers: exact terrain counts, every spot adjacent to a road, agents start ≥ 9 hex apart.
 - `DEV_A*` (stratified fuel bin × agents × brands) and `DEV_B*` (fuel bin) reproduce these tiers and decide promotion.
+- Holdout v3 has served 4 promotions: regenerate it before the next promotion.
 - `S*` instances are rule-range stress tests, used only to check validity and robustness.
 - Re-check realism with `check_instances.py --tier A|B` after touching the generator or when new official maps arrive. A new terrain mix means a new tier in `TIERS`.
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
-- Champion is `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`, E003c). Solver defaults (`threshold`, `hops`) are the old E000 baseline, kept so old results keep their meaning.
+- Champion is `planner` (`src/solvers/route_planner.py`, E003b). It builds whole-day routes for all patrols by cheapest insertion in ranking order, within each patrol's steps and current fuel. It reuses greedy's agent-type rule (`need`), `steps + lambda*fuel` leg costs and refuel behaviour, and falls back to greedy's plan if its self-check fails.
+- `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`) was the previous champion (E003c). Greedy's defaults (`threshold`, `hops`) are the E000 baseline, kept so old results keep their meaning.
 - Path cost must account for fuel: step-only Dijkstra (E003a) was rejected because roads cost 2 fuel per step. `steps + lambda*fuel` with lambda = daySteps × patrols / fuelLimits (E003c) wins in every fuel stratum.
 - Every official map needs refuelling: a full tank covers only about 1/5–1/3 of a match. Without a refuel agent, patrols run dry after 2–4 days (E001: tier-A daily types 0.505 → 0.983).
-- Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.51 of the tight servings bound (`servings_bound` in bench records, E004); patrols visit 11–14 spots/day vs ~21.6 for a good route, so route construction (E003b) is the next lever.
+- Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.60 of the tight servings bound (`servings_bound` in bench records, E004), using <1% of the time budget; local search (E003d), end-of-day parking (E002) and refuel logistics at low fuel (E005) are next.
 - Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
 
 ## Plan validity
