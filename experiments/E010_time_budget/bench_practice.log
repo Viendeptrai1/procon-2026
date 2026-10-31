@@ -1,0 +1,45 @@
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+  [planner_rr2000] 2/24 runs, 57s elapsed, ~629s left
+  [planner_rr2000] 4/24 runs, 80s elapsed, ~401s left
+  [planner_rr2000] 6/24 runs, 82s elapsed, ~246s left
+  [planner_rr2000] 8/24 runs, 121s elapsed, ~242s left
+  [planner_rr2000] 10/24 runs, 143s elapsed, ~200s left
+  [planner_rr2000] 12/24 runs, 146s elapsed, ~146s left
+  [planner_rr2000] 14/24 runs, 205s elapsed, ~147s left
+  [planner_rr2000] 16/24 runs, 221s elapsed, ~110s left
+  [planner_rr2000] 18/24 runs, 225s elapsed, ~75s left
+  [planner_rr2000] 20/24 runs, 266s elapsed, ~53s left
+  [planner_rr2000] 22/24 runs, 292s elapsed, ~27s left
+  [planner_rr2000] 24/24 runs, 294s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        595 |       12.2805 | -       |
+| Q01        |      1 | YES     | 20/20      | 196/200      |        581 |       12.1529 | -       |
+| Q01        |      2 | YES     | 20/20      | 200/200      |        604 |       12.038  | -       |
+| Q03        |      0 | YES     | 20/20      | 185/200      |        373 |       11.1639 | -       |
+| Q03        |      1 | YES     | 20/20      | 188/200      |        326 |       10.9995 | -       |
+| Q03        |      2 | YES     | 20/20      | 196/200      |        403 |       11.0256 | -       |
+| Q04        |      0 | YES     | 20/20      | 198/200      |        466 |        7.9023 | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        515 |        8.0595 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        576 |        8.1446 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        596 |       10.2012 | -       |
+| Q06        |      1 | YES     | 15/15      | 147/150      |        555 |       10.8413 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        611 |       10.7436 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        787 |        9.9207 | -       |
+| Q07        |      1 | YES     | 15/15      | 150/150      |        792 |        9.8864 | -       |
+| Q07        |      2 | YES     | 15/15      | 150/150      |        790 |       10.0118 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        674 |       11.2848 | -       |
+| Q08        |      1 | YES     | 15/15      | 150/150      |        677 |       10.8569 | -       |
+| Q08        |      2 | YES     | 15/15      | 150/150      |        679 |       10.9695 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        445 |        8.8347 | -       |
+| Q09        |      1 | YES     | 15/15      | 150/150      |        460 |        9.4177 | -       |
+| Q09        |      2 | YES     | 15/15      | 150/150      |        513 |        9.5828 | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        669 |       10.9218 | -       |
+| Q10        |      1 | YES     | 15/15      | 150/150      |        666 |       10.9809 | -       |
+| Q10        |      2 | YES     | 15/15      | 150/150      |        677 |       10.868  | -       |
+[planner_rr2000] set=practice (a8ca2020c80d9330) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=0.991 worst day time/limit=0.409 git=744cf8d
+
+Saved experiments/E010_time_budget/results/practice__planner_rr2000.json

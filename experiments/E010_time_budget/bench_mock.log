@@ -1,0 +1,44 @@
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+  [planner_rr2000] 2/24 runs, 90s elapsed, ~995s left
+  [planner_rr2000] 4/24 runs, 100s elapsed, ~500s left
+  [planner_rr2000] 6/24 runs, 102s elapsed, ~305s left
+  [planner_rr2000] 8/24 runs, 151s elapsed, ~302s left
+  [planner_rr2000] 10/24 runs, 165s elapsed, ~231s left
+  [planner_rr2000] 12/24 runs, 181s elapsed, ~181s left
+  [planner_rr2000] 14/24 runs, 240s elapsed, ~172s left
+  [planner_rr2000] 16/24 runs, 246s elapsed, ~123s left
+  [planner_rr2000] 18/24 runs, 256s elapsed, ~85s left
+  [planner_rr2000] 20/24 runs, 259s elapsed, ~52s left
+  [planner_rr2000] 22/24 runs, 259s elapsed, ~24s left
+  [planner_rr2000] 24/24 runs, 264s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        595 |       11.7126 | -       |
+| Q01        |      1 | YES     | 20/20      | 196/200      |        581 |       11.7272 | -       |
+| Q01        |      2 | YES     | 20/20      | 200/200      |        604 |       11.4007 | -       |
+| Q02        |      0 | YES     | 20/20      | 200/200      |        624 |       12.393  | -       |
+| Q02        |      1 | YES     | 20/20      | 200/200      |        628 |       11.9858 | -       |
+| Q02        |      2 | YES     | 20/20      | 200/200      |        620 |       11.8556 | -       |
+| Q03        |      0 | YES     | 20/20      | 185/200      |        373 |       10.506  | -       |
+| Q03        |      1 | YES     | 20/20      | 188/200      |        326 |       10.539  | -       |
+| Q03        |      2 | YES     | 20/20      | 196/200      |        403 |       10.568  | -       |
+| Q04        |      0 | YES     | 20/20      | 198/200      |        466 |        9.2244 | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        515 |        9.3347 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        576 |        9.454  | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        755 |       11.8842 | -       |
+| Q05        |      1 | YES     | 15/15      | 150/150      |        774 |       12.309  | -       |
+| Q05        |      2 | YES     | 15/15      | 150/150      |        757 |       11.9031 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        596 |       12.2779 | -       |
+| Q06        |      1 | YES     | 15/15      | 147/150      |        555 |       12.5295 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        611 |       12.3597 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        291 |        3.476  | -       |
+| Q11        |      1 | YES     | 16/16      | 112/112      |        283 |        3.3601 | -       |
+| Q11        |      2 | YES     | 16/16      | 112/112      |        290 |        3.3323 | -       |
+| Q18        |      0 | YES     | 16/16      | 101/112      |        124 |        2.0556 | -       |
+| Q18        |      1 | YES     | 16/16      | 95/112       |        117 |        2.0376 | -       |
+| Q18        |      2 | YES     | 16/16      | 101/112      |        129 |        1.8983 | -       |
+[planner_rr2000] set=mock (687e21d900f38b56) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=0.977 worst day time/limit=0.413 git=744cf8d
+
+Saved experiments/E010_time_budget/results/mock__planner_rr2000.json
