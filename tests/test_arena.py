@@ -165,7 +165,7 @@ def test_matches_old_simulator_on_random_plans():
                 assert new.brands == o.brands_collected_today
 
 
-@pytest.mark.parametrize("spec", ["greedy_bfs:k=1", "dijkstra:k=1", "anneal:k=auto,budget=0.2"])
+@pytest.mark.parametrize("spec", ["greedy_bfs:k=1", "dijkstra:k=1", "anneal:k=auto,budget=0.2", "lookahead:k=auto,budget=0.2"])
 def test_teams_never_submit_invalid_plans(spec):
     b = load_question(list_questions()[0])
     sol, strat = make_team(spec)
@@ -183,3 +183,32 @@ def test_replay_frames_match_simulator():
         r = build_replay(m, t["name"])
         assert all(d["replay_matches_sim"] for d in r["days"])
         assert sum(d["servings_collected_today"] for d in r["days"]) == t["total_servings"]
+
+
+def test_lookahead_tries_every_refueler_choice():
+    """lookahead chạy thử mọi cách chọn xe tiếp nhiên liệu (k = 0, 1, 2) và chọn phương án tốt nhất."""
+    from math import comb
+    from src.arena.teams.lookahead import LookaheadTeam
+    b = load_question(list_questions()[0])
+    t = LookaheadTeam("x")
+    kinds = t.choose_types(b, b.start_positions)
+    n = len(b.start_positions)
+    tried = t.type_choice["tried"]
+    assert len(tried) == sum(comb(n, k) for k in range(0, min(2, n - 1) + 1))
+    best = max(r["score"] for r in tried)
+    chosen = [i for i, k in enumerate(kinds) if k != 0]
+    assert any(r["refuelers"] == chosen and r["score"] == best for r in tried)
+
+
+def test_refuel_key_default_unchanged():
+    """execute_routes không truyền refuel_key phải cho kết quả y như trước (anneal, dijkstra không đổi)."""
+    from src.arena.pathfind import DayGraph
+    from src.arena.teams.routing import DayContext, execute_routes, make_greedy_chooser
+    b = load_question(list_questions()[0])
+    kinds = [0] * (len(b.start_positions) - 1) + [1]
+    fuels = [b.fuel_limit if k == 0 else 0 for k in kinds]
+    ctx = DayContext(b, DayGraph(b, {}), kinds, list(b.start_positions), fuels, b.day_steps[0], set())
+    ch = make_greedy_chooser()
+    a = execute_routes(ctx, [[] for _ in kinds], ch)
+    c = execute_routes(ctx, [[] for _ in kinds], ch, refuel_key=lambda p: p.fuel)
+    assert a == c

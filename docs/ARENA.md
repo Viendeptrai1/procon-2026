@@ -32,6 +32,7 @@ Viết theo giao diện `BaseSolver` (`select_agent_types` + `solve_day`) nên d
 | `greedy_bfs:k=auto\|0\|1\|2` | Solver có sẵn của repo; `k` = số xe tiếp nhiên liệu |
 | `dijkstra:k=..,prio=types\|servings,noise=..` | Tham lam theo thời gian thật (tính cả tắc đường). `types`: loại chưa có → loại chưa lấy hôm nay → còn lại; `servings`: điểm gần nhất |
 | `anneal:k=auto\|0\|1\|2,prio=..` | Dijkstra tham lam làm lời giải đầu, rồi luyện kim trên danh sách điểm của từng xe, chấm bằng simulator thật. `k=auto`: chạy thử cả trận với 0/1/2 xe tiếp nhiên liệu rồi chọn |
+| `lookahead:k=auto\|0\|1\|2,w=..` | Như `anneal`, thêm: chọn xe tiếp nhiên liệu bằng chạy thử mọi tổ hợp (2 kịch bản đường), trừ `w` điểm (mặc định 50.000) cho mỗi loại cả đội không phủ được ngày mai từ chỗ dừng hôm nay. Xem `solutions/04_lookahead.md` |
 
 Xe tiếp nhiên liệu (trong `dijkstra` và `anneal`): khi xe tuần tra sắp hết xăng thì gọi xe tiếp
 nhiên liệu tới gặp; cuối ngày xe rảnh tới đứng cạnh xe ít xăng nhất.

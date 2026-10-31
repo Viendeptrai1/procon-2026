@@ -124,8 +124,13 @@ def execute_routes(
     routes: list[list[int]],
     chooser: Optional[Chooser] = None,
     end_of_day_refuel: bool = True,
+    refuel_key: Optional[Callable[[_Agent], float]] = None,
 ) -> tuple[list[list[int]], list[list[int]]]:
-    """Trả về (kế hoạch, danh sách điểm thực sự nhắm tới của từng xe)."""
+    """Trả về (kế hoạch, danh sách điểm thực sự nhắm tới của từng xe).
+
+    refuel_key: thứ tự ưu tiên xe tuần tra được đổ xăng cuối ngày (nhỏ = cần trước).
+    Mặc định (None) = ít xăng nhất trước, như cũ.
+    """
     b, g, S = ctx.board, ctx.graph, ctx.steps
     st = RouteState(ctx)
     agents = [
@@ -183,7 +188,7 @@ def execute_routes(
 
     # --- cuối ngày: xe tiếp nhiên liệu tới cạnh xe tuần tra ít xăng nhất
     if end_of_day_refuel and refuelers and patrols:
-        needy = sorted(patrols, key=lambda p: p.fuel)
+        needy = sorted(patrols, key=refuel_key or (lambda p: p.fuel))
         used = set()
         for r in sorted(refuelers, key=lambda x: x.time):
             for p in needy:

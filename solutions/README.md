@@ -8,6 +8,7 @@ Thư mục này mô tả **mỗi thuật toán điều khiển từng xe như th
 | [01_greedy_bfs.md](01_greedy_bfs.md) | `greedy_bfs`: solver có sẵn của repo |
 | [02_dijkstra.md](02_dijkstra.md) | `dijkstra`: tham lam theo thời gian thật |
 | [03_luyen_kim.md](03_luyen_kim.md) | `anneal`: Dijkstra tham lam + luyện kim, đang là chiến lược tốt nhất |
+| [04_lookahead.md](04_lookahead.md) | `lookahead`: luyện kim + chọn xe tiếp NL bằng chạy thử + phạt mất loại ngày mai |
 
 ## Hai quyết định mà mọi thuật toán phải đưa ra
 
