@@ -27,8 +27,9 @@ STRATA_B = list(range(len(TIERS["B"]["fuel_bins"])))
 COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
     "dev": (2, 6, 12, 1),
     # Holdout is regenerated after ~5 promotions with a new seed base. History:
-    # v2/v3 sets 1001 (served E000, E001, E003c, E003b); 2026-10-31 -> 2001.
-    "holdout": (1, 3, 12, 2001),
+    # v2/v3 sets 1001 (served E000, E001, E003c, E003b); 2026-10-31 -> 2001 (served E003d, E005b);
+    # 2026-10-31 -> 3001 (E005b failed on it, so its fix E005c needs unseen instances).
+    "holdout": (1, 3, 12, 3001),
 }
 
 

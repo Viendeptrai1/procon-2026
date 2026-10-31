@@ -51,3 +51,23 @@ def test_depot_route_refills_at_depot():
     r.reserve, r.tank = True, 3
     r.recompute(0)
     assert not r.feasible(0)                       # 3 - 2 = 1 fuel left, 2 needed to get back
+
+
+def test_guarded_depot_never_below_plain_plan_today():
+    """E005c: with guard, each day's submitted plan scores at least as well as the plan without the depot."""
+    from src.core.simulator import HexudonSimulator
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_B10")
+    guarded = make_solver("planner", iterations=20, depot=True, rescue=True, guard=True)
+    sim = HexudonSimulator(board, team)
+    sim.initialize_match(guarded.select_agent_types(board, team.agents))
+    for day in range(len(board.day_steps)):
+        state = sim.get_day_state()
+        seen = set(guarded.collected_brands_all_match)
+        plain = make_solver("planner", iterations=20)
+        plain.collected_brands_all_match = set(seen)
+        ref = HexudonSimulator.from_day_state(board, state).simulate_day(plain._plan(day, state, board, False))
+        res = sim.simulate_day(guarded.solve_day(day, state, board, team))
+        assert res.valid, res.error_message
+        rank = lambda r: (len(r.brands_collected_today - seen), len(r.brands_collected_today), r.servings_collected_today)
+        assert rank(res) >= rank(ref)
+    assert guarded.fallback_days == 0 and guarded.depot_fallback_days == 0

@@ -36,11 +36,15 @@ INF = float("inf")
 class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
                  time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False,
-                 depot: bool = False):
+                 depot: bool = False, rescue: bool = False, guard: bool = False):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
-        depot: the refuel agent waits at a depot all day and patrols may stop there to refill (E005)."""
+        depot: the refuel agent waits at a depot all day and patrols may stop there to refill (E005).
+        rescue: with depot, after the depot's last use the refuel agent leaves to refill overnight the
+        patrol that ends the day with the least fuel, as the champion's refuel agent does (E005c).
+        guard: with depot, also plan the day without the depot (first, within the same time budget) and
+        submit the depot plan only if the simulator scores it at least as well in ranking order (E005c)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -48,6 +52,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.time_fraction = time_fraction
         self.lookahead = lookahead
         self.depot = depot
+        self.rescue = rescue
+        self.guard = guard
+        self.guard_days = 0  # days where the guard kept the plan without the depot (diagnostics)
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
         self.capped_days = 0     # days where the search hit the time cap before finishing its iterations
@@ -87,7 +94,10 @@ class RoutePlannerSolver(GreedyBfsSolver):
     def solve_day(self, day: int, day_state: DayState, board: BoardConfig, team_config: TeamConfig) -> list[list[int]]:
         if day == 0:
             self.collected_brands_all_match.clear()
-        plan = self._plan(day, day_state, board, self.depot)
+        if self.depot and self.guard:
+            plan = self._guarded(day, day_state, board)
+        else:
+            plan = self._plan(day, day_state, board, self.depot)
         if plan is None and self.depot:
             self.depot_fallback_days += 1
             plan = self._plan(day, day_state, board, False)
@@ -95,6 +105,35 @@ class RoutePlannerSolver(GreedyBfsSolver):
             self.fallback_days += 1
             return super().solve_day(day, day_state, board, team_config)
         return plan
+
+    def _guarded(self, day: int, day_state: DayState, board: BoardConfig) -> Optional[list[list[int]]]:
+        """E005c: the plan without the depot first, then the depot plan in the time left; keep the depot plan
+        unless the simulator ranks the other one higher (new brands, brands today, servings)."""
+        t0, limit, seen = time.perf_counter(), self.time_limit, set(self.collected_brands_all_match)
+
+        def rank(plan):
+            res = HexudonSimulator.from_day_state(board, day_state).simulate_day(plan)
+            brands = res.brands_collected_today
+            return (len(brands - seen), len(brands), res.servings_collected_today) if res.valid else None
+
+        plain = self._plan(day, day_state, board, False)
+        plain_brands = set(self.collected_brands_all_match)
+        self.collected_brands_all_match = set(seen)
+        if limit is not None:
+            self.time_limit = max(0.0, limit - (time.perf_counter() - t0))
+        try:
+            depot = self._plan(day, day_state, board, True)
+        finally:
+            self.time_limit = limit
+        if depot is None:
+            self.depot_fallback_days += 1
+        else:
+            plain_rank = rank(plain) if plain is not None else None
+            if plain_rank is None or rank(depot) >= plain_rank:
+                return depot
+            self.guard_days += 1
+        self.collected_brands_all_match = plain_brands
+        return plain
 
     def _plan(self, day: int, day_state: DayState, board: BoardConfig, depot: bool = False) -> Optional[list[list[int]]]:
         t0 = time.perf_counter()
@@ -152,7 +191,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         day_routes = best
 
         if depot:
-            plans = self._depot_actions(day_routes, legs, refuel_prev, agents[refuel_idx].pos, refuel_idx, len(agents))
+            rescue_legs = self._legs_from(grid, board, day_routes.depot, traffics, 0.0) if self.rescue else None
+            plans = self._depot_actions(day_routes, legs, refuel_prev, agents[refuel_idx].pos, refuel_idx, len(agents),
+                                        rescue_legs)
             res = HexudonSimulator.from_day_state(board, day_state).simulate_day(plans)
             if not res.valid:
                 return None
@@ -219,9 +260,10 @@ class RoutePlannerSolver(GreedyBfsSolver):
         return best, refuel_steps, refuel_prev
 
     def _depot_actions(self, routes: "DepotRoutes", legs, refuel_prev, refuel_pos: int, refuel_idx: int,
-                       n_agents: int) -> list[list[int]]:
+                       n_agents: int, rescue_legs=None) -> list[list[int]]:
         """Patrols follow their routes, waiting at the depot for the refuel agent when early; the refuel
-        agent goes to the depot and stays."""
+        agent goes to the depot and stays, or (rescue_legs: steps-only paths from the depot) leaves after
+        the depot's last use for the end cell of the patrol with the least fuel, if it gets there in time."""
         plans: list[list[int]] = [[] for _ in range(n_agents)]
         for p in routes.patrols:
             ready, raw = routes.info[p][0], routes.info[p][1]
@@ -236,8 +278,19 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 actions.append(-(routes.S - routes.tot_s[p]))
             plans[p] = actions
         actions = self._directions(refuel_prev, refuel_pos, routes.depot)
-        if routes.open_at < routes.S:
-            actions.append(-(routes.S - routes.open_at))
+        t = routes.open_at
+        if rescue_legs is not None:
+            end, fuel = routes.end_state()
+            cell = end[min(routes.patrols, key=lambda p: fuel[p])]
+            leave = max([t] + [routes.info[p][0][i] for p in routes.patrols for i in routes.info[p][5]])
+            steps, _, prev = rescue_legs
+            if cell != routes.depot and cell in steps and leave + steps[cell] <= routes.S:
+                if leave > t:
+                    actions.append(-(leave - t))
+                actions += self._directions(prev, routes.depot, cell)
+                t = leave + steps[cell]
+        if t < routes.S:
+            actions.append(-(routes.S - t))
         plans[refuel_idx] = actions
         return plans
 
