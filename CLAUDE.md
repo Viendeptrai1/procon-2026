@@ -12,7 +12,7 @@ Start at [context/README.md](context/README.md), the only map of the docs, and t
 
 - **Rules:** `context/`.
   - [rules.md](context/rules.md) tags every rule with its source: `[Đề]` (official statement), `[API]` (team-written API notes), `[Sim]` (the simulator's interpretation, unverified), or `[Server date]` (verified, with evidence).
-  - [OPEN_QUESTIONS.md](context/OPEN_QUESTIONS.md) lists what is still unverified. The biggest open item is how traffic is divided in multi-team matches (Q4).
+  - [OPEN_QUESTIONS.md](context/OPEN_QUESTIONS.md) lists what is still unverified. Traffic in a real match is divided by the teams in the match, not the teams playing (Q4, mostly answered on 2026-10-31); the submission limit (Q7) is still open.
   - Verified on the server on 2026-10-30 ([evidence](docs/evidence/2026-10-30_q10_rules_probe.md)): the simulator matched every replay frame, and a 10-day GreedyBFS run scored the same online and offline.
     - Road traffic counts each agent (refuel agents too) per step on the cell.
     - A patrol parked on a spot overnight collects again at step 1 without moving. This is a real scoring lever.
