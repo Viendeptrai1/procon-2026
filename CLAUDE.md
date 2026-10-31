@@ -103,9 +103,10 @@ Instance sets (details in solution_process.md):
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
-- Criterion 1 saturates for GreedyBFS.
-- Its daily-types score splits by whether it fields a refuel agent: 0.94 of the ceiling with one, 0.37 without, because patrols run dry after 2–3 days.
-- Strong solvers will saturate criteria 1–2, so servings (criterion 3) is where contenders differ.
+- Champion is `greedy` with `--param refuel_policy='"need"'` (E001). The solver default `threshold` is the old E000 baseline, kept so old results keep their meaning.
+- Every official map needs refuelling: a full tank covers only about 1/5–1/3 of a match. Without a refuel agent, patrols run dry after 2–4 days (E001: tier-A daily types 0.505 → 0.983).
+- Criteria 1–2 are now near the ceiling on tier A, so servings (criterion 3, ~0.30 of its ceiling) is where contenders differ.
+- Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
 
 ## Plan validity
 

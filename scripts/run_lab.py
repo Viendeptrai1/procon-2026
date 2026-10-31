@@ -129,7 +129,7 @@ def cmd_submit(args):
         sys.exit(1)
 
     client = ProconClient()
-    solver = make_solver(args.solver or "greedy")
+    solver = make_solver(args.solver or "greedy", **_parse_params(args.param))
 
     storage = QuestionStorage()
     target_id = args.question
@@ -185,6 +185,7 @@ def main():
     submit_parser = subparsers.add_parser("submit", help="Run solver live on practice server")
     submit_parser.add_argument("-q", "--question", required=True, help="Question name or ID (e.g. Q01)")
     submit_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Solver key (default greedy)")
+    submit_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Solver constructor parameter (JSON value)")
     submit_parser.add_argument("--no-reset", action="store_true", help="Do not reset practice session before run")
 
     args = parser.parse_args()

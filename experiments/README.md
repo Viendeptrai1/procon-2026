@@ -13,17 +13,20 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 
 | Solver | Tham số | Thăng hạng ở | Đề thật (loại / loại theo ngày so với trần) | Dev (loại theo ngày / trần) | Holdout (loại theo ngày / trần) |
 |---|---|---|---|---|---|
-| `greedy` (GreedyBFS) | mặc định | [E000](E000_baseline/REPORT.md) (mốc ban đầu) | practice 1.000 / 0.669 · mock 1.000 / 0.683 | A 0.505 · B 0.922 · S 0.834 | A 0.561 · B 0.996 · S 0.950 |
+| `greedy` (GreedyBFS) | `refuel_policy="need"` (label `greedy_need`) | [E001](E001_refuel_need/REPORT.md) | practice 1.000 / 0.950 · mock 1.000 / 0.908 | A 0.983 · B 0.922 | A 0.968 · B 0.996 |
+| ~~`greedy`~~ | mặc định (`threshold`) | [E000](E000_baseline/REPORT.md) (mốc ban đầu), bị thay ở E001 | practice 1.000 / 0.669 · mock 1.000 / 0.683 | A 0.505 · B 0.922 · S 0.834 | A 0.561 · B 0.996 · S 0.950 |
 
 ## Nhật ký
 
 | ID | Ngày | Giả thuyết | Trạng thái | Kết quả |
 |---|---|---|---|---|
 | [E000](E000_baseline/) | 2026-10-30, đo lại 31/10 trên bộ đề v3 | Hiệu chuẩn: đo `wait` và `greedy` trên mọi bộ đề để lập mốc | done | `greedy` gom đủ 100% số loại udon; loại theo ngày đạt khoảng 0,95 trần khi fuel < 250, nhưng chỉ 0,33–0,48 khi fuel ≥ 250, vì greedy bỏ xe tiếp nhiên liệu; mức B (fuel ≤ 240) đạt 0,92–1,00 |
-| [E001](E001_refuel_need/) | 2026-10-31 | Chọn loại xe theo nhu cầu nhiên liệu cả trận, thay cho ngưỡng cứng `fuel < 250`. Trên mọi đề hiện có, điều này tương đương "luôn có một xe tiếp nhiên liệu". Cơ chế: không có xe tiếp nhiên liệu thì các xe tuần tra cạn nhiên liệu sau 2–4 ngày | running | — |
+| [E001](E001_refuel_need/) | 2026-10-31 | Chọn loại xe theo nhu cầu nhiên liệu cả trận, thay cho ngưỡng cứng `fuel < 250`. Trên mọi đề hiện có, điều này tương đương "luôn có một xe tiếp nhiên liệu" | **accepted** | Dev A+B 29 W / 0 L (p < 0,0001), holdout 12 W / 0 L; dev A tăng từ 0,505 lên 0,983; 5 ngày cuối tăng từ 0,05 lên 0,99; server Q07 khớp offline (15/150/607) |
 | E002 | — | Cuối mỗi ngày, cho xe tuần tra đậu trên spot thuộc các chuỗi khác nhau, để được thu miễn phí ở bước 1 ngày sau (luật đã kiểm chứng 30/10) | planned | — |
 | E003 | — | Tìm kiếm cục bộ (SA/ILS) trên thứ tự spot của từng xe, dùng ngân sách thời gian mà greedy đang bỏ trống | planned | — |
 | E004 | — | Phân tích: trần chặt hơn cho loại theo ngày và số phần (số spot thực sự tới được trong ngân sách bước và nhiên liệu), để biết khoảng trống thật | planned | — |
+| E005 | — | 2 xe tiếp nhiên liệu khi nhiên liệu rất thấp so với nhu cầu (mock Q18: fuel 68, chỉ đạt 0,69 với 1 xe) | planned | — |
+| E006 | — | Ước tính nhu cầu nhiên liệu từ độ dài lộ trình thật, thay cho giả định "chạy suốt trận", để không bỏ xe tuần tra trên bản đồ nhỏ ít spot (các trận thua trên stress ở E001) | planned | — |
 
 Trạng thái: `planned` → `running` → `accepted` (thăng hạng) / `rejected` / `inconclusive`.
 

@@ -12,3 +12,5 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-10-31T10:49:10 | 18b996b | greedy | {} | E000: mốc ban đầu trên holdout v2 (lần mở đầu tiên của bộ này) |
 | 2026-10-31T10:56:04 | 47e10e7 | wait | {} | E000: mốc ban đầu trên holdout v3 (lần mở đầu tiên của bộ này) |
 | 2026-10-31T10:56:06 | 47e10e7 | greedy | {} | E000: mốc ban đầu trên holdout v3 (lần mở đầu tiên của bộ này) |
+| 2026-10-31T11:40:25 | 88da50d | greedy | {} | E001: thăng hạng |
+| 2026-10-31T11:40:28 | 88da50d | greedy_need | {"refuel_policy": "need"} | E001: thăng hạng |
