@@ -3,6 +3,8 @@
 from __future__ import annotations
 import datetime as dt
 import subprocess
+import sys
+import time
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
@@ -64,6 +66,7 @@ def run_benchmark(
     seeds: Sequence[Optional[int]] = (None,),
     verbose: bool = False,
     jobs: int = 1,
+    label: Optional[str] = None,
 ) -> dict[str, Any]:
     """Run `solver` on every instance for every seed and return a result document.
 
@@ -75,12 +78,27 @@ def run_benchmark(
         bnd = bounds(board, team_config)
         for seed in seeds:
             tasks.append((solver, q_name, board, team_config, params, seed, bnd, verbose))
+    records: list[Optional[dict[str, Any]]] = [None] * len(tasks)
+    started = time.perf_counter()
+
+    def progress(done: int) -> None:
+        if done == len(tasks) or done % max(1, len(tasks) // 10) == 0:
+            el = time.perf_counter() - started
+            eta = el / done * (len(tasks) - done)
+            print(f"  [{label or solver}] {done}/{len(tasks)} runs, {el:.0f}s elapsed, ~{eta:.0f}s left",
+                  file=sys.stderr, flush=True)
+
     if jobs > 1:
-        from concurrent.futures import ProcessPoolExecutor
+        from concurrent.futures import ProcessPoolExecutor, as_completed
         with ProcessPoolExecutor(max_workers=jobs) as ex:
-            records = list(ex.map(_run_one, *zip(*tasks)))
+            futures = {ex.submit(_run_one, *t): i for i, t in enumerate(tasks)}
+            for done, fut in enumerate(as_completed(futures), 1):
+                records[futures[fut]] = fut.result()
+                progress(done)
     else:
-        records = [_run_one(*t) for t in tasks]
+        for i, t in enumerate(tasks):
+            records[i] = _run_one(*t)
+            progress(i + 1)
     return {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "git": git_fingerprint(),

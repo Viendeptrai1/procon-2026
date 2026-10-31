@@ -93,7 +93,7 @@ def cmd_bench(args):
 
     for name in solvers:
         result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds,
-                               verbose=args.verbose, jobs=args.jobs)
+                               verbose=args.verbose, jobs=args.jobs, label=args.label)
         result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
