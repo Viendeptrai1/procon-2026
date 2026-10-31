@@ -13,13 +13,13 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 
 | Solver | Tham số | Thăng hạng ở | Practice (loại / loại theo ngày so với trần) | Dev | Holdout |
 |---|---|---|---|---|---|
-| `greedy` (GreedyBFS) | mặc định | [E000](E000_baseline/REPORT.md) (mốc ban đầu) | 1.000 / 0.669 | 1.000 / 0.734 | 1.000 / 0.623 |
+| `greedy` (GreedyBFS) | mặc định | [E000](E000_baseline/REPORT.md) (mốc ban đầu) | 1.000 / 0.669 | O: 1.000 / 0.557 · S: 1.000 / 0.849 | O: 1.000 / 0.581 · S: 1.000 / 0.848 |
 
 ## Nhật ký
 
 | ID | Ngày | Giả thuyết | Trạng thái | Kết quả |
 |---|---|---|---|---|
-| [E000](E000_baseline/) | 2026-10-30 | Hiệu chuẩn: đo `wait` và `greedy` trên cả ba bộ đề để lập mốc | done, **cần chạy lại trên bộ đề v2** | `greedy` gom đủ 100% số loại udon trên mọi đề; khoảng trống nằm ở loại theo ngày, nhất là đề kiểu P (41–55% trần) |
+| [E000](E000_baseline/) | 2026-10-30, đo lại 31/10 trên bộ đề v2 | Hiệu chuẩn: đo `wait` và `greedy` trên cả ba bộ đề để lập mốc | done | `greedy` gom đủ 100% số loại udon; loại theo ngày đạt 0,96 trần khi fuel < 250 nhưng chỉ 0,30–0,42 ở các khoảng nhiên liệu cao hơn, vì greedy bỏ xe tiếp nhiên liệu; dev và holdout nhất quán |
 | E001 | — | Chọn loại xe theo nhu cầu nhiên liệu cả trận, thay cho ngưỡng cứng `fuel < 250`: khi nhiên liệu không đủ cho 10 ngày thì luôn có xe tiếp nhiên liệu. Cơ chế đã thấy ở [bằng chứng 31/10](../docs/evidence/2026-10-31_instance_realism.md): không có xe tiếp nhiên liệu, các xe tuần tra cạn nhiên liệu sau 2–3 ngày (0,37 so với 0,94 trần) | planned | — |
 | E002 | — | Cuối mỗi ngày, cho xe tuần tra đậu trên spot thuộc các chuỗi khác nhau, để được thu miễn phí ở bước 1 ngày sau (luật đã kiểm chứng 30/10) | planned | — |
 | E003 | — | Tìm kiếm cục bộ (SA/ILS) trên thứ tự spot của từng xe, dùng ngân sách thời gian mà greedy đang bỏ trống | planned | — |
