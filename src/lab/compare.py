@@ -46,6 +46,7 @@ def sign_test_p(wins: int, losses: int) -> float:
 def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str | tuple[str, ...] = "",
             groups: Optional[dict[str, str]] = None) -> dict[str, Any]:
     """Paired comparison on instances starting with `prefix` (one or several); `groups` maps instance -> stratum."""
+    prefix = prefix or ""   # an empty tuple would match nothing
     if base["set_fingerprint"] != cand["set_fingerprint"]:
         raise ValueError(f"Different instance sets: {base['set_fingerprint']} vs {cand['set_fingerprint']}")
     A, B = _per_instance(base), _per_instance(cand)

@@ -110,3 +110,15 @@ def test_compare_counts_and_sign_test():
     assert sign_test_p(6, 0) == pytest.approx(2 / 64)
     with pytest.raises(ValueError):
         compare(base, {**cand, "set_fingerprint": "other"})
+
+
+def _result(scores):
+    return {"solver": "x", "set": "t", "set_fingerprint": "f", "records": [
+        {"instance": n, "valid": True, "distinct": d, "cumulative": 0, "servings": 0, "runtime_max_day": 0}
+        for n, d in scores.items()]}
+
+
+@pytest.mark.parametrize("prefix,expected", [("", 3), ((), 3), (("A",), 2), (("A", "B"), 3), ("B", 1)])
+def test_compare_prefix_filters(prefix, expected):
+    c = compare(_result({"A1": 1, "A2": 1, "B1": 1}), _result({"A1": 2, "A2": 2, "B1": 2}), prefix=prefix)
+    assert c["wins"] == expected
