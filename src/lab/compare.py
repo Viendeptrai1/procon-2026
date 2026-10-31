@@ -66,7 +66,7 @@ def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str | tuple[str,
                      *(f"{A[name][k]:g} → {B[name][k]:g}" for k in CRITERIA),
                      f"{B[name]['runtime_max_day']:g}"])
     return {
-        "base": base["solver"], "cand": cand["solver"], "set": base["set"] + ("/" + "+".join(f"{p}*" for p in ((prefix,) if isinstance(prefix, str) else prefix)) if prefix else ""),
+        "base": base.get("label", base["solver"]), "cand": cand.get("label", cand["solver"]), "set": base["set"] + ("/" + "+".join(f"{p}*" for p in ((prefix,) if isinstance(prefix, str) else prefix)) if prefix else ""),
         "strata": {k: tuple(v) for k, v in sorted(strata.items())},
         "wins": wins, "losses": losses, "ties": ties, "p": sign_test_p(wins, losses),
         "decided_by": dict(decided), "rows": rows,

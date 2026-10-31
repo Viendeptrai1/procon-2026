@@ -63,6 +63,7 @@ def run_benchmark(
         "set": set_name,
         "set_fingerprint": set_fingerprint,
         "solver": solver_key(solver),
+        "label": solver_key(solver),
         "params": params,
         "seeds": list(seeds),
         "records": records,
@@ -89,6 +90,6 @@ def summary_line(result: dict[str, Any]) -> str:
     d = sum(r["distinct"] / r["brands_total"] for r in recs) / n
     c = sum(r["cumulative"] / r["cumulative_ceiling"] for r in recs) / n
     worst = max(r["runtime_max_day"] / (r["day_seconds_min"] or 1) for r in recs)
-    return (f"[{result['solver']}] set={result['set']} ({result['set_fingerprint']}) runs={n} valid={valid}/{n} "
+    return (f"[{result.get('label', result['solver'])}] set={result['set']} ({result['set_fingerprint']}) runs={n} valid={valid}/{n} "
             f"distinct/brands={d:.3f} cumulative/ceiling={c:.3f} worst day time/limit={worst:.3f} "
             f"git={result['git']['sha']}{'+dirty' if result['git']['dirty'] else ''}")

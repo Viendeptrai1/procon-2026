@@ -16,17 +16,35 @@ from ..core.hex_grid import HexGrid
 class GreedyBfsSolver(BaseSolver):
     """Heuristic solver that prioritizes distinct Udon brands via Hexagonal BFS pathfinding."""
 
-    def __init__(self, name: str = "GreedyBFS"):
+    REFUEL_POLICIES = ("threshold", "need")
+
+    def __init__(self, name: str = "GreedyBFS", refuel_policy: str = "threshold"):
+        """refuel_policy: "threshold" = one refuel agent iff >= 4 agents and fuelLimits < 250 (original rule);
+        "need" = one refuel agent iff a patrol moving all match would need more fuel than fuelLimits (E001)."""
         super().__init__(name=name)
+        if refuel_policy not in self.REFUEL_POLICIES:
+            raise ValueError(f"refuel_policy must be one of {self.REFUEL_POLICIES}")
+        self.refuel_policy = refuel_policy
         self.collected_brands_all_match: set[int] = set()
+
+    @staticmethod
+    def match_fuel_need(board: BoardConfig) -> float:
+        """Fuel a patrol would burn moving every step of the match, at the map's average fuel per step
+        (moves weighted by how many cells of each passable terrain there are, roads assumed smooth)."""
+        counts = {t: sum(row.count(t) for row in board.cells) for t in (TerrainType.PLAIN, TerrainType.ROAD, TerrainType.MOUNTAIN)}
+        fuel = counts[TerrainType.PLAIN] * 1 + counts[TerrainType.ROAD] * 2 + counts[TerrainType.MOUNTAIN] * 2
+        steps = counts[TerrainType.PLAIN] * 2 + counts[TerrainType.ROAD] * 1 + counts[TerrainType.MOUNTAIN] * 3
+        return sum(board.day_steps) * fuel / steps
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
         self.collected_brands_all_match.clear()
-        # If we have at least 4 agents and fuel limit is tight, allocate 1 Refuel agent
-        if len(initial_agents) >= 4 and board.fuel_limits < 250:
-            types = [0] * (len(initial_agents) - 1) + [1]
-            return types
-        return [0] * len(initial_agents)
+        n = len(initial_agents)
+        if self.refuel_policy == "need":
+            use_refuel = self.match_fuel_need(board) > board.fuel_limits
+        else:
+            # If we have at least 4 agents and fuel limit is tight, allocate 1 Refuel agent
+            use_refuel = n >= 4 and board.fuel_limits < 250
+        return [0] * (n - 1) + [1] if use_refuel else [0] * n
 
     def _get_step_duration(
         self,

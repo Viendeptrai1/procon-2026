@@ -93,19 +93,20 @@ def cmd_bench(args):
 
     for name in solvers:
         result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds, verbose=args.verbose)
+        result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
         if args.out:
             out = Path(args.out)
             out.mkdir(parents=True, exist_ok=True)
-            path = out / f"{args.set}__{result['solver']}.json"
+            path = out / f"{args.set}__{result['label']}.json"
             path.write_text(json.dumps(result, indent=1), encoding="utf-8")
             print(f"Saved {path}")
         if args.set == "holdout":
             log = Path(__file__).resolve().parent.parent / "experiments" / "HOLDOUT_LOG.md"
             with log.open("a", encoding="utf-8") as f:
                 f.write(f"| {result['created']} | {result['git']['sha']}{'+dirty' if result['git']['dirty'] else ''} "
-                        f"| {result['solver']} | {json.dumps(params)} | {args.reason} |\n")
+                        f"| {result['label']} | {json.dumps(params)} | {args.reason} |\n")
 
 
 def cmd_compare(args):
@@ -167,7 +168,9 @@ def main():
                               help="Solver key; repeat for several (default: all registered)")
     bench_parser.add_argument("--seeds", help="Comma-separated seeds, e.g. 0,1,2 (passed to solvers that take `seed`)")
     bench_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Solver constructor parameter (JSON value)")
-    bench_parser.add_argument("--out", help="Directory for <set>__<solver>.json result files")
+    bench_parser.add_argument("--out", help="Directory for <set>__<label>.json result files")
+    bench_parser.add_argument("--label", help="Name for this configuration in files and reports (default: solver key); "
+                                              "use it when the same solver runs with different --param")
     bench_parser.add_argument("--reason", help="Required for --set holdout; recorded in experiments/HOLDOUT_LOG.md")
     bench_parser.add_argument("-v", "--verbose", action="store_true", help="Print per-day simulation details")
 
