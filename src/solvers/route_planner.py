@@ -14,6 +14,7 @@ Each day:
   3. Optionally improve by ruin and recreate (E003d): remove some visits (random, spatial cluster,
      or one patrol's whole route), rebuild by the same cheapest insertion, keep the result when it is
      not worse in ranking order (new-to-match brands, brands today, servings, then lower route cost).
+     With lookahead (E008) a candidate is judged on today plus an estimate of tomorrow.
   4. Turn routes into actions, re-check every move against the rules, and fall back to the champion's
      plan if anything is off.
 """
@@ -33,14 +34,16 @@ INF = float("inf")
 
 class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
-                 time_limit: Optional[float] = None, time_fraction: float = 0.4):
+                 time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
-        The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first."""
+        The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
+        lookahead: judge candidate routes on today plus an estimate of tomorrow (E008)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
         self.time_limit = time_limit
         self.time_fraction = time_fraction
+        self.lookahead = lookahead
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
         self.capped_days = 0     # days where the search hit the time cap before finishing its iterations
 
@@ -105,12 +108,20 @@ class RoutePlannerSolver(GreedyBfsSolver):
             stock={s.pos: s.max_stocks for s in board.spots}, seen=set(self.collected_brands_all_match), legs=legs)
         day_routes.fill()
 
+        # Lookahead (E008): add tomorrow's estimated score, using tomorrow's real step budget.
+        nxt = None
+        if self.lookahead and day + 1 < len(board.day_steps):
+            nxt = (board.day_steps[day + 1], board.fuel_limits)
+
+        def score(r: "DayRoutes") -> tuple:
+            return r.objective() if nxt is None else r.two_day_objective(*nxt)
+
         # Ruin and recreate (E003d): keep a rebuilt solution when it is not worse in ranking order.
         cap = self.time_fraction * board.day_seconds[day] if board.day_seconds else float("inf")
         if self.time_limit is not None:
             cap = min(cap, self.time_limit)
         rng = random.Random(self.seed * 1_000_003 + day)
-        current, cur_obj = day_routes, day_routes.objective()
+        current, cur_obj = day_routes, score(day_routes)
         best, best_obj = current, cur_obj
         for _ in range(self.iterations):
             if time.perf_counter() - t0 > cap:
@@ -119,7 +130,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
             cand = current.copy()
             cand.ruin(rng)
             cand.fill()
-            obj = cand.objective()
+            obj = score(cand)
             if obj >= cur_obj:
                 current, cur_obj = cand, obj
                 if obj > best_obj:
@@ -214,6 +225,31 @@ class DayRoutes:
         today = {self.brand[v] for vs in visited.values() for v in vs}
         cost = sum(self.tot_s[p] + self.lam * self.tot_f[p] for p in self.patrols)
         return (len(today - self.seen), len(today), sum(visits.values()), -cost)
+
+    def end_state(self) -> tuple[dict[int, int], dict[int, int]]:
+        """End cell and remaining fuel of each patrol."""
+        end = {p: (self.route[p][-1] if self.route[p] else self.start[p]) for p in self.patrols}
+        return end, {p: self.fuel[p] - self.tot_f[p] for p in self.patrols}
+
+    def two_day_objective(self, next_steps: int, tank: int) -> tuple:
+        """Today's objective with tomorrow's brand coverage added, estimated by cheapest insertion from
+        today's end state.
+
+        Brand counts are sums over days in the official ranking, so the two days add up. Servings stay
+        today-only: tomorrow's servings will be searched when tomorrow comes, and the unsearched estimate
+        is too low, so trading sure servings today for estimated ones tomorrow loses (E008 probe).
+        Tomorrow: each patrol starts where it ends today with the fuel it has left, except the patrol
+        with the least fuel, which the refuel agent heads for and is assumed refilled. Distances reuse
+        today's legs (today's traffic and lambda)."""
+        new_t, types_t, serv_t, cost_t = self.objective()
+        end, fuel = self.end_state()
+        low = min(self.patrols, key=lambda p: fuel[p])
+        fuel = {p: (tank if p == low else f) for p, f in fuel.items()}
+        tomorrow = DayRoutes(self.patrols, end, fuel, next_steps, self.lam, self.spots, self.brand, self.stock,
+                             self.seen | self.today(), self.legs)
+        tomorrow.fill()
+        new_n, types_n, _, _ = tomorrow.objective()
+        return (new_t + new_n, types_t + types_n, serv_t, cost_t)
 
     def recompute(self, p: int) -> None:
         s = f = 0
