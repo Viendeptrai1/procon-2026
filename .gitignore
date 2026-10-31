@@ -34,3 +34,4 @@ docs/books/*
 
 # Search index (scripts/kb), rebuilt automatically
 .kb/
+runs/

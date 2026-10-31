@@ -85,7 +85,12 @@ GreedyBFS chạy đủ 10 ngày cho cùng điểm offline lẫn online. Các đi
 
 - Trận kéo dài 4–10 ngày, mỗi đội có 3–8 tác nhân. Số ngày, số bước mỗi ngày và thời gian phản hồi mỗi ngày (`daySeconds`) do từng trận quy định. [Đề §Đơn vị thời gian, §Lưu ý]
 - Nhiều đội chơi đồng thời. Đầu mỗi ngày server gửi vị trí tác nhân và tình trạng giao thông; `others` chứa tác nhân của các đội khác. [Đề §Tiến trình, API]
-- Được nộp lại trong hạn, và **câu trả lời hợp lệ cuối cùng** được dùng. Nộp quá nhiều lần hoặc gửi file quá lớn có thể bị coi là gây rối và bị loại. [Đề §Lưu ý, [Q7](OPEN_QUESTIONS.md#q7)]
+- Trình tự của trận thật: [Server 2026-10-31](../docs/evidence/2026-10-31_live_match_flow.md)
+  - **Cửa sổ chọn xe** (`status = selecting_agents`, dài `agent_selection_time_limit` giây): `GET /api/game/config` trả **đủ bản đồ** cùng vị trí xe của đội. `/api/game/board` và `/api/game/day` trả 409 trong lúc này. Đội lỡ cửa sổ thì mọi xe là xe tuần tra.
+  - **Mỗi ngày** mở ngay khi ngày trước đóng, kéo dài khoảng `daySeconds[d]`, rồi đóng theo đồng hồ dù đội có nộp hay không. Hạn nộp là `endsAt` trong `/day` hoặc `day_deadline_in` trong `/state`.
+  - Server chỉ tiến đồng hồ khi có yêu cầu đọc, nên phải chủ động hỏi trạng thái.
+  - Mọi đội xuất phát ở **cùng các ô**. `state.teams[id]` cho biết `distinct_types` (chuỗi đã thu) và kho riêng của từng đội.
+- Được nộp lại trong hạn, và **câu trả lời hợp lệ cuối cùng** được dùng. Đã thấy trên trận mock: nộp đè được nhận và kế hoạch nộp sau được chấm; thời gian phản hồi đo từ lúc ngày mở tới lần nộp cuối. [Server 2026-10-31](../docs/evidence/2026-10-31_live_rehearsal_q18.md) Nộp quá nhiều lần hoặc gửi file quá lớn có thể bị coi là gây rối và bị loại. [Đề §Lưu ý, [Q7](OPEN_QUESTIONS.md#q7)]
 
 ## 8. Xếp hạng
 

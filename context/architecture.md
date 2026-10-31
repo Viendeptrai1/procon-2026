@@ -98,7 +98,8 @@ Chịu trách nhiệm giao tiếp với thế giới bên ngoài (mạng, đĩa 
 - **`generator.py`:** Sinh đề hợp lệ theo luật cho bộ `dev` và `holdout`. Quy trình sử dụng: [solution_process.md](solution_process.md).
 
 ### 2.5. Presentation Layer (`scripts/` & `web/`)
-- **`scripts/run_lab.py`:** Giao diện dòng lệnh (CLI) tiện lợi hỗ trợ: `test-conn`, `fetch`, `list-maps`, `bench`, `submit`.
+- **`src/lab/live.py`, `src/lab/fake_server.py`:** `LiveMatch` chơi trận thật theo đồng hồ (đọc `/config` trong cửa sổ chọn xe; mỗi ngày nộp kế hoạch an toàn trước, rồi nộp đè kế hoạch của solver chính nếu hợp lệ và không tệ hơn). `FakeServer` mô phỏng đồng hồ và endpoint của server để kiểm thử và tập dượt.
+- **`scripts/run_lab.py`:** CLI: `test-conn`, `fetch`, `list-maps`, `bench`, `compare`, `submit` (practice), `play` (trận thật, hoặc tập dượt với `--fake`).
 - **`scripts/web_server.py` & `web/`:** Web Dashboard tương tác trực quan qua trình duyệt, hiển thị lưới lục giác Canvas, timeline tua bước đi, tình trạng xe và bảng điểm số trực tiếp.
 
 ---

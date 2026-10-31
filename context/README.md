@@ -23,6 +23,7 @@ Sách ở [`docs/books/`](../docs/books/README.md) là lý thuyết thuật toá
 | **Phát triển hoặc cải tiến solver: quy trình, bộ đề, cổng thăng hạng** | [solution_process.md](solution_process.md), hồ sơ ở [experiments/](../experiments/README.md) |
 | Viết solver mới, API của `HexGrid`, đăng ký solver | [solver_development.md](solver_development.md) |
 | Cấu trúc code theo tầng, luồng một trận đấu | [architecture.md](architecture.md) |
+| **Ngày thi: chạy trận thật, xử lý sự cố** | [match_day.md](match_day.md) |
 | Endpoint của server, schema JSON | [API_DOCS.md](../docs/official/API_DOCS.md) |
 | Câu chữ gốc của đề | [2026_Procon_Problem VI.md](../docs/official/2026_Procon_Problem%20VI.md) |
 | Thuật toán: tìm kiếm, local search, SA, beam, CSP, lập kế hoạch | [docs/books/](../docs/books/README.md), bắt đầu từ [sổ tay đọc sách](../docs/books/notes/hexudon_reading_map.md) |

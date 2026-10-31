@@ -27,19 +27,19 @@ Mọi thử nghiệm đều gửi dữ liệu thật lên server, nên cần ng�
 - **Ảnh hưởng: lớn trong trận thật.**
   - Trong trận, luôn dùng `traffics` mà server trả về cho ngày hiện tại.
   - Khi lập kế hoạch nhiều ngày, coi tình trạng đường các ngày sau là bất định, vì lượng xe của đối thủ không biết trước.
+- **Đã biết thêm (2026-10-31, [tập dượt Q18](../docs/evidence/2026-10-31_live_rehearsal_q18.md)):** khi chỉ đội mình chơi trong trận 46 đội, mọi đường đều thông thoáng cả 7 ngày, dù lưu lượng của đội mình đủ để gây đông đúc nếu mẫu số là 1. Vậy mẫu số là số đội trong trận (≥ 5, phù hợp với 46), không phải số đội có chơi. Hệ quả: đối thủ chơi yếu hoặc bỏ cuộc thì đường thông hơn; simulator offline (mẫu số 1, chỉ mình mình) là trường hợp mọi đội đi giống mình.
+- **Đã biết thêm (2026-10-31):** mọi đội xuất phát cùng chỗ; `players` trong `config` của Mock #14 là 46 (số đội trong trận). Chưa đội nào di chuyển trong Mock #14 nên chưa đối chiếu được ([bằng chứng](../docs/evidence/2026-10-31_live_match_flow.md)).
 - **Cách kiểm:** dùng chế độ `competitive` (`/api/game/competitive/*`) hoặc trận Mock Contest #14 khi có nhiều đội. Đối chiếu `road_condition` trong replay (replay có frame của mọi đội) với tổng số bước lưu lại của mọi đội.
 
 <a id="q7"></a>
-## Q7. Nộp lại trong ngày và thời gian phản hồi
+## Q7. Nộp quá nhiều lần, và kế hoạch không hợp lệ
 
-- **Đề:** được nộp lại trong hạn, câu hợp lệ cuối cùng được dùng, và thời gian phản hồi tính theo câu đó. Nộp quá nhiều có thể bị loại.
-- **Đã biết:** ở chế độ practice, ngày được xử lý ngay khi nộp và `cumulative_response_time` luôn là 0, nên không thử được ở đây.
+- **Đã kiểm (2026-10-31, [bằng chứng](../docs/evidence/2026-10-31_live_rehearsal_q18.md)):** ở trận thật, nộp đè được nhận (`200 {"ok": true, "day": d}`), và server chấm kế hoạch nộp sau cùng (`GET /actions` ghi `submit_count`). Thời gian phản hồi đo từ lúc ngày mở tới lần nộp cuối; có thể được làm tròn tới giây cho mỗi ngày (12,0 giây so với 11,0 giây đo được).
 - **Chưa biết:**
-  - Thời gian phản hồi đo từ lúc nào.
-  - Server có trả về hợp lệ/không hợp lệ ngay sau khi nộp không.
-  - Nộp bao nhiêu lần thì bị coi là "quá nhiều".
-- **Ảnh hưởng: chiến lược.** Có thể nộp ngay một kế hoạch an toàn, rồi tối ưu tiếp và nộp đè 1–2 lần. Thời gian phản hồi chỉ là tiêu chí xếp hạng thứ 4.
-- **Cách kiểm:** dùng chế độ `competitive` (endpoint ghi là "Submit/override a day") hoặc Mock Contest. Hỏi BTC về giới hạn số lần nộp.
+  - Server trả gì khi kế hoạch không hợp lệ: mã lỗi ngay lúc nộp, hay nhận rồi bỏ qua.
+  - Nộp bao nhiêu lần thì bị coi là "quá nhiều". `LiveMatch` nộp tối đa 2 lần mỗi ngày.
+- **Ảnh hưởng: thấp.** Simulator kiểm mọi kế hoạch trước khi nộp.
+- **Cách kiểm:** hỏi BTC về giới hạn số lần nộp. Có thể cố ý nộp một kế hoạch sai số bước ở một ngày của trận mock, sau khi đã nộp kế hoạch tốt.
 
 <a id="q5"></a>
 ## Q5. Thiếu nhiên liệu lúc bắt đầu, nhưng được tiếp trong lúc rời ô

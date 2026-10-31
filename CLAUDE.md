@@ -53,12 +53,14 @@ python scripts/run_lab.py list-maps                  # cached questions in data/
 python scripts/run_lab.py test-conn                  # verify server credentials
 python scripts/run_lab.py fetch                      # re-download questions from the practice match
 python scripts/run_lab.py submit -q Q01 -s greedy    # LIVE: resets the practice game and submits
+python scripts/run_lab.py play -q Q06 --set mock --fake --day-seconds 10   # rehearse a real match offline (FakeServer, real clock)
+python scripts/run_lab.py play -g <game_id>                          # LIVE real match: champion + safe-first submissions
 python scripts/web_server.py 8000                    # visualizer at http://127.0.0.1:8000
 ```
 
 There is no linter or formatter configured. `-s` takes keys from the solver registry and can be repeated.
 
-`fetch`, `submit`, `test-conn`, and the web UI's live submit all hit the real competition server; ask before running them. Everything else runs offline.
+`fetch`, `submit`, `play` (without `--fake`), `test-conn`, and the web UI's live submit all hit the real competition server; ask before running them. Everything else runs offline.
 
 ## Architecture
 
@@ -70,7 +72,9 @@ Layered as `core` ← `solvers` ← `lab` ← `scripts`/`web`, with `infra` used
   - `simulator.py`: `HexudonSimulator` is the offline ground truth. The flow is `initialize_match(agent_types)`, then for each day `get_day_state()` → `simulate_day(actions)`, then `get_match_result()`. `simulate_day` expands each agent's actions into a per-step position timeline, then for each step t = 1..S checks fuel at move initiation, applies arrivals, collects udon, and refuels. After the day it records road occupancy and computes the next day's traffic, assuming a single team.
   - `scorer.py`: ranks results lexicographically by distinct brands over the whole match, then the sum of daily distinct brands, then total servings, then response time (lower is better).
 - **`src/solvers/`**: subclass `BaseSolver` and implement `select_agent_types(board, initial_agents) -> list[int]` (0 = patrol, 1 = refuel) and `solve_day(day, day_state, board, team_config) -> list[list[int]]`. Each action is a direction 0–5 or a wait `-k`.
-- **`src/lab/`**: `LabRunner.run_offline` drives a solver through the simulator. `LabRunner.run_online` drives the same solver against the live server through `ProconClient`.
+- **`src/lab/`**: `LabRunner.run_offline` drives a solver through the simulator. `LabRunner.run_online` drives the same solver through the *practice* server, where a day resolves as soon as it is submitted.
+  - `live.LiveMatch` plays a *real* match, which is clock-driven: it reads the board from `/config` during the agent-kind window (`/board` answers 409 then), and each day closes at its deadline. Each day it submits a fast safe plan (`greedy_sf`) at once, then the main solver's plan over it only if the simulator says it is valid and no worse. Brand memory comes from the server's `state.teams[id].distinct_types`. Logs go to `runs/` (gitignored).
+  - `fake_server.FakeServer` mimics the live server's clock and endpoints on top of the simulator, for `tests/test_live.py` and `play --fake`.
   - `run_benchmark` builds a fresh solver per (instance, seed) and records scores, loose ceilings, per-day runtime and a git fingerprint.
   - `compare` pairs two results per instance under the official lexicographic order and adds a sign test.
   - `instances.load_set` loads `practice` (`data/questions/`, skipping the Q02 = Q01 duplicate), `dev` or `holdout` (`data/instances/`, made by `generator.py`).
@@ -105,12 +109,13 @@ Instance sets (details in solution_process.md):
 
 Key findings so far:
 - Champion is `planner --param iterations=200` (label `planner_rr200`, E003d): whole-day routes for all patrols by cheapest insertion in ranking order, then 200 ruin-and-recreate rounds per day (seeded, deterministic). It reuses greedy's agent-type rule (`need`), `steps + lambda*fuel` leg costs and refuel behaviour, and falls back to greedy's plan if its self-check fails.
-- Known weakness (E003d): the objective is per-day, so a route can end the day badly placed for a short next day; tier-A/B daily types drop on some short days (Q03 −8). E008 (next-day-aware routes and parking) targets this.
+- Known weakness (E003d): the objective is per-day, so a route can end the day badly placed for a short next day; tier-A/B daily types drop on some short days (Q03 −8). E008 (next-day coverage lookahead) was rejected as too noisy; E009 (selective, constraint-style lookahead) is next.
 - `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`) was the previous champion (E003c). Greedy's defaults (`threshold`, `hops`) are the E000 baseline, kept so old results keep their meaning.
 - Path cost must account for fuel: step-only Dijkstra (E003a) was rejected because roads cost 2 fuel per step. `steps + lambda*fuel` with lambda = daySteps × patrols / fuelLimits (E003c) wins in every fuel stratum.
 - Every official map needs refuelling: a full tank covers only about 1/5–1/3 of a match. Without a refuel agent, patrols run dry after 2–4 days (E001: tier-A daily types 0.505 → 0.983).
 - Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.66 of the tight servings bound (`servings_bound` in bench records, E004) at 200 rounds (≤ ~4 s/day). Use `bench --jobs 8` for searched solvers.
 - Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
+- Real matches (evidence 2026-10-31): every team starts on the same cells and stocks are per team, so opponents only interact through road traffic.
 
 ## Plan validity
 

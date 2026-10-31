@@ -84,6 +84,18 @@ class HexudonSimulator:
             return 2
         return 0
 
+    @classmethod
+    def from_day_state(cls, board: BoardConfig, day_state: DayState) -> "HexudonSimulator":
+        """A simulator positioned at the start of day_state.day (agents, fuel, traffic as given), for
+        checking and scoring one day's plan against a live server state. Road history is unknown, so
+        the traffic it computes for the following day is not meaningful."""
+        sim = cls(board)
+        sim.agents = copy.deepcopy(day_state.agents)
+        sim.agent_types = [a.kind for a in sim.agents]
+        sim.traffics = dict(day_state.traffics)
+        sim.current_day = day_state.day
+        return sim
+
     def initialize_match(self, agent_types: list[int], start_positions: Optional[list[int]] = None) -> None:
         """Initialize the match at Day 0 with selected agent types."""
         positions = start_positions or (self.team_config.agents if self.team_config else [])

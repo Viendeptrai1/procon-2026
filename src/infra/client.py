@@ -13,6 +13,8 @@ from ..core.models import BoardConfig, TeamConfig, DayState
 class ProconClient:
     """HTTP Client interacting with both the Team Manager API and Game Engine API."""
 
+    TIMEOUT = 10.0  # seconds per request; a hung request must not eat a day's response window
+
     def __init__(
         self,
         base_url: Optional[str] = None,
@@ -34,6 +36,13 @@ class ProconClient:
             "Content-Type": "application/json",
             "Accept": "application/json",
         })
+        self.session.request = self._with_timeout(self.session.request)
+
+    def _with_timeout(self, request):
+        def wrapped(method, url, **kwargs):
+            kwargs.setdefault("timeout", self.TIMEOUT)
+            return request(method, url, **kwargs)
+        return wrapped
 
     def ensure_authenticated(self) -> str:
         """Ensure client has a valid token, auto-signing in if needed."""
@@ -191,3 +200,45 @@ class ProconClient:
         )
         resp.raise_for_status()
         return resp.json()
+
+    # Raw game endpoints for the live (clock-driven) match. They return (HTTP status, JSON body) instead of
+    # raising, because 409 "not open yet" and 4xx "invalid plan" are normal answers during a match.
+
+    def _game_get(self, endpoint: str, game_id: str) -> tuple[int, Any]:
+        resp = self.session.get(f"{self.base_url}/api/game/{endpoint}", params={"game_id": game_id},
+                                headers=self._get_game_headers())
+        return resp.status_code, _json_or_text(resp)
+
+    def _game_post(self, endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
+        resp = self.session.post(f"{self.base_url}/api/game/{endpoint}", json=body, headers=self._get_game_headers())
+        return resp.status_code, _json_or_text(resp)
+
+    def game_state(self, game_id: str) -> tuple[int, Any]:
+        """status (selecting_agents / in_progress / finished), day, day_deadline_in, selection_deadline_in,
+        and every team's agents, stock and distinct_types."""
+        return self._game_get("state", game_id)
+
+    def game_config(self, game_id: str) -> tuple[int, Any]:
+        """Full map, spots, days, fuel and our start cells. Served during the agent-kind window, when
+        /api/game/board still answers 409 (docs/evidence/2026-10-31_live_match_flow.md)."""
+        return self._game_get("config", game_id)
+
+    def game_day(self, game_id: str) -> tuple[int, Any]:
+        """Current day: agents, traffic, endsAt. 409 before the first day opens."""
+        return self._game_get("day", game_id)
+
+    def game_result(self, game_id: str) -> tuple[int, Any]:
+        return self._game_get("result", game_id)
+
+    def game_select_types(self, game_id: str, types: list[int]) -> tuple[int, Any]:
+        return self._game_post("agent-types", {"game_id": game_id, "types": types})
+
+    def game_submit(self, game_id: str, day: int, actions: list[list[int]]) -> tuple[int, Any]:
+        return self._game_post("actions", {"game_id": game_id, "day": day, "actions": actions})
+
+
+def _json_or_text(resp: requests.Response) -> Any:
+    try:
+        return resp.json()
+    except ValueError:
+        return resp.text
