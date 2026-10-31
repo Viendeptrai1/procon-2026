@@ -1,6 +1,7 @@
 """Greedy BFS Heuristic Solver for Hexudon."""
 
 from __future__ import annotations
+import heapq
 from .base import BaseSolver
 from ..core.models import (
     BoardConfig,
@@ -17,14 +18,20 @@ class GreedyBfsSolver(BaseSolver):
     """Heuristic solver that prioritizes distinct Udon brands via Hexagonal BFS pathfinding."""
 
     REFUEL_POLICIES = ("threshold", "need")
+    PATH_METRICS = ("hops", "steps")
 
-    def __init__(self, name: str = "GreedyBFS", refuel_policy: str = "threshold"):
+    def __init__(self, name: str = "GreedyBFS", refuel_policy: str = "threshold", path_metric: str = "hops"):
         """refuel_policy: "threshold" = one refuel agent iff >= 4 agents and fuelLimits < 250 (original rule);
-        "need" = one refuel agent iff a patrol moving all match would need more fuel than fuelLimits (E001)."""
+        "need" = one refuel agent iff a patrol moving all match would need more fuel than fuelLimits (E001).
+        path_metric: "hops" = BFS by number of cells (original); "steps" = Dijkstra by step duration under
+        today's traffic (E003a)."""
         super().__init__(name=name)
         if refuel_policy not in self.REFUEL_POLICIES:
             raise ValueError(f"refuel_policy must be one of {self.REFUEL_POLICIES}")
+        if path_metric not in self.PATH_METRICS:
+            raise ValueError(f"path_metric must be one of {self.PATH_METRICS}")
         self.refuel_policy = refuel_policy
+        self.path_metric = path_metric
         self.collected_brands_all_match: set[int] = set()
 
     @staticmethod
@@ -69,6 +76,33 @@ class GreedyBfsSolver(BaseSolver):
         elif terrain == TerrainType.MOUNTAIN:
             return 3
         return 2
+
+    def _path_to_any(self, grid: HexGrid, board: BoardConfig, start: int, targets: set[int],
+                     traffics: dict[int, TrafficStatus]):
+        """(target, directions) to the nearest target under path_metric, or None if none is reachable."""
+        if self.path_metric == "hops":
+            return grid.find_path_to_any(start, targets, avoid_ponds=True)
+        dist = {start: 0}
+        prev: dict[int, tuple[int, int]] = {}
+        pq = [(0, start)]
+        while pq:
+            d, u = heapq.heappop(pq)
+            if d > dist[u]:
+                continue
+            if u in targets:
+                path = []
+                v = u
+                while v != start:
+                    direction, v = prev[v]
+                    path.append(direction)
+                return u, path[::-1]
+            cost = self._get_step_duration(grid, board, u, traffics)
+            for direction, v in grid.get_all_neighbors(u, check_passable=True):
+                if d + cost < dist.get(v, 1 << 30):
+                    dist[v] = d + cost
+                    prev[v] = (direction, u)
+                    heapq.heappush(pq, (d + cost, v))
+        return None
 
     def _get_fuel_cost(self, grid: HexGrid, board: BoardConfig, curr_pos: int) -> int:
         r, c = grid.pos_to_coord(curr_pos)
@@ -159,7 +193,7 @@ class GreedyBfsSolver(BaseSolver):
 
                 for candidate_set in [cand_p1, cand_p2, cand_p3]:
                     if candidate_set:
-                        res = grid.find_path_to_any(curr_pos, candidate_set, avoid_ponds=True)
+                        res = self._path_to_any(grid, board, curr_pos, candidate_set, day_state.traffics)
                         if res is not None:
                             target_pos, path = res
                             break
@@ -226,7 +260,8 @@ class GreedyBfsSolver(BaseSolver):
             if patrol_end_pos:
                 target_patrol_idx = min(patrol_end_pos.keys(), key=lambda idx: patrol_end_fuel[idx])
                 target_dest = patrol_end_pos[target_patrol_idx]
-                path = grid.find_shortest_path(curr_pos, target_dest, avoid_ponds=True) or []
+                res = self._path_to_any(grid, board, curr_pos, {target_dest}, day_state.traffics)
+                path = res[1] if res else []
                 for direction in path:
                     duration = self._get_step_duration(grid, board, curr_pos, day_state.traffics)
                     if steps_used + duration > day_steps_required:
