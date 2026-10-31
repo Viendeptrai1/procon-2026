@@ -48,6 +48,21 @@ HEXUDON là tổ hợp của các biến thể sau. Mỗi mục trong survey có
 | Nhiều ngày, giao thông tương lai không biết trước | AIMA 4.5 Online Search Agents; AIMA 11.5.3 Online planning | Lập lại kế hoạch mỗi ngày. Dự tính hôm sau sẽ tắc ở đâu, rồi tránh tự làm tắc những tuyến mình sẽ cần. Mỗi xe đứng trên đường 1 bước là +1 lưu lượng ([rules.md §6](../../../context/rules.md)) |
 | Dùng heuristic thay cho tìm kiếm đầy đủ | AIMA 3.6.2 relaxed problems | Ví dụ: cận trên của số loại udon còn có thể gom được, tính khi bỏ qua ràng buộc nhiên liệu |
 
+## KACTL: cấu trúc đồ thị đáng dùng
+
+KACTL là template C++; trong Python, dùng thư viện có sẵn trong môi trường thay vì chép code.
+
+| Mục KACTL | Bài toán con của HEXUDON | Trong Python |
+|---|---|---|
+| `WeightedMatching.h` (Hungarian, ghép cặp trọng số trên đồ thị hai phía) | **Gán xe cho mục tiêu**: cuối ngày cho mỗi xe tuần tra đậu trên một spot thuộc chuỗi khác nhau với tổng số bước nhỏ nhất (E002); chia vùng hoặc chuỗi cho từng xe trước khi xếp lộ trình (E003b); chọn xe tuần tra nào gặp xe tiếp nhiên liệu (E005) | `scipy.optimize.linear_sum_assignment` |
+| `MinCostMaxFlow.h` | Gán có sức chứa: mỗi spot có kho = số xe, mỗi xe có ngân sách số bước; phân bổ lượt thu giữa các xe; lên lịch gặp xe tiếp nhiên liệu nhiều ngày | `networkx.min_cost_flow` (networkx 3.6 có sẵn, chưa có trong `requirements.txt`) |
+| `DirectedMST.h` (cây khung có hướng, Chu–Liu/Edmonds) | Khoảng cách giữa các spot không đối xứng (thời gian tính theo ô xuất phát). E004 đối xứng hoá bằng `min(d(a,b), d(b,a))`. Arborescence không phải matroid, nên không dùng được lập luận Gale trực tiếp; chỉ là hướng tìm trần chặt hơn nếu cần | `networkx.minimum_spanning_arborescence` |
+| `FloydWarshall.h` | Khoảng cách mọi cặp. Với khoảng 30 spot trên 900 ô, chạy Dijkstra từ từng spot nhanh hơn | — |
+| `10_Various`: `TernarySearch.h`, `KnuthDP.h`, `DivideAndConquerDP.h` | Ít liên quan. Chỉ có ích nếu phần chia ngân sách thời gian giữa các ngày được viết thành DP | — |
+| `01_Contest`: danh sách gỡ lỗi (troubleshoot) | Danh sách kiểm tra khi solver hỏng trong lúc thi thật | — |
+
+KACTL không có metaheuristic (SA, beam). Phần đó xem Luke và Brownlee ở trên.
+
 ## Sách chưa đủ ở đâu
 
 Các nguồn sau vẫn chưa có trong kho:

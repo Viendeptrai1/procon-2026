@@ -1,10 +1,11 @@
 """Split a PDF book into one Markdown file per chapter using the PDF outline (bookmarks).
 
-python3 scripts/kb/pdf_to_md.py docs/books/_pdf/<file>.pdf <slug> [--depth D]
+python3 scripts/kb/pdf_to_md.py docs/books/_pdf/<file>.pdf <slug> [--depth D] [--heading REGEX]
 → docs/books/<slug>/NN_Chapter_Title.md with `# Chapter N: Title`, sections `N.M` → `##`, `N.M.K` → `###`.
 Chapters are outline entries titled "N Title", "Chapter N Title" or "Chapter N: Title". For books whose
 outline does not number chapters, `--depth D` takes every entry at outline depth D (0 = outermost) as a
-chapter, numbered in order.
+chapter, numbered in order. `--heading REGEX` turns every line that fully matches REGEX into a `##`
+heading (e.g. KACTL's per-algorithm `Name.h` lines).
 Requires pdftotext (brew install poppler) and pypdf.
 """
 
@@ -56,7 +57,7 @@ def _norm(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
 
-def clean(pages: list[str], number: int, sections: dict[str, int]) -> str:
+def clean(pages: list[str], number: int, sections: dict[str, int], heading_re: str | None = None) -> str:
     """sections: normalized sub-section title → heading level (2 or 3)."""
     lines_per_page = [p.splitlines() for p in pages]
     # Running headers/footers: short lines repeated at the top/bottom of many pages (digits ignored).
@@ -75,6 +76,10 @@ def clean(pages: list[str], number: int, sections: dict[str, int]) -> str:
                 j += 1
             if j < len(lines) and 0 < len(lines[j].strip()) < 90:
                 t, i = f"{t} {lines[j].strip()}", j
+        if heading_re and re.fullmatch(heading_re, t):
+            out += ["", f"## {t}", ""]
+            i += 1
+            continue
         level = sections.get(_norm(t))
         numbered = re.match(rf"^{number}\.\d+(\.\d+)?\.?\s+[A-Z(][^.]{{0,90}}$", t)   # "3.2 Title" or "3.2. Title"
         if level or numbered:
@@ -98,7 +103,7 @@ def ascii_slug(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
 
 
-def convert(pdf: Path, slug: str, chapter_depth: int | None = None) -> list[Path]:
+def convert(pdf: Path, slug: str, chapter_depth: int | None = None, heading_re: str | None = None) -> list[Path]:
     reader = PdfReader(pdf)
     entries = outline(reader, chapter_depth)
     boundaries = sorted({e["page"] for e in entries if e["chapter"] is None})
@@ -116,7 +121,7 @@ def convert(pdf: Path, slug: str, chapter_depth: int | None = None) -> list[Path
         kids = [k for k in entries if k["chapter"] is e]
         base = min((k["depth"] for k in kids), default=0)
         sections = {_norm(k["title"]): min(2 + k["depth"] - base, 3) for k in kids}
-        body = clean(page_text(pdf, start, end), number, sections)
+        body = clean(page_text(pdf, start, end), number, sections, heading_re)
         path = out_dir / f"{number:02d}_{ascii_slug(name)}.md"
         title = f"Chapter {number}: {name}" if chapter_depth is None else name
         parent = next((p["title"] for p in reversed(entries[:entries.index(e)]) if p["depth"] < e["depth"]), None)
@@ -129,5 +134,6 @@ def convert(pdf: Path, slug: str, chapter_depth: int | None = None) -> list[Path
 if __name__ == "__main__":
     pdf, slug = Path(sys.argv[1]), sys.argv[2]
     depth = int(sys.argv[sys.argv.index("--depth") + 1]) if "--depth" in sys.argv else None
-    for p in convert(pdf, slug, depth):
+    heading = sys.argv[sys.argv.index("--heading") + 1] if "--heading" in sys.argv else None
+    for p in convert(pdf, slug, depth, heading):
         print(p.relative_to(ROOT), p.stat().st_size)
