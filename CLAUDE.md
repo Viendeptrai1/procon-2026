@@ -104,11 +104,12 @@ Instance sets (details in solution_process.md):
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
-- Champion is `planner` (`src/solvers/route_planner.py`, E003b). It builds whole-day routes for all patrols by cheapest insertion in ranking order, within each patrol's steps and current fuel. It reuses greedy's agent-type rule (`need`), `steps + lambda*fuel` leg costs and refuel behaviour, and falls back to greedy's plan if its self-check fails.
+- Champion is `planner --param iterations=200` (label `planner_rr200`, E003d): whole-day routes for all patrols by cheapest insertion in ranking order, then 200 ruin-and-recreate rounds per day (seeded, deterministic). It reuses greedy's agent-type rule (`need`), `steps + lambda*fuel` leg costs and refuel behaviour, and falls back to greedy's plan if its self-check fails.
+- Known weakness (E003d): the objective is per-day, so a route can end the day badly placed for a short next day; tier-A/B daily types drop on some short days (Q03 −8). E008 (next-day-aware routes and parking) targets this.
 - `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`) was the previous champion (E003c). Greedy's defaults (`threshold`, `hops`) are the E000 baseline, kept so old results keep their meaning.
 - Path cost must account for fuel: step-only Dijkstra (E003a) was rejected because roads cost 2 fuel per step. `steps + lambda*fuel` with lambda = daySteps × patrols / fuelLimits (E003c) wins in every fuel stratum.
 - Every official map needs refuelling: a full tank covers only about 1/5–1/3 of a match. Without a refuel agent, patrols run dry after 2–4 days (E001: tier-A daily types 0.505 → 0.983).
-- Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.60 of the tight servings bound (`servings_bound` in bench records, E004), using <1% of the time budget; local search (E003d), end-of-day parking (E002) and refuel logistics at low fuel (E005) are next.
+- Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.66 of the tight servings bound (`servings_bound` in bench records, E004) at 200 rounds (≤ ~4 s/day). Use `bench --jobs 8` for searched solvers.
 - Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
 
 ## Plan validity
