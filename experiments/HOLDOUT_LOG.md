@@ -18,3 +18,4 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-10-31T12:14:14 | 89eb046 | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | E003c: thăng hạng |
 | 2026-10-31T12:24:07 | c3c51ae | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | E003b: thăng hạng |
 | 2026-10-31T12:24:31 | c3c51ae | planner | {} | E003b: thăng hạng |
+| 2026-10-31 | — | — | — | **Holdout được sinh lại (seed 2001, fingerprint 9c15f0df70839fee). Các dòng phía trên thuộc holdout cũ.** |
