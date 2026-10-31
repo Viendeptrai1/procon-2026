@@ -37,7 +37,7 @@ Mọi thử nghiệm đều gửi dữ liệu thật lên server, nên cần ng�
 - **Đã kiểm (2026-10-31, [bằng chứng](../docs/evidence/2026-10-31_live_rehearsal_q18.md)):** ở trận thật, nộp đè được nhận (`200 {"ok": true, "day": d}`), và server chấm kế hoạch nộp sau cùng (`GET /actions` ghi `submit_count`). Thời gian phản hồi đo từ lúc ngày mở tới lần nộp cuối; có thể được làm tròn tới giây cho mỗi ngày (12,0 giây so với 11,0 giây đo được).
 - **Chưa biết:**
   - Server trả gì khi kế hoạch không hợp lệ: mã lỗi ngay lúc nộp, hay nhận rồi bỏ qua.
-  - Nộp bao nhiêu lần thì bị coi là "quá nhiều". `LiveMatch` nộp tối đa 2 lần mỗi ngày.
+  - Nộp bao nhiêu lần thì bị coi là "quá nhiều". Theo người dùng (2026-10-31, chưa có bằng chứng): không giới hạn số lần nộp, chỉ giới hạn theo tài khoản. `LiveMatch` nộp tối đa 2 lần mỗi ngày.
 - **Ảnh hưởng: thấp.** Simulator kiểm mọi kế hoạch trước khi nộp.
 - **Cách kiểm:** hỏi BTC về giới hạn số lần nộp. Có thể cố ý nộp một kế hoạch sai số bước ở một ngày của trận mock, sau khi đã nộp kế hoạch tốt.
 
