@@ -1,83 +1,100 @@
-"""Rule-valid random HEXUDON instance generator for dev/holdout benchmark sets.
+"""Rule-valid HEXUDON instance generator, calibrated against the official practice maps.
 
-Two profiles:
-  - "practice": mirrors the 8 distinct practice maps (30–32 cells per side, fixed terrain mix
-    21% plain / 34% road / 20% mountain / 25% pond scattered at random, 10 days, 4–6 agents,
-    spots = width, 15 or 20 brands, stocks = agent count).
-  - "rules": spans the full ranges allowed by the problem statement (8–32 per side, 4–10 days,
-    3–8 agents, 1..spots brands, stocks 1..agents) with varied terrain mixes.
+Constraints measured on the 8 distinct practice maps (docs/evidence/2026-10-31_instance_realism.md):
+  - terrain counts are exact: road/mountain/pond = floor(0.34/0.20/0.25 × cells), the rest plain;
+    cells are shuffled independently (no clustering) and the map is redrawn until it is connected;
+  - every spot is a plain cell with at least one road neighbour;
+  - agents start on plain non-spot cells, pairwise hex distance >= 9;
+  - brands: each brand has >= 1 spot, the remaining spots get uniform random brands;
+  - stocks = agent count; daySteps ~ U[61, 255]; spots = map width.
+
+Profiles:
+  - "official": the practice-map generator as measured (30/32 per side, 10 days, 4–6 agents,
+    15 or 20 brands, fuel 160–470). `fuel`, `agents`, `brands` can be pinned for stratified sets.
+  - "stress": the full ranges the statement allows (8–32 per side, 4–10 days, 3–8 agents, any
+    brand count, stocks 1..agents), with the official placement constraints where they fit.
 Output uses the server's question JSON schema so QuestionStorage can load it unchanged.
 """
 
 from __future__ import annotations
 import random
 from collections import deque
-from typing import Any
+from typing import Any, Optional
 
 from ..core.hex_grid import HexGrid
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 PLAIN, ROAD, MOUNTAIN, POND = 0, 1, 2, 3
+OFFICIAL_FRACS = {ROAD: 0.34, MOUNTAIN: 0.20, POND: 0.25}
+AGENT_MIN_SPACING = 9
+FUEL_BINS = [(160, 249), (250, 359), (360, 470)]
+
+
+def _connected(cells: list[list[int]], w: int, h: int) -> bool:
+    grid = HexGrid(w, h, cells)
+    passable = [p for p in range(w * h) if cells[p // w][p % w] != POND]
+    if not passable:
+        return False
+    seen, q = {passable[0]}, deque([passable[0]])
+    while q:
+        u = q.popleft()
+        for _, v in grid.get_all_neighbors(u, check_passable=True):
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return len(seen) == len(passable)
 
 
 def _terrain(rng: random.Random, w: int, h: int, fracs: dict[int, float]) -> list[list[int]]:
+    """Exact floor counts, independent shuffle, redrawn until all passable cells are connected."""
     n = w * h
-    counts = {t: int(round(f * n)) for t, f in fracs.items() if t != PLAIN}
-    flat = [t for t, c in counts.items() for _ in range(c)]
+    flat = [t for t, f in fracs.items() for _ in range(int(f * n))]
     flat += [PLAIN] * (n - len(flat))
-    rng.shuffle(flat)
-    return [flat[r * w:(r + 1) * w] for r in range(h)]
+    for _ in range(10_000):
+        rng.shuffle(flat)
+        cells = [flat[r * w:(r + 1) * w] for r in range(h)]
+        if _connected(cells, w, h):
+            return cells
+    raise RuntimeError(f"No connected {w}x{h} map with fractions {fracs}")
 
 
-def _keep_largest_passable(cells: list[list[int]], w: int, h: int) -> None:
-    """Statement: every passable cell is reachable. Turn smaller passable components into ponds."""
-    grid = HexGrid(w, h, cells)
-    seen: set[int] = set()
-    comps: list[list[int]] = []
-    for p in range(w * h):
-        if p in seen or cells[p // w][p % w] == POND:
-            continue
-        comp, q = [], deque([p])
-        seen.add(p)
-        while q:
-            u = q.popleft()
-            comp.append(u)
-            for _, v in grid.get_all_neighbors(u, check_passable=True):
-                if v not in seen:
-                    seen.add(v)
-                    q.append(v)
-        comps.append(comp)
-    comps.sort(key=len, reverse=True)
-    for comp in comps[1:]:
-        for p in comp:
-            cells[p // w][p % w] = POND
+def _place_agents(rng: random.Random, grid: HexGrid, pool: list[int], k: int) -> Optional[list[int]]:
+    """k cells from pool with pairwise hex distance >= the largest feasible spacing (9 when it fits)."""
+    for spacing in range(AGENT_MIN_SPACING, 0, -1):
+        for _ in range(2000):
+            chosen: list[int] = []
+            for p in rng.sample(pool, len(pool)):
+                if all(grid.hex_distance(p, q) >= spacing for q in chosen):
+                    chosen.append(p)
+                    if len(chosen) == k:
+                        return chosen
+    return None
 
 
-def _params(rng: random.Random, profile: str) -> dict[str, Any]:
-    if profile == "practice":
-        w, h = rng.choice([30, 32]), rng.choice([30, 32])
-        agents = rng.choice([4, 5, 5, 5, 6])
+def _params(rng: random.Random, profile: str, pins: dict[str, Any]) -> dict[str, Any]:
+    if profile == "official":
+        w, h = rng.choice([(32, 32), (32, 30), (30, 30), (30, 30)])
+        agents = pins.get("agents") or rng.choice([4, 5, 5, 6])
+        lo, hi = FUEL_BINS[pins["fuel_bin"]] if "fuel_bin" in pins else (160, 470)
         busy = rng.randint(2, 5)
+        mixed = rng.random() < 1 / 8   # one practice map mixes stocks agents-1 / agents
         return {
-            "w": w, "h": h,
-            "fracs": {ROAD: 0.34, MOUNTAIN: 0.20, POND: 0.25},
-            "agents": agents, "days": 10,
-            "day_steps": (61, 255), "day_seconds": rng.choice([30, 45]),
-            "fuel": rng.randint(160, 470),
-            "spots": w, "brands": rng.choice([15, 20]),
-            "stocks": lambda: agents,
-            "busy": busy, "jammed": busy + rng.randint(1, 5),
+            "w": w, "h": h, "fracs": OFFICIAL_FRACS,
+            "agents": agents, "days": 10, "day_steps": (61, 255), "day_seconds": rng.choice([30, 30, 45]),
+            "fuel": rng.randint(lo, hi),
+            "spots": w, "brands": pins.get("brands") or rng.choice([15, 20]),
+            "stocks": (lambda: rng.choice([agents - 1, agents])) if mixed else (lambda: agents),
+            "busy": busy, "jammed": busy + rng.randint(1, 6),
         }
-    if profile == "rules":
+    if profile == "stress":
         w, h = rng.randint(8, 32), rng.randint(8, 32)
         agents = rng.randint(3, 8)
         pond, mountain, road = rng.uniform(0.05, 0.30), rng.uniform(0.05, 0.30), rng.uniform(0.10, 0.40)
         n_plain = w * h * (1 - pond - mountain - road)
-        spots = rng.randint(3, max(3, min(int(n_plain * 0.5) - agents, 2 * max(w, h))))
+        spots = rng.randint(3, max(3, min(int(n_plain * 0.4) - agents, 2 * max(w, h))))
         busy = rng.randint(1, 6)
         return {
-            "w": w, "h": h,
-            "fracs": {ROAD: road, MOUNTAIN: mountain, POND: pond},
+            "w": w, "h": h, "fracs": {ROAD: road, MOUNTAIN: mountain, POND: pond},
             "agents": agents, "days": rng.randint(4, 10),
             "day_steps": (rng.randint(20, 120), rng.randint(121, 260)), "day_seconds": rng.choice([30, 45]),
             "fuel": rng.randint(60, 500),
@@ -88,29 +105,37 @@ def _params(rng: random.Random, profile: str) -> dict[str, Any]:
     raise ValueError(f"Unknown profile '{profile}'")
 
 
-def generate(profile: str, seed: int) -> dict[str, Any]:
-    """Return a question payload (server schema) for `profile`, deterministic in `seed`."""
-    rng = random.Random(f"{profile}:{seed}:v{GENERATOR_VERSION}")
-    for _ in range(100):
-        p = _params(rng, profile)
+def generate(profile: str, seed: int, **pins: Any) -> dict[str, Any]:
+    """Return a question payload (server schema), deterministic in (profile, seed, pins).
+
+    pins (official profile only): fuel_bin (index into FUEL_BINS), agents, brands.
+    """
+    tag = ",".join(f"{k}={v}" for k, v in sorted(pins.items()))
+    rng = random.Random(f"{profile}:{seed}:{tag}:v{GENERATOR_VERSION}")
+    for _ in range(200):
+        p = _params(rng, profile, pins)
         w, h = p["w"], p["h"]
         cells = _terrain(rng, w, h, p["fracs"])
-        _keep_largest_passable(cells, w, h)
-        plains = [r * w + c for r in range(h) for c in range(w) if cells[r][c] == PLAIN]
-        if len(plains) >= p["spots"] + p["agents"]:
+        grid = HexGrid(w, h, cells)
+        flat = [c for row in cells for c in row]
+        plains = [q for q in range(w * h) if flat[q] == PLAIN]
+        road_adj = [q for q in plains if any(flat[v] == ROAD for _, v in grid.get_all_neighbors(q))]
+        if len(road_adj) < p["spots"]:
+            continue
+        spot_cells = sorted(rng.sample(road_adj, p["spots"]))
+        taken = set(spot_cells)
+        agent_cells = _place_agents(rng, grid, [q for q in plains if q not in taken], p["agents"])
+        if agent_cells:
             break
     else:
         raise RuntimeError(f"Could not place spots and agents for {profile}:{seed}")
 
-    rng.shuffle(plains)
-    spot_cells = sorted(plains[:p["spots"]])
-    agent_cells = plains[p["spots"]:p["spots"] + p["agents"]]
     # Every brand gets at least one spot, the rest are spread at random.
     brands = list(range(p["brands"])) + [rng.randrange(p["brands"]) for _ in range(p["spots"] - p["brands"])]
     rng.shuffle(brands)
     lo, hi = p["day_steps"]
     return {
-        "game_id": f"gen-{profile}-{seed}",
+        "game_id": f"gen-{profile}-{seed}" + (f"-{tag}" if tag else ""),
         "is_practice": True,
         "map": {"width": w, "height": h, "cells": cells},
         "players": 1,

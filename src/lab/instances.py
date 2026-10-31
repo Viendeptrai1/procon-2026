@@ -42,3 +42,12 @@ def load_set(name: str, only: str | None = None) -> tuple[list[Instance], str, l
         board, team = storage.load_question(Path(meta["file_path"]).name)
         out.append((meta["name"], board, team))
     return out, digest.hexdigest()[:16], skipped
+
+
+def load_meta(name: str) -> dict[str, dict]:
+    """Instance name -> stored metadata (profile, seed, pins for generated sets; match info for practice)."""
+    out = {}
+    for f in sorted(SETS[name].glob("*.json")):
+        payload = json.loads(f.read_text(encoding="utf-8"))
+        out[payload["name"]] = payload.get("metadata", {})
+    return out

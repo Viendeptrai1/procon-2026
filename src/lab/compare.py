@@ -3,7 +3,7 @@
 from __future__ import annotations
 from collections import defaultdict
 from math import comb
-from typing import Any
+from typing import Any, Optional
 
 from tabulate import tabulate
 
@@ -43,15 +43,20 @@ def sign_test_p(wins: int, losses: int) -> float:
     return min(1.0, p)
 
 
-def compare(base: dict[str, Any], cand: dict[str, Any]) -> dict[str, Any]:
+def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str = "",
+            groups: Optional[dict[str, str]] = None) -> dict[str, Any]:
+    """Paired comparison on instances starting with `prefix`; `groups` maps instance -> stratum label."""
     if base["set_fingerprint"] != cand["set_fingerprint"]:
         raise ValueError(f"Different instance sets: {base['set_fingerprint']} vs {cand['set_fingerprint']}")
     A, B = _per_instance(base), _per_instance(cand)
     rows, wins, losses, ties, decided = [], 0, 0, 0, defaultdict(int)
+    strata: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for name in sorted(A):
-        if name not in B:
+        if name not in B or not name.startswith(prefix):
             continue
         s, by = lexi(B[name], A[name])
+        if groups is not None:
+            strata[groups.get(name, "-")][0 if s > 0 else (1 if s < 0 else 2)] += 1
         wins += s > 0
         losses += s < 0
         ties += s == 0
@@ -61,10 +66,11 @@ def compare(base: dict[str, Any], cand: dict[str, Any]) -> dict[str, Any]:
                      *(f"{A[name][k]:g} → {B[name][k]:g}" for k in CRITERIA),
                      f"{B[name]['runtime_max_day']:g}"])
     return {
-        "base": base["solver"], "cand": cand["solver"], "set": base["set"],
+        "base": base["solver"], "cand": cand["solver"], "set": base["set"] + (f"/{prefix}*" if prefix else ""),
+        "strata": {k: tuple(v) for k, v in sorted(strata.items())},
         "wins": wins, "losses": losses, "ties": ties, "p": sign_test_p(wins, losses),
         "decided_by": dict(decided), "rows": rows,
-        "cand_invalid": sum(1 for v in B.values() if not v["valid"]),
+        "cand_invalid": sum(1 for k, v in B.items() if not v["valid"] and k.startswith(prefix)),
     }
 
 
@@ -73,4 +79,8 @@ def format_comparison(c: dict[str, Any], fmt: str = "github") -> str:
             f"sign test p = {c['p']:.4f}, decided by {c['decided_by'] or '-'}, candidate invalid instances = {c['cand_invalid']}")
     table = tabulate(c["rows"], headers=["Instance", "Result", "Decided by", "Distinct", "Cumulative", "Servings",
                                          "Cand max day (s)"], tablefmt=fmt)
+    if c.get("strata"):
+        st = tabulate([[k, w, l, t, f"{sign_test_p(w, l):.3f}"] for k, (w, l, t) in c["strata"].items()],
+                      headers=["Stratum", "W", "L", "T", "p"], tablefmt=fmt)
+        head += "\n\n" + st
     return head + "\n\n" + table

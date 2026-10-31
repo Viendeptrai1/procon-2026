@@ -25,7 +25,7 @@ def _passable_connected(board: BoardConfig) -> bool:
     return len(seen) == len(passable)
 
 
-@pytest.mark.parametrize("profile", ["practice", "rules"])
+@pytest.mark.parametrize("profile", ["official", "stress"])
 @pytest.mark.parametrize("seed", range(8))
 def test_generated_instance_follows_statement(profile, seed):
     data = generate(profile, seed)
@@ -46,11 +46,29 @@ def test_generated_instance_follows_statement(profile, seed):
     assert brands == set(range(len(brands)))
     assert len(set(agents)) == len(agents)
     assert all(terrain(a) == 0 and a not in spot_cells for a in agents)
+    # Placement constraints measured on the official maps (docs/evidence/2026-10-31_instance_realism.md)
+    grid = HexGrid(w, board.height, board.cells)
+    assert all(any(terrain(v) == 1 for _, v in grid.get_all_neighbors(s.pos)) for s in board.spots)
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_official_profile_matches_measured_generator(seed):
+    data = generate("official", seed, fuel_bin=seed % 3, agents=4 + seed % 3, brands=15)
+    board = BoardConfig.from_dict(data)
+    agents = data["teams"][0]["agents"]
+    n = board.width * board.height
+    flat = [c for row in board.cells for c in row]
+    assert [flat.count(t) for t in (1, 2, 3)] == [int(0.34 * n), int(0.20 * n), int(0.25 * n)]
+    grid = HexGrid(board.width, board.height, board.cells)
+    assert min(grid.hex_distance(a, b) for i, a in enumerate(agents) for b in agents[i + 1:]) >= 9
+    assert len(agents) == 4 + seed % 3 and len({s.brand for s in board.spots}) == 15
+    assert len(board.spots) == board.width and len(board.day_steps) == 10
 
 
 def test_generator_is_deterministic():
-    assert generate("rules", 3) == generate("rules", 3)
-    assert generate("rules", 3) != generate("rules", 4)
+    assert generate("stress", 3) == generate("stress", 3)
+    assert generate("stress", 3) != generate("stress", 4)
+    assert generate("official", 3, fuel_bin=0) != generate("official", 3, fuel_bin=1)
 
 
 def test_practice_set_skips_duplicate_maps():

@@ -19,10 +19,11 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 
 | ID | Ngày | Giả thuyết | Trạng thái | Kết quả |
 |---|---|---|---|---|
-| [E000](E000_baseline/) | 2026-10-30 | Hiệu chuẩn: đo `wait` và `greedy` trên cả ba bộ đề để lập mốc | done | `greedy` gom đủ 100% số loại udon trên mọi đề; khoảng trống nằm ở loại theo ngày, nhất là đề kiểu P (41–55% trần) |
-| E001 | — | Phân tích: tính trần chặt hơn cho số loại theo ngày (số chuỗi thực sự tới được trong ngân sách bước và nhiên liệu của từng ngày), rồi chẩn đoán vì sao greedy chỉ đạt 0.30 trên DEV_P04/P05/P09 | planned | — |
+| [E000](E000_baseline/) | 2026-10-30 | Hiệu chuẩn: đo `wait` và `greedy` trên cả ba bộ đề để lập mốc | done, **cần chạy lại trên bộ đề v2** | `greedy` gom đủ 100% số loại udon trên mọi đề; khoảng trống nằm ở loại theo ngày, nhất là đề kiểu P (41–55% trần) |
+| E001 | — | Chọn loại xe theo nhu cầu nhiên liệu cả trận, thay cho ngưỡng cứng `fuel < 250`: khi nhiên liệu không đủ cho 10 ngày thì luôn có xe tiếp nhiên liệu. Cơ chế đã thấy ở [bằng chứng 31/10](../docs/evidence/2026-10-31_instance_realism.md): không có xe tiếp nhiên liệu, các xe tuần tra cạn nhiên liệu sau 2–3 ngày (0,37 so với 0,94 trần) | planned | — |
 | E002 | — | Cuối mỗi ngày, cho xe tuần tra đậu trên spot thuộc các chuỗi khác nhau, để được thu miễn phí ở bước 1 ngày sau (luật đã kiểm chứng 30/10) | planned | — |
 | E003 | — | Tìm kiếm cục bộ (SA/ILS) trên thứ tự spot của từng xe, dùng ngân sách thời gian mà greedy đang bỏ trống | planned | — |
+| E004 | — | Phân tích: trần chặt hơn cho loại theo ngày và số phần (số spot thực sự tới được trong ngân sách bước và nhiên liệu), để biết khoảng trống thật | planned | — |
 
 Trạng thái: `planned` → `running` → `accepted` (thăng hạng) / `rejected` / `inconclusive`.
 
@@ -39,3 +40,4 @@ Các ý tưởng đã bị bác bỏ, kèm lý do. Chỉ được mở lại khi
 | Ngày | Thay đổi |
 |---|---|
 | 2026-10-30 | Tạo `dev` (DEV_P01–12, DEV_R01–12) và `holdout` (HO_P01–12, HO_R01–12), generator v1 |
+| 2026-10-31 | **Thay toàn bộ `dev` và `holdout` bằng generator v2.** v1 lệch đề thật ở 6 điểm (spot không cạnh đường, các xe xuất phát quá gần nhau, số ô địa hình không chính xác); v2 khớp cả 16 điểm ([bằng chứng](../docs/evidence/2026-10-31_instance_realism.md)). Bộ mới: `DEV_O01–36` phân tầng nhiên liệu × số xe × số chuỗi, `DEV_S01–12` stress; `HO_O01–18`, `HO_S01–12`. Kết quả E000 trên dev/holdout cũ không còn so sánh được; holdout mới chưa bị mở lần nào |

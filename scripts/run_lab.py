@@ -25,7 +25,7 @@ from src.solvers import SOLVERS, make_solver
 from src.lab.runner import LabRunner
 from src.lab.benchmark import run_benchmark, format_table, summary_line
 from src.lab.compare import compare, format_comparison
-from src.lab.instances import load_set, SETS
+from src.lab.instances import load_set, load_meta, SETS
 
 
 def cmd_test_conn(args):
@@ -111,7 +111,14 @@ def cmd_bench(args):
 def cmd_compare(args):
     base = json.loads(Path(args.base).read_text(encoding="utf-8"))
     cand = json.loads(Path(args.cand).read_text(encoding="utf-8"))
-    print(format_comparison(compare(base, cand)))
+    groups = None
+    if args.by:
+        meta = load_meta(base["set"]) if base["set"] in SETS else {}
+        groups = {}
+        for name, m in meta.items():
+            pins = m.get("pins", {})
+            groups[name] = ",".join(f"{k}={pins.get(k, '-')}" for k in args.by) if pins else m.get("profile", "-")
+    print(format_comparison(compare(base, cand, prefix=args.prefix or "", groups=groups)))
 
 
 def cmd_submit(args):
@@ -154,7 +161,7 @@ def main():
 
     bench_parser = subparsers.add_parser("bench", help="Run offline benchmarks")
     bench_parser.add_argument("--set", default="practice", choices=sorted(SETS), help="Instance set (default practice)")
-    bench_parser.add_argument("-q", "--question", help="Only this instance name or ID (e.g. Q01, DEV_P03)")
+    bench_parser.add_argument("-q", "--question", help="Only this instance name or ID (e.g. Q01, DEV_O03)")
     bench_parser.add_argument("-s", "--solver", action="append", choices=sorted(SOLVERS),
                               help="Solver key; repeat for several (default: all registered)")
     bench_parser.add_argument("--seeds", help="Comma-separated seeds, e.g. 0,1,2 (passed to solvers that take `seed`)")
@@ -166,6 +173,9 @@ def main():
     compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
     compare_parser.add_argument("base", help="Baseline result JSON")
     compare_parser.add_argument("cand", help="Candidate result JSON")
+    compare_parser.add_argument("--prefix", help="Only instances whose name starts with this (e.g. DEV_O, DEV_S)")
+    compare_parser.add_argument("--by", action="append", choices=["fuel_bin", "agents", "brands"],
+                                help="Also report W/L per stratum of the generated sets; repeatable")
 
     submit_parser = subparsers.add_parser("submit", help="Run solver live on practice server")
     submit_parser.add_argument("-q", "--question", required=True, help="Question name or ID (e.g. Q01)")
