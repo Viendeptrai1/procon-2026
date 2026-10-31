@@ -116,7 +116,7 @@ Key findings so far:
 - Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.66 of the tight servings bound (`servings_bound` in bench records, E004) at 200 rounds (≤ ~4 s/day). Use `bench --jobs 8` for searched solvers.
 - Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
 - Real matches (evidence 2026-10-31): every team starts on the same cells and stocks are per team, so opponents only interact through road traffic.
-- Competitors ([evidence](docs/evidence/2026-10-31_competitor_practice.md)): other teams' practice scores and end-of-day replays can be read with `/practice/score` and `/practice/peer` (`{question}:{team}`). On the same boards, Phenikaa 1/2 lead every practice question by 4–47% servings, and on Q03/Q04 they also reach 200/200 daily types while the champion gets 192/199. The champion ranks 2nd–6th. The gap is already present on day 1 (routing quality) and widens on later days (fuel and positioning).
+- Competitors ([evidence](docs/evidence/2026-10-31_competitor_practice.md)): other teams' practice scores and end-of-day replays can be read with `/practice/score` and `/practice/peer` (`{question}:{team}`). On the same boards, Phenikaa 1/2 lead every practice question by 4–47% servings, and on Q03/Q04 they also reach 200/200 daily types while the champion gets 192/199. The champion ranks 2nd–6th. Team 58 ("HCMUTE 2") is us. The gap is already present on day 1 (routing quality) and widens on later days (fuel and positioning).
 
 ## Plan validity
 

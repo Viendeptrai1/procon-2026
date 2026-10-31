@@ -50,3 +50,9 @@ Replay của Phenikaa (chỉ có frame cuối mỗi ngày):
   - **Các ngày sau**, khoảng cách nới rộng (Q06 ngày 8–10: 75/106/54 so với 34/41/38). Phenikaa phục vụ nhiều hơn mà nhiên liệu vẫn dồi dào; mình thì cạn dần. Đây là điểm yếu thiển cận đã thấy ở E010.
 - Trần khả thi cao hơn nhiều so với mức của champion: Q06 có ít nhất 778/1039 = 0,75 trần lỏng, trong khi champion ở 0,55. Câu hỏi "còn dư địa không" đã có câu trả lời mà không cần chạy oracle.
 - Lưu ý khi so: practice không giới hạn thời gian và cho chơi lại, nên trận thật (30–45 giây mỗi ngày) có thể kéo điểm của họ xuống. Dù vậy, khoảng cách ở ngày 1 và ở tiêu chí 2 không thể giải thích chỉ bằng điều đó.
+
+## Đính chính (cùng ngày)
+
+- **Đội 58 "HCMUTE 2" là đội mình.** Các điểm của nó là những lần mình nộp để kiểm chứng trước đây: Q03 277 (E003c), Q07 607 (E001), Q08 681 (E003d), Q10 621 (E003b). Không được tính nó là đối thủ. Bỏ đội 58 ra, hạng của champion (seed 0) so với các đội đã chơi đủ 10 ngày là: Q01 2/5, Q03 6/7, Q04 6/6, Q06 4/6, Q07 4/6, **Q08 3/6** (không phải 3–4/7), Q09 5/6, Q10 3/6.
+- **`days_submitted` = 55 không có nghĩa là đã chơi lại nhiều lần.** Đội mình chơi Q03 đúng một lần mà vẫn có 55. 55 = 1 + 2 + … + 10, nên nhiều khả năng đây là tổng chỉ số các ngày đã nộp của một lần chơi; HAUI 3 có 110, có thể đã chơi 2 lần. Câu "các đội đã chơi lại (reset) nhiều lần" ở trên là sai. Điểm của Phenikaa có thể là lần chơi đầu tiên của họ.
+- Practice Match #11 có 23 đội, nhưng chỉ 7 đội (tính cả đội mình) có điểm ở trên 2 câu: Phenikaa 1, Phenikaa 2, HAUI 3, IUH 1, HCMUTE 1, CTU 1 và đội mình. 13 đội chưa nộp câu nào.
