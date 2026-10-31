@@ -103,9 +103,10 @@ Instance sets (details in solution_process.md):
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
-- Champion is `greedy` with `--param refuel_policy='"need"'` (E001). The solver default `threshold` is the old E000 baseline, kept so old results keep their meaning.
+- Champion is `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`, E003c). Solver defaults (`threshold`, `hops`) are the old E000 baseline, kept so old results keep their meaning.
+- Path cost must account for fuel: step-only Dijkstra (E003a) was rejected because roads cost 2 fuel per step. `steps + lambda*fuel` with lambda = daySteps × patrols / fuelLimits (E003c) wins in every fuel stratum.
 - Every official map needs refuelling: a full tank covers only about 1/5–1/3 of a match. Without a refuel agent, patrols run dry after 2–4 days (E001: tier-A daily types 0.505 → 0.983).
-- Criteria 1–2 are now near the ceiling on tier A, so servings (criterion 3, ~0.30 of its ceiling) is where contenders differ.
+- Criteria 1–2 are near the ceiling on tier A, so servings is where contenders differ. Champion reaches ~0.51 of the tight servings bound (`servings_bound` in bench records, E004); patrols visit 11–14 spots/day vs ~21.6 for a good route, so route construction (E003b) is the next lever.
 - Very low fuel (mock Q18, fuel 68) is still weak with a single refuel agent.
 
 ## Plan validity

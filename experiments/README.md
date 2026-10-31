@@ -13,7 +13,8 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 
 | Solver | Tham số | Thăng hạng ở | Đề thật (loại / loại theo ngày so với trần) | Dev (loại theo ngày / trần) | Holdout (loại theo ngày / trần) |
 |---|---|---|---|---|---|
-| `greedy` (GreedyBFS) | `refuel_policy="need"` (label `greedy_need`) | [E001](E001_refuel_need/REPORT.md) | practice 1.000 / 0.950 · mock 1.000 / 0.908 | A 0.983 · B 0.922 | A 0.968 · B 0.996 |
+| `greedy` (GreedyBFS) | `refuel_policy="need"`, `path_metric="steps_fuel"` (label `greedy_sf`) | [E003c](E003c_fuel_aware_paths/REPORT.md) | practice 1.000 / 0.964 · mock 1.000 / 0.942; số phần / trần chặt 0.443 · 0.450 | A 0.990 · B 0.940; số phần 0.515 · 0.497 | A 0.973 · B 0.999; số phần 0.514 · 0.665 |
+| ~~`greedy`~~ | `refuel_policy="need"` (label `greedy_need`) | [E001](E001_refuel_need/REPORT.md), bị thay ở E003c | practice 1.000 / 0.950 · mock 1.000 / 0.908 | A 0.983 · B 0.922 | A 0.968 · B 0.996 |
 | ~~`greedy`~~ | mặc định (`threshold`) | [E000](E000_baseline/REPORT.md) (mốc ban đầu), bị thay ở E001 | practice 1.000 / 0.669 · mock 1.000 / 0.683 | A 0.505 · B 0.922 · S 0.834 | A 0.561 · B 0.996 · S 0.950 |
 
 ## Nhật ký
@@ -24,8 +25,8 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 | [E001](E001_refuel_need/) | 2026-10-31 | Chọn loại xe theo nhu cầu nhiên liệu cả trận, thay cho ngưỡng cứng `fuel < 250`. Trên mọi đề hiện có, điều này tương đương "luôn có một xe tiếp nhiên liệu" | **accepted** | Dev A+B 29 W / 0 L (p < 0,0001), holdout 12 W / 0 L; dev A tăng từ 0,505 lên 0,983; 5 ngày cuối tăng từ 0,05 lên 0,99; server Q07 khớp offline (15/150/607) |
 | E002 | — | Cuối mỗi ngày, cho xe tuần tra đậu trên spot thuộc các chuỗi khác nhau, để được thu miễn phí ở bước 1 ngày sau (luật đã kiểm chứng 30/10) | planned | — |
 | [E003a](E003a_step_paths/) | 2026-10-31 | Tìm đường theo số bước thật (Dijkstra) thay vì số ô (BFS) trong greedy | **rejected** | Dev A+B 26 W / 22 L (p = 0,67). Thắng 11/1 ở nhiên liệu cao, thua 3/9 ở A nhiên liệu thấp và đa số ở B: đường bộ tốn 2 nhiên liệu mỗi bước nên xe cạn bình nhiều hơn (thời gian chờ từ 0,21 lên 0,30), tắc đường tăng khoảng 1,6 lần |
-| E003c | — | Chi phí đường đi kết hợp số bước và nhiên liệu, trọng số nhiên liệu tính từ độ khan hiếm nhiên liệu của bản đồ (nhu cầu / `fuelLimits`) | planned | — |
-| E003b | — | Xếp lộ trình cả ngày cho từng xe tuần tra bằng chèn rẻ nhất / tìm kiếm cục bộ, dùng ngân sách thời gian (E004: lộ trình heuristic đạt 21,6 spot mỗi ngày so với 11,5 của champion). Bài học E003a: chi phí phải tính cả nhiên liệu và tắc đường, không chỉ số bước | planned | — |
+| [E003c](E003c_fuel_aware_paths/) | 2026-10-31 | Chi phí đường đi `bước + λ·nhiên liệu`, λ = số bước của ngày × số xe tuần tra / bình chứa (không tham số tự do) | **accepted** | Dev A+B 41 W / 7 L (p < 0,0001), mọi tầng thắng; holdout 20 W / 4 L (p = 0,0015); số phần / trần chặt tăng +0,03 tới +0,06 trên mọi nhóm đề; thời gian chờ với bình rỗng giảm ở tầng thấp; server Q03 khớp offline (20/177/277) |
+| E003b | — | Xếp lộ trình cả ngày cho từng xe tuần tra bằng chèn rẻ nhất / tìm kiếm cục bộ, dùng ngân sách thời gian, chi phí `bước + λ·nhiên liệu` (E003c). E004: lộ trình heuristic đạt 21,6 spot mỗi ngày; champion E003c đạt 10,9–14,4 | planned | — |
 | [E004](E004_bounds/) | 2026-10-31 | Phân tích: trần chặt cho số phần và loại theo ngày | done | Trần chặt bằng khoảng 0,65 trần lỏng, và chỉ lỏng tối đa khoảng 14% ở cấp một xe. Champion đạt 0,46 trần số phần (dev A), 0,45 (dev B). Nguyên nhân: chọn đường (mọi tầng) và tiếp nhiên liệu (22% thời gian chờ ở tầng nhiên liệu thấp). Theo quy tắc khoá trước: ưu tiên E003 |
 | E005 | — | Điều phối tiếp nhiên liệu khi nhiên liệu thấp: thêm xe tiếp nhiên liệu, hoặc cho nó gặp nhiều xe tuần tra mỗi ngày (E004: ở tầng 160–282, xe tuần tra chờ với bình rỗng 22% thời gian; mock Q18 chỉ đạt 0,69 loại theo ngày) | planned | — |
 | E006 | — | Ước tính nhu cầu nhiên liệu từ độ dài lộ trình thật, thay cho giả định "chạy suốt trận", để không bỏ xe tuần tra trên bản đồ nhỏ ít spot (các trận thua trên stress ở E001) | planned | — |
