@@ -485,20 +485,29 @@ class DepotRoutes(DayRoutes):
         return not self.reserve or self.slack(p, end) >= self.floor[p]
 
     def best_insertion(self, p: int, v: int) -> Optional[tuple[float, int, int, int]]:
+        # Same arithmetic as DayRoutes.leg, with the distance tables looked up once per node (hot loop).
         ready, raw, seg, caps, used, depots = self.info[p]
         route = self.route[p]
         nodes = [self.start[p]] + route
         last = len(caps) - 1
+        lam, legs, open_at = self.lam, self.legs, self.open_at
+        v_st, v_fu, _ = legs[v]
         best = None
         for k in range(len(route) + 1):
             a = nodes[k]
-            s1, f1, c1 = self.leg(a, v)
-            if s1 == INF:
+            a_st, a_fu, _ = legs[a]
+            s1 = a_st.get(v)
+            if s1 is None:
                 continue
+            f1 = a_fu[v]
+            c1 = s1 + lam * f1
             if k < len(route):
                 b = nodes[k + 1]
-                s2, f2, c2 = self.leg(v, b)
-                s0, f0, c0 = self.leg(a, b)
+                s2 = v_st.get(b)
+                if s2 is None:
+                    continue
+                f2, s0, f0 = v_fu[b], a_st[b], a_fu[b]
+                c2, c0 = s2 + lam * f2, s0 + lam * f0
                 ds, df, dc = s1 + s2 - s0, f1 + f2 - f0, c1 + c2 - c0
             else:
                 ds, df, dc = s1, f1, c1
@@ -508,12 +517,12 @@ class DepotRoutes(DayRoutes):
             shift = ds  # a later wait at the depot absorbs part of the delay
             for j in depots:
                 if j > k and shift:
-                    shift = max(raw[j] + shift, self.open_at) - max(raw[j], self.open_at)
+                    shift = max(raw[j] + shift, open_at) - max(raw[j], open_at)
             if self.tot_s[p] + shift > self.S:
                 continue
             if self.reserve and g == last:
                 end = v if k == len(route) else nodes[-1]
-                if self.slack(p, end, df) < self.floor[p]:
+                if caps[-1] - used[-1] - df - legs[end][1].get(self.depot, INF) < self.floor[p]:
                     continue
             if best is None or dc < best[0]:
                 best = (dc, k, int(ds), int(df))

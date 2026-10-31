@@ -1,0 +1,44 @@
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+  [planner_rr200_depot] 2/24 runs, 26s elapsed, ~284s left
+  [planner_rr200_depot] 4/24 runs, 29s elapsed, ~145s left
+  [planner_rr200_depot] 6/24 runs, 30s elapsed, ~89s left
+  [planner_rr200_depot] 8/24 runs, 48s elapsed, ~95s left
+  [planner_rr200_depot] 10/24 runs, 49s elapsed, ~68s left
+  [planner_rr200_depot] 12/24 runs, 50s elapsed, ~50s left
+  [planner_rr200_depot] 14/24 runs, 71s elapsed, ~51s left
+  [planner_rr200_depot] 16/24 runs, 72s elapsed, ~36s left
+  [planner_rr200_depot] 18/24 runs, 72s elapsed, ~24s left
+  [planner_rr200_depot] 20/24 runs, 76s elapsed, ~15s left
+  [planner_rr200_depot] 22/24 runs, 77s elapsed, ~7s left
+  [planner_rr200_depot] 24/24 runs, 77s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        586 |        4.0805 | -       |
+| Q01        |      1 | YES     | 20/20      | 199/200      |        588 |        4.3625 | -       |
+| Q01        |      2 | YES     | 20/20      | 199/200      |        581 |        4.1569 | -       |
+| Q02        |      0 | YES     | 20/20      | 199/200      |        634 |        4.2893 | -       |
+| Q02        |      1 | YES     | 20/20      | 199/200      |        625 |        4.0054 | -       |
+| Q02        |      2 | YES     | 20/20      | 200/200      |        622 |        4.1718 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        3.3449 | -       |
+| Q03        |      1 | YES     | 20/20      | 199/200      |        613 |        2.7332 | -       |
+| Q03        |      2 | YES     | 20/20      | 200/200      |        600 |        3.0264 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        613 |        2.482  | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        616 |        2.5353 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        609 |        2.5534 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        786 |        3.2326 | -       |
+| Q05        |      1 | YES     | 15/15      | 150/150      |        788 |        3.2394 | -       |
+| Q05        |      2 | YES     | 15/15      | 150/150      |        781 |        3.1507 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        694 |        2.9152 | -       |
+| Q06        |      1 | YES     | 15/15      | 150/150      |        690 |        2.9881 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        682 |        3.2749 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        286 |        0.9687 | -       |
+| Q11        |      1 | YES     | 16/16      | 112/112      |        288 |        1.0402 | -       |
+| Q11        |      2 | YES     | 16/16      | 112/112      |        286 |        1.1521 | -       |
+| Q18        |      0 | YES     | 16/16      | 108/112      |        210 |        0.7374 | -       |
+| Q18        |      1 | YES     | 16/16      | 111/112      |        216 |        0.7189 | -       |
+| Q18        |      2 | YES     | 16/16      | 109/112      |        220 |        0.7689 | -       |
+[planner_rr200_depot] set=mock (687e21d900f38b56) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=0.996 worst day time/limit=0.145 git=412ab9f
+
+Saved experiments/E005_refuel_depot/results/mock__planner_rr200_depot.json

@@ -1,0 +1,25 @@
+  [depot_serial] 1/8 runs, 25s elapsed, ~172s left
+  [depot_serial] 2/8 runs, 41s elapsed, ~123s left
+  [depot_serial] 3/8 runs, 57s elapsed, ~96s left
+  [depot_serial] 4/8 runs, 82s elapsed, ~82s left
+  [depot_serial] 5/8 runs, 108s elapsed, ~65s left
+  [depot_serial] 6/8 runs, 132s elapsed, ~44s left
+  [depot_serial] 7/8 runs, 154s elapsed, ~22s left
+  [depot_serial] 8/8 runs, 175s elapsed, ~0s left
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        586 |        3.5203 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        2.3125 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        613 |        2.27   | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        694 |        5.0482 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        785 |        3.3529 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        677 |        4.2079 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        666 |        2.6551 | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        664 |        3.0991 | -       |
+[depot_serial] set=practice (a8ca2020c80d9330) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.117 git=412ab9f
+
+Saved experiments/E005_refuel_depot/results/timing/practice__depot_serial.json

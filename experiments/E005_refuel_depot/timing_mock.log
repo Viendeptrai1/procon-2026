@@ -1,0 +1,24 @@
+  [depot_serial] 1/8 runs, 22s elapsed, ~155s left
+  [depot_serial] 2/8 runs, 44s elapsed, ~132s left
+  [depot_serial] 3/8 runs, 68s elapsed, ~113s left
+  [depot_serial] 4/8 runs, 79s elapsed, ~79s left
+  [depot_serial] 5/8 runs, 89s elapsed, ~54s left
+  [depot_serial] 6/8 runs, 105s elapsed, ~35s left
+  [depot_serial] 7/8 runs, 109s elapsed, ~16s left
+  [depot_serial] 8/8 runs, 113s elapsed, ~0s left
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        586 |        3.9636 | -       |
+| Q02        |      0 | YES     | 20/20      | 199/200      |        634 |        3.0821 | -       |
+| Q03        |      0 | YES     | 20/20      | 199/200      |        616 |        5.1643 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        613 |        1.8871 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        786 |        1.6944 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        694 |        2.7884 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        286 |        0.8119 | -       |
+| Q18        |      0 | YES     | 16/16      | 108/112      |        210 |        0.595  | -       |
+[depot_serial] set=mock (687e21d900f38b56) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.994 worst day time/limit=0.172 git=412ab9f
+
+Saved experiments/E005_refuel_depot/results/timing/mock__depot_serial.json

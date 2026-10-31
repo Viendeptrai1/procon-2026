@@ -1,0 +1,85 @@
+{
+ "created": "2026-10-31T23:31:12",
+ "git": {
+  "sha": "412ab9f",
+  "dirty": false
+ },
+ "set": "dev",
+ "set_fingerprint": "8ab2caa0ed1df713",
+ "solver": "planner",
+ "label": "depot_serial_S01",
+ "params": {
+  "iterations": 200,
+  "depot": true
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "records": [
+  {
+   "instance": "DEV_S01",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 51,
+   "cumulative": 306,
+   "servings": 726,
+   "runtime_total": 59.6686,
+   "runtime_max_day": 12.0344,
+   "day_seconds_min": 30.0,
+   "brands_total": 51,
+   "days": 6,
+   "cumulative_ceiling": 306,
+   "servings_ceiling": 1038,
+   "cumulative_bound": 306,
+   "servings_bound": 998,
+   "fallback_days": 0,
+   "capped_days": 3,
+   "depot_fallback_days": 0
+  },
+  {
+   "instance": "DEV_S01",
+   "seed": 1,
+   "valid": true,
+   "error": "",
+   "distinct": 51,
+   "cumulative": 306,
+   "servings": 724,
+   "runtime_total": 59.6063,
+   "runtime_max_day": 12.0581,
+   "day_seconds_min": 30.0,
+   "brands_total": 51,
+   "days": 6,
+   "cumulative_ceiling": 306,
+   "servings_ceiling": 1038,
+   "cumulative_bound": 306,
+   "servings_bound": 998,
+   "fallback_days": 0,
+   "capped_days": 3,
+   "depot_fallback_days": 0
+  },
+  {
+   "instance": "DEV_S01",
+   "seed": 2,
+   "valid": true,
+   "error": "",
+   "distinct": 51,
+   "cumulative": 306,
+   "servings": 727,
+   "runtime_total": 58.7568,
+   "runtime_max_day": 12.0471,
+   "day_seconds_min": 30.0,
+   "brands_total": 51,
+   "days": 6,
+   "cumulative_ceiling": 306,
+   "servings_ceiling": 1038,
+   "cumulative_bound": 306,
+   "servings_bound": 998,
+   "fallback_days": 0,
+   "capped_days": 2,
+   "depot_fallback_days": 0
+  }
+ ]
+}
