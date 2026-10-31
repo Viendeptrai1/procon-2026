@@ -27,6 +27,7 @@ Mọi lần mở holdout đều được ghi tự động vào [HOLDOUT_LOG.md](
 | E004 | — | Phân tích: trần chặt hơn cho loại theo ngày và số phần (số spot thực sự tới được trong ngân sách bước và nhiên liệu), để biết khoảng trống thật | planned | — |
 | E005 | — | 2 xe tiếp nhiên liệu khi nhiên liệu rất thấp so với nhu cầu (mock Q18: fuel 68, chỉ đạt 0,69 với 1 xe) | planned | — |
 | E006 | — | Ước tính nhu cầu nhiên liệu từ độ dài lộ trình thật, thay cho giả định "chạy suốt trận", để không bỏ xe tuần tra trên bản đồ nhỏ ít spot (các trận thua trên stress ở E001) | planned | — |
+| E007 | — | Công cụ đánh giá độ bền: đo champion khi có tắc đường từ đội khác (thêm lưu lượng ngẫu nhiên hoặc lưu lượng của nhiều bản sao solver vào cách tính giao thông) và khi ngân sách thời gian bị rút gọn. Mục tiêu: biết điểm giảm bao nhiêu khi giả định một đội sai ([Q4](../context/OPEN_QUESTIONS.md#q4)) | planned | — |
 
 Trạng thái: `planned` → `running` → `accepted` (thăng hạng) / `rejected` / `inconclusive`.
 

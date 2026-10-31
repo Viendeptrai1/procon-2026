@@ -26,6 +26,19 @@ Lập ngày 30/10/2026. Công cụ: `run_lab.py bench` / `compare`, bộ đề �
 9. **Ghi cả thất bại.** Mọi experiment đều có một dòng trong [nhật ký](../experiments/README.md), kể cả khi bị bác bỏ. Ý tưởng đã bác bỏ nằm trong danh sách REJECTED, để không ai thử lại mà không có lý do mới.
 10. **Simulator phải khớp server.** Nếu điểm online lệch điểm offline, dừng mọi tối ưu và mở một câu hỏi trong [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
+## Chống overfit
+
+Có bốn cách một solver tốt offline lại thua khi thi thật. Mỗi cách có biện pháp riêng:
+
+| Rủi ro | Biện pháp |
+|---|---|
+| **Khớp quá mức với bộ dev** do thử nhiều lần trên cùng một tập | Mở holdout đúng một lần mỗi lần thăng hạng, có log; lưới tham số khoá trước; chọn vùng ổn định. Mỗi REPORT ghi **khoảng cách tổng quát hoá**: điểm của ứng viên trên dev, holdout, đề mới tinh (`fresh`) và đề chính thức (practice + mock), theo từng mức. Khoảng cách lớn là cờ đỏ, kể cả khi đã qua cổng |
+| **Đề thi khác đề đã biết** (mức độ khó chưa thấy; Mock Contest có số thứ tự tới Q18 nhưng mới thấy 2 mức) | **Ra quyết định từ dữ liệu bản đồ**, không dùng hằng số chỉ đúng với một mức (như ngưỡng `fuel < 250` cũ). Hằng số nào cũng phải có lý do ghi trong PROTOCOL và được kiểm tra trên bộ stress. Thua trên stress phải được giải thích trong REPORT. Khi có đề chính thức mới, chạy lại `check_instances.py` và hiệu chỉnh generator |
+| **Simulator khác trận thật** (tắc đường do nhiều đội, độ trễ mạng) | Kiểm tra độ bền dưới nhiễu: tắc đường từ bên ngoài, ngân sách thời gian rút gọn (E007). Mọi lần thăng hạng đều kiểm tra trên server: điểm online phải bằng offline. Tham gia Mock Contest khi có lịch để có dữ liệu ngoài mẫu thật |
+| **Holdout cũ dần** sau nhiều lần mở | Thay holdout sau khoảng 5 lần thăng hạng. Trước khi thi, chạy đúng một lần bộ **final** sinh bằng seed mới hoàn toàn, chỉ để so champion cuối với champion trước đó |
+
+Đề mới tinh (`fresh`) rẻ vì generator tạo được bao nhiêu đề cũng được. Ví dụ ngày 31/10: champion E001 đạt loại theo ngày / trần là 0,983 trên dev A, 0,968 trên holdout A, và 0,980 trên 18 đề mức A sinh bằng seed 5000+ chưa ai thấy. Không có dấu hiệu khớp quá mức với bộ đề.
+
 ## Bộ đề
 
 | Bộ | Nơi | Dùng để |
@@ -55,7 +68,7 @@ Không qua cổng của một bước thì không sang bước sau.
 | 4 | Tinh chỉnh (tuỳ chọn) | Chỉ chỉnh trên dev, theo lưới đã khoá ở bước 1. Mỗi cấu hình là một lần thử và đều phải ghi lại. Chọn vùng ổn định (cấu hình lân cận cũng tốt), không chọn đỉnh nhọn | Không thêm cấu hình ngoài lưới sau khi đã thấy kết quả |
 | 5 | Xác nhận holdout | Chạy đúng một lần `bench --set holdout --reason "ENNN: thăng hạng"` cho champion và ứng viên, rồi `compare --prefix HO_A --prefix HO_B` | Hợp lệ 100% trên mọi đề, số thắng ≥ số thua trên `HO_A` + `HO_B`. Nếu trượt: không thăng hạng, và không được chỉnh tiếp rồi mở lại holdout cho cùng ý tưởng |
 | 6 | Xác nhận server | Cần người dùng đồng ý. Nộp ứng viên lên practice ít nhất 1 đề | Điểm online bằng điểm offline |
-| 7 | Báo cáo | Viết `REPORT.md`: số liệu, phân tích cơ chế (đề thắng và đề thua), quyết định. Cập nhật nhật ký và champion; commit cùng các file kết quả JSON | Experiment không có REPORT thì coi như chưa chạy |
+| 7 | Báo cáo | Viết `REPORT.md`: số liệu, khoảng cách tổng quát hoá (dev / holdout / fresh / đề chính thức), phân tích cơ chế (đề thắng và đề thua, kể cả thua trên stress), quyết định. Cập nhật nhật ký và champion; commit cùng các file kết quả JSON | Experiment không có REPORT thì coi như chưa chạy |
 
 Câu lệnh mẫu:
 
