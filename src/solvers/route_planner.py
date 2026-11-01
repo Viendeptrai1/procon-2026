@@ -36,7 +36,7 @@ INF = float("inf")
 class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
                  time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False,
-                 depot: bool = False, rescue: bool = False, guard: bool = False):
+                 depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -44,7 +44,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         rescue: with depot, after the depot's last use the refuel agent leaves to refill overnight the
         patrol that ends the day with the least fuel, as the champion's refuel agent does (E005c).
         guard: with depot, also plan the day without the depot (first, within the same time budget) and
-        submit the depot plan only if the simulator scores it at least as well in ranking order (E005c)."""
+        submit the depot plan only if the simulator scores it at least as well in ranking order (E005c).
+        depot_lam: in the depot plan, price fuel at what a refill costs, a round trip from the average spot
+        to the most central plain cell per tank, instead of a whole day of all patrols per tank (E011)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -54,6 +56,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.depot = depot
         self.rescue = rescue
         self.guard = guard
+        self.depot_lam = depot_lam
         self.guard_days = 0  # days where the guard kept the plan without the depot (diagnostics)
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
@@ -148,11 +151,16 @@ class RoutePlannerSolver(GreedyBfsSolver):
         spots = [s.pos for s in board.spots]
         roots = set(spots) | {agents[i].pos for i in patrols}
         legs = {r: self._legs_from(grid, board, r, traffics, lam) for r in roots}
+        refuel_idx = next((i for i, a in enumerate(agents) if a.kind == AgentKind.REFUEL), None)
+        if depot and self.depot_lam and refuel_idx is not None:
+            central = self._central_cell(grid, board, legs, spots)
+            if central is not None:
+                lam = 2 * sum(legs[s][0][central] for s in spots) / len(spots) / board.fuel_limits
+                legs = {r: self._legs_from(grid, board, r, traffics, lam) for r in roots}
 
         args = (patrols, {p: agents[p].pos for p in patrols}, {p: agents[p].fuel for p in patrols}, S, lam, spots,
                 {s.pos: s.brand for s in board.spots}, {s.pos: s.max_stocks for s in board.spots},
                 set(self.collected_brands_all_match), legs)
-        refuel_idx = next((i for i, a in enumerate(agents) if a.kind == AgentKind.REFUEL), None)
         if depot and refuel_idx is not None:
             day_routes, refuel_steps, refuel_prev = self._depot_routes(
                 grid, board, day, traffics, agents[refuel_idx].pos, legs, args)
@@ -220,6 +228,20 @@ class RoutePlannerSolver(GreedyBfsSolver):
         if refuel_idx is not None:
             plans[refuel_idx] = self._plan_refuel(grid, board, day_state, S, refuel_idx, end_pos, end_fuel)
         return plans
+
+    @staticmethod
+    def _central_cell(grid: HexGrid, board: BoardConfig, legs, spots: list[int]) -> Optional[int]:
+        """The plain non-spot cell with the fewest total steps from every spot (E011)."""
+        spot_set, best = set(spots), None
+        for c in legs[spots[0]][0]:
+            r, col = grid.pos_to_coord(c)
+            if c in spot_set or board.cells[r][col] != TerrainType.PLAIN:
+                continue
+            if all(c in legs[s][0] for s in spots):
+                tot = sum(legs[s][0][c] for s in spots)
+                if best is None or tot < best[0]:
+                    best = (tot, c)
+        return None if best is None else best[1]
 
     def _depot_routes(self, grid: HexGrid, board: BoardConfig, day: int, traffics, refuel_pos: int, legs, args):
         """E005: pick today's depot among the refuel agent's own cell and the 4 plain cells closest on
