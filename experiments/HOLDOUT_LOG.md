@@ -26,3 +26,4 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-11-01T03:03:40 | 7081c05 | planner_rr200 | {"iterations": 200} | E005c: thăng hạng (champion, holdout mới) |
 | 2026-11-01T03:08:06 | 7081c05 | planner_rr200_depot_guard | {"iterations": 200, "depot": true, "guard": true, "rescue": true} | E005c: thăng hạng |
 | 2026-11-01T15:03:24 | abda27e | planner_rr200_depot_guard_lam | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true} | E011: thăng hạng |
+| 2026-11-01 | — | — | — | **Holdout được sinh lại (seed 4001, 6 đề mỗi khoảng nhiên liệu tầng B, fingerprint f41c1a5b3716d4c2), vì cổng theo tầng với 3 đề quá nhiễu (E011). Các dòng phía trên thuộc holdout cũ.** |
