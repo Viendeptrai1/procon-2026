@@ -1,6 +1,6 @@
 # E005c: Trạm tiếp nhiên liệu, có chốt chặn và nạp qua đêm, báo cáo
 
-- **Trạng thái: qua mọi cổng offline, cả holdout mới.** Còn chờ kiểm trên server practice rồi mới thăng hạng.
+- **Trạng thái: accepted.** Đây là champion mới. Đã qua mọi cổng offline, cả holdout mới, và server cho đúng kết quả offline.
 - Ứng viên: `planner --param iterations=200 --param depot=true --param rescue=true --param guard=true`, label `planner_rr200_depot_guard`, 3 seed, commit `7081c05`. Kết quả thô ở [results/](results/).
 
 ## Kết quả
@@ -54,4 +54,6 @@ So với dự đoán:
 
 ## Kiểm trên server
 
-(chờ người dùng đồng ý)
+- 2026-11-01, practice Q06, có người dùng đồng ý. Lệnh: `run_lab.py submit -q Q06 -s planner --param iterations=200 --param depot=true --param rescue=true --param guard=true`. Server reset ván practice của đội rồi nhận cả 10 ngày, mỗi ngày trả `{'ok': True}`.
+- Server: **distinct 15, cumulative 150, servings 708**. Offline seed 0: 15 / 150 / 708, **khớp chính xác**.
+- Trên bảng practice Q06, đội mình giờ đứng thứ 3: sau Phenikaa 2 (778) và Phenikaa 1 (774), trước HAUI 3 (677).

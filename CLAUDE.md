@@ -108,7 +108,12 @@ Instance sets (details in solution_process.md):
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.
 
 Key findings so far:
-- Champion is `planner --param iterations=200` (label `planner_rr200`, E003d): whole-day routes for all patrols by cheapest insertion in ranking order, then 200 ruin-and-recreate rounds per day (seeded, deterministic). It reuses greedy's agent-type rule (`need`), `steps + lambda*fuel` leg costs and refuel behaviour, and falls back to greedy's plan if its self-check fails.
+- Champion is `planner --param iterations=200 --param depot=true --param rescue=true --param guard=true` (label `planner_rr200_depot_guard`, E005c; `CHAMPION` in `run_lab.py`).
+  - Base (E003d): whole-day routes for all patrols by cheapest insertion in ranking order, then 200 ruin-and-recreate rounds per day (seeded, deterministic). It reuses greedy's agent-type rule (`need`) and `steps + lambda*fuel` leg costs.
+  - Depot (E005): the refuel agent parks at a depot all day (its own cell or one of 4 central plain cells, picked by the day's objective). Patrol routes may stop there to refill, and must end the day able to get back to it.
+  - Rescue: after the depot's last use, the refuel agent leaves to refill overnight the patrol with the least fuel.
+  - Guard: each day also plans without the depot (first, same time budget) and submits whichever plan the simulator ranks higher.
+  - Results: dev servings/bound A 0.664 → 0.720, B 0.657 → 0.804; new holdout 22 W / 2 L; server Q06 15/150/708, matching offline. Remaining weakness: the per-day objective still drops a daily type on some short days (holdout HO_A02, HO_A14).
 - Known weakness (E003d): the objective is per-day, so a route can end the day badly placed for a short next day; tier-A/B daily types drop on some short days (Q03 −8). E008 (next-day coverage lookahead) was rejected as too noisy; E009 (selective, constraint-style lookahead) is next. E010 (2000 rounds instead of 200) was rejected: the per-day objective does not value end-of-day fuel, so stronger search drains tanks on low-fuel maps and later days collapse; E011 (fuel-aware objective) targets this.
 - `greedy` with `--param refuel_policy='"need"' --param path_metric='"steps_fuel"'` (label `greedy_sf`) was the previous champion (E003c). Greedy's defaults (`threshold`, `hops`) are the E000 baseline, kept so old results keep their meaning.
 - Path cost must account for fuel: step-only Dijkstra (E003a) was rejected because roads cost 2 fuel per step. `steps + lambda*fuel` with lambda = daySteps × patrols / fuelLimits (E003c) wins in every fuel stratum.
