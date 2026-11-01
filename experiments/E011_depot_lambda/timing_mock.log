@@ -1,0 +1,24 @@
+  [lam_serial] 1/8 runs, 11s elapsed, ~79s left
+  [lam_serial] 2/8 runs, 23s elapsed, ~70s left
+  [lam_serial] 3/8 runs, 34s elapsed, ~57s left
+  [lam_serial] 4/8 runs, 44s elapsed, ~44s left
+  [lam_serial] 5/8 runs, 55s elapsed, ~33s left
+  [lam_serial] 6/8 runs, 65s elapsed, ~22s left
+  [lam_serial] 7/8 runs, 68s elapsed, ~10s left
+  [lam_serial] 8/8 runs, 70s elapsed, ~0s left
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        613 |        1.4366 | -       |
+| Q02        |      0 | YES     | 20/20      | 200/200      |        642 |        1.4283 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        673 |        1.3288 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        631 |        1.0702 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        832 |        1.334  | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        733 |        1.2974 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        293 |        0.4874 | -       |
+| Q18        |      0 | YES     | 16/16      | 112/112      |        235 |        0.3687 | -       |
+[lam_serial] set=mock (687e21d900f38b56) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.048 git=abda27e
+
+Saved experiments/E011_depot_lambda/results/timing/mock__lam_serial.json

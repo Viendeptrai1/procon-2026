@@ -1,0 +1,44 @@
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+  [planner_rr200_depot_guard_lam] 2/24 runs, 23s elapsed, ~249s left
+  [planner_rr200_depot_guard_lam] 4/24 runs, 25s elapsed, ~123s left
+  [planner_rr200_depot_guard_lam] 6/24 runs, 25s elapsed, ~74s left
+  [planner_rr200_depot_guard_lam] 8/24 runs, 43s elapsed, ~87s left
+  [planner_rr200_depot_guard_lam] 10/24 runs, 44s elapsed, ~61s left
+  [planner_rr200_depot_guard_lam] 12/24 runs, 44s elapsed, ~44s left
+  [planner_rr200_depot_guard_lam] 14/24 runs, 64s elapsed, ~46s left
+  [planner_rr200_depot_guard_lam] 16/24 runs, 66s elapsed, ~33s left
+  [planner_rr200_depot_guard_lam] 18/24 runs, 66s elapsed, ~22s left
+  [planner_rr200_depot_guard_lam] 20/24 runs, 70s elapsed, ~14s left
+  [planner_rr200_depot_guard_lam] 22/24 runs, 70s elapsed, ~6s left
+  [planner_rr200_depot_guard_lam] 24/24 runs, 71s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        613 |        2.8663 | -       |
+| Q01        |      1 | YES     | 20/20      | 199/200      |        607 |        2.8886 | -       |
+| Q01        |      2 | YES     | 20/20      | 199/200      |        609 |        2.7598 | -       |
+| Q02        |      0 | YES     | 20/20      | 200/200      |        642 |        2.8554 | -       |
+| Q02        |      1 | YES     | 20/20      | 200/200      |        643 |        2.8222 | -       |
+| Q02        |      2 | YES     | 20/20      | 200/200      |        634 |        2.8489 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        673 |        2.6643 | -       |
+| Q03        |      1 | YES     | 20/20      | 200/200      |        654 |        2.7018 | -       |
+| Q03        |      2 | YES     | 20/20      | 200/200      |        668 |        2.6217 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        631 |        2.2288 | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        625 |        2.1446 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        629 |        2.1964 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        832 |        2.6997 | -       |
+| Q05        |      1 | YES     | 15/15      | 150/150      |        819 |        2.7388 | -       |
+| Q05        |      2 | YES     | 15/15      | 150/150      |        831 |        2.6862 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        733 |        2.6443 | -       |
+| Q06        |      1 | YES     | 15/15      | 150/150      |        746 |        2.7578 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        697 |        2.6801 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        293 |        0.9951 | -       |
+| Q11        |      1 | YES     | 16/16      | 112/112      |        295 |        1.0404 | -       |
+| Q11        |      2 | YES     | 16/16      | 112/112      |        293 |        0.9908 | -       |
+| Q18        |      0 | YES     | 16/16      | 112/112      |        235 |        0.7745 | -       |
+| Q18        |      1 | YES     | 16/16      | 112/112      |        240 |        0.7579 | -       |
+| Q18        |      2 | YES     | 16/16      | 111/112      |        234 |        0.709  | -       |
+[planner_rr200_depot_guard_lam] set=mock (687e21d900f38b56) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.096 git=abda27e
+
+Saved experiments/E011_depot_lambda/results/mock__planner_rr200_depot_guard_lam.json

@@ -1,0 +1,25 @@
+  [lam_serial] 1/8 runs, 11s elapsed, ~79s left
+  [lam_serial] 2/8 runs, 22s elapsed, ~65s left
+  [lam_serial] 3/8 runs, 31s elapsed, ~52s left
+  [lam_serial] 4/8 runs, 42s elapsed, ~42s left
+  [lam_serial] 5/8 runs, 54s elapsed, ~32s left
+  [lam_serial] 6/8 runs, 64s elapsed, ~21s left
+  [lam_serial] 7/8 runs, 74s elapsed, ~11s left
+  [lam_serial] 8/8 runs, 84s elapsed, ~0s left
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 199/200      |        613 |        1.4624 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        673 |        1.3537 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        631 |        1.1199 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        733 |        1.3428 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        840 |        1.5597 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        685 |        1.3816 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        681 |        1.147  | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        688 |        1.4011 | -       |
+[lam_serial] set=practice (a8ca2020c80d9330) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.049 git=abda27e
+
+Saved experiments/E011_depot_lambda/results/timing/practice__lam_serial.json
