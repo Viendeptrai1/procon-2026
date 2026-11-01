@@ -1,6 +1,6 @@
 # E011b: Kiểm lại E011 trên holdout lớn hơn, báo cáo
 
-- **Trạng thái: qua mọi cổng offline.** Còn chờ kiểm trên server practice rồi mới thăng hạng.
+- **Trạng thái: accepted.** Đây là champion mới. Đã qua mọi cổng offline, và server cho đúng kết quả offline.
 - Ứng viên: E011 giữ nguyên (`depot_lam=true` trên champion E005c), code solver không đổi từ `abda27e`. Holdout seed 4001, fingerprint `f41c1a5b3716d4c2`, mở một lần cho mỗi solver (ghi trong HOLDOUT_LOG). Kết quả thô ở [results/](results/).
 
 ## Kết quả
@@ -30,4 +30,6 @@ Trên holdout lớn hơn, với ngưỡng đã chỉnh cho lần thử thứ hai
 
 ## Kiểm trên server
 
-(chờ người dùng đồng ý)
+- 2026-11-01, practice Q03 (nhiên liệu 161), có người dùng đồng ý. Lệnh: `submit -q Q03 -s planner` với đủ tham số champion cộng `depot_lam=true`.
+- Server: **20 / 200 / 673**. Offline seed 0: 20 / 200 / 673, **khớp chính xác**.
+- Trên bảng practice Q03, đội mình từ hạng 6 (192 / 469) lên **hạng 2**, sau Phenikaa 2 (200 / 689) và trước CTU 1 (200 / 670).
