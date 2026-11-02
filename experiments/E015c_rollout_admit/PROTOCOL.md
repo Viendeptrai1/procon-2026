@@ -58,3 +58,15 @@ python scripts/run_lab.py compare $E/holdout__$C.json $E/holdout__$N.json --pref
 ```
 
 ## Sửa đổi
+
+**2026-11-02, sau lần chạy dev đầu tiên.**
+
+- DEV_A31, seed 1 có 1 ngày `skipped_starts`. Ngày lâu nhất của lượt đó là 22,9 giây, trong khi cùng đề và seed ở E015b (làm nhiều việc hơn) mất 10,4 giây, và seed 0, 2 của A31 mất 10,4–10,7 giây. Nguyên nhân: container Modal bị khựng, không phải thuật toán.
+- Theo tiền lệ E005c (máy khựng, chạy lại đúng đề bị ảnh hưởng), DEV_A31 được chạy lại cả 3 seed trên Modal ở cùng commit `8de7d61`: 11,1 / 11,0 / 10,0 giây, không bỏ kế hoạch nào. Số phần 541 / 534 / 539 (lần đầu 541 / 535 / 539).
+- File dev dùng để so sánh thay 3 bản ghi DEV_A31 bằng lần chạy lại. Bản gốc giữ ở `results/dev__planner_e015c_roll3_admit__first_run.json`. Kết luận dev không đổi (43 W / 4 L / 1 T, A31 vẫn thắng).
+
+**2026-11-02, cổng thời gian hoãn lại.**
+
+- Lần đo tuần tự đầu trên máy cá nhân bị nhiễm: League of Legends đang chạy (tải trung bình 15 trên 8 nhân); Q03 17,7 giây so với 6,4 giây khi máy rảnh. File được giữ ở `results/timing/practice__e015c_serial__loaded_lol.json` và không dùng để kết luận.
+- Người dùng yêu cầu không chạy gì trên máy cá nhân cho tới khi họ báo. Vì vậy holdout được mở **trước** cổng thời gian. Thứ tự này không ảnh hưởng tới điểm holdout, vì cổng thời gian không dùng điểm số.
+- **Thăng hạng vẫn cần cổng thời gian qua**, đo lại khi máy rảnh, theo đúng mục 4.
