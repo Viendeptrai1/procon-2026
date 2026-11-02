@@ -1,6 +1,6 @@
 # E013: Beam search làm lời giải khởi đầu, báo cáo
 
-- **Trạng thái: qua mọi cổng offline.** Còn chờ kiểm trên server practice rồi mới thăng hạng.
+- **Trạng thái: accepted.** Đây là champion mới. Đã qua mọi cổng offline, và server cho đúng kết quả offline.
 - Ứng viên: champion E011b cộng `beam=200`, label `planner_rr200_depot_guard_lam_beam`, 3 seed, commit `cec35b1`. Kết quả thô ở [results/](results/).
 
 ## Kết quả
@@ -43,4 +43,6 @@ So với dự đoán:
 
 ## Kiểm trên server
 
-(chờ người dùng đồng ý)
+- 2026-11-02, practice Q09, có người dùng đồng ý. Lệnh: `submit -q Q09 -s planner` với đủ tham số champion cộng `beam=200`.
+- Server: **15 / 150 / 711**. Offline seed 0: 15 / 150 / 711, **khớp chính xác**.
+- Trên bảng practice Q09, đội mình đứng **hạng 3** (711), sau Phenikaa 1 (732) và Phenikaa 2 (727), trước HAUI 3 (608).
