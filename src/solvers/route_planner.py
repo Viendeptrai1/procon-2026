@@ -38,7 +38,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
                  time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False,
                  depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False,
-                 anneal: float = 0.0, relocate: bool = False, beam: int = 0, pick_refuel: bool = False):
+                 anneal: float = 0.0, relocate: bool = False, beam: int = 0, pick_refuel: bool = False,
+                 starts: str = "", rollout: int = 0, budget: float = 0.8):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -56,7 +57,14 @@ class RoutePlannerSolver(GreedyBfsSolver):
         beam: if > 0, also build the day's routes patrol by patrol with a beam search of this width and
         start the ruin-and-recreate search from it when it ranks higher than cheapest insertion (E013).
         pick_refuel: when a refuel agent is used, make it the agent whose choice gives the best day-1 plan
-        (a quicker planner: 50 rounds, beam 100), instead of always the last agent (E014)."""
+        (a quicker planner: 50 rounds, beam 100), instead of always the last agent (E014).
+        starts: several day plans instead of one (E015), as "kappa:seed_offset,..." (e.g. "0:0,0.5:0,0:1");
+        each is the whole day's planning with seed + seed_offset and a planning-only surcharge of kappa
+        per move that starts on a road cell. The first is the plan the solver makes without `starts`.
+        rollout: if > 0, judge each plan on today plus tomorrow, planned by a quicker planner (this many
+        rounds, no beam) under the traffic the plan creates; road history is the solver's own plans.
+        A plan may not do worse than the first one today on new brands and brands. If 0, judge on today.
+        budget: with starts and no time_limit, all plans of a day share budget * daySeconds seconds."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -71,6 +79,12 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.relocate = relocate
         self.beam = beam
         self.pick_refuel = pick_refuel
+        self.starts = [(float(k), int(o)) for k, o in (c.split(":") for c in starts.split(","))] if starts else []
+        self.rollout = rollout
+        self.budget = budget
+        self.kappa = 0.0  # planning-only surcharge per move from a road cell (set per plan by `starts`)
+        self.road_stays: dict[int, list[int]] = {}  # our own road occupancy so far, as the simulator records it
+        self.start_picks: list[int] = []  # index of the chosen plan per day (diagnostics)
         self.guard_days = 0  # days where the guard kept the plan without the depot (diagnostics)
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
@@ -117,8 +131,12 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 continue
             ds = self._get_step_duration(grid, board, u, traffics)
             df = self._get_fuel_cost(grid, board, u)
+            pen = 0.0
+            if self.kappa:
+                r, col = grid.pos_to_coord(u)
+                pen = self.kappa if board.cells[r][col] == TerrainType.ROAD else 0.0
             for direction, v in grid.get_all_neighbors(u, check_passable=True):
-                nc = c + ds + lam * df
+                nc = c + ds + pen + lam * df
                 if nc < cost.get(v, INF):
                     cost[v] = nc
                     steps[v] = steps[u] + ds
@@ -138,6 +156,82 @@ class RoutePlannerSolver(GreedyBfsSolver):
     def solve_day(self, day: int, day_state: DayState, board: BoardConfig, team_config: TeamConfig) -> list[list[int]]:
         if day == 0:
             self.collected_brands_all_match.clear()
+            self.road_stays = {}
+        if not self.starts:
+            return self._solve_one(day, day_state, board, team_config)
+        plan = self._multi(day, day_state, board, team_config)
+        if self.rollout:
+            sim = self._sim_from(board, day_state)
+            sim.simulate_day(plan)
+            self.road_stays = sim.road_stays
+        return plan
+
+    def _sim_from(self, board: BoardConfig, day_state: DayState) -> HexudonSimulator:
+        """A simulator at the start of this day that also knows our road history, so the traffic it
+        computes for tomorrow is the one a single-team match would get."""
+        sim = HexudonSimulator.from_day_state(board, day_state)
+        sim.road_stays = {pos: list(v) for pos, v in self.road_stays.items()}
+        return sim
+
+    def _multi(self, day: int, day_state: DayState, board: BoardConfig, team_config: TeamConfig) -> list[list[int]]:
+        """E015: one plan per entry of `starts`, sharing the day's time budget; keep the best by today
+        (rollout = 0) or by today + a quick plan of tomorrow, never worse than the first plan today."""
+        t0, limit, seen, seed = time.perf_counter(), self.time_limit, set(self.collected_brands_all_match), self.seed
+        total = limit if limit is not None else self.budget * board.day_seconds[day] if board.day_seconds else None
+        last = day + 1 >= len(board.day_steps)
+        best = first_today = None
+        try:
+            for n, (kappa, offset) in enumerate(self.starts):
+                left = None if total is None else total - (time.perf_counter() - t0)
+                if n and left is not None and left <= 0:
+                    self.capped_days += 1
+                    break
+                self.kappa, self.seed, self.time_limit = kappa, seed + offset, left
+                self.collected_brands_all_match = set(seen)
+                plan = self._solve_one(day, day_state, board, team_config)
+                after = set(self.collected_brands_all_match)
+                sim = self._sim_from(board, day_state)
+                res = sim.simulate_day(plan)
+                if not res.valid:
+                    continue
+                b1 = res.brands_collected_today
+                today = (len(b1 - seen), len(b1))
+                score = (*today, res.servings_collected_today)
+                if first_today is None:
+                    first_today = today
+                elif self.rollout and today < first_today:
+                    continue
+                if self.rollout and not last:
+                    score = self._tomorrow(day, sim, board, team_config, seen | b1, score, seed, t0, total)
+                if best is None or score > best[0]:
+                    best = (score, n, plan, after)
+        finally:
+            self.kappa, self.seed, self.time_limit = 0.0, seed, limit
+        if best is None:  # every plan failed the check: the single-plan path has its own fallbacks
+            self.collected_brands_all_match = set(seen)
+            return self._solve_one(day, day_state, board, team_config)
+        _, n, plan, after = best
+        self.start_picks.append(n)
+        self.collected_brands_all_match = after
+        return plan
+
+    def _tomorrow(self, day: int, sim: HexudonSimulator, board: BoardConfig, team_config: TeamConfig,
+                  seen: set[int], score: tuple[int, int, int], seed: int, t0: float,
+                  total: Optional[float]) -> tuple[int, int, int]:
+        """Today's score plus tomorrow's, planned by a quick planner from where today's plan leaves us."""
+        quick = RoutePlannerSolver(iterations=self.rollout, seed=seed, depot=self.depot, rescue=self.rescue,
+                                   guard=self.guard, depot_lam=self.depot_lam, time_fraction=self.time_fraction)
+        if total is not None:
+            quick.time_limit = max(0.0, total - (time.perf_counter() - t0))
+        quick.collected_brands_all_match = set(seen)
+        state = sim.get_day_state()
+        res = sim.simulate_day(quick.solve_day(day + 1, state, board, team_config))
+        if not res.valid:
+            return score
+        b2 = res.brands_collected_today
+        return (score[0] + len(b2 - seen), score[1] + len(b2), score[2] + res.servings_collected_today)
+
+    def _solve_one(self, day: int, day_state: DayState, board: BoardConfig, team_config: TeamConfig) -> list[list[int]]:
         if self.depot and self.guard:
             plan = self._guarded(day, day_state, board)
         else:

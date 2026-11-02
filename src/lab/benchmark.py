@@ -51,7 +51,7 @@ def _run_one(solver: str, q_name: str, board, team_config, params: dict[str, Any
         "cumulative_bound": bnd["cumulative_bound"],
         "servings_bound": bnd["servings_bound"],
     }
-    for attr in ("fallback_days", "capped_days", "depot_fallback_days", "guard_days"):
+    for attr in ("fallback_days", "capped_days", "depot_fallback_days", "guard_days", "start_picks"):
         if hasattr(s, attr):
             rec[attr] = getattr(s, attr)
     return rec

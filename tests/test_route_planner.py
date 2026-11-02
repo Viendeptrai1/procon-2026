@@ -102,3 +102,38 @@ def test_beam_build_respects_steps_fuel_and_stock():
     assert visits.count(1) <= 1
     assert r.route[0] == [1, 2, 3]   # 3 fuel: three unit steps; patrol 1 then cannot take spot 1 again
     assert 1 not in r.route[1]
+
+
+def test_single_start_is_the_champion_plan():
+    """E015: starts with only the first plan gives exactly the plan of the solver without starts."""
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_A05")
+    params = dict(iterations=20, depot=True, rescue=True, guard=True, depot_lam=True, beam=20)
+    key = lambda r: (r.score.distinct_types, r.score.cumulative_daily_types, r.score.total_servings)
+    a = LabRunner.run_offline(make_solver("planner", **params), board, team)
+    b = LabRunner.run_offline(make_solver("planner", starts="0:0", **params), board, team)
+    assert key(a) == key(b)
+
+
+@pytest.mark.parametrize("rollout", [0, 10])
+def test_multi_start_valid_and_never_below_first_plan_today(rollout):
+    """E015: every day's plan is valid and, today, ranks at least as well as the first start's plan on
+    new brands and brands (and also on servings when judged on today only)."""
+    from src.core.simulator import HexudonSimulator
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_B01")
+    params = dict(iterations=20, depot=True, rescue=True, guard=True, depot_lam=True, beam=20)
+    multi = make_solver("planner", starts="0:0,0.5:0,0:1", rollout=rollout, **params)
+    sim = HexudonSimulator(board, team)
+    sim.initialize_match(multi.select_agent_types(board, team.agents))
+    for day in range(len(board.day_steps)):
+        state = sim.get_day_state()
+        seen = set(multi.collected_brands_all_match)
+        first = make_solver("planner", **params)
+        first.collected_brands_all_match = set(seen)
+        ref = HexudonSimulator.from_day_state(board, state).simulate_day(first.solve_day(day, state, board, team))
+        res = sim.simulate_day(multi.solve_day(day, state, board, team))
+        assert res.valid, res.error_message
+        rank = lambda r: (len(r.brands_collected_today - seen), len(r.brands_collected_today), r.servings_collected_today)
+        assert rank(res)[:2] >= rank(ref)[:2]
+        if not rollout:
+            assert rank(res) >= rank(ref)
+    assert multi.fallback_days == 0 and len(multi.start_picks) == len(board.day_steps)
