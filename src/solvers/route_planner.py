@@ -21,6 +21,7 @@ Each day:
 
 from __future__ import annotations
 import heapq
+import math
 import random
 import time
 from typing import Callable, Optional
@@ -36,7 +37,8 @@ INF = float("inf")
 class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
                  time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False,
-                 depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False):
+                 depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False,
+                 anneal: float = 0.0, relocate: bool = False, beam: int = 0):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -46,7 +48,13 @@ class RoutePlannerSolver(GreedyBfsSolver):
         guard: with depot, also plan the day without the depot (first, within the same time budget) and
         submit the depot plan only if the simulator scores it at least as well in ranking order (E005c).
         depot_lam: in the depot plan, price fuel at what a refill costs, a round trip from the average spot
-        to the most central plain cell per tank, instead of a whole day of all patrols per tank (E011)."""
+        to the most central plain cell per tank, instead of a whole day of all patrols per tank (E011).
+        anneal: initial temperature of simulated annealing in the ruin-and-recreate loop (0 = only accept
+        candidates that are not worse). A candidate with the same brand counts and fewer servings is
+        accepted with probability exp(-loss / T), T falling linearly to 0 (E012).
+        relocate: after every fill, run the relocate local search and fill again (E013 probe).
+        beam: if > 0, also build the day's routes patrol by patrol with a beam search of this width and
+        start the ruin-and-recreate search from it when it ranks higher than cheapest insertion (E013)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -57,6 +65,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.rescue = rescue
         self.guard = guard
         self.depot_lam = depot_lam
+        self.anneal = anneal
+        self.relocate = relocate
+        self.beam = beam
         self.guard_days = 0  # days where the guard kept the plan without the depot (diagnostics)
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
@@ -177,25 +188,48 @@ class RoutePlannerSolver(GreedyBfsSolver):
         def score(r: "DayRoutes") -> tuple:
             return r.objective() if nxt is None else r.two_day_objective(*nxt)
 
+        if self.relocate:
+            day_routes.improve()
+            day_routes.fill()
+        # Beam search starts (E013): each is searched as well, so a start that misses a brand can be repaired.
+        starts = [day_routes]
+        if self.beam and depot:
+            for brands_first in (True, False):
+                alt = day_routes.copy()
+                alt.beam_build(self.beam, brands_first)
+                alt.fill()
+                if all(alt.feasible(p) for p in alt.patrols):
+                    starts.append(alt)
+
         # Ruin and recreate (E003d): keep a rebuilt solution when it is not worse in ranking order.
         cap = self.time_fraction * board.day_seconds[day] if board.day_seconds else float("inf")
         if self.time_limit is not None:
             cap = min(cap, self.time_limit)
-        rng = random.Random(self.seed * 1_000_003 + day)
-        current, cur_obj = day_routes, score(day_routes)
-        best, best_obj = current, cur_obj
-        for _ in range(self.iterations):
-            if time.perf_counter() - t0 > cap:
-                self.capped_days += 1
-                break
-            cand = current.copy()
-            cand.ruin(rng)
-            cand.fill()
-            obj = score(cand)
-            if obj >= cur_obj:
-                current, cur_obj = cand, obj
-                if obj > best_obj:
-                    best, best_obj = cand, obj
+        best, best_obj, capped = None, None, False
+        for n, start in enumerate(starts):
+            rng = random.Random(self.seed * 1_000_003 + day + 7_919 * n)
+            current, cur_obj = start, score(start)
+            if best is None or cur_obj > best_obj:
+                best, best_obj = current, cur_obj
+            rounds = self.iterations // len(starts)  # the same total budget, shared by the starts
+            for k in range(rounds):
+                if time.perf_counter() - t0 > cap:
+                    capped = True
+                    break
+                cand = current.copy()
+                cand.ruin(rng)
+                cand.fill()
+                if self.relocate:
+                    cand.improve()
+                    cand.fill()
+                obj = score(cand)
+                temp = self.anneal * (1 - k / rounds)
+                if obj >= cur_obj or (temp > 0 and obj[:2] == cur_obj[:2]
+                                      and rng.random() < math.exp((obj[2] - cur_obj[2]) / temp)):
+                    current, cur_obj = cand, obj
+                    if obj > best_obj:
+                        best, best_obj = cand, obj
+        self.capped_days += capped
         day_routes = best
 
         if depot:
@@ -480,6 +514,139 @@ class DayRoutes:
                 today.add(self.brand[v])
                 for u in self.spots:
                     cache[(p, u)] = None if u in visited[p] else self.best_insertion(p, u)
+
+    def beam_build(self, width: int, brands_first: bool = True) -> None:
+        """Rebuild every route from scratch, one patrol after another, by beam search over spot sequences
+        (E013). States extend a route by one spot; each depth keeps the `width` best states in ranking
+        order (brands new to the match, brands new today, then fewest steps), and the patrol takes the best
+        state of any depth. Later patrols see the stock and brands earlier ones used. Respects the day's
+        steps, the patrol's fuel and, for a depot plan, the reserve to get back to the depot.
+        brands_first=False ranks states by servings alone (fewest steps per depth)."""
+        idx = {v: j for j, v in enumerate(self.spots)}
+        depot = getattr(self, "depot", None)
+        reserve = getattr(self, "reserve", False)
+        S, seen, brand = self.S, self.seen, self.brand
+        # per cell: spots reachable from it, nearest first: (steps, spot, bit, fuel, brand, fuel back to depot)
+        moves: dict[int, list] = {}
+
+        def options(cell):
+            if cell not in moves:
+                ls, lf, _ = self.legs[cell]
+                moves[cell] = sorted((ls[v], v, 1 << idx[v], lf[v], brand[v],
+                                      self.legs[v][1].get(depot, INF) if reserve else 0)
+                                     for v in self.spots if v in ls)
+            return moves[cell]
+
+        visits = {v: 0 for v in self.spots}
+        parked = {}
+        for p in self.patrols:
+            v = self.start[p]
+            if v in self.stock and visits[v] < self.stock[v]:
+                parked[p] = v
+                visits[v] += 1
+        today = {brand[v] for v in parked.values()}
+        for p in self.patrols:
+            cap = self.fuel[p]
+            floor = self.floor[p] if reserve else 0
+            full = {v for v in self.spots if visits[v] >= self.stock[v]}
+            mask0 = 1 << idx[parked[p]] if p in parked else 0
+            beam = [(0, 0, 0, 0, self.start[p], mask0, frozenset(), ())]  # new, newt, steps, fuel, cell, mask, brands, path
+            best = (0, 0, 0, 0, ())
+            while beam:
+                nxt = {}
+                for new, newt, stp, fu, cell, mask, brands, path in beam:
+                    for d, v, bit, f1, c, back in options(cell):
+                        t = stp + d
+                        if t > S:
+                            break
+                        if mask & bit or v in full:
+                            continue
+                        f = fu + f1
+                        if f > cap or (reserve and cap - f - back < floor):
+                            continue
+                        fresh = c not in brands and c not in today
+                        if brands_first:
+                            val = (new + (fresh and c not in seen), newt + fresh, -t, -f)
+                        else:
+                            val = (0, 0, -t, -f)
+                        key = (v, mask | bit)
+                        old = nxt.get(key)
+                        if old is None or val > old[0]:
+                            nxt[key] = (val, brands | {c} if fresh else brands, path + (v,))
+                if not nxt:
+                    break
+                ranked = sorted(nxt.items(), key=lambda kv: kv[1][0], reverse=True)[:width]
+                beam = [(val[0], val[1], -val[2], -val[3], v, m, br, path) for (v, m), (val, br, path) in ranked]
+                top = beam[0]
+                cand = (top[0], top[1], len(top[7]), -top[2], top[7])
+                if cand[:4] > best[:4]:
+                    best = cand
+            self.route[p] = list(best[4])
+            self.recompute(p)
+            for v in self.route[p]:
+                visits[v] += 1
+                today.add(brand[v])
+
+    def feasible(self, p: int) -> bool:
+        return self.tot_s[p] <= self.S and self.tot_f[p] <= self.fuel[p]
+
+    def cost(self, p: int) -> float:
+        return self.tot_s[p] + self.lam * self.tot_f[p]
+
+    def improve(self, passes: int = 2) -> None:
+        """Relocate local search (E013): move one spot visit to its cheapest feasible position in the same
+        or another patrol's route when that lowers the two routes' total cost. The set of visits, and so
+        brands and servings, is unchanged; the time saved is for the next fill()."""
+        for _ in range(passes):
+            moved = False
+            for p in self.patrols:
+                i = 0
+                while i < len(self.route[p]):
+                    v = self.route[p][i]
+                    if v not in self.stock:  # a depot stop stays where the search put it
+                        i += 1
+                        continue
+                    old_route, old_p = list(self.route[p]), self.cost(p)
+                    self.route[p] = old_route[:i] + old_route[i + 1:]
+                    self.recompute(p)
+                    if not self.feasible(p):
+                        self.route[p] = old_route
+                        self.recompute(p)
+                        i += 1
+                        continue
+                    best = None
+                    for q in self.patrols:
+                        if q != p and v in self.route[q]:
+                            continue
+                        ins = self.best_insertion(q, v)
+                        if ins is None:
+                            continue
+                        gain = old_p - self.cost(p) - ins[0] if q != p else old_p - self.cost(p) - ins[0]
+                        if gain > 1e-9 and (best is None or gain > best[0]):
+                            best = (gain, q, ins)
+                    if best is None:
+                        self.route[p] = old_route
+                        self.recompute(p)
+                        i += 1
+                        continue
+                    _, q, (dc, k, ds, df) = best
+                    old_q = list(self.route[q])
+                    self.insert(q, k, v, ds, df)
+                    if q != p:
+                        self.recompute(q)
+                    if not (self.feasible(p) and self.feasible(q)):  # exact re-check (depot waits, reserve)
+                        self.route[q] = old_q
+                        self.recompute(q)
+                        self.route[p] = old_route
+                        self.recompute(p)
+                        i += 1
+                        continue
+                    moved = True
+                    if q != p:
+                        continue  # the next visit slid into position i
+                    i += 1
+            if not moved:
+                break
 
     def ruin(self, rng: random.Random) -> None:
         """Remove some planned visits: random ones, a spatial cluster, or one patrol's whole route."""

@@ -71,3 +71,34 @@ def test_guarded_depot_never_below_plain_plan_today():
         rank = lambda r: (len(r.brands_collected_today - seen), len(r.brands_collected_today), r.servings_collected_today)
         assert rank(res) >= rank(ref)
     assert guarded.fallback_days == 0 and guarded.depot_fallback_days == 0
+
+
+def test_beam_plans_valid_and_off_by_default():
+    """E013: beam starts give valid plans every day, and beam=0 leaves the champion's routes untouched."""
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_A05")
+    params = dict(iterations=20, depot=True, rescue=True, guard=True, depot_lam=True)
+    beamed = make_solver("planner", beam=50, **params)
+    res = LabRunner.run_offline(beamed, board, team)
+    assert res.valid, res.error_message
+    assert beamed.fallback_days == 0 and beamed.depot_fallback_days == 0
+    a = LabRunner.run_offline(make_solver("planner", **params), board, team)
+    b = LabRunner.run_offline(make_solver("planner", beam=0, **params), board, team)
+    key = lambda r: (r.score.distinct_types, r.score.cumulative_daily_types, r.score.total_servings)
+    assert key(a) == key(b)
+
+
+def test_beam_build_respects_steps_fuel_and_stock():
+    """Beam routes fit the day and the tank, and never visit a spot more often than its stock."""
+    from src.solvers.route_planner import DayRoutes
+    d = {(a, b): abs(a - b) for a in range(6) for b in range(6)}
+    legs = {a: ({b: 2 * d[a, b] for b in range(6)}, {b: d[a, b] for b in range(6)}, {}) for a in range(6)}
+    spots = [1, 2, 3, 4, 5]
+    r = DayRoutes([0, 1], {0: 0, 1: 0}, {0: 3, 1: 10}, 8, 0.0, spots, {v: v for v in spots},
+                  {1: 1, 2: 2, 3: 2, 4: 2, 5: 2}, set(), legs)
+    r.beam_build(10)
+    for p in r.patrols:
+        assert r.feasible(p)
+    visits = [v for p in r.patrols for v in r.route[p]]
+    assert visits.count(1) <= 1
+    assert r.route[0] == [1, 2, 3]   # 3 fuel: three unit steps; patrol 1 then cannot take spot 1 again
+    assert 1 not in r.route[1]
