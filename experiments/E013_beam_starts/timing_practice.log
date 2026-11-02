@@ -1,0 +1,25 @@
+  [beam_serial] 1/8 runs, 21s elapsed, ~147s left
+  [beam_serial] 2/8 runs, 40s elapsed, ~120s left
+  [beam_serial] 3/8 runs, 62s elapsed, ~104s left
+  [beam_serial] 4/8 runs, 77s elapsed, ~77s left
+  [beam_serial] 5/8 runs, 93s elapsed, ~56s left
+  [beam_serial] 6/8 runs, 107s elapsed, ~36s left
+  [beam_serial] 7/8 runs, 119s elapsed, ~17s left
+  [beam_serial] 8/8 runs, 132s elapsed, ~0s left
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        620 |        3.4553 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        657 |        2.8816 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        636 |        3.9836 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        743 |        2.0397 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        841 |        2.0974 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        705 |        1.9447 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        711 |        1.5674 | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        714 |        1.9235 | -       |
+[beam_serial] set=practice (a8ca2020c80d9330) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.133 git=cec35b1
+
+Saved experiments/E013_beam_starts/results/timing/practice__beam_serial.json

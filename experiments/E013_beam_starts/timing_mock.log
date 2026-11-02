@@ -1,0 +1,24 @@
+  [beam_serial] 1/8 runs, 15s elapsed, ~103s left
+  [beam_serial] 2/8 runs, 31s elapsed, ~93s left
+  [beam_serial] 3/8 runs, 44s elapsed, ~73s left
+  [beam_serial] 4/8 runs, 59s elapsed, ~59s left
+  [beam_serial] 5/8 runs, 74s elapsed, ~45s left
+  [beam_serial] 6/8 runs, 86s elapsed, ~29s left
+  [beam_serial] 7/8 runs, 90s elapsed, ~13s left
+  [beam_serial] 8/8 runs, 92s elapsed, ~0s left
+
+Running benchmark on 8 instance(s) of set 'mock' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        620 |        2.1585 | -       |
+| Q02        |      0 | YES     | 20/20      | 200/200      |        674 |        1.8822 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        657 |        1.6664 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        636 |        2.0974 | -       |
+| Q05        |      0 | YES     | 15/15      | 150/150      |        836 |        1.9956 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        743 |        1.6855 | -       |
+| Q11        |      0 | YES     | 16/16      | 112/112      |        299 |        0.6376 | -       |
+| Q18        |      0 | YES     | 16/16      | 111/112      |        230 |        0.3796 | -       |
+[beam_serial] set=mock (687e21d900f38b56) runs=8 valid=8/8 distinct/brands=1.000 cumulative/ceiling=0.999 worst day time/limit=0.072 git=cec35b1
+
+Saved experiments/E013_beam_starts/results/timing/mock__beam_serial.json
