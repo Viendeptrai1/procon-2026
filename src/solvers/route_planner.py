@@ -38,7 +38,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
     def __init__(self, name: str = "RoutePlanner", iterations: int = 0, seed: int = 0,
                  time_limit: Optional[float] = None, time_fraction: float = 0.4, lookahead: bool = False,
                  depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False,
-                 anneal: float = 0.0, relocate: bool = False, beam: int = 0):
+                 anneal: float = 0.0, relocate: bool = False, beam: int = 0, pick_refuel: bool = False):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -54,7 +54,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         accepted with probability exp(-loss / T), T falling linearly to 0 (E012).
         relocate: after every fill, run the relocate local search and fill again (E013 probe).
         beam: if > 0, also build the day's routes patrol by patrol with a beam search of this width and
-        start the ruin-and-recreate search from it when it ranks higher than cheapest insertion (E013)."""
+        start the ruin-and-recreate search from it when it ranks higher than cheapest insertion (E013).
+        pick_refuel: when a refuel agent is used, make it the agent whose choice gives the best day-1 plan
+        (a quicker planner: 50 rounds, beam 100), instead of always the last agent (E014)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -68,10 +70,38 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.anneal = anneal
         self.relocate = relocate
         self.beam = beam
+        self.pick_refuel = pick_refuel
         self.guard_days = 0  # days where the guard kept the plan without the depot (diagnostics)
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
         self.capped_days = 0     # days where the search hit the time cap before finishing its iterations
+
+    def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
+        types = super().select_agent_types(board, initial_agents)
+        if not self.pick_refuel or 1 not in types:
+            return types
+        from ..core.models import TeamConfig as _Team
+        team = _Team(game_id=board.game_id, agents=list(initial_agents))
+        best = None
+        for k in reversed(range(len(types))):  # ties keep the later agent, the old rule's choice first
+            cand = [0] * len(types)
+            cand[k] = 1
+            probe = RoutePlannerSolver(iterations=50, seed=self.seed, depot=self.depot, rescue=self.rescue,
+                                       depot_lam=self.depot_lam, beam=min(self.beam, 100), time_fraction=100)
+            sim = HexudonSimulator(board, team)
+            sim.initialize_match(cand)
+            state = sim.get_day_state()
+            plan = probe._plan(0, state, board, self.depot) or probe._plan(0, state, board, False)
+            if plan is None:
+                continue
+            res = sim.simulate_day(plan)
+            if not res.valid:
+                continue
+            score = (len(res.brands_collected_today), res.servings_collected_today)
+            if best is None or score > best[0]:
+                best = (score, cand)
+        self.collected_brands_all_match.clear()
+        return types if best is None else best[1]
 
     def _legs_from(self, grid: HexGrid, board: BoardConfig, root: int, traffics: dict[int, TrafficStatus],
                    lam: float) -> tuple[dict[int, int], dict[int, int], dict[int, tuple[int, int]]]:
