@@ -137,3 +137,16 @@ def test_multi_start_valid_and_never_below_first_plan_today(rollout):
         if not rollout:
             assert rank(res) >= rank(ref)
     assert multi.fallback_days == 0 and len(multi.start_picks) == len(board.day_steps)
+
+
+def test_admit_skips_starts_that_do_not_fit():
+    """E015c: when the time left is under admit x the first plan's time (here always), admit stops after the
+    first plan (a skipped start, not a capped search) and the day's plan is the first start's plan."""
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_A05")
+    params = dict(iterations=20, depot=True, rescue=True, guard=True, depot_lam=True, beam=20)
+    key = lambda r: (r.score.distinct_types, r.score.cumulative_daily_types, r.score.total_servings)
+    tight = make_solver("planner", starts="0:0,0.5:0,0:1", rollout=10, admit=1e9, **params)
+    a = LabRunner.run_offline(tight, board, team)
+    b = LabRunner.run_offline(make_solver("planner", **params), board, team)
+    assert key(a) == key(b)
+    assert tight.skipped_starts == len(board.day_steps) and tight.capped_days == 0
