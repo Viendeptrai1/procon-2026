@@ -14,6 +14,7 @@ SETS = {
     "dev": ROOT / "data" / "instances" / "dev",
     "holdout": ROOT / "data" / "instances" / "holdout",
     "final": ROOT / "data" / "instances" / "final",  # sealed: run once, just before the contest
+    "tune": ROOT / "data" / "instances" / "tune",  # pilot probes only, never a promotion decision
     "mock": ROOT / "data" / "mock",          # Mock Contest #14 questions (official, read-only)
 }
 

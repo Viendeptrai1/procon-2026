@@ -35,8 +35,11 @@ COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
     # Sealed final exam: never benchmarked during development. Run once, just before the contest, to confirm
     # the final champion beats earlier ones on maps no decision has seen (run_lab.py logs every look).
     "final": (2, 12, 12, 9001),
+    # Pilot set for probes before a PROTOCOL (2026-11-03): practice and mock had been used for every probe,
+    # and they hold one very low fuel map. Never used to accept or reject anything.
+    "tune": (1, 6, 0, 7001),
 }
-TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN"}
+TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN", "tune": "TU"}
 
 
 def plan(set_name: str):
