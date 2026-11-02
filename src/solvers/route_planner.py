@@ -40,7 +40,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  depot: bool = False, rescue: bool = False, guard: bool = False, depot_lam: bool = False,
                  anneal: float = 0.0, relocate: bool = False, beam: int = 0, pick_refuel: bool = False,
                  starts: str = "", rollout: int = 0, budget: float = 0.8, admit: float = 0.0,
-                 rollout_days: int = 1):
+                 rollout_days: int = 1, pack: float = 0.0, pack_beam: int = 0, lam_scale: float = 1.0,
+                 mobile: bool = False):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -70,7 +71,16 @@ class RoutePlannerSolver(GreedyBfsSolver):
         admit: if > 0, start another plan only while the time left is at least admit times what the first
         plan took (its rollout included); otherwise stop there, as a skipped start rather than a capped
         search (E015c). With 0, later plans run in whatever time is left (E015).
-        rollout_days: how many following days the rollout plans and adds to the score (1 = tomorrow)."""
+        rollout_days: how many following days the rollout plans and adds to the score (1 = tomorrow).
+        pack: if > 0, keep every feasible route each patrol had during the search (one per set of stops, the
+        cheapest), then choose one route per patrol by set packing (CP-SAT, this deterministic time limit)
+        in ranking order, and keep the result if it ranks higher (E017, after HALNS, Hammami 2020).
+        pack_beam: with pack, also add to each patrol's pool every state of a beam search of this width over
+        that patrol's routes alone (fewest steps per number of spots), so the pool is diverse.
+        lam_scale: multiplies the depot plan's fuel price (depot_lam), e.g. 0.5 to spend fuel more freely.
+        mobile: with depot, also try a moving refuel agent (E017): it serves one half of the spots from a
+        station there, then at a switch step drives to a station in the other half for the rest of the day;
+        patrols may refill at either station while the agent is there."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -88,6 +98,10 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.starts = [(float(k.rstrip("s")), k.endswith("s"), int(o))
                        for k, o in (c.split(":") for c in starts.split(","))] if starts else []
         self.rollout_days = rollout_days
+        self.pack = pack
+        self.pack_beam = pack_beam
+        self.lam_scale = lam_scale
+        self.mobile = mobile
         self.rollout = rollout
         self.budget = budget
         self.kappa = 0.0  # planning-only surcharge per move from a road cell (set per plan by `starts`)
@@ -100,6 +114,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.depot_fallback_days = 0  # days where the depot plan failed the simulator check (diagnostics)
         self.fallback_days = 0   # days where the planned routes failed the self-check (diagnostics)
         self.capped_days = 0     # days where the search hit the time cap before finishing its iterations
+        self.packed_days = 0     # plans where set packing over the route pool beat the search (E017)
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
         types = super().select_agent_types(board, initial_agents)
@@ -311,7 +326,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         if depot and self.depot_lam and refuel_idx is not None:
             central = self._central_cell(grid, board, legs, spots)
             if central is not None:
-                lam = 2 * sum(legs[s][0][central] for s in spots) / len(spots) / board.fuel_limits
+                lam = self.lam_scale * 2 * sum(legs[s][0][central] for s in spots) / len(spots) / board.fuel_limits
                 legs = {r: self._legs_from(grid, board, r, traffics, lam) for r in roots}
 
         args = (patrols, {p: agents[p].pos for p in patrols}, {p: agents[p].fuel for p in patrols}, S, lam, spots,
@@ -351,9 +366,19 @@ class RoutePlannerSolver(GreedyBfsSolver):
         if self.time_limit is not None:
             cap = min(cap, self.time_limit)
         best, best_obj, capped = None, None, False
+        pool: dict[int, dict[frozenset, tuple[float, list[int]]]] = {p: {} for p in patrols}
+
+        def collect(r: "DayRoutes") -> None:
+            for p in r.patrols:
+                key, c = frozenset(r.route[p]), r.cost(p)
+                if (key not in pool[p] or c < pool[p][key][0]) and r.feasible(p):
+                    pool[p][key] = (c, list(r.route[p]))
+
         for n, start in enumerate(starts):
             rng = random.Random(self.seed * 1_000_003 + day + 7_919 * n)
             current, cur_obj = start, score(start)
+            if self.pack:
+                collect(start)
             if best is None or cur_obj > best_obj:
                 best, best_obj = current, cur_obj
             rounds = self.iterations // len(starts)  # the same total budget, shared by the starts
@@ -367,6 +392,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 if self.relocate:
                     cand.improve()
                     cand.fill()
+                if self.pack:
+                    collect(cand)
                 obj = score(cand)
                 temp = self.anneal * (1 - k / rounds)
                 if obj >= cur_obj or (temp > 0 and obj[:2] == cur_obj[:2]
@@ -375,6 +402,20 @@ class RoutePlannerSolver(GreedyBfsSolver):
                     if obj > best_obj:
                         best, best_obj = cand, obj
         self.capped_days += capped
+        if self.pack and nxt is None:
+            if self.pack_beam:
+                for p in patrols:
+                    for route in best.beam_pool(p, self.pack_beam):
+                        trial = best.copy()
+                        trial.route[p] = route
+                        trial.recompute(p)
+                        key, c = frozenset(route), trial.cost(p)
+                        if (key not in pool[p] or c < pool[p][key][0]) and trial.feasible(p):
+                            pool[p][key] = (c, route)
+            packed = self._pack(best, pool)
+            if packed is not None and score(packed) > best_obj:
+                best = packed
+                self.packed_days += 1
         day_routes = best
 
         if depot:
@@ -407,6 +448,70 @@ class RoutePlannerSolver(GreedyBfsSolver):
         if refuel_idx is not None:
             plans[refuel_idx] = self._plan_refuel(grid, board, day_state, S, refuel_idx, end_pos, end_fuel)
         return plans
+
+    def _pack(self, template: "DayRoutes", pool: dict[int, dict]) -> Optional["DayRoutes"]:
+        """Set packing over the route pool: one route per patrol (the empty route included), visits per spot
+        within its stock, maximizing new brands, then brands today, then servings, then lower route cost."""
+        from ortools.sat.python import cp_model
+        r0 = template
+        visits0 = {v: 0 for v in r0.spots}
+        parked = {}
+        for p in r0.patrols:  # a patrol parked on a spot collects there first (DayRoutes.visit_sets)
+            v = r0.start[p]
+            if v in r0.stock and visits0[v] < r0.stock[v]:
+                visits0[v] += 1
+                parked[p] = v
+        brands0 = {r0.brand[v] for v in parked.values()}
+        m = cp_model.CpModel()
+        choice: dict[int, list[tuple[object, list[int]]]] = {}
+        cover_spot: dict[int, list] = {v: [] for v in r0.spots}
+        cover_brand: dict[int, list] = {}
+        cost_terms = []
+        for p in r0.patrols:
+            routes = [(0.0, [])] + [cr for cr in pool[p].values() if cr[1]]
+            if r0.route[p] and all(route != r0.route[p] for _, route in routes):
+                routes.append((r0.cost(p), list(r0.route[p])))
+            choice[p] = []
+            for c, route in routes:
+                x = m.NewBoolVar("")
+                choice[p].append((x, route))
+                cost_terms.append(int(round(c * 10)) * x)
+                for v in set(route):
+                    if v in cover_spot and parked.get(p) != v:
+                        cover_spot[v].append(x)
+                        cover_brand.setdefault(r0.brand[v], []).append(x)
+            m.AddExactlyOne(x for x, _ in choice[p])
+            for x, route in choice[p]:  # start from the search's own solution
+                m.AddHint(x, route == r0.route[p])
+        for v, xs in cover_spot.items():
+            if xs:
+                m.Add(sum(xs) <= r0.stock[v] - visits0[v])
+        new_terms, brand_terms = [], []
+        for b in set(r0.brand.values()):
+            if b in brands0:
+                continue
+            xs = cover_brand.get(b)
+            if not xs:
+                continue
+            y = m.NewBoolVar("")
+            m.Add(y <= sum(xs))
+            brand_terms.append(y)
+            if b not in r0.seen:
+                new_terms.append(y)
+        servings = [x for xs in cover_spot.values() for x in xs]
+        m.Maximize(10**12 * sum(new_terms) + 10**9 * sum(brand_terms) + 10**6 * sum(servings) - sum(cost_terms))
+        solver = cp_model.CpSolver()
+        solver.parameters.num_workers = 1
+        solver.parameters.max_deterministic_time = self.pack
+        if solver.Solve(m) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return None
+        sol = r0.copy()
+        for p in r0.patrols:
+            sol.route[p] = next(list(route) for x, route in choice[p] if solver.Value(x))
+            sol.recompute(p)
+            if not sol.feasible(p):
+                return None
+        return sol
 
     @staticmethod
     def _central_cell(grid: HexGrid, board: BoardConfig, legs, spots: list[int]) -> Optional[int]:
@@ -458,7 +563,66 @@ class RoutePlannerSolver(GreedyBfsSolver):
                     r = cand
             if best is None or r.objective() > best.objective():
                 best = r
+        if self.mobile:
+            for r in self._mobile_routes(grid, board, day, traffics, refuel_steps, legs, args):
+                if r.objective() > best.objective():
+                    best = r
         return best, refuel_steps, refuel_prev
+
+    def _mobile_routes(self, grid: HexGrid, board: BoardConfig, day: int, traffics, refuel_steps, legs, args):
+        """E017: two-station schedules for the refuel agent. The spots are split in two halves along the
+        map's longer axis; each half's station is the plain cell (not a spot) the refuel agent can reach
+        with the fewest total steps from that half's spots. The agent waits at the nearer station until a
+        switch step (a third, half or two thirds of the day), then drives to the other one and stays."""
+        S, lam, spots = args[3], args[4], args[5]
+        spot_set = set(spots)
+        coord = {v: grid.pos_to_coord(v) for v in spots}
+        spread = [max(c[a] for c in coord.values()) - min(c[a] for c in coord.values()) for a in (0, 1)]
+        axis = 0 if spread[0] >= spread[1] else 1
+        cut = sorted(c[axis] for c in coord.values())[len(spots) // 2]
+        halves = [[v for v in spots if coord[v][axis] < cut], [v for v in spots if coord[v][axis] >= cut]]
+        stations = []
+        for half in halves:
+            best = None
+            for c, st in refuel_steps.items():
+                r, col = grid.pos_to_coord(c)
+                if c in spot_set or st >= S or board.cells[r][col] != TerrainType.PLAIN:
+                    continue
+                total = sum(legs[v][0].get(c, INF) for v in half)
+                if best is None or total < best[0]:
+                    best = (total, c)
+            if best is None or not half:
+                return []
+            stations.append(best[1])
+        a, b = sorted(stations, key=lambda c: refuel_steps[c])
+        if a == b:
+            return []
+        for c in (a, b):
+            if c not in legs:
+                legs[c] = self._legs_from(grid, board, c, traffics, lam)
+        drive = {c: self._legs_from(grid, board, c, traffics, 0.0) for c in (a, b)}
+        out = []
+        for first, second, switch in ((a, b, S // 3), (a, b, S // 2), (a, b, 2 * S // 3), (b, a, S // 2)):
+            open1 = refuel_steps[first]
+            if open1 >= switch or second not in drive[first][0]:
+                continue
+            open2 = switch + drive[first][0][second]
+            if open2 >= S:
+                continue
+            r = MobileRoutes(*args, stations=[(first, open1, switch), (second, open2, S)], tank=board.fuel_limits,
+                             reserve=day + 1 < len(board.day_steps))
+            r.drive = {first: drive[first][2]}
+            r.fill()
+            for p in r.patrols:
+                cand = r.copy()
+                cand.route[p] = []
+                cand.recompute(p)
+                cand.add_depot(p)
+                cand.fill()
+                if cand.objective() >= r.objective():
+                    r = cand
+            out.append(r)
+        return out
 
     def _depot_actions(self, routes: "DepotRoutes", legs, refuel_prev, refuel_pos: int, refuel_idx: int,
                        n_agents: int, rescue_legs=None) -> list[list[int]]:
@@ -478,8 +642,14 @@ class RoutePlannerSolver(GreedyBfsSolver):
             if routes.tot_s[p] < routes.S:
                 actions.append(-(routes.S - routes.tot_s[p]))
             plans[p] = actions
-        actions = self._directions(refuel_prev, refuel_pos, routes.depot)
-        t = routes.open_at
+        stations = getattr(routes, "stations", [(routes.depot, routes.open_at, routes.S)])
+        actions = self._directions(refuel_prev, refuel_pos, stations[0][0])
+        t = stations[0][1]
+        for (cell, _, close), (nxt, open_next, _) in zip(stations, stations[1:]):
+            if close > t:
+                actions.append(-(close - t))
+            actions += self._directions(routes.drive[cell], cell, nxt)
+            t = open_next
         if rescue_legs is not None:
             end, fuel = routes.end_state()
             cell = end[min(routes.patrols, key=lambda p: fuel[p])]
@@ -732,6 +902,40 @@ class DayRoutes:
                 visits[v] += 1
                 today.add(brand[v])
 
+    def beam_pool(self, p: int, width: int) -> list[list[int]]:
+        """Every state of a beam search over patrol p's routes alone (other patrols and brands ignored): each
+        depth keeps the `width` routes with the fewest steps among those ending at a spot with a given set of
+        spots. Respects the day's steps, p's fuel and, for a depot plan, the reserve to get back to the depot."""
+        idx = {v: j for j, v in enumerate(self.spots)}
+        depot = getattr(self, "depot", None)
+        reserve = getattr(self, "reserve", False)
+        cap, floor = self.fuel[p], (self.floor[p] if reserve else 0)
+        ls0 = {v: self.legs[v] for v in self.spots}
+        parked = self.start[p] if self.start[p] in self.stock else None
+        beam = [(0, 0, self.start[p], (1 << idx[parked]) if parked is not None else 0, ())]
+        out = []
+        while beam:
+            nxt = {}
+            for stp, fu, cell, mask, path in beam:
+                ls, lf, _ = self.legs[cell]
+                for v in self.spots:
+                    if v not in ls or mask >> idx[v] & 1:
+                        continue
+                    t, f = stp + ls[v], fu + lf[v]
+                    if t > self.S or f > cap:
+                        continue
+                    if reserve and cap - f - ls0[v][1].get(depot, INF) < floor:
+                        continue
+                    key = (v, mask | 1 << idx[v])
+                    if key not in nxt or (t, f) < nxt[key][:2]:
+                        nxt[key] = (t, f, path + (v,))
+            if not nxt:
+                break
+            ranked = sorted(nxt.items(), key=lambda kv: kv[1][:2])[:width]
+            beam = [(t, f, v, m, path) for (v, m), (t, f, path) in ranked]
+            out += [list(path) for *_, path in beam]
+        return out
+
     def feasible(self, p: int) -> bool:
         return self.tot_s[p] <= self.S and self.tot_f[p] <= self.fuel[p]
 
@@ -956,5 +1160,130 @@ class DepotRoutes(DayRoutes):
                 self.add_depot(p)
         else:
             super().ruin(rng)
+        for p in self.patrols:
+            self.repair(p)
+
+
+class MobileRoutes(DepotRoutes):
+    """DepotRoutes with a moving refuel agent (E017): `stations` = [(cell, open, close), ...] in order; the
+    agent is at each cell from `open` to `close` (the last closes at the end of the day). A route's stop at a
+    station cell refills there: a patrol that arrives early waits for the agent, and one that would leave
+    after `close` makes the route infeasible. The reserve to get back is to the last station."""
+
+    def __init__(self, *args, stations: list[tuple[int, int, int]], tank: int, reserve: bool):
+        self.stations = stations
+        self.at = {c: (o, cl) for c, o, cl in stations}
+        self.late: dict[int, bool] = {}
+        super().__init__(*args, depot=stations[-1][0], open_at=stations[-1][1], tank=tank, reserve=reserve)
+
+    def copy(self) -> "MobileRoutes":
+        c = super().copy()
+        c.late = dict(self.late)
+        return c
+
+    def recompute(self, p: int) -> None:
+        nodes = [self.start[p]] + self.route[p]
+        ready, raw, seg = [0] * len(nodes), [0] * len(nodes), [0] * len(nodes)
+        caps, used, depots = [self.fuel[p]], [0], []
+        t = total_f = 0
+        late = False
+        for i in range(1, len(nodes)):
+            s, f, _ = self.leg(nodes[i - 1], nodes[i])
+            t += s
+            used[-1] += f
+            total_f += f
+            raw[i] = t
+            window = self.at.get(nodes[i])
+            if window is not None:
+                t = max(t, window[0])
+                late = late or t > window[1]
+                caps.append(self.tank)
+                used.append(0)
+                depots.append(i)
+            ready[i] = t
+            seg[i] = len(caps) - 1
+        self.tot_s[p], self.tot_f[p] = int(t), int(total_f)
+        self.info[p] = (ready, raw, seg, caps, used, depots)
+        self.late[p] = late
+
+    def feasible(self, p: int) -> bool:
+        return not self.late[p] and super().feasible(p)
+
+    def best_insertion(self, p: int, v: int) -> Optional[tuple[float, int, int, int]]:
+        ready, raw, seg, caps, used, depots = self.info[p]
+        route = self.route[p]
+        nodes = [self.start[p]] + route
+        last = len(caps) - 1
+        lam, legs = self.lam, self.legs
+        v_st, v_fu, _ = legs[v]
+        best = None
+        for k in range(len(route) + 1):
+            a = nodes[k]
+            a_st, a_fu, _ = legs[a]
+            s1 = a_st.get(v)
+            if s1 is None:
+                continue
+            f1 = a_fu[v]
+            c1 = s1 + lam * f1
+            if k < len(route):
+                b = nodes[k + 1]
+                s2 = v_st.get(b)
+                if s2 is None:
+                    continue
+                f2, s0, f0 = v_fu[b], a_st[b], a_fu[b]
+                c2, c0 = s2 + lam * f2, s0 + lam * f0
+                ds, df, dc = s1 + s2 - s0, f1 + f2 - f0, c1 + c2 - c0
+            else:
+                ds, df, dc = s1, f1, c1
+            g = seg[k]
+            if used[g] + df > caps[g]:
+                continue
+            shift, ok = ds, True  # a later wait at a station absorbs part of the delay; a station may close
+            for j in depots:
+                if j > k and shift:
+                    o, close = self.at[nodes[j]]
+                    new = max(raw[j] + shift, o)
+                    if new > close:
+                        ok = False
+                        break
+                    shift = new - max(raw[j], o)
+            if not ok or self.tot_s[p] + shift > self.S:
+                continue
+            if self.reserve and g == last:
+                end = v if k == len(route) else nodes[-1]
+                if caps[-1] - used[-1] - df - legs[end][1].get(self.depot, INF) < self.floor[p]:
+                    continue
+            if best is None or dc < best[0]:
+                best = (dc, k, int(ds), int(df))
+        return best
+
+    def add_depot(self, p: int) -> None:
+        """Add a stop at whichever station, wherever, costs least and keeps the route feasible."""
+        route, best = self.route[p], None
+        for cell, _, _ in self.stations:
+            for k in range(len(route) + 1):
+                if (k > 0 and route[k - 1] == cell) or (k < len(route) and route[k] == cell):
+                    continue
+                self.route[p] = route[:k] + [cell] + route[k:]
+                self.recompute(p)
+                if self.feasible(p):
+                    c = self.tot_s[p] + self.lam * self.tot_f[p]
+                    if best is None or c < best[0]:
+                        best = (c, k, cell)
+        self.route[p] = route if best is None else route[:best[1]] + [best[2]] + route[best[1]:]
+        self.recompute(p)
+
+    def ruin(self, rng: random.Random) -> None:
+        """As DepotRoutes, with a stop at any station."""
+        if rng.random() < 0.4:
+            p = rng.choice(self.patrols)
+            stops = [i for i, v in enumerate(self.route[p]) if v in self.at]
+            if stops and rng.random() < 0.5:
+                del self.route[p][rng.choice(stops)]
+                self.recompute(p)
+            else:
+                self.add_depot(p)
+        else:
+            DayRoutes.ruin(self, rng)
         for p in self.patrols:
             self.repair(p)
