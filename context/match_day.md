@@ -19,6 +19,9 @@ Trang này chỉ nói cần làm gì.
   - `final=safe` ở nhiều ngày liên tiếp nghĩa là solver chính gặp lỗi. Xem `main_failed` hoặc `main_late` trong `runs/<thời điểm>_<câu>/events.jsonl`. Ngày đó vẫn có kế hoạch hợp lệ.
   - Có dòng `REJECTED` nghĩa là server từ chối kế hoạch. Ghi lại nguyên văn để làm bằng chứng.
 - **Nếu chương trình bị tắt hoặc treo:** chạy lại đúng lệnh cũ. Chương trình đọc lại trạng thái từ server, chơi tiếp ngày đang mở với thời gian còn lại, và lấy các chuỗi đã thu từ server. Nếu đã lỡ cửa sổ chọn xe, server giữ loại xe hiện có (mặc định là toàn xe tuần tra).
+  - Đã kiểm trên FakeServer (`tests/test_live.py`): chết trước hoặc sau lần nộp của một ngày rồi chạy lại cho đúng điểm của trận không gián đoạn; vào trận sau cửa sổ chọn xe vẫn nộp đủ mọi ngày.
+  - Chế độ tự lái tự vào lại một câu nếu luồng của câu đó bị lỗi (in `CRASHED`) mà câu vẫn đang mở.
+  - Token hết hạn giữa trận (server trả 401): client tự đăng nhập lại một lần rồi gọi lại.
 
 ## Sau trận
 

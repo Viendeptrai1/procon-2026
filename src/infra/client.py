@@ -205,12 +205,19 @@ class ProconClient:
     # raising, because 409 "not open yet" and 4xx "invalid plan" are normal answers during a match.
 
     def _game_get(self, endpoint: str, game_id: str) -> tuple[int, Any]:
-        resp = self.session.get(f"{self.base_url}/api/game/{endpoint}", params={"game_id": game_id},
-                                headers=self._get_game_headers())
-        return resp.status_code, _json_or_text(resp)
+        return self._game_request("get", endpoint, params={"game_id": game_id})
 
     def _game_post(self, endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
-        resp = self.session.post(f"{self.base_url}/api/game/{endpoint}", json=body, headers=self._get_game_headers())
+        return self._game_request("post", endpoint, json=body)
+
+    def _game_request(self, method: str, endpoint: str, **kwargs: Any) -> tuple[int, Any]:
+        """A game call; on 401 (token expired mid-match) signs in again once and retries, when the
+        account and password are known. Without this a long match would poll 401 until it ends."""
+        url = f"{self.base_url}/api/game/{endpoint}"
+        resp = self.session.request(method, url, headers=self._get_game_headers(), **kwargs)
+        if resp.status_code == 401 and self.account and self.password:
+            self.signin()
+            resp = self.session.request(method, url, headers=self._get_game_headers(), **kwargs)
         return resp.status_code, _json_or_text(resp)
 
     def game_state(self, game_id: str) -> tuple[int, Any]:

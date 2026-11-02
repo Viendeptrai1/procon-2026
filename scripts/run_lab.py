@@ -208,12 +208,15 @@ def _autopilot(args, solver_name, params):
     def run(name, gid):
         c = ProconClient(token=client.token, team_id=client.team_id)
         log_dir = Path(__file__).resolve().parent.parent / "runs" / f"{time.strftime('%Y%m%d_%H%M%S')}_{name}_{gid[:8]}"
-        LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
-                  margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+        try:
+            LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
+                      margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+        except Exception:
+            print(f"[{name}] CRASHED, will rejoin while the game is open:\n{__import__('traceback').format_exc()}", flush=True)
 
     while True:
         for name, gid in games:
-            if gid in started:
+            if gid in started and started[gid].is_alive():
                 continue
             status, st = client.game_state(gid)
             if status == 200 and isinstance(st, dict) and st.get("status") in ("selecting_agents", "in_progress"):
