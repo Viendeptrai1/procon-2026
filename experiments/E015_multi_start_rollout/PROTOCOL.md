@@ -105,3 +105,11 @@ done
 ```
 
 ## Sửa đổi
+
+**2026-11-02, trước khi có kết quả nào** (lần chạy đầu bị dừng ở 36/180 lượt vì phải tắt máy; chưa đọc kết quả nào).
+
+- Đổi cách chạy dev, practice, mock từ `--jobs 6` trên máy cá nhân sang `bench --modal`: mỗi cặp (đề, seed) chạy trong một container riêng, 1 CPU (`src/lab/modal_bench.py`).
+- **Hiệu chuẩn:** champion E013 chạy lại toàn bộ dev trên Modal cho kết quả **trùng khớp 180/180 lượt** (loại, loại theo ngày, số phần) với kết quả cục bộ của E013. Không ngày nào chạm chốt thời gian; ngày lâu nhất 12,2 giây.
+- Cổng `capped_days = 0` được xét trên các lượt chạy Modal.
+- Cổng thời gian vẫn đo **trên máy cá nhân**, tuần tự (`--jobs 1`), trên practice + mock như mục 5, vì CPU của Modal khác máy thi.
+- Các lệnh ở mục 5 giữ nguyên, chỉ thay `--jobs 6` bằng `--modal`.

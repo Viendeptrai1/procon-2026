@@ -67,11 +67,13 @@ def run_benchmark(
     verbose: bool = False,
     jobs: int = 1,
     label: Optional[str] = None,
+    remote: bool = False,
 ) -> dict[str, Any]:
     """Run `solver` on every instance for every seed and return a result document.
 
     jobs > 1 runs (instance, seed) pairs in parallel processes; records keep the sequential order.
-    Per-day runtimes are then measured under load, which only makes the time check stricter."""
+    Per-day runtimes are then measured under load, which only makes the time check stricter.
+    remote runs every pair in its own Modal container instead (src/lab/modal_bench.py)."""
     params = params or {}
     tasks = []
     for q_name, board, team_config in instances:
@@ -88,7 +90,10 @@ def run_benchmark(
             print(f"  [{label or solver}] {done}/{len(tasks)} runs, {el:.0f}s elapsed, ~{eta:.0f}s left",
                   file=sys.stderr, flush=True)
 
-    if jobs > 1:
+    if remote:
+        from .modal_bench import run_remote
+        records = run_remote(tasks, progress)
+    elif jobs > 1:
         from concurrent.futures import ProcessPoolExecutor, as_completed
         with ProcessPoolExecutor(max_workers=jobs) as ex:
             futures = {ex.submit(_run_one, *t): i for i, t in enumerate(tasks)}
@@ -109,6 +114,7 @@ def run_benchmark(
         "params": params,
         "seeds": list(seeds),
         "records": records,
+        **({"runner": "modal"} if remote else {}),
     }
 
 

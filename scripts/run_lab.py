@@ -101,7 +101,7 @@ def cmd_bench(args):
 
     for name in solvers:
         result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds,
-                               verbose=args.verbose, jobs=args.jobs, label=args.label)
+                               verbose=args.verbose, jobs=args.jobs, label=args.label, remote=args.modal)
         result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
@@ -278,6 +278,9 @@ def main():
                                               "use it when the same solver runs with different --param")
     bench_parser.add_argument("--reason", help="Required for --set holdout; recorded in experiments/HOLDOUT_LOG.md")
     bench_parser.add_argument("--jobs", type=int, default=1, help="Parallel processes (per-day times are then measured under load)")
+    bench_parser.add_argument("--modal", action="store_true",
+                              help="Run every (instance, seed) in its own Modal container (needs `modal` set up); "
+                                   "scores match local runs unless a day hits the time cap, so measure time gates locally")
     bench_parser.add_argument("-v", "--verbose", action="store_true", help="Print per-day simulation details")
 
     compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
