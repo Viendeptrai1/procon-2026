@@ -29,15 +29,20 @@ COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
     # Holdout is regenerated after ~5 promotions with a new seed base. History:
     # v2/v3 sets 1001 (served E000, E001, E003c, E003b); 2026-10-31 -> 2001 (served E003d, E005b);
     # 2026-10-31 -> 3001 (E005b failed on it, so its fix E005c needs unseen instances; served E005c, E011);
-    # 2026-11-01 -> 4001 with 6 reps per B cell (12 HO_B): 3 per fuel bin made the per-stratum gate too noisy (E011).
-    "holdout": (1, 6, 12, 4001),
+    # 2026-11-01 -> 4001 with 6 reps per B cell (12 HO_B): 3 per fuel bin made the per-stratum gate too noisy (E011);
+    # served E011b, E013, E015c. 2026-11-02 -> 5001, twice as large (Modal makes it cheap), against overfitting.
+    "holdout": (2, 12, 12, 5001),
+    # Sealed final exam: never benchmarked during development. Run once, just before the contest, to confirm
+    # the final champion beats earlier ones on maps no decision has seen (run_lab.py logs every look).
+    "final": (2, 12, 12, 9001),
 }
+TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN"}
 
 
 def plan(set_name: str):
     """Yield (name, profile, seed, pins)."""
     reps_a, reps_b, n_stress, seed0 = COUNTS[set_name]
-    tag = "DEV" if set_name == "dev" else "HO"
+    tag = TAGS[set_name]
     i = 0
     for rep in range(reps_a):
         for fuel_bin, agents, brands in STRATA_A:
@@ -54,10 +59,10 @@ def plan(set_name: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--replace", action="append", choices=["dev", "holdout"], default=[],
+    ap.add_argument("--replace", action="append", choices=list(COUNTS), default=[],
                     help="delete and regenerate this set")
     a = ap.parse_args()
-    for set_name in ("dev", "holdout"):
+    for set_name in COUNTS:
         out_dir = SETS[set_name]
         out_dir.mkdir(parents=True, exist_ok=True)
         if set_name in a.replace:

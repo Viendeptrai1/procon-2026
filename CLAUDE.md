@@ -102,7 +102,8 @@ Instance sets (details in solution_process.md):
   - Tier B: 25 cells, 7 days, 24/15/15%, fuel as low as 68. Only 2 maps seen, so its parameters are a guess.
   - Both tiers: exact terrain counts, every spot adjacent to a road, agents start ≥ 9 hex apart.
 - `DEV_A*` (stratified fuel bin × agents × brands) and `DEV_B*` (fuel bin) reproduce these tiers and decide promotion.
-- Holdout was regenerated on 2026-10-31 (seed base 2001) after serving 4 promotions; regenerate again after ~5 more.
+- Holdout was regenerated on 2026-11-02 (seed base 5001, 72 instances, twice the old size) after serving 3 promotions; regenerate again after ~3 more.
+- `final` (seed base 9001, 72 instances) is sealed: never run it during development. Run it once, just before the contest, to confirm the final champion beats earlier ones (needs `--reason`, logged as `[FINAL]`).
 - `S*` instances are rule-range stress tests, used only to check validity and robustness.
 - Re-check realism with `check_instances.py --tier A|B` after touching the generator or when new official maps arrive. A new terrain mix means a new tier in `TIERS`.
 - Compare with `compare --prefix DEV_A --prefix DEV_B --by fuel_bin`.

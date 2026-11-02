@@ -13,6 +13,7 @@ SETS = {
     "practice": ROOT / "data" / "questions",
     "dev": ROOT / "data" / "instances" / "dev",
     "holdout": ROOT / "data" / "instances" / "holdout",
+    "final": ROOT / "data" / "instances" / "final",  # sealed: run once, just before the contest
     "mock": ROOT / "data" / "mock",          # Mock Contest #14 questions (official, read-only)
 }
 
