@@ -1,0 +1,45 @@
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+  [planner_rr200_depot_guard_lam_beam_pick] 2/24 runs, 44s elapsed, ~484s left
+  [planner_rr200_depot_guard_lam_beam_pick] 4/24 runs, 49s elapsed, ~245s left
+  [planner_rr200_depot_guard_lam_beam_pick] 6/24 runs, 50s elapsed, ~149s left
+  [planner_rr200_depot_guard_lam_beam_pick] 8/24 runs, 79s elapsed, ~159s left
+  [planner_rr200_depot_guard_lam_beam_pick] 10/24 runs, 85s elapsed, ~119s left
+  [planner_rr200_depot_guard_lam_beam_pick] 12/24 runs, 86s elapsed, ~86s left
+  [planner_rr200_depot_guard_lam_beam_pick] 14/24 runs, 130s elapsed, ~93s left
+  [planner_rr200_depot_guard_lam_beam_pick] 16/24 runs, 133s elapsed, ~67s left
+  [planner_rr200_depot_guard_lam_beam_pick] 18/24 runs, 134s elapsed, ~45s left
+  [planner_rr200_depot_guard_lam_beam_pick] 20/24 runs, 189s elapsed, ~38s left
+  [planner_rr200_depot_guard_lam_beam_pick] 22/24 runs, 197s elapsed, ~18s left
+  [planner_rr200_depot_guard_lam_beam_pick] 24/24 runs, 198s elapsed, ~0s left
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        620 |        6.0789 | -       |
+| Q01        |      1 | YES     | 20/20      | 199/200      |        620 |        6.2908 | -       |
+| Q01        |      2 | YES     | 20/20      | 200/200      |        622 |        5.9783 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        657 |        5.1688 | -       |
+| Q03        |      1 | YES     | 20/20      | 200/200      |        672 |        5.2424 | -       |
+| Q03        |      2 | YES     | 20/20      | 200/200      |        663 |        5.2203 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        641 |        3.6223 | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        649 |        3.8096 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        638 |        3.5201 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        744 |        4.2543 | -       |
+| Q06        |      1 | YES     | 15/15      | 150/150      |        741 |        4.1996 | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        735 |        4.281  | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        858 |        7.207  | -       |
+| Q07        |      1 | YES     | 15/15      | 150/150      |        848 |        7.2911 | -       |
+| Q07        |      2 | YES     | 15/15      | 150/150      |        852 |        6.3133 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        703 |        5.1749 | -       |
+| Q08        |      1 | YES     | 15/15      | 150/150      |        700 |        5.2111 | -       |
+| Q08        |      2 | YES     | 15/15      | 150/150      |        709 |        4.9966 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        693 |        8.976  | -       |
+| Q09        |      1 | YES     | 15/15      | 150/150      |        697 |        8.1899 | -       |
+| Q09        |      2 | YES     | 15/15      | 150/150      |        711 |        8.0148 | -       |
+| Q10        |      0 | YES     | 15/15      | 149/150      |        708 |       11.3074 | -       |
+| Q10        |      1 | YES     | 15/15      | 150/150      |        700 |       11.2452 | -       |
+| Q10        |      2 | YES     | 15/15      | 150/150      |        705 |       12.6746 | -       |
+[planner_rr200_depot_guard_lam_beam_pick] set=practice (a8ca2020c80d9330) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.282 git=a8cc8b5
+
+Saved experiments/E014_pick_refuel/results/practice__planner_rr200_depot_guard_lam_beam_pick.json
