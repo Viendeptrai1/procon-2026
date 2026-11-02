@@ -30,3 +30,4 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-11-01T20:48:39 | f1ea565 | planner_rr200_depot_guard | {"iterations": 200, "depot": true, "rescue": true, "guard": true} | E011b: thăng hạng (champion E005c, holdout seed 4001) |
 | 2026-11-01T20:55:08 | f1ea565 | planner_rr200_depot_guard_lam | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true} | E011b: thăng hạng (E011, lần thử thứ hai) |
 | 2026-11-02T10:08:02 | cec35b1 | planner_rr200_depot_guard_lam_beam | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true, "beam": 200} | E013: thăng hạng |
+| 2026-11-02T20:56:46 | b0cccab | planner_e015c_roll3_admit | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true, "beam": 200, "starts": "0:0,0.5:0,0:1", "rollout": 40, "admit": 1.25} | E015c: thăng hạng (holdout seed 4001) |
