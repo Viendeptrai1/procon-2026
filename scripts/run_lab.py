@@ -33,7 +33,8 @@ from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
 CHAMPION = ("planner", {"iterations": 200, "depot": True, "rescue": True, "guard": True, "depot_lam": True, "beam": 200,
-                         "starts": "0:0,0.5:0,0:1", "rollout": 40, "admit": 1.25})  # E015c
+                         "starts": "0:0,0.5:0,0:1,0:0m", "rollout": 40, "admit": 1.25,
+                         "mobile_gate": 1.3, "complete": 8})  # E019
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 
@@ -304,7 +305,7 @@ def main():
     target.add_argument("-g", "--game-id", help="Raw game id from the server")
     target.add_argument("--match", type=int, help="Autopilot: join every game of this match as it opens")
     play_parser.add_argument("--set", default="practice", choices=["practice", "mock"], help="Where -q is cached")
-    play_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Main solver (default: champion planner_e015c_roll3_admit)")
+    play_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Main solver (default: champion planner_e019_mstart)")
     play_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Main solver parameter (JSON value)")
     play_parser.add_argument("--margin", type=float, default=3.0, help="Seconds kept free before each day's deadline")
     play_parser.add_argument("--fake", action="store_true", help="Rehearse offline against FakeServer with the real clock")
