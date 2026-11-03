@@ -80,3 +80,5 @@ python experiments/E019_mobile_start/gates.py --decide
 ```
 
 ## Sửa đổi
+
+- 2026-11-03, trước khi mở `lowho`: dev và mock đã qua; đo thời gian trên laptop chưa chạy được (chưa có phép dùng laptop), nên `lowho` và holdout 5001 được mở trước, đo thời gian làm sau. Cổng thời gian vẫn bắt buộc. Trên Modal ngày lâu nhất là 0,45 `daySeconds`.
