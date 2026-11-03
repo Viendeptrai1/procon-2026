@@ -41,7 +41,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  anneal: float = 0.0, relocate: bool = False, beam: int = 0, pick_refuel: bool = False,
                  starts: str = "", rollout: int = 0, budget: float = 0.8, admit: float = 0.0,
                  rollout_days: int = 1, pack: float = 0.0, pack_beam: int = 0, lam_scale: float = 1.0,
-                 mobile: bool = False, mobile_gate: float = 0.0):
+                 mobile: bool = False, mobile_gate: float = 0.0, rescue_tour: bool = False,
+                 refuel_agent: int = -1):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -82,7 +83,11 @@ class RoutePlannerSolver(GreedyBfsSolver):
         mobile: with depot, also try a moving refuel agent (E017): it serves one half of the spots from a
         station there, then at a switch step drives to a station in the other half for the rest of the day;
         patrols may refill at either station while the agent is there.
-        mobile_gate: try the moving refuel agent only on days with more steps than mobile_gate * fuelLimits."""
+        mobile_gate: try the moving refuel agent only on days with more steps than mobile_gate * fuelLimits.
+        rescue_tour: with rescue, after the depot's last use the refuel agent refills as many patrols as it can
+        reach before the day ends, lowest fuel first, instead of only the one with the least fuel (E018).
+        refuel_agent: when a refuel agent is used, make agent `refuel_agent` the refuel agent (a diagnostic
+        to measure what the choice is worth; -1 = the usual choice)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -105,10 +110,15 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.lam_scale = lam_scale
         self.mobile = mobile
         self.mobile_gate = mobile_gate
+        self.rescue_tour = rescue_tour
+        self.refuel_agent = refuel_agent
         self.rollout = rollout
         self.budget = budget
         self.kappa = 0.0  # planning-only surcharge per move from a road cell (set per plan by `starts`)
         self.kappa_smooth = False  # charge kappa only on road cells that are smooth today
+        self._legs_cache: dict = {}  # Dijkstra results of the current traffic (see _legs_from)
+        self._graphs: dict = {}
+        self._sig_of = None
         self.road_stays: dict[int, list[int]] = {}  # our own road occupancy so far, as the simulator records it
         self.admit = admit
         self.start_picks: list[int] = []  # index of the chosen plan per day (diagnostics)
@@ -121,6 +131,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
         types = super().select_agent_types(board, initial_agents)
+        if 1 in types and 0 <= self.refuel_agent < len(types):
+            return [int(i == self.refuel_agent) for i in range(len(types))]
         if not self.pick_refuel or 1 not in types:
             return types
         from ..core.models import TeamConfig as _Team
@@ -148,7 +160,15 @@ class RoutePlannerSolver(GreedyBfsSolver):
 
     def _legs_from(self, grid: HexGrid, board: BoardConfig, root: int, traffics: dict[int, TrafficStatus],
                    lam: float) -> tuple[dict[int, int], dict[int, int], dict[int, tuple[int, int]]]:
-        """Dijkstra by steps + lam * fuel from root: (steps, fuel, prev) per reached cell."""
+        """Dijkstra by steps + lam * fuel from root: (steps, fuel, prev) per reached cell.
+        Results are cached for the day (same board, traffic, lam and road surcharge give the same legs), and
+        the per-cell costs and neighbour lists are tables built once; the search itself is unchanged."""
+        sig = self._traffic_sig(traffics)
+        key = (id(board), sig, root, lam, self.kappa, self.kappa_smooth)
+        hit = self._legs_cache.get(key)
+        if hit is not None:
+            return hit
+        nb, ds_of, df_of, pen_of = self._graph(grid, board, traffics, sig)
         cost = {root: 0.0}
         steps = {root: 0}
         fuel = {root: 0}
@@ -158,23 +178,48 @@ class RoutePlannerSolver(GreedyBfsSolver):
             c, u = heapq.heappop(pq)
             if c > cost[u]:
                 continue
-            ds = self._get_step_duration(grid, board, u, traffics)
-            df = self._get_fuel_cost(grid, board, u)
-            pen = 0.0
-            if self.kappa:
-                r, col = grid.pos_to_coord(u)
-                if board.cells[r][col] == TerrainType.ROAD and not (
-                        self.kappa_smooth and traffics.get(u, TrafficStatus.SMOOTH) != TrafficStatus.SMOOTH):
-                    pen = self.kappa
-            for direction, v in grid.get_all_neighbors(u, check_passable=True):
-                nc = c + ds + pen + lam * df
+            ds, df, pen = ds_of[u], df_of[u], pen_of[u]
+            ldf = lam * df
+            for direction, v in nb[u]:
+                nc = c + ds + pen + ldf
                 if nc < cost.get(v, INF):
                     cost[v] = nc
                     steps[v] = steps[u] + ds
                     fuel[v] = fuel[u] + df
                     prev[v] = (direction, u)
                     heapq.heappush(pq, (nc, v))
-        return steps, fuel, prev
+        out = (steps, fuel, prev)
+        self._legs_cache[key] = out
+        return out
+
+    def _traffic_sig(self, traffics: dict[int, TrafficStatus]) -> tuple:
+        """A hashable copy of the day's traffic, computed once per traffic dict; a new day clears the caches."""
+        if self._sig_of is not None and self._sig_of[0] is traffics:
+            return self._sig_of[1]
+        sig = tuple(sorted((p, int(t)) for p, t in traffics.items()))
+        if self._sig_of is None or self._sig_of[1] != sig:
+            self._legs_cache, self._graphs = {}, {}
+        self._sig_of = (traffics, sig)
+        return sig
+
+    def _graph(self, grid: HexGrid, board: BoardConfig, traffics, sig: tuple):
+        """Per cell: passable neighbours (direction order), step duration, fuel and road surcharge."""
+        key = (id(board), sig, self.kappa, self.kappa_smooth)
+        g = self._graphs.get(key)
+        if g is None:
+            n = board.width * board.height
+            nb = [grid.get_all_neighbors(u, check_passable=True) for u in range(n)]
+            ds_of = [self._get_step_duration(grid, board, u, traffics) for u in range(n)]
+            df_of = [self._get_fuel_cost(grid, board, u) for u in range(n)]
+            pen_of = [0.0] * n
+            if self.kappa:
+                for u in range(n):
+                    r, col = grid.pos_to_coord(u)
+                    if board.cells[r][col] == TerrainType.ROAD and not (
+                            self.kappa_smooth and traffics.get(u, TrafficStatus.SMOOTH) != TrafficStatus.SMOOTH):
+                        pen_of[u] = self.kappa
+            g = self._graphs[key] = (nb, ds_of, df_of, pen_of)
+        return g
 
     @staticmethod
     def _directions(prev: dict[int, tuple[int, int]], root: int, target: int) -> list[int]:
@@ -425,8 +470,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
 
         if depot:
             rescue_legs = self._legs_from(grid, board, day_routes.depot, traffics, 0.0) if self.rescue else None
+            tour = (lambda c: self._legs_from(grid, board, c, traffics, 0.0)) if self.rescue_tour else None
             plans = self._depot_actions(day_routes, legs, refuel_prev, agents[refuel_idx].pos, refuel_idx, len(agents),
-                                        rescue_legs)
+                                        rescue_legs, tour)
             res = HexudonSimulator.from_day_state(board, day_state).simulate_day(plans)
             if not res.valid:
                 return None
@@ -630,7 +676,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         return out
 
     def _depot_actions(self, routes: "DepotRoutes", legs, refuel_prev, refuel_pos: int, refuel_idx: int,
-                       n_agents: int, rescue_legs=None) -> list[list[int]]:
+                       n_agents: int, rescue_legs=None, tour=None) -> list[list[int]]:
         """Patrols follow their routes, waiting at the depot for the refuel agent when early; the refuel
         agent goes to the depot and stays, or (rescue_legs: steps-only paths from the depot) leaves after
         the depot's last use for the end cell of the patrol with the least fuel, if it gets there in time."""
@@ -655,7 +701,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 actions.append(-(close - t))
             actions += self._directions(routes.drive[cell], cell, nxt)
             t = open_next
-        if rescue_legs is not None:
+        if rescue_legs is not None and tour is not None:
+            actions, t = self._rescue_tour(routes, actions, t, rescue_legs, tour)
+        elif rescue_legs is not None:
             end, fuel = routes.end_state()
             cell = end[min(routes.patrols, key=lambda p: fuel[p])]
             leave = max([t] + [routes.info[p][0][i] for p in routes.patrols for i in routes.info[p][5]])
@@ -669,6 +717,46 @@ class RoutePlannerSolver(GreedyBfsSolver):
             actions.append(-(routes.S - t))
         plans[refuel_idx] = actions
         return plans
+
+    @staticmethod
+    def _rescue_tour(routes: "DepotRoutes", actions: list[int], t: int, rescue_legs, tour) -> tuple[list[int], int]:
+        """E018: from the depot's last use, visit patrols' end cells, lowest end fuel first among those the
+        refuel agent can meet before the day ends (it waits there when it arrives before the patrol)."""
+        end, fuel = routes.end_state()
+        leave = max([t] + [routes.info[p][0][i] for p in routes.patrols for i in routes.info[p][5]])
+        cur, legs_cur, now, waited = routes.depot, rescue_legs, t, False
+        todo = sorted((p for p in routes.patrols if fuel[p] < routes.tank), key=lambda p: fuel[p])
+        while todo:
+            pick = None
+            for p in todo:
+                cell = end[p]
+                if cell == cur:
+                    meet = max(now, leave, routes.tot_s[p])
+                elif cell in legs_cur[0]:
+                    meet = max(max(now, leave) + legs_cur[0][cell], routes.tot_s[p])
+                else:
+                    continue
+                if meet <= routes.S:
+                    pick = (p, cell, meet)
+                    break
+            if pick is None:
+                break
+            p, cell, meet = pick
+            todo.remove(p)
+            if cell != cur:
+                start = max(now, leave)
+                if start > now:
+                    actions.append(-(start - now))
+                actions += RoutePlannerSolver._directions(legs_cur[2], cur, cell)
+                now = start + legs_cur[0][cell]
+            if meet > now:
+                actions.append(-(meet - now))
+                now = meet
+            if cell != cur:
+                cur, legs_cur = cell, tour(cell)
+            # patrols that share this end cell are refilled here too
+            todo = [q for q in todo if end[q] != cell or routes.tot_s[q] > now]
+        return actions, now
 
     def _check(self, grid: HexGrid, board: BoardConfig, traffics, pos: int, fuel: int, actions: list[int],
                S: int) -> Optional[int]:
@@ -775,18 +863,31 @@ class DayRoutes:
 
     def best_insertion(self, p: int, v: int) -> Optional[tuple[float, int, int, int]]:
         """(cost delta, position, step delta, fuel delta) of the cheapest feasible insertion of v into p."""
+        # Same arithmetic as leg(), with the distance tables looked up once per node (hot loop).
         route = self.route[p]
         nodes = [self.start[p]] + route
+        lam, legs = self.lam, self.legs
+        v_st, v_fu, _ = legs[v]
         best = None
         for k in range(len(route) + 1):
             a = nodes[k]
-            s1, f1, c1 = self.leg(a, v)
-            if s1 == INF:
+            a_st, a_fu, _ = legs[a]
+            if v not in a_st:
                 continue
+            s1, f1 = a_st[v], a_fu[v]
+            c1 = s1 + lam * f1
             if k < len(route):
                 b = nodes[k + 1]
-                s2, f2, c2 = self.leg(v, b)
-                s0, f0, c0 = self.leg(a, b)
+                if b in v_st:
+                    s2, f2 = v_st[b], v_fu[b]
+                    c2 = s2 + lam * f2
+                else:
+                    s2 = f2 = c2 = INF
+                if b in a_st:
+                    s0, f0 = a_st[b], a_fu[b]
+                    c0 = s0 + lam * f0
+                else:
+                    s0 = f0 = c0 = INF
                 ds, df, dc = s1 + s2 - s0, f1 + f2 - f0, c1 + c2 - c0
             else:
                 ds, df, dc = s1, f1, c1
