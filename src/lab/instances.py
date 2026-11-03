@@ -15,6 +15,8 @@ SETS = {
     "holdout": ROOT / "data" / "instances" / "holdout",
     "final": ROOT / "data" / "instances" / "final",  # sealed: run once, just before the contest
     "tune": ROOT / "data" / "instances" / "tune",  # pilot probes only, never a promotion decision
+    "lowtune": ROOT / "data" / "instances" / "lowtune",  # tier B, fuel 60-149: probes only (E019)
+    "lowho": ROOT / "data" / "instances" / "lowho",  # tier B, fuel 60-149: decides, logged like holdout
     "mock": ROOT / "data" / "mock",          # Mock Contest #14 questions (official, read-only)
 }
 

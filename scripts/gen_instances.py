@@ -38,8 +38,14 @@ COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
     # Pilot set for probes before a PROTOCOL (2026-11-03): practice and mock had been used for every probe,
     # and they hold one very low fuel map. Never used to accept or reject anything.
     "tune": (1, 6, 0, 7001),
+    # Low-fuel sets (2026-11-03, E019): tier B, lowest fuel bin only (60-149), 30 maps each. Every other set
+    # holds 3-4 maps whose longest day is >= 2 tanks, too few for a sign test on a change aimed at them.
+    # lowtune is for probes; lowho decides, like holdout (opened once per promotion, logged).
+    "lowtune": (0, 0, 0, 7501),
+    "lowho": (0, 0, 0, 5501),
 }
-TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN", "tune": "TU"}
+LOWFUEL = {"lowtune": 30, "lowho": 30}
+TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN", "tune": "TU", "lowtune": "LT", "lowho": "LH"}
 
 
 def plan(set_name: str):
@@ -58,6 +64,8 @@ def plan(set_name: str):
             yield f"{tag}_B{i:02d}", "B", seed0 + rep, {"fuel_bin": fuel_bin}
     for j in range(1, n_stress + 1):
         yield f"{tag}_S{j:02d}", "stress", seed0 + j - 1, {}
+    for j in range(1, LOWFUEL.get(set_name, 0) + 1):
+        yield f"{tag}_B{j:02d}", "B", seed0 + j - 1, {"fuel_bin": 0}
 
 
 def main():

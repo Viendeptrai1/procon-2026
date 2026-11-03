@@ -88,7 +88,7 @@ def cmd_bench(args):
     if args.set == "practice" and not QuestionStorage().list_saved_questions():
         print("No maps found in local storage. Running fetch first...")
         cmd_fetch(args)
-    if args.set in ("holdout", "final") and not args.reason:
+    if args.set in ("holdout", "final", "lowho") and not args.reason:
         print(f"Error: --set {args.set} needs --reason (every look at holdout or final is logged in experiments/HOLDOUT_LOG.md)")
         sys.exit(1)
 
@@ -112,11 +112,11 @@ def cmd_bench(args):
             path = out / f"{args.set}__{result['label']}.json"
             path.write_text(json.dumps(result, indent=1), encoding="utf-8")
             print(f"Saved {path}")
-        if args.set in ("holdout", "final"):
+        if args.set in ("holdout", "final", "lowho"):
             log = Path(__file__).resolve().parent.parent / "experiments" / "HOLDOUT_LOG.md"
             with log.open("a", encoding="utf-8") as f:
                 f.write(f"| {result['created']} | {result['git']['sha']}{'+dirty' if result['git']['dirty'] else ''} "
-                        f"| {result['label']} | {json.dumps(params)} | {'[FINAL] ' if args.set == 'final' else ''}{args.reason} |\n")
+                        f"| {result['label']} | {json.dumps(params)} | {'[FINAL] ' if args.set == 'final' else '[LOWHO] ' if args.set == 'lowho' else ''}{args.reason} |\n")
 
 
 def cmd_compare(args):

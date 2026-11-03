@@ -272,6 +272,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
                     first_secs = time.perf_counter() - t0
                 if n < len(self.starts):
                     kappa, smooth, offset, mob = self.starts[n]
+                    if mob and not mobile and board.day_steps[day] <= self.mobile_gate * board.fuel_limits:
+                        continue  # E019: below the gate a mobile start would repeat a plain one
                 else:  # E018: more seeds while today's kept plan misses a brand
                     if best is None or best[4][1] >= n_brands:
                         break
