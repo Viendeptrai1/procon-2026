@@ -150,3 +150,38 @@ def test_admit_skips_starts_that_do_not_fit():
     b = LabRunner.run_offline(make_solver("planner", **params), board, team)
     assert key(a) == key(b)
     assert tight.skipped_starts == len(board.day_steps) and tight.capped_days == 0
+
+
+def _complete_params():
+    return dict(iterations=10, depot=True, rescue=True, guard=True, depot_lam=True, beam=10,
+                starts="0:0,0.5:0,0:1", rollout=5, admit=1.25)
+
+
+def test_complete_is_idle_when_every_brand_is_collected():
+    """E018: extra plans run only while today's kept plan misses a brand; otherwise the match is unchanged."""
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_A05")
+    key = lambda r: (r.score.distinct_types, r.score.cumulative_daily_types, r.score.total_servings)
+    base = LabRunner.run_offline(make_solver("planner", **_complete_params()), board, team)
+    n_brands = len({s.brand for s in board.spots})
+    assert base.score.cumulative_daily_types == n_brands * len(board.day_steps)
+    solver = make_solver("planner", complete=4, **_complete_params())
+    res = LabRunner.run_offline(solver, board, team)
+    assert key(res) == key(base) and solver.extra_plans == 0
+
+
+def test_complete_tries_extra_plans_when_a_brand_is_unreachable():
+    """E018: a brand whose only spot is a pond cell can never be collected, so every day makes all extra plans
+    (time allowing), and the plans stay valid."""
+    import copy
+    from src.core.models import TerrainType
+    _, board, team = next(x for x in load_set("dev")[0] if x[0] == "DEV_A05")
+    board = copy.deepcopy(board)
+    pond = next(r * board.width + c for r in range(board.height) for c in range(board.width)
+                if board.cells[r][c] == TerrainType.POND)
+    extra = copy.deepcopy(board.spots[0])
+    extra.pos, extra.brand = pond, max(s.brand for s in board.spots) + 1
+    board.spots.append(extra)
+    solver = make_solver("planner", complete=2, **_complete_params())
+    res = LabRunner.run_offline(solver, board, team)
+    assert res.valid, res.error_message
+    assert solver.extra_plans == 2 * len(board.day_steps)
