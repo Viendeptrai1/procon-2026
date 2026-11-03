@@ -42,7 +42,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  starts: str = "", rollout: int = 0, budget: float = 0.8, admit: float = 0.0,
                  rollout_days: int = 1, pack: float = 0.0, pack_beam: int = 0, lam_scale: float = 1.0,
                  mobile: bool = False, mobile_gate: float = 0.0, rescue_tour: bool = False,
-                 refuel_agent: int = -1):
+                 refuel_agent: int = -1, complete: int = 0, complete_until: float = 0.5):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -85,9 +85,12 @@ class RoutePlannerSolver(GreedyBfsSolver):
         patrols may refill at either station while the agent is there.
         mobile_gate: try the moving refuel agent only on days with more steps than mobile_gate * fuelLimits.
         rescue_tour: with rescue, after the depot's last use the refuel agent refills as many patrols as it can
-        reach before the day ends, lowest fuel first, instead of only the one with the least fuel (E018).
+        reach before the day ends, lowest fuel first, instead of only the one with the least fuel (probe, off).
         refuel_agent: when a refuel agent is used, make agent `refuel_agent` the refuel agent (a diagnostic
-        to measure what the choice is worth; -1 = the usual choice)."""
+        to measure what the choice is worth; -1 = the usual choice).
+        complete: with starts, while the kept plan misses some of the board's brands today, make up to this
+        many more plans (kappa 0, new seeds), each only if it can start and finish (by the first plan's
+        time) within complete_until * daySeconds; they are judged like the other starts (E018)."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
         self.seed = seed
@@ -114,6 +117,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.refuel_agent = refuel_agent
         self.rollout = rollout
         self.budget = budget
+        self.complete = complete
+        self.complete_until = complete_until
+        self.extra_plans = 0  # plans made by `complete` (diagnostics)
         self.kappa = 0.0  # planning-only surcharge per move from a road cell (set per plan by `starts`)
         self.kappa_smooth = False  # charge kappa only on road cells that are smooth today
         self._legs_cache: dict = {}  # Dijkstra results of the current traffic (see _legs_from)
@@ -257,12 +263,24 @@ class RoutePlannerSolver(GreedyBfsSolver):
         total = limit if limit is not None else self.budget * board.day_seconds[day] if board.day_seconds else None
         last = day + 1 >= len(board.day_steps)
         best = first_today = first_secs = None
+        n_brands = len({s.brand for s in board.spots})
+        extra_seed = max(o for _, _, o, _ in self.starts) + 1
+        until = self.complete_until * board.day_seconds[day] if board.day_seconds else None
         try:
-            for n, (kappa, smooth, offset, mob) in enumerate(self.starts):
-                left = None if total is None else total - (time.perf_counter() - t0)
+            for n in range(len(self.starts) + self.complete):
                 if n == 1:
                     first_secs = time.perf_counter() - t0
-                if n and left is not None and self.admit and left < self.admit * first_secs:
+                if n < len(self.starts):
+                    kappa, smooth, offset, mob = self.starts[n]
+                else:  # E018: more seeds while today's kept plan misses a brand
+                    if best is None or best[4][1] >= n_brands:
+                        break
+                    if until is not None and time.perf_counter() - t0 + first_secs > until:
+                        break
+                    kappa, smooth, offset, mob = 0.0, False, extra_seed + n - len(self.starts), False
+                    self.extra_plans += 1
+                left = None if total is None else total - (time.perf_counter() - t0)
+                if len(self.starts) > n > 0 and left is not None and self.admit and left < self.admit * first_secs:
                     self.skipped_starts += 1
                     break
                 if n and left is not None and left <= 0:
@@ -287,13 +305,13 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 if self.rollout and not last:
                     score = self._tomorrow(day, sim, board, team_config, seen | b1, score, seed, t0, total)
                 if best is None or score > best[0]:
-                    best = (score, n, plan, after)
+                    best = (score, n, plan, after, today)
         finally:
             self.kappa, self.kappa_smooth, self.seed, self.time_limit, self.mobile = 0.0, False, seed, limit, mobile
         if best is None:  # every plan failed the check: the single-plan path has its own fallbacks
             self.collected_brands_all_match = set(seen)
             return self._solve_one(day, day_state, board, team_config)
-        _, n, plan, after = best
+        _, n, plan, after, _ = best
         self.start_picks.append(n)
         self.collected_brands_all_match = after
         return plan
