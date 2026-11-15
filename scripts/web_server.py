@@ -33,6 +33,10 @@ class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
 
 
 def _load_batch():
+    from src.lab.holdout import is_protected_batch
+    if is_protected_batch(BATCH_NAME):                     # a protected holdout is never shown or simulated by the viewer (R-054)
+        print(f"[web] {BATCH_NAME} is a protected holdout: not loaded")
+        return {}
     try:
         return load_batch_full(BATCH_NAME) if BATCHES[BATCH_NAME].exists() else {}
     except (BatchError, OSError, ValueError) as e:       # a broken batch must not take the practice maps down

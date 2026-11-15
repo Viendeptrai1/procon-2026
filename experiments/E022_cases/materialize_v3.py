@@ -42,7 +42,32 @@ def build():
     return {"meta": meta, "cases": cases, "cases_sha256_canonical": canon}, lock
 
 
+HOLDOUT_OUT = RES / "cases_v3_holdout.json"
+
+
+def build_holdout():
+    """Cases of the geometry holdout (R-056): the v3 cases WITHOUT L1. L1 are the 12 real maps, unchanged by any map seed, so they
+    carry no new geometry; a batch built from this file has 136 cases and 352 instances. Only the case file is made here: no map is
+    generated, nothing is opened."""
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    cases = [c for c in doc["cases"] if c["layer"] != "L1"]
+    canon = hashlib.sha256(json.dumps(cases, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    meta = dict(doc["meta"], derived_from="cases_v3.json", derived_from_sha256_canonical=doc["cases_sha256_canonical"],
+                excluded_layers=["L1"], purpose="geometry holdout: run batch.py with a NEW map seed; never generated or opened before a promotion round")
+    return {"meta": meta, "cases": cases, "cases_sha256_canonical": canon}
+
+
+def main_holdout():
+    if HOLDOUT_OUT.exists():
+        sys.exit(f"refusing to overwrite {HOLDOUT_OUT.name}")
+    out = build_holdout()
+    HOLDOUT_OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(len(out["cases"]), "cases (no L1); hash", out["cases_sha256_canonical"])
+
+
 def main():
+    if "--holdout" in sys.argv:
+        return main_holdout()
     if OUT.exists():
         sys.exit(f"refusing to overwrite {OUT.name}")
     out, lock = build()

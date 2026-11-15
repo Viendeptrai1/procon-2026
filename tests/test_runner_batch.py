@@ -67,9 +67,9 @@ def test_cli_bench_and_compare_by_layer(tmp_path):
         out = subprocess.run(cmd + ["bench", "--set", NAME, "-q", "K049", "-s", sol, "--out", str(tmp_path)], cwd=ROOT, capture_output=True, text=True)
         assert out.returncode == 0, out.stderr[-800:]
     res = json.loads((tmp_path / f"{NAME}__greedy.json").read_text(encoding="utf-8"))
-    assert res["batch"] == {"name": NAME, "n_instances": 4, "fingerprint": res["set_fingerprint"]}
+    assert res["batch"] == {"name": NAME, "n_instances": 4, "fingerprint": res["set_fingerprint"], "partial": True}
     assert all(r["benchmark_instance_key"].startswith("draft1_seed0/K049/0/") for r in res["records"])
-    cmp_ = subprocess.run(cmd + ["compare", str(tmp_path / f"{NAME}__wait.json"), str(tmp_path / f"{NAME}__greedy.json"), "--by", "layer", "--by", "scenario"],
+    cmp_ = subprocess.run(cmd + ["compare", str(tmp_path / f"{NAME}__wait.json"), str(tmp_path / f"{NAME}__greedy.json"), "--by", "layer", "--by", "scenario", "--partial-ok"],
                           cwd=ROOT, capture_output=True, text=True)
     assert cmp_.returncode == 0 and "L2" in cmp_.stdout, cmp_.stderr[-800:]
     bad = subprocess.run(cmd + ["bench", "--set", NAME, "-q", "K999", "-s", "wait"], cwd=ROOT, capture_output=True, text=True)

@@ -82,9 +82,11 @@ def load_traffic(name: str) -> dict[str, ExtTraffic]:
 BATCHES = {
     "case_batch_draft1_seed0": ROOT / "experiments" / "E022_cases" / "results" / "batch_draft1_seed0_manifest.json",
     "case_batch_v3_seed0": ROOT / "experiments" / "E022_cases" / "results" / "batch_v3_seed0_manifest.json",
+    # Protected holdout (src/lab/holdout.py): registered, NOT generated; opened only through `holdout-lock` and `bench --round`.
+    "case_batch_v3_holdout_seed1": ROOT / "experiments" / "E022_cases" / "results" / "batch_v3_holdout_seed1_manifest.json",
 }
 # instances a batch must have; a runner refuses a batch that loads any other number
-BATCH_EXPECTED = {"case_batch_draft1_seed0": 400, "case_batch_v3_seed0": 400}
+BATCH_EXPECTED = {"case_batch_draft1_seed0": 400, "case_batch_v3_seed0": 400, "case_batch_v3_holdout_seed1": 352}
 
 
 class BatchError(RuntimeError):
@@ -98,6 +100,11 @@ def _batch_rows(name: str, expected: int | None = None) -> list[dict]:
     has one, a quiet one included). Names and benchmark keys are unique. Raises BatchError otherwise; nothing is
     skipped or defaulted. Each verified row carries `_key` (benchmark_instance_key) and `_payload` (the parsed file),
     so every loader uses one identity."""
+    from src.lab.holdout import HoldoutError, require_read           # the one read gate of every protected batch (R-054)
+    try:
+        require_read(name)
+    except HoldoutError as e:
+        raise BatchError(str(e)) from e
     manifest = json.loads(BATCHES[name].read_text(encoding="utf-8"))
     rows = manifest["attempts"]
     if expected is not None and len(rows) != expected:
@@ -214,6 +221,16 @@ def load_batch_all(name: str, expected: int | None = None) -> dict:
     if not (names == set(meta) == set(traffic)) or (expected is not None and len(names) != expected):
         raise BatchError(f"{name}: board, metadata and traffic do not cover the same {expected or len(rows)} instances")
     return {"instances": out_inst, "fingerprint": digest.hexdigest()[:16], "meta": meta, "traffic": traffic}
+
+
+def batch_reference(name: str) -> dict:
+    """What a COMPLETE result of batch `name` must cover, from the manifest itself (not from the result): {names, fingerprint,
+    unit_of (instance name -> case id), layer_of (case id -> layer)}. One verified pass; a protected holdout is readable only
+    after its first opening (holdout.require_read)."""
+    full = load_batch_all(name, BATCH_EXPECTED.get(name))
+    return {"names": set(full["meta"]), "fingerprint": full["fingerprint"],
+            "unit_of": {n: m["case_id"] for n, m in full["meta"].items()},
+            "layer_of": {m["case_id"]: m["layer"] for m in full["meta"].values()}}
 
 
 def load_for_runner(name: str, only: str | None = None) -> dict:

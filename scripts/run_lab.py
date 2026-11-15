@@ -27,7 +27,10 @@ from src.solvers import SOLVERS, make_solver
 from src.lab.runner import LabRunner
 from src.lab.benchmark import run_benchmark, format_table, summary_line
 from src.lab.compare import compare, format_comparison
-from src.lab.instances import load_set, load_meta, load_traffic, load_batch_meta, load_for_runner, BatchError, BATCHES, SETS
+from src.lab.compare import collapse_by, IncompleteResult, PairMismatch, check_complete, check_result, check_same_pair, generalization_gap, format_gap
+from src.lab import holdout as hold
+from src.lab.benchmark import git_fingerprint
+from src.lab.instances import batch_reference, load_set, load_meta, load_traffic, load_batch_meta, load_for_runner, BatchError, BATCHES, SETS
 from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
@@ -93,6 +96,15 @@ def cmd_bench(args):
         print(f"Error: --set {args.set} needs --reason (every look at holdout or final is logged in experiments/HOLDOUT_LOG.md)")
         sys.exit(1)
 
+    if hold.is_protected_batch(args.set):
+        # R-054: a protected holdout opens only after holdout-lock, on a clean commit, whole, once per (round, candidate)
+        cands = [{"solver": n, "label": args.label or n, "params": _parse_params(args.param),
+                  "seeds": [int(x) for x in args.seeds.split(",")] if args.seeds else [None]} for n in (args.solver or list(SOLVERS))]
+        try:
+            hold.authorize_open(args.set, args.round, args.reason, git_fingerprint(), cands, partial=bool(args.question))
+        except hold.HoldoutError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
     try:
         loaded = load_for_runner(args.set, args.question)
     except BatchError as e:
@@ -110,8 +122,9 @@ def cmd_bench(args):
         result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds,
                                verbose=args.verbose, jobs=args.jobs, label=args.label, remote=args.modal,
                                traffic=loaded["traffic"], keys=loaded["keys"])
+        result["partial"] = bool(args.question)               # a filtered run is never evidence (compare/gap refuse it)
         if loaded["keys"]:
-            result["batch"] = {"name": args.set, "n_instances": len(instances), "fingerprint": fingerprint}
+            result["batch"] = {"name": args.set, "n_instances": len(instances), "fingerprint": fingerprint, "partial": bool(args.question)}
         result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
@@ -128,19 +141,94 @@ def cmd_bench(args):
                         f"| {result['label']} | {json.dumps(params)} | {'[FINAL] ' if args.set == 'final' else '[LOWHO] ' if args.set == 'lowho' else ''}{args.reason} |\n")
 
 
+def cmd_holdout_lock(args):
+    """Lock the candidate(s) before a protected holdout is opened (src/lab/holdout.py)."""
+    default = [int(x) for x in args.seeds.split(",")] if args.seeds else [None]
+    per = {k: [int(x) for x in v.split(",")] for k, _, v in (item.partition("=") for item in args.seeds_for or [])}
+    cands = [{"solver": n, "label": args.label or n, "params": _parse_params(args.param), "seeds": per.get(n, default)} for n in args.solver]
+    try:
+        rows = hold.lock(args.set, args.round, args.reason, git_fingerprint(), cands)
+    except hold.HoldoutError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+    for r in rows:
+        print(f"locked {r['label']} for {args.set}, round {args.round}, commit {r['sha']}, candidate {r['cand']}")
+
+
+def _load_pair(args_base, args_cand, partial_ok):
+    """Both results, checked against the manifest of their batch (H3): every instance of the set, its fingerprint, no `-q` stamp."""
+    base = json.loads(Path(args_base).read_text(encoding="utf-8"))
+    cand = json.loads(Path(args_cand).read_text(encoding="utf-8"))
+    ref = None
+    if base["set"] in BATCHES:
+        ref = batch_reference(base["set"])
+        if not partial_ok:
+            for label, r in (("base", base), ("cand", cand)):
+                check_result(r, label)
+                check_complete(r, ref, label)
+    return base, cand, ref
+
+
 def cmd_compare(args):
-    base = json.loads(Path(args.base).read_text(encoding="utf-8"))
-    cand = json.loads(Path(args.cand).read_text(encoding="utf-8"))
-    groups = None
-    if args.by:
-        meta = load_batch_meta(base["set"]) if base["set"] in BATCHES else (load_meta(base["set"]) if base["set"] in SETS else {})
-        groups = {}
-        for name, m in meta.items():
-            pins = m.get("pins", {})
-            # A factor is a generator pin (fuel_bin, agents, brands) or a metadata field (scenario).
-            label = ",".join(f"{k}={pins[k] if k in pins else m[k]}" for k in args.by if k in pins or k in m)
-            groups[name] = f"{m.get('profile', '-')} {label}".strip()
-    print(format_comparison(compare(base, cand, prefix=tuple(args.prefix or ()), groups=groups)))
+    if args.unit == "case" and args.by and set(args.by) != {"layer"}:
+        # after the traffic levels of a map are merged, only the layer is still a property of the unit (R-057)
+        print("--unit case only supports --by layer: scenario and the other factors do not exist per case")
+        sys.exit(1)
+    try:
+        base, cand, ref = _load_pair(args.base, args.cand, args.partial_ok)
+        groups = None
+        if args.by and args.unit == "instance":
+            meta = load_batch_meta(base["set"]) if base["set"] in BATCHES else (load_meta(base["set"]) if base["set"] in SETS else {})
+            groups = {}
+            for name, m in meta.items():
+                pins = m.get("pins", {})
+                # A factor is a generator pin (fuel_bin, agents, brands) or a metadata field (scenario, layer).
+                label = ",".join(f"{k}={pins[k] if k in pins else m[k]}" for k in args.by if k in pins or k in m)
+                groups[name] = f"{m.get('profile', '-')} {label}".strip()
+        if args.unit == "case":
+            # one paired unit per case: the traffic levels of a map are not independent samples (they share the geometry)
+            if ref is None:
+                print("--unit case needs a manifest batch (--set case_batch_...)")
+                sys.exit(1)
+            unit = ref["unit_of"]
+            base = collapse_by(base, unit, require_all=not args.partial_ok, allow_partial=args.partial_ok)
+            cand = collapse_by(cand, unit, require_all=not args.partial_ok, allow_partial=args.partial_ok)
+            groups = {c: ref["layer_of"][c] for c in ref["layer_of"]} if args.by else None
+        seeds = [int(x) for x in args.cand_seeds.split(",")] if args.cand_seeds else None
+        out = format_comparison(compare(base, cand, prefix=tuple(args.prefix or ()), groups=groups, require_seeds=seeds,
+                                        allow_partial=args.partial_ok))
+        print(("**PARTIAL: not evidence (filtered or incomplete result)**\n\n" if args.partial_ok else "") + out)
+    except (IncompleteResult, PairMismatch) as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+
+
+def cmd_gap(args):
+    """Generalization gap: the same champion/candidate pair on dev, practice (+mock), holdout and fresh. No partial result, no
+    incomplete batch, and champion and candidate must be the same configuration in every tier (H3, H4)."""
+    try:
+        raw = {}
+        for name, b, c in args.tier:
+            base, cand, ref = _load_pair(b, c, partial_ok=False)
+            for label, r in (("base", base), ("cand", cand)):
+                check_result(r, f"{name} {label}")          # also covers plain sets: the runner stamps `partial`
+            raw[name] = (base, cand, ref)
+        check_same_pair({n: (b, c) for n, (b, c, _) in raw.items()})
+        tiers = {}
+        for name, (base, cand, ref) in raw.items():
+            git = ("+dirty" if (base["git"]["dirty"] or cand["git"]["dirty"]) else "") 
+            sha = f"{base['git']['sha']}/{cand['git']['sha']}{git}"
+            groups = None
+            if ref is not None:                                # a batch is compared per case, the layer as stratum
+                base, cand = collapse_by(base, ref["unit_of"]), collapse_by(cand, ref["unit_of"])
+                groups = dict(ref["layer_of"])
+            c = compare(base, cand, groups=groups)
+            c["git"] = sha
+            tiers[name] = c
+        print(format_gap(generalization_gap(tiers)))
+    except (IncompleteResult, PairMismatch, ValueError) as e:
+        print(f"Error: {e}")
+        sys.exit(1)
 
 
 def cmd_submit(args):
@@ -289,19 +377,39 @@ def main():
     bench_parser.add_argument("--label", help="Name for this configuration in files and reports (default: solver key); "
                                               "use it when the same solver runs with different --param")
     bench_parser.add_argument("--reason", help="Required for --set holdout; recorded in experiments/HOLDOUT_LOG.md")
+    bench_parser.add_argument("--round", help="Promotion round id (e.g. E024), required for a protected holdout batch (see src/lab/holdout.py)")
     bench_parser.add_argument("--jobs", type=int, default=1, help="Parallel processes (per-day times are then measured under load)")
     bench_parser.add_argument("--modal", action="store_true",
                               help="Run every (instance, seed) in its own Modal container (needs `modal` set up); "
                                    "scores match local runs unless a day hits the time cap, so measure time gates locally")
     bench_parser.add_argument("-v", "--verbose", action="store_true", help="Print per-day simulation details")
 
+    lock_parser = subparsers.add_parser("holdout-lock", help="Lock the candidate(s) on a clean commit BEFORE a protected holdout is opened")
+    lock_parser.add_argument("--set", required=True, choices=sorted(b for b in BATCHES if hold.is_protected_batch(b)))
+    lock_parser.add_argument("--round", required=True, help="Promotion round id")
+    lock_parser.add_argument("--reason", required=True)
+    lock_parser.add_argument("-s", "--solver", action="append", required=True, choices=sorted(SOLVERS), help="Repeat for champion and candidate")
+    lock_parser.add_argument("--label", help="Label (only with one solver)")
+    lock_parser.add_argument("--seeds", help="Comma-separated seeds for every solver, as the holdout run will use")
+    lock_parser.add_argument("--seeds-for", action="append", metavar="SOLVER=0,1,2", help="Seeds of one solver (overrides --seeds); repeatable")
+    lock_parser.add_argument("--param", action="append", metavar="KEY=VALUE")
+
     compare_parser = subparsers.add_parser("compare", help="Compare two saved bench results (baseline first)")
     compare_parser.add_argument("base", help="Baseline result JSON")
     compare_parser.add_argument("cand", help="Candidate result JSON")
+    compare_parser.add_argument("--unit", choices=["instance", "case"], default="instance",
+                                help="case: one paired unit per case of a manifest batch (traffic levels of a map are not independent)")
+    compare_parser.add_argument("--partial-ok", action="store_true",
+                                help="Allow a filtered (-q) or incomplete result; the output is then NOT evidence and is labelled PARTIAL")
+    compare_parser.add_argument("--cand-seeds", help="Seeds the candidate result must have exactly, e.g. 0,1,2 (a stochastic candidate)")
     compare_parser.add_argument("--prefix", action="append",
                                 help="Only instances whose name starts with this; repeatable (e.g. DEV_A, DEV_B, DEV_S)")
     compare_parser.add_argument("--by", action="append", choices=["fuel_bin", "agents", "brands", "scenario", "layer"],
                                 help="Also report W/L per stratum of the generated sets; repeatable")
+
+    gap_parser = subparsers.add_parser("gap", help="Generalization gap: one champion/candidate pair on dev, practice, holdout and fresh")
+    gap_parser.add_argument("--tier", nargs=3, action="append", required=True, metavar=("TIER", "BASE", "CAND"),
+                            help="TIER is dev, practice, holdout or fresh; BASE and CAND are result files; repeat per tier")
 
     submit_parser = subparsers.add_parser("submit", help="Run solver live on practice server")
     submit_parser.add_argument("-q", "--question", required=True, help="Question name or ID (e.g. Q01)")
@@ -334,6 +442,10 @@ def main():
         cmd_list_maps(args)
     elif args.command == "bench":
         cmd_bench(args)
+    elif args.command == "holdout-lock":
+        cmd_holdout_lock(args)
+    elif args.command == "gap":
+        cmd_gap(args)
     elif args.command == "compare":
         cmd_compare(args)
     elif args.command == "submit":

@@ -77,6 +77,6 @@ def test_compare_output_survives_a_legacy_windows_code_page(tmp_path):
         r = subprocess.run([sys.executable, "scripts/run_lab.py", "bench", "--set", NAME, "-q", "K101", "-s", sol, "--out", str(tmp_path)],
                            cwd=ROOT, capture_output=True, text=True, env=env)
         assert r.returncode == 0, r.stderr[-600:]
-    c = subprocess.run([sys.executable, "scripts/run_lab.py", "compare", str(tmp_path / f"{NAME}__wait.json"), str(tmp_path / f"{NAME}__greedy.json")],
+    c = subprocess.run([sys.executable, "scripts/run_lab.py", "compare", str(tmp_path / f"{NAME}__wait.json"), str(tmp_path / f"{NAME}__greedy.json"), "--partial-ok"],
                        cwd=ROOT, capture_output=True, text=True, env=env, encoding="cp1258", errors="replace")
     assert c.returncode == 0 and "UnicodeEncodeError" not in c.stderr, c.stderr[-600:]
