@@ -1,0 +1,112 @@
+<title>Lô case HEXUDON</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: thanh chọn map bên trái, bản đồ lớn bên phải; trên điện thoại xếp dọc. */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --fg:#1b2430; --muted:#5d6b7c; --line:#d9e0e7;
+  --accent:#1f6fd6; --accent-fg:#ffffff;
+  --plain:#dfe6d6; --road:#9aa5b4; --mountain:#a8927c; --pond:#8fbdda;
+  --busy:#f0a31c; --jam:#d6453d; --spot:#1b2430; --start:#1f6fd6; --hexline:rgba(27,36,48,.12);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --panel:#171e27; --fg:#e6ebf1; --muted:#98a6b6; --line:#2a3441;
+  --accent:#5aa2ff; --accent-fg:#0b1118;
+  --plain:#2a3626; --road:#69758a; --mountain:#6e5e4f; --pond:#2f5a77;
+  --busy:#f3b13c; --jam:#ee6a62; --spot:#f2f5f8; --start:#7db6ff; --hexline:rgba(255,255,255,.08); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#171e27; --fg:#e6ebf1; --muted:#98a6b6; --line:#2a3441;
+  --accent:#5aa2ff; --accent-fg:#0b1118;
+  --plain:#2a3626; --road:#69758a; --mountain:#6e5e4f; --pond:#2f5a77;
+  --busy:#f3b13c; --jam:#ee6a62; --spot:#f2f5f8; --start:#7db6ff; --hexline:rgba(255,255,255,.08); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+h1{font:600 22px/1.2 var(--head);margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp>label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--fg);padding:7px 12px;font:inherit;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:78vh;overflow:auto}
+@media (max-width:760px){.list{max-height:230px}}
+.list h3{font:600 12px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:6px 2px 8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px;cursor:pointer;text-align:center;font-size:11px;color:var(--muted)}
+.chip canvas{display:block;width:100%;height:auto;border-radius:5px}
+.chip[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);color:var(--fg)}
+.view{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;color:var(--muted);font-size:13px}
+.facts b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.title h2{font:600 18px var(--head);margin:0}
+.dayctl{display:flex;align-items:center;gap:10px;margin:8px 0 10px}
+.dayctl input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.dayctl button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.stage{position:relative;width:100%;max-width:760px;margin:0 auto}
+.stage canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--bg)}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stat{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.stat b{font-variant-numeric:tabular-nums}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.all figure{margin:0;min-width:0}
+.all figcaption{font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.all canvas{display:block;width:100%;height:auto;border-radius:6px;background:var(--bg)}
+.note{margin:12px 0 0;color:var(--muted);font-size:12.5px;max-width:70ch}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+
+<h1>Lô case HEXUDON</h1>
+<p class="sub">__SUB__</p>
+
+<div class="bar">
+  <div class="grp"><label>Lớp</label><div class="seg" id="layerSeg"></div></div>
+  <div class="grp"><label>Giao thông</label>
+    <div class="seg" id="scSeg"></div></div>
+  <div class="grp"><label>Cách xem</label>
+    <div class="seg" id="modeSeg">
+      <button data-m="one" aria-pressed="true">Từng ngày</button>
+      <button data-m="all" aria-pressed="false">Tất cả các ngày</button>
+    </div></div>
+</div>
+
+<div class="main">
+  <aside class="list" id="list" aria-label="Danh sách bản đồ"></aside>
+  <section class="view">
+    <div class="title"><h2 id="mapTitle"></h2><span id="scTitle" class="facts" style="margin:0"></span></div>
+    <div class="facts" id="facts"></div>
+    <div class="facts" id="params"></div>
+    <div id="oneView">
+      <div class="dayctl">
+        <button id="prev" aria-label="Ngày trước">◀</button>
+        <input type="range" id="day" min="0" max="9" value="0" aria-label="Chọn ngày">
+        <button id="next" aria-label="Ngày sau">▶</button>
+        <button id="play">Phát</button>
+        <b id="dayLabel" style="min-width:64px;text-align:right"></b>
+      </div>
+      <div class="stage" id="stage"><canvas id="big"></canvas><div class="tip" id="tip" hidden></div></div>
+      <div class="stat" id="dayStat"></div>
+    </div>
+    <div id="allView" hidden><div class="all" id="allGrid"></div></div>
+    <div class="legend">
+      <span><i style="background:var(--plain)"></i>Đồng bằng</span>
+      <span><i style="background:var(--road)"></i>Đường thông thoáng</span>
+      <span><i style="background:var(--busy)"></i>Đường đông</span>
+      <span><i style="background:var(--jam)"></i>Đường ùn tắc</span>
+      <span><i style="background:var(--mountain)"></i>Núi</span>
+      <span><i style="background:var(--pond)"></i>Ao</span>
+      <span>● Điểm bán (số = loại udon)</span>
+      <span>◆ Điểm xuất phát</span>
+    </div>
+    <p class="note">Đây là lô <b>draft</b> (chưa đạt cổng độ phủ R-033), chỉ có 1 map seed. Màu đường là tải do các đội khác tạo ra (nhiễu cố định đã lưu trong đề), cộng hai ngày liền trước; xe của thuật toán chưa được tính. Ngày 1 luôn thông thoáng. Mức "Vắng" không có nhiễu ngoài. Map L3 và L4 chỉ có mức "Vừa".</p>
+  </section>
+</div>

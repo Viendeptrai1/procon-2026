@@ -27,7 +27,7 @@ from src.solvers import SOLVERS, make_solver
 from src.lab.runner import LabRunner
 from src.lab.benchmark import run_benchmark, format_table, summary_line
 from src.lab.compare import compare, format_comparison
-from src.lab.instances import load_set, load_meta, SETS
+from src.lab.instances import load_set, load_meta, load_traffic, load_batch_meta, load_for_runner, BatchError, BATCHES, SETS
 from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
@@ -93,7 +93,12 @@ def cmd_bench(args):
         print(f"Error: --set {args.set} needs --reason (every look at holdout or final is logged in experiments/HOLDOUT_LOG.md)")
         sys.exit(1)
 
-    instances, fingerprint, skipped = load_set(args.set, args.question)
+    try:
+        loaded = load_for_runner(args.set, args.question)
+    except BatchError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+    instances, fingerprint, skipped = loaded["instances"], loaded["fingerprint"], loaded["skipped"]
     if skipped:
         print(f"Skipped duplicate instances: {', '.join(skipped)}")
     solvers = args.solver or list(SOLVERS)
@@ -103,7 +108,10 @@ def cmd_bench(args):
 
     for name in solvers:
         result = run_benchmark(name, instances, args.set, fingerprint, params=params, seeds=seeds,
-                               verbose=args.verbose, jobs=args.jobs, label=args.label, remote=args.modal)
+                               verbose=args.verbose, jobs=args.jobs, label=args.label, remote=args.modal,
+                               traffic=loaded["traffic"], keys=loaded["keys"])
+        if loaded["keys"]:
+            result["batch"] = {"name": args.set, "n_instances": len(instances), "fingerprint": fingerprint}
         result["label"] = args.label or result["solver"]
         print(format_table(result))
         print(summary_line(result) + "\n")
@@ -125,11 +133,12 @@ def cmd_compare(args):
     cand = json.loads(Path(args.cand).read_text(encoding="utf-8"))
     groups = None
     if args.by:
-        meta = load_meta(base["set"]) if base["set"] in SETS else {}
+        meta = load_batch_meta(base["set"]) if base["set"] in BATCHES else (load_meta(base["set"]) if base["set"] in SETS else {})
         groups = {}
         for name, m in meta.items():
             pins = m.get("pins", {})
-            label = ",".join(f"{k}={pins[k]}" for k in args.by if k in pins)
+            # A factor is a generator pin (fuel_bin, agents, brands) or a metadata field (scenario).
+            label = ",".join(f"{k}={pins[k] if k in pins else m[k]}" for k in args.by if k in pins or k in m)
             groups[name] = f"{m.get('profile', '-')} {label}".strip()
     print(format_comparison(compare(base, cand, prefix=tuple(args.prefix or ()), groups=groups)))
 
@@ -269,7 +278,8 @@ def main():
     subparsers.add_parser("list-maps", help="List cached questions and map dimensions")
 
     bench_parser = subparsers.add_parser("bench", help="Run offline benchmarks")
-    bench_parser.add_argument("--set", default="practice", choices=sorted(SETS), help="Instance set (default practice)")
+    bench_parser.add_argument("--set", default="practice", choices=sorted(SETS) + sorted(BATCHES),
+                              help="Instance set or manifest batch (default practice)")
     bench_parser.add_argument("-q", "--question", help="Only this instance name or ID (e.g. Q01, DEV_O03)")
     bench_parser.add_argument("-s", "--solver", action="append", choices=sorted(SOLVERS),
                               help="Solver key; repeat for several (default: all registered)")
@@ -290,7 +300,7 @@ def main():
     compare_parser.add_argument("cand", help="Candidate result JSON")
     compare_parser.add_argument("--prefix", action="append",
                                 help="Only instances whose name starts with this; repeatable (e.g. DEV_A, DEV_B, DEV_S)")
-    compare_parser.add_argument("--by", action="append", choices=["fuel_bin", "agents", "brands"],
+    compare_parser.add_argument("--by", action="append", choices=["fuel_bin", "agents", "brands", "scenario", "layer"],
                                 help="Also report W/L per stratum of the generated sets; repeatable")
 
     submit_parser = subparsers.add_parser("submit", help="Run solver live on practice server")

@@ -52,23 +52,28 @@ def compare(base: dict[str, Any], cand: dict[str, Any], prefix: str | tuple[str,
     A, B = _per_instance(base), _per_instance(cand)
     rows, wins, losses, ties, decided = [], 0, 0, 0, defaultdict(int)
     strata: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
+    gains: dict[str, list[float]] = defaultdict(list)   # stratum -> relative servings change per instance
     for name in sorted(A):
         if name not in B or not name.startswith(prefix):
             continue
         s, by = lexi(B[name], A[name])
         if groups is not None:
             strata[groups.get(name, "-")][0 if s > 0 else (1 if s < 0 else 2)] += 1
+            if A[name]["servings"] > 0:
+                gains[groups.get(name, "-")].append(B[name]["servings"] / A[name]["servings"] - 1)
         wins += s > 0
         losses += s < 0
         ties += s == 0
         if s:
             decided[by] += 1
         rows.append([name, "WIN" if s > 0 else ("LOSS" if s < 0 else "tie"), by,
-                     *(f"{A[name][k]:g} → {B[name][k]:g}" for k in CRITERIA),
+                     *(f"{A[name][k]:g} -> {B[name][k]:g}" for k in CRITERIA),
                      f"{B[name]['runtime_max_day']:g}"])
     return {
         "base": base.get("label", base["solver"]), "cand": cand.get("label", cand["solver"]), "set": base["set"] + ("/" + "+".join(f"{p}*" for p in ((prefix,) if isinstance(prefix, str) else prefix)) if prefix else ""),
         "strata": {k: tuple(v) for k, v in sorted(strata.items())},
+        # Mean relative change in servings per stratum: the size of the effect, next to its sign.
+        "strata_servings": {k: sum(v) / len(v) for k, v in sorted(gains.items()) if v},
         "wins": wins, "losses": losses, "ties": ties, "p": sign_test_p(wins, losses),
         "decided_by": dict(decided), "rows": rows,
         "cand_invalid": sum(1 for k, v in B.items() if not v["valid"] and k.startswith(prefix)),
@@ -81,7 +86,9 @@ def format_comparison(c: dict[str, Any], fmt: str = "github") -> str:
     table = tabulate(c["rows"], headers=["Instance", "Result", "Decided by", "Distinct", "Cumulative", "Servings",
                                          "Cand max day (s)"], tablefmt=fmt)
     if c.get("strata"):
-        st = tabulate([[k, w, l, t, f"{sign_test_p(w, l):.3f}"] for k, (w, l, t) in c["strata"].items()],
-                      headers=["Stratum", "W", "L", "T", "p"], tablefmt=fmt)
+        gain = c.get("strata_servings", {})
+        st = tabulate([[k, w, l, t, f"{sign_test_p(w, l):.3f}", f"{gain[k]:+.1%}" if k in gain else "-"]
+                       for k, (w, l, t) in c["strata"].items()],
+                      headers=["Stratum", "W", "L", "T", "p", "Servings"], tablefmt=fmt)
         head += "\n\n" + st
     return head + "\n\n" + table

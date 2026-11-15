@@ -1,0 +1,104 @@
+{
+ "batch_id": "v3_seed0",
+ "max_abs_realized_minus_requested_normalized": 0.026000000000000134,
+ "rows": [
+  {
+   "probe_seed": 20261115,
+   "ctrl_p10": {
+    "p95": 0.9436712196934992,
+    "max": 1.1219746024999602
+   },
+   "requested": {
+    "p95": 0.8966006672252321,
+    "max": 1.0473821202265376
+   },
+   "realized": {
+    "p95": 0.8960414854779482,
+    "max": 1.0477834149847887
+   },
+   "realized_pass_both": true
+  },
+  {
+   "probe_seed": 20261201,
+   "ctrl_p10": {
+    "p95": 0.9373911525617916,
+    "max": 1.1264681957496985
+   },
+   "requested": {
+    "p95": 0.897697744414055,
+    "max": 1.0836443380337843
+   },
+   "realized": {
+    "p95": 0.8977018761839082,
+    "max": 1.078356176781585
+   },
+   "realized_pass_both": true
+  },
+  {
+   "probe_seed": 20261202,
+   "ctrl_p10": {
+    "p95": 0.9377880405537724,
+    "max": 1.1174541009955856
+   },
+   "requested": {
+    "p95": 0.8992018962272454,
+    "max": 1.0599735820021094
+   },
+   "realized": {
+    "p95": 0.9018022732371977,
+    "max": 1.061537173610749
+   },
+   "realized_pass_both": true
+  },
+  {
+   "probe_seed": 20261203,
+   "ctrl_p10": {
+    "p95": 0.9443176266445786,
+    "max": 1.1383153024393593
+   },
+   "requested": {
+    "p95": 0.9039045077978337,
+    "max": 1.1045847660704746
+   },
+   "realized": {
+    "p95": 0.9039124800292532,
+    "max": 1.1013061793163168
+   },
+   "realized_pass_both": true
+  },
+  {
+   "probe_seed": 20261204,
+   "ctrl_p10": {
+    "p95": 0.9366348177477523,
+    "max": 1.1314363294386864
+   },
+   "requested": {
+    "p95": 0.9038939470678236,
+    "max": 1.072403521072559
+   },
+   "realized": {
+    "p95": 0.9036609627833391,
+    "max": 1.0710509620319475
+   },
+   "realized_pass_both": true
+  },
+  {
+   "probe_seed": 20261205,
+   "ctrl_p10": {
+    "p95": 0.9463329137372293,
+    "max": 1.1188217797003952
+   },
+   "requested": {
+    "p95": 0.8995347885987399,
+    "max": 1.085881896773624
+   },
+   "realized": {
+    "p95": 0.9000770530820632,
+    "max": 1.0793605904406942
+   },
+   "realized_pass_both": true
+  }
+ ],
+ "sets_passing_realized": 6,
+ "note": "diagnostic on realized vectors; the acceptance rule of PROTOCOL_v3 was decided on requested vectors and is not re-run or changed"
+}

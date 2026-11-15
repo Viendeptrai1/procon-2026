@@ -35,3 +35,11 @@ docs/books/*
 # Search index (scripts/kb), rebuilt automatically
 .kb/
 runs/
+
+# Claude/Codex collaboration (local only)
+/AGENTS.md
+/COLLAB.md
+/PRODUCT.md
+/TASK.md
+/HANDOFF.md
+/REVIEW.md

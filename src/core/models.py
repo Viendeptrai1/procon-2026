@@ -120,6 +120,51 @@ class BoardConfig:
         )
 
 
+@dataclass(frozen=True)
+class ExtTraffic:
+    """Fixed outside road load of a benchmark instance (the `traffic` block of a question file).
+
+    The simulator compares `own stays of the last two days / teams + ext of the last two days` with the
+    two thresholds. `ext[d]` maps a road cell to the outside load of day d (0-based), in the same unit as
+    the load compared with the thresholds. Solvers never receive this object: they only see each day's
+    road status in DayState, as the server reports it. Without it the simulator uses teams = 1 and no
+    outside load, which is the practice-server behaviour."""
+    teams: int = 1
+    ext: tuple = ()
+    scenario: str = ""
+    base_map: str = ""
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "ExtTraffic":
+        cells = [int(c) for c in data.get("cells", [])]
+        days = []
+        for row in data.get("ext", []):
+            if len(row) != len(cells):
+                raise ValueError(f"traffic.ext row has {len(row)} values for {len(cells)} cells")
+            days.append({c: float(v) for c, v in zip(cells, row) if v})
+        return cls(teams=int(data.get("teams", 1)), ext=tuple(days),
+                   scenario=str(data.get("scenario", "")), base_map=str(data.get("base_map", "")))
+
+    def validate(self, board: "BoardConfig") -> None:
+        """Raise ValueError unless teams >= 1 and every load is a finite value >= 0 on a road cell,
+        with at most one row per day."""
+        if self.teams < 1:
+            raise ValueError(f"traffic.teams must be >= 1, got {self.teams}")
+        if len(self.ext) > len(board.day_steps):
+            raise ValueError(f"traffic.ext has {len(self.ext)} days, the match has {len(board.day_steps)}")
+        n = board.width * board.height
+        for d, row in enumerate(self.ext):
+            for pos, v in row.items():
+                if not (0 <= pos < n) or board.cells[pos // board.width][pos % board.width] != TerrainType.ROAD:
+                    raise ValueError(f"traffic.ext day {d}: cell {pos} is not a road cell")
+                if not (v >= 0.0) or v == float("inf"):
+                    raise ValueError(f"traffic.ext day {d}, cell {pos}: load {v} is not a finite value >= 0")
+
+    def load(self, day: int, pos: int) -> float:
+        """Outside load of a 0-based day on a cell; 0 for days before the match or without a row."""
+        return self.ext[day].get(pos, 0.0) if 0 <= day < len(self.ext) else 0.0
+
+
 @dataclass
 class TeamConfig:
     game_id: str
@@ -230,6 +275,9 @@ class SimulationDayResult:
     refuel_events: int = 0
     day_duration_sec: float = 0.0
     timeline_trace: list[dict[str, Any]] = field(default_factory=list)
+    # Road cells that will be congested / jammed on the following day (after this day's stays).
+    congested_next: int = 0
+    jammed_next: int = 0
 
 
 @dataclass

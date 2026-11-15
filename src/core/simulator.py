@@ -6,6 +6,7 @@ from typing import Any, Optional
 from .models import (
     BoardConfig,
     TeamConfig,
+    ExtTraffic,
     DayState,
     AgentState,
     AgentKind,
@@ -23,10 +24,17 @@ from .scorer import HexudonScorer
 class HexudonSimulator:
     """Simulates matches and validates plans offline, matching the official game engine rules."""
 
-    def __init__(self, board: BoardConfig, team_config: Optional[TeamConfig] = None):
+    def __init__(self, board: BoardConfig, team_config: Optional[TeamConfig] = None,
+                 traffic: Optional[ExtTraffic] = None):
         self.board = copy.deepcopy(board)
         self.grid = HexGrid(self.board.width, self.board.height, self.board.cells)
         self.team_config = team_config
+        # Benchmark road noise (ExtTraffic): our own stays are divided by traffic.teams and the fixed
+        # outside load is added. None keeps the practice-server rule (one team, no outside load).
+        # board.players is deliberately not used: practice boards report 19 players and divide by 1.
+        if traffic is not None:
+            traffic.validate(self.board)
+        self.traffic = traffic
 
         # Match state
         self.current_day: int = 0
@@ -346,17 +354,33 @@ class HexudonSimulator:
                         self.road_stays[pos] = [0] * len(self.board.day_steps)
                     self.road_stays[pos][day_index] += 1
 
-        # 6. Update traffic for tomorrow (based on last 2 days for the simulated team(s))
+        # 6. Update traffic for tomorrow: our own stays of the last two days divided by the team count,
+        # plus the instance's fixed outside load of the same two days (none unless the instance has a
+        # `traffic` block). Day 2 uses day 1 only. Cells that carry only outside load count too.
         next_day = day_index + 1
-        num_simulated_teams = 1
+        teams = self.traffic.teams if self.traffic else 1
+        cells = list(self.road_stays)
+        if self.traffic:
+            known = set(cells)
+            for d in (next_day - 1, next_day - 2):
+                if 0 <= d < len(self.traffic.ext):
+                    for pos in sorted(self.traffic.ext[d]):
+                        if pos not in known:
+                            known.add(pos)
+                            cells.append(pos)
         new_traffics: dict[int, TrafficStatus] = {}
-        for pos, stays in self.road_stays.items():
-            if next_day == 1:
+        for pos in cells:
+            stays = self.road_stays.get(pos)
+            if stays is None:
+                load = 0
+            elif next_day == 1:
                 load = stays[0]
             else:
                 load = stays[next_day - 1] + stays[next_day - 2]
 
-            load_per_team = load / num_simulated_teams
+            load_per_team = load / teams
+            if self.traffic:
+                load_per_team += self.traffic.load(next_day - 1, pos) + self.traffic.load(next_day - 2, pos)
             if load_per_team < self.board.busy_threshold:
                 new_traffics[pos] = TrafficStatus.SMOOTH
             elif load_per_team < self.board.jammed_threshold:
@@ -379,6 +403,8 @@ class HexudonSimulator:
             refuel_events=refuel_events,
             day_duration_sec=response_time_sec,
             timeline_trace=timeline_trace,
+            congested_next=sum(1 for s in new_traffics.values() if s == TrafficStatus.CONGESTED),
+            jammed_next=sum(1 for s in new_traffics.values() if s == TrafficStatus.JAMMED),
         )
         self.day_results.append(res)
         return res
