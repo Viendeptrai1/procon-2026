@@ -40,3 +40,7 @@ Rebuild on local project root: `python experiments/E024_joint_day_baseline/build
 The baseline is deliberately approximate. Partial-action pruning by width and shallow distance-based ranking can discard coordinated refuel plans before completions see them. Completion is a greedy feasible lower bound, not the optimum. Reachability upper bounds ignore competing demands/fuel and can be loose. Supplier chase policy is heuristic. One-day scoring does not value fuel or placement for tomorrow, so a whole-match run measures this weakness too. End-of-day road occupancy is handled by the actual simulator, not used as a future forecast.
 
 Next: run smoke, then all400/seed0 on server; report validity, high-priority type losses, per-case servings, runtime and caps. Keep all original results even if poor. No tuning or holdout opening has been done. Only after observing these measurements should we choose a heuristic revision under a new protocol/configuration.
+
+## Display-only logging update
+
+Added fleet-aware theoretical goal_bound, remaining shortfall and human-readable ETA. No solver/score schema change.11 display tests, smoke/resume and read-only viewer of old checkpoints passed. Viewer allows existing jobs to continue without modifying their frozen runner; do not relax runner hash checks. See SERVER_RUN.md for commands.

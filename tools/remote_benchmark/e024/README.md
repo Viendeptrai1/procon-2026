@@ -58,3 +58,31 @@ Mỗi thuật400 lượt, một seed0; cả ba1200 lượt. Có thể mất nhi�
 Resume bằng cùng lệnh/code/Python/jobs/output sau khi tiến trình cũ đã dừng. Không ghi đè thư mục đang chạy hoặc thay code rồi resume. Nếu cập nhật bundle, dùng thư mục giải nén/output mới để giữ kết quả cũ.
 
 Nếu đã giải nén/chạy theo hướng dẫn cũ thì không cần chạy lại chỉ vì chuyển sang Git: SHA256 trong file này xác định gói hiện tại.
+
+
+## Log điểm/trần và theo dõi lượt ĐANG CHẠY (bản cập nhật hiển thị)
+
+Log mới:
+
+```text
+joint_day 57/400 CASE_K015_heavy: valid=True | score=12/120/504 | goal_bound=12/120/960 | remaining=0/0/456 | ETA=4h17m49s
+```
+
+`goal_bound` là trần lý thuyết với số xe tuần tra thực đã chọn: b loại cả trận, D*b tổng loại theo ngày, D*sum_v(min(kho_v,P)) suất. Nó không khẳng định đạt được với step/fuel. `remaining` là phần thiếu của trận VỪA CHẠY XONG so với trần, không phải suất còn lại sẽ tiếp tục thu. ETA là thời gian còn lại của batch. Điểm/JSON và logic solver không thay đổi.
+
+Python đang chạy không tự nạp lại code log. Không dừng hoặc giải nén gói mới đè lên thư mục đang chạy chỉ để đổi hiển thị. Script dưới đây đọc checkpoint/STATUS cũ, không chạy thêm solver và không sửa kết quả.
+
+Từ thư mục repository đã clone (ví dụ ~/procon-benchmark hoặc ~/procon-e024):
+
+```bash
+git pull --ff-only origin codex/remote-benchmark-seed0
+BENCH_REPO_DIR="$PWD"
+cd ~/hexudon_joint_day_e024/hexudon_joint_day
+.venv/bin/python "$BENCH_REPO_DIR/tools/remote_benchmark/e024/view_progress.py" --repo "$PWD/repo" --out "$PWD/results_joint_day" --profile joint_day --follow
+```
+
+Nếu output hiện tại là `results_seed0` thì thay `--out "$PWD/results_joint_day"` bằng `--out "$PWD/results_seed0"`. Script hiển thị trận hoàn thành gần nhất rồi theo dõi các record mới. ETA có thể là `?` khi STATUS chưa đồng bộ với record mới, không bịa ETA cho các dòng lịch sử. Ctrl+C chỉ đóng viewer.
+
+Lượt mới dùng archive mới sẽ tự in định dạng mới. Không thay runner rồi resume output cũ: runner hash vẫn được khóa như trước; dùng viewer để xem lượt cũ, hoặc giữ nguyên runner cũ để resume nó.
+
+Kiểm tra hiển thị:11 test qua; smoke/resume và đọc checkpoint cũ đã kiểm chứng. Source solver và fingerprint dataset không thay đổi.
