@@ -62,6 +62,8 @@ def _run_one(solver: str, q_name: str, board, team_config, params: dict[str, Any
     for attr in ("fallback_days", "capped_days", "depot_fallback_days", "guard_days", "start_picks", "skipped_starts", "packed_days", "extra_plans"):
         if hasattr(s, attr):
             rec[attr] = getattr(s, attr)
+    if hasattr(s, "daily_diagnostics"):
+        rec["daily_diagnostics"] = s.daily_diagnostics
     return rec
 
 

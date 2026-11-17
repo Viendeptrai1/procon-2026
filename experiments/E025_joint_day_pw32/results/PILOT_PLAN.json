@@ -1,0 +1,21 @@
+{
+  "purpose": "Fixed technical pilot; not tuning/ranking",
+  "instances": [
+    "CASE_K012_heavy",
+    "CASE_K023_heavy",
+    "CASE_K024_heavy",
+    "CASE_K026_heavy",
+    "CASE_K085_mid",
+    "CASE_K091_mid"
+  ],
+  "full_matches": [
+    "CASE_K085_mid",
+    "CASE_K091_mid"
+  ],
+  "profiles": [
+    "joint_day",
+    "joint_day_pw32"
+  ],
+  "seed": 0,
+  "jobs": 1
+}
