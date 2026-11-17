@@ -1,0 +1,491 @@
+{
+ "plan": {
+  "purpose": "Technical correctness pilot, not solver ranking",
+  "first_day_only": [
+   "CASE_K001_quiet",
+   "CASE_K009_mid",
+   "CASE_K012_heavy",
+   "CASE_K026_heavy",
+   "CASE_K033_quiet",
+   "CASE_K052_mid",
+   "CASE_K066_mid",
+   "CASE_K069_heavy",
+   "CASE_K085_mid",
+   "CASE_K091_mid",
+   "CASE_K093_mid",
+   "CASE_K094_mid"
+  ],
+  "full_matches": [
+   "CASE_K085_mid",
+   "CASE_K091_mid"
+  ],
+  "params": {
+   "width": 16,
+   "partial_width": 16,
+   "rollout_every": 16,
+   "rollout_candidates": 4,
+   "refuel_count": 1,
+   "time_fraction": 0.8
+  },
+  "seed": 0,
+  "jobs": 1
+ },
+ "records": [
+  {
+   "instance": "CASE_K001_quiet",
+   "day": 1,
+   "valid": true,
+   "types": 20,
+   "servings": 81,
+   "seconds": 6.591494099993724,
+   "diagnostics": {
+    "expanded": 54714,
+    "upper_pruned": 71,
+    "completions": 46,
+    "capped": false,
+    "score": [
+     20,
+     20,
+     81
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K009_mid",
+   "day": 1,
+   "valid": true,
+   "types": 20,
+   "servings": 61,
+   "seconds": 5.6906249999883585,
+   "diagnostics": {
+    "expanded": 44935,
+    "upper_pruned": 128,
+    "completions": 42,
+    "capped": false,
+    "score": [
+     20,
+     20,
+     61
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K012_heavy",
+   "day": 1,
+   "valid": true,
+   "types": 16,
+   "servings": 20,
+   "seconds": 1.1202361000177916,
+   "diagnostics": {
+    "expanded": 13578,
+    "upper_pruned": 128,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     16,
+     16,
+     20
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K026_heavy",
+   "day": 1,
+   "valid": true,
+   "types": 15,
+   "servings": 140,
+   "seconds": 16.66935119999107,
+   "diagnostics": {
+    "expanded": 97605,
+    "upper_pruned": 128,
+    "completions": 46,
+    "capped": false,
+    "score": [
+     15,
+     15,
+     140
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K033_quiet",
+   "day": 1,
+   "valid": true,
+   "types": 15,
+   "servings": 35,
+   "seconds": 2.877556599996751,
+   "diagnostics": {
+    "expanded": 21900,
+    "upper_pruned": 46,
+    "completions": 14,
+    "capped": false,
+    "score": [
+     15,
+     15,
+     35
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K052_mid",
+   "day": 1,
+   "valid": true,
+   "types": 17,
+   "servings": 20,
+   "seconds": 1.8057220000191592,
+   "diagnostics": {
+    "expanded": 17621,
+    "upper_pruned": 96,
+    "completions": 14,
+    "capped": false,
+    "score": [
+     17,
+     17,
+     20
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K066_mid",
+   "day": 1,
+   "valid": true,
+   "types": 10,
+   "servings": 22,
+   "seconds": 1.046938699990278,
+   "diagnostics": {
+    "expanded": 15694,
+    "upper_pruned": 216,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     10,
+     10,
+     22
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K069_heavy",
+   "day": 1,
+   "valid": true,
+   "types": 16,
+   "servings": 23,
+   "seconds": 2.768401300010737,
+   "diagnostics": {
+    "expanded": 24580,
+    "upper_pruned": 192,
+    "completions": 22,
+    "capped": false,
+    "score": [
+     16,
+     16,
+     23
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K085_mid",
+   "day": 1,
+   "valid": true,
+   "types": 8,
+   "servings": 28,
+   "seconds": 0.9716850999975577,
+   "diagnostics": {
+    "expanded": 11292,
+    "upper_pruned": 142,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     8,
+     8,
+     28
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K085_mid",
+   "day": 2,
+   "valid": true,
+   "types": 8,
+   "servings": 18,
+   "seconds": 0.45380700001260266,
+   "diagnostics": {
+    "expanded": 5181,
+    "upper_pruned": 86,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     18
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K085_mid",
+   "day": 3,
+   "valid": true,
+   "types": 8,
+   "servings": 33,
+   "seconds": 1.1694079000153579,
+   "diagnostics": {
+    "expanded": 14738,
+    "upper_pruned": 78,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     33
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K085_mid",
+   "day": 4,
+   "valid": true,
+   "types": 8,
+   "servings": 21,
+   "seconds": 0.6311077999998815,
+   "diagnostics": {
+    "expanded": 8297,
+    "upper_pruned": 92,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     21
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 1,
+   "valid": true,
+   "types": 8,
+   "servings": 29,
+   "seconds": 1.0427006999962032,
+   "diagnostics": {
+    "expanded": 12155,
+    "upper_pruned": 128,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     8,
+     8,
+     29
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 2,
+   "valid": true,
+   "types": 8,
+   "servings": 36,
+   "seconds": 1.5218006999930367,
+   "diagnostics": {
+    "expanded": 15691,
+    "upper_pruned": 106,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     36
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 3,
+   "valid": true,
+   "types": 8,
+   "servings": 20,
+   "seconds": 0.6954511999792885,
+   "diagnostics": {
+    "expanded": 9584,
+    "upper_pruned": 112,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     20
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 4,
+   "valid": true,
+   "types": 8,
+   "servings": 22,
+   "seconds": 0.6964595000026748,
+   "diagnostics": {
+    "expanded": 8154,
+    "upper_pruned": 72,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     22
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 5,
+   "valid": true,
+   "types": 8,
+   "servings": 35,
+   "seconds": 1.4556999999913387,
+   "diagnostics": {
+    "expanded": 18440,
+    "upper_pruned": 90,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     35
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 6,
+   "valid": true,
+   "types": 8,
+   "servings": 19,
+   "seconds": 0.579043499979889,
+   "diagnostics": {
+    "expanded": 6939,
+    "upper_pruned": 144,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     19
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 7,
+   "valid": true,
+   "types": 8,
+   "servings": 18,
+   "seconds": 0.4438213999965228,
+   "diagnostics": {
+    "expanded": 6363,
+    "upper_pruned": 65,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     18
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 8,
+   "valid": true,
+   "types": 8,
+   "servings": 25,
+   "seconds": 0.7832065999973565,
+   "diagnostics": {
+    "expanded": 10278,
+    "upper_pruned": 127,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     25
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 9,
+   "valid": true,
+   "types": 8,
+   "servings": 11,
+   "seconds": 0.2658385999966413,
+   "diagnostics": {
+    "expanded": 4119,
+    "upper_pruned": 0,
+    "completions": 6,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     11
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K091_mid",
+   "day": 10,
+   "valid": true,
+   "types": 8,
+   "servings": 32,
+   "seconds": 1.1474975000019185,
+   "diagnostics": {
+    "expanded": 12811,
+    "upper_pruned": 92,
+    "completions": 10,
+    "capped": false,
+    "score": [
+     0,
+     8,
+     32
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K093_mid",
+   "day": 1,
+   "valid": true,
+   "types": 16,
+   "servings": 43,
+   "seconds": 6.955479900003411,
+   "diagnostics": {
+    "expanded": 30943,
+    "upper_pruned": 144,
+    "completions": 18,
+    "capped": false,
+    "score": [
+     16,
+     16,
+     43
+    ]
+   }
+  },
+  {
+   "instance": "CASE_K094_mid",
+   "day": 1,
+   "valid": true,
+   "types": 16,
+   "servings": 80,
+   "seconds": 11.138530500000343,
+   "diagnostics": {
+    "expanded": 69263,
+    "upper_pruned": 96,
+    "completions": 46,
+    "capped": false,
+    "score": [
+     16,
+     16,
+     80
+    ]
+   }
+  }
+ ]
+}

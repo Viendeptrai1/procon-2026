@@ -8,12 +8,14 @@ from .base import BaseSolver
 from .baseline_wait import WaitSolver
 from .greedy_bfs import GreedyBfsSolver
 from .route_planner import RoutePlannerSolver
+from .joint_day_beam import JointDayBeamSolver
 
 # Short CLI key -> solver class. Register new solvers here only; the CLI and web UI read this dict.
 SOLVERS: dict[str, type[BaseSolver]] = {
     "wait": WaitSolver,
     "greedy": GreedyBfsSolver,
     "planner": RoutePlannerSolver,
+    "joint_day": JointDayBeamSolver,
 }
 
 
@@ -35,4 +37,4 @@ def make_solver(name: str, **params: Any) -> BaseSolver:
     return cls(**params)
 
 
-__all__ = ["BaseSolver", "WaitSolver", "GreedyBfsSolver", "RoutePlannerSolver", "SOLVERS", "solver_key", "make_solver"]
+__all__ = ["BaseSolver", "WaitSolver", "GreedyBfsSolver", "RoutePlannerSolver", "JointDayBeamSolver", "SOLVERS", "solver_key", "make_solver"]
