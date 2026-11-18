@@ -4,6 +4,7 @@ from __future__ import annotations
 import inspect
 from typing import Any
 
+from .event_mcts import MCTSGreedySolver, MCTSBeamRolloutSolver, MCTSBeamPolishSolver
 from .base import BaseSolver
 from .baseline_wait import WaitSolver
 from .greedy_bfs import GreedyBfsSolver
@@ -13,6 +14,9 @@ from .joint_day_pw32 import JointDayPW32Solver
 
 # Short CLI key -> solver class. Register new solvers here only; the CLI and web UI read this dict.
 SOLVERS: dict[str, type[BaseSolver]] = {
+    "mcts_greedy": MCTSGreedySolver,
+    "mcts_beam_rollout": MCTSBeamRolloutSolver,
+    "mcts_beam_polish": MCTSBeamPolishSolver,
     "wait": WaitSolver,
     "greedy": GreedyBfsSolver,
     "planner": RoutePlannerSolver,
