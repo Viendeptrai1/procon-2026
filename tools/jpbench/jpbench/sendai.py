@@ -226,6 +226,8 @@ def run_one(name: str, board, team, traffic, *, sendai_dir: str, workdir: Path, 
     port = srv.serve()
     tree = workdir / "sendai"
     _fresh_copy(Path(sendai_dir), tree)
+    # client.py refuses an existing workDir (mkdir exist_ok=False): clear what an earlier attempt left
+    shutil.rmtree(workdir / "run", ignore_errors=True)
     # client.py sends at min(dayStart + dayBudgetSeconds, endsAt - 4) and skips the day once that reaches
     # its cutoff min(dayStart + budget + 15, endsAt - 4), so the budget must stay below every day's length - 4.
     max_day = max(1.0, min(srv.day_len) - 5.0)
