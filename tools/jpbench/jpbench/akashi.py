@@ -20,7 +20,7 @@ from src.core.simulator import HexudonSimulator
 
 import math
 
-from .common import jp_problem, jp_state, make_record, repair, road_cells, scaled_seconds, wait_plan
+from .common import jp_problem, jp_state, make_record, repair, road_cells, scaled_seconds, wait_plan, write_progress
 
 
 class _Proc:
@@ -91,6 +91,7 @@ def run_one(name: str, board, team, traffic, *, binary: str, workdir: Path, seed
              "repair_log": []}
     t_start = time.time()
     try:
+        write_progress(workdir, name, 0, len(board.day_steps), phase="select")
         kind_ms = int(board.agent_selection_time_limit * 1000 * time_scale)
         secs = scaled_seconds(board, time_scale)
         problem = jp_problem(board, team, starts_at=math.ceil(time.time() + kind_ms / 1000), day_seconds=secs)
@@ -108,6 +109,7 @@ def run_one(name: str, board, team, traffic, *, binary: str, workdir: Path, seed
         sim.initialize_match(kinds)
         previous_ok = True
         for d in range(len(board.day_steps)):
+            write_progress(workdir, name, d + 1, len(board.day_steps), sim)
             limit = float(secs[d])
             ends_at = time.time() + limit
             req = {"protocolVersion": 1, "requestId": d + 1, "phase": "plan", "timeLimitMs": int(limit * 1000),

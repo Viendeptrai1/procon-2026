@@ -28,11 +28,13 @@ from src.core.simulator import HexudonSimulator
 
 import math
 
-from .common import jp_problem, jp_state, make_record, repair, road_cells, scaled_seconds, wait_plan
+from .common import jp_problem, jp_state, make_record, repair, road_cells, scaled_seconds, wait_plan, write_progress
 
 
 class FakeJPServer:
-    def __init__(self, board, team, traffic, *, time_scale: float = 1.0, kind_seconds: Optional[float] = None):
+    def __init__(self, board, team, traffic, *, time_scale: float = 1.0, kind_seconds: Optional[float] = None,
+                 name: str = "", workdir=None):
+        self.name, self.workdir = name, workdir
         self.board, self.team, self.traffic = board, team, traffic
         self.sim = HexudonSimulator(board, team, traffic=traffic)
         self.roads = road_cells(board)
@@ -70,6 +72,7 @@ class FakeJPServer:
                 self.stats["kinds"] = list(self.kinds)
                 self.sim.initialize_match(self.kinds)
                 self.started = True
+                self._progress()
             while self.started and not self.finished.is_set() and now >= self.day_end[self.sim.current_day]:
                 self._close_day()
 
@@ -94,6 +97,13 @@ class FakeJPServer:
         self.pending, self.pending_at = None, None
         if self.sim.current_day >= self.D:
             self.finished.set()
+        self._progress()
+
+    def _progress(self):
+        if self.workdir is not None:
+            done = self.sim.current_day >= self.D
+            write_progress(self.workdir, self.name, min(self.sim.current_day + 1, self.D), self.D, self.sim,
+                           phase="done" if done else "day")
 
     # ------------------------------------------------------------ API
     def state(self) -> tuple[int, Any]:
@@ -211,7 +221,8 @@ def run_one(name: str, board, team, traffic, *, sendai_dir: str, workdir: Path, 
             time_scale: float = 1.0, key: Optional[str] = None, keep_copy: bool = False,
             extra_config: Optional[dict] = None) -> dict[str, Any]:
     workdir.mkdir(parents=True, exist_ok=True)
-    srv = FakeJPServer(board, team, traffic, time_scale=time_scale)
+    srv = FakeJPServer(board, team, traffic, time_scale=time_scale, name=name, workdir=workdir)
+    write_progress(workdir, name, 0, len(board.day_steps), phase="select")
     port = srv.serve()
     tree = workdir / "sendai"
     _fresh_copy(Path(sendai_dir), tree)

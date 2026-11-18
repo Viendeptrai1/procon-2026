@@ -191,5 +191,21 @@ def make_record(name: str, board, team, sim: HexudonSimulator, extra: dict[str, 
     return rec
 
 
+def write_progress(workdir, name: str, day: int, days: int, sim=None, phase: str = "day") -> None:
+    """Small JSON the runner's heartbeat reads: which day a running match is on and its score so far."""
+    import json as _json
+    from pathlib import Path as _P
+    d = {"instance": name, "phase": phase, "day": day, "days": days, "t": time.time()}
+    if sim is not None and sim.day_results:
+        d["types_today"] = len(sim.day_results[-1].brands_collected_today)
+        d["servings"] = sum(r.servings_collected_today for r in sim.day_results)
+    try:
+        tmp = _P(workdir) / "progress.json.tmp"
+        tmp.write_text(_json.dumps(d))
+        tmp.replace(_P(workdir) / "progress.json")
+    except OSError:
+        pass
+
+
 def now() -> float:
     return time.time()

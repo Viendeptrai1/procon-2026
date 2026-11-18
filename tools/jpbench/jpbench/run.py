@@ -18,6 +18,7 @@ import os
 import subprocess
 import sys
 import time
+import threading
 import traceback
 from pathlib import Path
 
@@ -95,6 +96,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sendai-dir", default=str(HERE.parent / "ext/sendai"))
     ap.add_argument("--workroot", default=None, help="per-instance logs (default: <out>.work/)")
     ap.add_argument("--keep", action="store_true", help="keep the per-match Sendai tree (debug)")
+    ap.add_argument("--log-every", type=float, default=30.0, help="seconds between progress lines")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
@@ -138,10 +140,42 @@ def main(argv=None) -> int:
               "workers": a.workers, "time_scale": a.time_scale, "seed": a.seed, "solver_args": a.solver_arg,
               "workroot": str(workroot), "keep": a.keep, "files": files}
     t0 = time.time()
+    stop = threading.Event()
+    finished: set[str] = set()
+
+    def heartbeat():
+        """Every --log-every seconds: overall progress plus the day each running match is on."""
+        while not stop.wait(a.log_every):
+            running = []
+            for pf in workroot.glob("*/progress.json"):
+                try:
+                    pr = json.loads(pf.read_text())
+                except (OSError, ValueError):
+                    continue
+                if pr.get("instance") in finished or pr.get("phase") == "done" or pr["instance"] not in todo_set:
+                    continue
+                running.append(pr)
+            k = len(finished)
+            el = time.time() - t0
+            eta = f"{el / k * (len(todo) - k) / 60:.0f}min" if k else "?"
+            days = sorted(f"{p['instance'].replace('CASE_', '')}:{'kind' if p['phase'] == 'select' else str(p['day']) + '/' + str(p['days'])}"
+                          for p in running)
+            print(f"[{time.strftime('%H:%M:%S')}] {a.team} done {k}/{len(todo)} "
+                  f"({100 * k / max(1, len(todo)):.0f}%) running {len(running)} elapsed {el / 60:.0f}min "
+                  f"eta {eta} | " + " ".join(days[:12]) + (" ..." if len(days) > 12 else ""), flush=True)
+
+    ref = {}
+    ref_path = HERE.parent / "refs" / "e019_v3_seed0.json"
+    if ref_path.exists():
+        ref = {r["instance"]: r for r in json.loads(ref_path.read_text())["records"]}
+    tally = {"W": 0, "L": 0, "T": 0}
+    todo_set = set(todo)
+    threading.Thread(target=heartbeat, daemon=True).start()
     with cf.ProcessPoolExecutor(max_workers=a.jobs) as pool, open(ckpt, "a", encoding="utf-8") as fh:
         futs = {pool.submit(_task, args_d, n, loaded["keys"].get(n)): n for n in todo}
         for k, f in enumerate(cf.as_completed(futs), 1):
             r = f.result()
+            finished.add(r["instance"])
             fh.write(json.dumps(r) + "\n")
             fh.flush()
             if "fatal" in r:
@@ -149,11 +183,20 @@ def main(argv=None) -> int:
                 continue
             done[r["instance"]] = r
             eta = (time.time() - t0) / k * (len(todo) - k)
-            print(f"[{k}/{len(todo)}] {r['instance']} {r['distinct']}/{r['brands_total']} "
+            vs = ""
+            e = ref.get(r["instance"])
+            if e:
+                a_, b_ = (r["distinct"], r["cumulative"], r["servings"]), (e["distinct"], e["cumulative"], e["servings"])
+                res = "W" if a_ > b_ else "L" if a_ < b_ else "T"
+                tally[res] += 1
+                vs = (f" | E019 {e['distinct']}/{e['cumulative']}/{e['servings']} -> {res} "
+                      f"(tổng W{tally['W']} L{tally['L']} T{tally['T']})")
+            print(f"[{time.strftime('%H:%M:%S')}] DONE [{k}/{len(todo)}] {r['instance']} {r['distinct']}/{r['brands_total']} "
                   f"{r['cumulative']}/{r['cumulative_ceiling']} serv={r['servings']} "
                   f"kinds={r.get('kinds')} rep={r.get('repaired_days')} wait={r.get('invalid_days')} "
-                  f"late={r.get('late_days')} eta={eta / 60:.0f}min", flush=True)
+                  f"late={r.get('late_days')} eta={eta / 60:.0f}min{vs}", flush=True)
 
+    stop.set()
     recs = [done[n] for n in names if n in done]
     label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}[a.team]
     result = {

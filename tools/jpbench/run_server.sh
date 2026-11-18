@@ -7,7 +7,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TEAM="${1:?usage: run_server.sh akashi|sendai [args]}"; shift
-REPO="${REPO:-/data/hoangha/hexudon_mcts_e026/hexudon_mcts_e026/repo}"
+REPO="${REPO:-$(cd "$HERE/../.." && pwd)}"      # the git checkout itself (needs src/ and data/ checked out)
 if [ -z "${PY:-}" ]; then
   for c in "$REPO/../.venv/bin/python" "$REPO/.venv/bin/python" "$HOME/procon-benchmark/.venv/bin/python"; do
     [ -x "$c" ] && PY="$c" && break
@@ -20,4 +20,4 @@ echo "[run] team=$TEAM repo=$REPO py=$PY out=$OUT"
 cd "$HERE"
 PYTHONPATH="$REPO:$HERE" nohup "$PY" -m jpbench.run --team "$TEAM" --set case_batch_v3_seed0 \
   --expect-fingerprint d36d904f404db87c --out "$OUT" "$@" > "$HERE/results/${TEAM}.log" 2>&1 &
-echo "[run] pid $! ; follow with: tail -f $HERE/results/${TEAM}.log"
+echo "[run] pid $! ; theo dõi: tail -f $HERE/results/${TEAM}.log   (mỗi 30 s một dòng tiến độ, mỗi trận xong một dòng DONE)"
