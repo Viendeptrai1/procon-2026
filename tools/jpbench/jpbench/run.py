@@ -170,6 +170,7 @@ def main(argv=None) -> int:
         ref = {r["instance"]: r for r in json.loads(ref_path.read_text())["records"]}
     tally = {"W": 0, "L": 0, "T": 0}
     todo_set = set(todo)
+    fatals, aborted = 0, False
     threading.Thread(target=heartbeat, daemon=True).start()
     with cf.ProcessPoolExecutor(max_workers=a.jobs) as pool, open(ckpt, "a", encoding="utf-8") as fh:
         futs = {pool.submit(_task, args_d, n, loaded["keys"].get(n)): n for n in todo}
@@ -179,7 +180,14 @@ def main(argv=None) -> int:
             fh.write(json.dumps(r) + "\n")
             fh.flush()
             if "fatal" in r:
-                print(f"[{k}/{len(todo)}] {r['instance']} FATAL\n{r['fatal']}", flush=True)
+                fatals += 1
+                print(f"[{time.strftime('%H:%M:%S')}] FATAL [{k}/{len(todo)}] {r['instance']}\n{r['fatal']}", flush=True)
+                if fatals >= 3 and len(finished) == fatals:
+                    print("[jpbench] 3 trận đầu đều lỗi -> dừng. Sửa lỗi ở trên rồi chạy lại cùng lệnh.", flush=True)
+                    for ff in futs:
+                        ff.cancel()
+                    aborted = True
+                    break
                 continue
             done[r["instance"]] = r
             eta = (time.time() - t0) / k * (len(todo) - k)
@@ -197,6 +205,8 @@ def main(argv=None) -> int:
                   f"late={r.get('late_days')} eta={eta / 60:.0f}min{vs}", flush=True)
 
     stop.set()
+    if aborted:
+        return 3
     recs = [done[n] for n in names if n in done]
     label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}[a.team]
     result = {

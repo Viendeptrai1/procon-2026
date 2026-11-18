@@ -271,6 +271,10 @@ def run_one(name: str, board, team, traffic, *, sendai_dir: str, workdir: Path, 
         srv.shutdown()
         if not keep_copy:
             shutil.rmtree(tree, ignore_errors=True)
+    if srv.stats["posts"] == 0 and "client_died_day" in srv.stats:
+        tail = (workdir / "client.log").read_text(encoding="utf-8", errors="replace").splitlines()[-30:]
+        raise RuntimeError("Sendai client.py exited before submitting anything; last lines of client.log:\n"
+                           + "\n".join(tail))
     extra = dict(srv.stats)
     extra["client_exit"] = proc.returncode
     extra["wall_seconds"] = round(time.time() - t_start, 1)
