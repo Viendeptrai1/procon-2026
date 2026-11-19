@@ -52,6 +52,9 @@ def main(argv=None) -> int:
         b = {**base, "records": [r for r in base["records"] if r["instance"] in names]}
         c = {**cand, "records": [r for r in cand["records"] if r["instance"] in names], "partial": False}
         b.pop("partial", None)
+        # compare only the common instances: a subset run carries a "-partial" fingerprint
+        fp = str(b.get("set_fingerprint", "")).replace("-partial", "")
+        b["set_fingerprint"] = c["set_fingerprint"] = fp
         cmp = compare(b, c)
         print()
         print(f"== {base.get('label')} -> {cand.get('label')} on {len(names)} common instances: "

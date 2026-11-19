@@ -6,6 +6,8 @@ from typing import Any
 
 from .event_mcts import MCTSGreedySolver, MCTSBeamRolloutSolver, MCTSBeamPolishSolver
 from .base import BaseSolver
+from .jp_akashi import AkashiSolver
+from .jp_sendai import SendaiSolver
 from .baseline_wait import WaitSolver
 from .greedy_bfs import GreedyBfsSolver
 from .route_planner import RoutePlannerSolver
@@ -22,6 +24,8 @@ SOLVERS: dict[str, type[BaseSolver]] = {
     "planner": RoutePlannerSolver,
     "joint_day": JointDayBeamSolver,
     "joint_day_pw32": JointDayPW32Solver,
+    "akashi": AkashiSolver,
+    "sendai": SendaiSolver,
 }
 
 
