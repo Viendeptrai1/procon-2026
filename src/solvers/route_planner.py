@@ -49,7 +49,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  alns: bool = False, rrt: float = 0.03, regret: bool = False, alns_react: float = 0.2,
                  alns_segment: int = 20, multi_stop: int = 0,
                  meet: bool = False, steady: bool = False, steady_margin: float = 0.01, steady_seeds: int = 2,
-                 carry: bool = True):
+                 carry: bool = True, rollout_meet: bool = False, rollout_beam: int = 0):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -147,7 +147,10 @@ class RoutePlannerSolver(GreedyBfsSolver):
         (2) a plan replaces the first plan only if its two-day (new brands, brands) is higher, or equal with at
         least (1 + steady_margin) x the first plan's two-day servings; (3) with `carry`, the kept plan's
         planned tomorrow is kept and offered the next day as one more candidate (its trailing wait refitted to
-        the real traffic), judged like the others."""
+        the real traffic), judged like the others.
+        rollout_meet / rollout_beam (E035): the quick planner that plays tomorrow in the rollout also gets the
+        rendezvous plan (meet, as one more start after its first) and/or beam starts of this width, so that it
+        plays tomorrow more like the real planner does. The rollout's number of rounds stays `rollout`."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.kinds_rollout = kinds_rollout
         self.kinds_screen_days = max(1, int(kinds_screen_days))
@@ -167,6 +170,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.meet_start = None
         self.steady, self.steady_margin, self.steady_seeds, self.carry = steady, steady_margin, steady_seeds, carry
         self._carry: Optional[tuple[int, list[list[int]]]] = None
+        self.rollout_meet, self.rollout_beam = rollout_meet, rollout_beam
         self._quick_plan: Optional[list[list[int]]] = None
         self.steady_log: list[dict] = []
         self.multi_log: list[dict] = []
@@ -826,13 +830,22 @@ class RoutePlannerSolver(GreedyBfsSolver):
             out.append(acts)
         return out
 
+    def quick_kwargs(self) -> dict:
+        """Settings of the quick planner that plays the rollout's days."""
+        kw = dict(iterations=self.rollout, depot=self.depot, rescue=self.rescue, guard=self.guard,
+                  depot_lam=self.depot_lam, time_fraction=self.time_fraction)
+        if self.rollout_meet:
+            kw.update(meet=True, starts="0:0")
+        if self.rollout_beam:
+            kw.update(beam=self.rollout_beam)
+        return kw
+
     def _tomorrow(self, day: int, sim: HexudonSimulator, board: BoardConfig, team_config: TeamConfig,
                   seen: set[int], score: tuple[int, int, int], seed: int, t0: float,
-                  total: Optional[float]) -> tuple[int, int, int]:
+                  total: Optional[float], quick_kw: Optional[dict] = None) -> tuple[int, int, int]:
         """Today's score plus the next `rollout_days` days', planned by a quick planner from where today's
         plan leaves us."""
-        quick = RoutePlannerSolver(iterations=self.rollout, seed=seed, depot=self.depot, rescue=self.rescue,
-                                   guard=self.guard, depot_lam=self.depot_lam, time_fraction=self.time_fraction)
+        quick = RoutePlannerSolver(seed=seed, **(quick_kw if quick_kw is not None else self.quick_kwargs()))
         quick.collected_brands_all_match = set(seen)
         for d in range(day + 1, min(day + 1 + self.rollout_days, len(board.day_steps))):
             if total is not None:

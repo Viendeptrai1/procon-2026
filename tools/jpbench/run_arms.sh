@@ -24,6 +24,8 @@ arm_params() {
     e032) echo "--param multi_stop=3" ;;
     e033) echo "--param meet=true" ;;
     e034) echo "--param steady=true" ;;
+    e035a) echo "--param meet=true --param rollout_meet=true" ;;
+    e035b) echo "--param meet=true --param rollout_meet=true --param rollout=100 --param rollout_beam=50" ;;
     *) echo "unknown arm $1" >&2; exit 2 ;;
   esac
 }
@@ -46,7 +48,7 @@ one() {  # arm sets seeds
   done; done
 }
 case "${1:-}" in
-  e029|e030|e031|e032|e033|e034) one "$1" "dev lowtune" "$SEEDS" ;;
+  e029|e030|e031|e032|e033|e034|e035a|e035b) one "$1" "dev lowtune" "$SEEDS" ;;
   all) for a in e029 e030 e031 e032; do one "$a" "dev lowtune" "$SEEDS"; done ;;
   pilot) one "${2:?arm}" "tune" "0" ;;
   *) echo "usage: $0 e029|e030|e031|e032|all|pilot <arm>"; exit 2 ;;

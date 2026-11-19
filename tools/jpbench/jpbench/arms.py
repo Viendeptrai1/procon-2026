@@ -79,13 +79,18 @@ def main() -> None:
     ap.add_argument("--base", default=None, help="dir with <set>__e019__s<seed>.json (default: ../e028)")
     ap.add_argument("--sets", default="dev,lowtune")
     ap.add_argument("--seeds", default="0,1,2")
+    ap.add_argument("--base-arm", default=None, help="compare against this arm of arms_dir (e.g. e033) instead of E019")
+    ap.add_argument("--only", default=None, help="comma-separated arms to report")
     a = ap.parse_args()
     bdir = a.base or os.path.join(os.path.dirname(os.path.abspath(a.arms_dir)), "e028")
     sets, seeds = a.sets.split(","), a.seeds.split(",")
-    bfiles = [(s, os.path.join(bdir, f"{s}__e019__s{x}.json")) for s in sets for x in seeds]
+    if a.base_arm:
+        bfiles = [(s, os.path.join(a.arms_dir, f"{a.base_arm}__{s}__s{x}.json")) for s in sets for x in seeds]
+    else:
+        bfiles = [(s, os.path.join(bdir, f"{s}__e019__s{x}.json")) for s in sets for x in seeds]
     bfiles = [(s, p) for s, p in bfiles if os.path.exists(p)]
     base, bst = per_map(bfiles)
-    print(f"E019 base: {len(bfiles)} files, {bst['runs']} runs, invalid {bst['invalid']}, "
+    print(f"{a.base_arm or 'E019'} base: {len(bfiles)} files, {bst['runs']} runs, invalid {bst['invalid']}, "
           f"servings/bound {sum(bst['bound']) / max(1, len(bst['bound'])):.4f}, slowest day {bst['max_share']:.0%} "
           f"({bst['share_name']})")
     nfiles = [(s, os.path.join(bdir, f"{s}__e019__s{x}.json")) for s in sets for x in ("3", "4", "5")]
@@ -94,7 +99,11 @@ def main() -> None:
         g = gate(base, per_map(nfiles)[0], "noise E019 s3-5 vs s0-2")
         print(f"  {g['label']}: {g['W']} W / {g['L']} L / {g['T']} T, p = {g['p']:.3f}  (what chance alone gives)")
     arms = sorted({os.path.basename(p).split("__")[0] for p in glob.glob(os.path.join(a.arms_dir, "*__*__s*.json"))})
+    if a.only:
+        arms = [x for x in arms if x in a.only.split(",")]
     for arm in arms:
+        if arm == a.base_arm:
+            continue
         cf = [(s, os.path.join(a.arms_dir, f"{arm}__{s}__s{x}.json")) for s in sets for x in seeds]
         cf = [(s, p) for s, p in cf if os.path.exists(p)]
         cand, cst = per_map(cf)
