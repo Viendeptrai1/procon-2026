@@ -55,10 +55,7 @@ def run_one(name: str, board, team, traffic, *, solver: str, params: dict, seed:
         rec.update(scenario=traffic.scenario, base_map=traffic.base_map, teams=traffic.teams,
                    congested_next=[d.congested_next for d in res.day_results],
                    jammed_next=[d.jammed_next for d in res.day_results])
-    info = getattr(s, "kinds_info", None)
-    if info:
-        rec["kinds_info"] = info
-    for attr in ("judge_log", "reach_log", "alns_log", "multi_log", "meet_log", "steady_log"):  # E029-E032 diagnostics
+    for attr in ("meet_log", "multi_log"):  # E033 / E032 diagnostics, when the solver keeps them
         log = getattr(s, attr, None)
         if log:
             rec[attr] = log

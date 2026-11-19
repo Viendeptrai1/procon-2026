@@ -1,5 +1,8 @@
 # E034: báo cáo vòng quyết định (dev + lowtune, seed 0–5)
 
+> **Code đã gỡ khỏi nhánh** khi dọn repo ngày 19/11/2026 (thí nghiệm bị bác). Bản còn code để chạy lại: commit
+> `0591f68` trên nhánh `codex/remote-benchmark-seed0` (`git checkout 0591f68`).
+
 **Kết luận: BÁC BỎ.** Theo map 30 W / 45 L / 15 T (p = 0,11), số thua nhiều hơn số thắng.
 
 | # | Tiêu chí | Kết quả | Đạt |

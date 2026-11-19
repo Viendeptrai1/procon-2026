@@ -21,6 +21,8 @@ Sách ở [`docs/books/`](../docs/books/README.md) là lý thuyết thuật toá
 | Chiến thuật dựa vào hành vi chưa được kiểm chứng (giao thông trong trận nhiều đội, nộp lại trong ngày) | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) |
 | Kết quả kiểm chứng trên server | [docs/evidence/](../docs/evidence/README.md), ví dụ [thí nghiệm Q10 ngày 30/10](../docs/evidence/2026-10-30_q10_rules_probe.md) |
 | **Phát triển hoặc cải tiến solver: quy trình, bộ đề, cổng thăng hạng** | [solution_process.md](solution_process.md), hồ sơ ở [experiments/](../experiments/README.md) |
+| **Champion hiện tại (E019) làm gì, theo thứ tự chạy** | [e019_workflow.md](e019_workflow.md) |
+| Chạy benchmark so sánh solver (repo, đội Nhật), các thuật toán đã thử và kết quả E027–E035 | [tools/jpbench/README.md](../tools/jpbench/README.md) |
 | Viết solver mới, API của `HexGrid`, đăng ký solver | [solver_development.md](solver_development.md) |
 | Cấu trúc code theo tầng, luồng một trận đấu | [architecture.md](architecture.md) |
 | **Ngày thi: chạy trận thật, xử lý sự cố** | [match_day.md](match_day.md) |
