@@ -50,7 +50,11 @@ def _task(args_d: dict, name: str, key):
         traffic = loaded["traffic"].get(name)
     work = Path(args_d["workroot"]) / name
     try:
-        if args_d["team"] == "akashi":
+        if args_d["team"] == "repo":
+            from .repo import run_one
+            rec = run_one(name, board, team, traffic, solver=args_d["solver"], params=args_d["params"],
+                          seed=args_d["repo_seed"], workdir=work, key=key)
+        elif args_d["team"] == "akashi":
             from .akashi import run_one
             rec = run_one(name, board, team, traffic, binary=args_d["akashi_bin"], workdir=work,
                           seed=args_d["seed"], time_scale=args_d["time_scale"], key=key,
@@ -83,7 +87,12 @@ def _dirty(path: Path) -> bool:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--team", choices=["akashi", "sendai"], required=True)
+    ap.add_argument("--team", choices=["akashi", "sendai", "repo"], required=True,
+                    help="akashi / sendai = the teams' original code; repo = a solver of src/solvers (--solver)")
+    ap.add_argument("--solver", default=None, help="with --team repo: solver key, e.g. akashi, sendai, planner")
+    ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
+                    help="with --team repo: solver constructor argument (JSON value), repeatable")
+    ap.add_argument("--repo-seed", type=int, default=None, help="with --team repo: seed passed to the solver")
     ap.add_argument("--set", default="case_batch_v3_seed0")
     ap.add_argument("--expect-fingerprint", default=None, help="abort if the loaded set has another fingerprint")
     ap.add_argument("--files", nargs="+", default=None,
@@ -110,6 +119,18 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
+    if a.team == "repo" and not a.solver:
+        print("--team repo needs --solver", file=sys.stderr)
+        return 2
+    params = {}
+    for kv in a.param:
+        k, v = kv.split("=", 1)
+        try:
+            params[k] = json.loads(v)
+        except ValueError:
+            params[k] = v
+    if a.team == "repo" and "--workers" not in (argv or sys.argv):
+        a.workers = 1
     if a.jobs is None:
         a.jobs = max(1, (os.cpu_count() or 2) // max(1, a.workers))
     out = Path(a.out)
@@ -156,7 +177,8 @@ def main(argv=None) -> int:
 
     args_d = {"team": a.team, "set": a.set, "akashi_bin": a.akashi_bin, "sendai_dir": a.sendai_dir,
               "workers": a.workers, "time_scale": a.time_scale, "seed": a.seed, "solver_args": a.solver_arg,
-              "workroot": str(workroot), "keep": a.keep, "files": files}
+              "workroot": str(workroot), "keep": a.keep, "files": files,
+              "solver": a.solver, "params": params, "repo_seed": a.repo_seed}
     t0 = time.time()
     stop = threading.Event()
     finished: set[str] = set()
@@ -218,7 +240,7 @@ def main(argv=None) -> int:
                 vs = (f" | E019 {e['distinct']}/{e['cumulative']}/{e['servings']} -> {res} "
                       f"(tổng W{tally['W']} L{tally['L']} T{tally['T']})")
             print(f"[{time.strftime('%H:%M:%S')}] DONE [{k}/{len(todo)}] {r['instance']} {r['distinct']}/{r['brands_total']} "
-                  f"{r['cumulative']}/{r['cumulative_ceiling']} serv={r['servings']} "
+                  f"{r['cumulative']}/{r['cumulative_ceiling']} serv={r['servings']} valid={r.get('valid')} "
                   f"kinds={r.get('kinds')} rep={r.get('repaired_days')} wait={r.get('invalid_days')} "
                   f"late={r.get('late_days')} eta={eta / 60:.0f}min{vs}", flush=True)
 
@@ -226,7 +248,7 @@ def main(argv=None) -> int:
     if aborted:
         return 3
     recs = [done[n] for n in names if n in done]
-    label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}[a.team]
+    label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}.get(a.team) or f"{a.solver}"
     result = {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "git": {"sha": "jpbench-" + _git(HERE.parent), "dirty": _dirty(HERE.parent)},
@@ -239,8 +261,9 @@ def main(argv=None) -> int:
         "set_fingerprint": fp if (len(recs) == len(loaded["instances"])) else fp + "-partial",
         "solver": label,
         "label": label,
-        "params": {"team": a.team, "time_scale": a.time_scale, "seed": a.seed, "workers": a.workers,
-                   "solver_args": a.solver_arg},
+        "params": ({"team": "repo", "solver": a.solver, **params, "seed": a.repo_seed} if a.team == "repo" else
+                   {"team": a.team, "time_scale": a.time_scale, "seed": a.seed, "workers": a.workers,
+                    "solver_args": a.solver_arg}),
         "seeds": [None],
         "records": recs,
         **({"partial": True} if len(recs) < len(loaded["instances"]) else {}),
