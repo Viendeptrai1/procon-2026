@@ -3,7 +3,7 @@
 from __future__ import annotations
 import time
 from typing import Any, Optional
-from ..core.models import BoardConfig, TeamConfig, SimulationMatchResult
+from ..core.models import BoardConfig, ExtTraffic, TeamConfig, SimulationMatchResult
 from ..core.simulator import HexudonSimulator
 from ..solvers.base import BaseSolver
 from ..infra.client import ProconClient
@@ -18,9 +18,13 @@ class LabRunner:
         board: BoardConfig,
         team_config: TeamConfig,
         verbose: bool = False,
+        traffic: Optional[ExtTraffic] = None,
     ) -> SimulationMatchResult:
-        """Run a solver completely offline using HexudonSimulator."""
-        sim = HexudonSimulator(board, team_config)
+        """Run a solver completely offline using HexudonSimulator.
+
+        `traffic` is the instance's fixed outside road load (src/lab/traffic.py). Only the simulator
+        gets it; the solver sees each day's road status in the day state, as on the server."""
+        sim = HexudonSimulator(board, team_config, traffic=traffic)
         agent_types = solver.select_agent_types(board, team_config.agents)
         sim.initialize_match(agent_types)
 

@@ -1,0 +1,112 @@
+{
+ "seeds": {
+  "design": 20261114,
+  "validation_probes": 20261115,
+  "holdout_probes_registered_not_generated": 20261116
+ },
+ "n_cases": 148,
+ "by_layer": {
+  "L1": 12,
+  "L2": 72,
+  "L3": 48,
+  "L4": 16
+ },
+ "l2_kinds": {
+  "ofat": 72,
+  "interaction": 0
+ },
+ "l2_with_rounding_only_other_axes": 11,
+ "cases_with_out_of_domain_realized_axes": [
+  [
+   "K113",
+   [
+    "rho"
+   ]
+  ],
+  [
+   "K121",
+   [
+    "rho"
+   ]
+  ]
+ ],
+ "instances": 400,
+ "l3_quotas": {
+  "required": {
+   "days_each": 4,
+   "agents_each": 6,
+   "central": 12,
+   "central_def": ">= 6 of 10 normalized axes in [1/3, 2/3]"
+  },
+  "achieved_on_realized_values": {
+   "days_min_count": 4,
+   "agents_min_count": 7,
+   "central_count": 12,
+   "met": true
+  },
+  "days_counts": {
+   "4": 14,
+   "5": 9,
+   "6": 4,
+   "7": 4,
+   "8": 5,
+   "9": 5,
+   "10": 7
+  },
+  "agents_counts": {
+   "4": 12,
+   "5": 7,
+   "6": 10,
+   "7": 19
+  }
+ },
+ "pair_bin_coverage_realized_secondary": {
+  "dev (A,B; 48 maps)": 0.674,
+  "L1 real": 0.531,
+  "L1+L2": 0.867,
+  "all four layers": 1.0
+ },
+ "validation_probe_distance": {
+  "n_probes": 2000,
+  "design": {
+   "median": 0.767,
+   "p90": 0.901,
+   "p95": 0.94,
+   "max": 1.178
+  },
+  "dev": {
+   "median": 1.044,
+   "p90": 1.314,
+   "p95": 1.386,
+   "max": 1.706
+  },
+  "random_L3_baseline_percentile_10": {
+   "p95": 0.944,
+   "max": 1.122
+  },
+  "share_of_random_designs_the_design_is_at_least_as_good_as": {
+   "median": 0.0,
+   "p90": 0.79,
+   "p95": 0.98,
+   "max": 0.4
+  }
+ },
+ "acceptance_rule": "accept if design p95 and max probe distance are both <= the 10th percentile of 200 random L3 designs (same L1, L2, L4, same pool, same quotas). Fixed before running; the probe set is validation, not holdout.",
+ "accepted": false,
+ "meta": {
+  "revision": 2,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "fixed_factors": {
+   "stocks": "per-spot stock = number of agents (7 of 8 maps); the VN statement allows 1..agents. Not varied.",
+   "day_steps": "each day drawn iid uniform in a fixed range (A 61-255, B 59-210) in the current generator; the case only fixes the mean via s, so ordering of long and short days is not controlled.",
+   "chains": "every brand gets at least one spot, the other spots get uniform random brands. Rare-chain structure not controlled.",
+   "starts": "agents start on plain non-spot cells with pairwise hex distance >= 9; all teams of a file share one start list (17 of 17 official files).",
+   "day_seconds": "30 or 45 s as in the current generator. Not varied.",
+   "terrain": "t only moves along the line between template A (t=0) and template B (t=1); the four ratios are not independent axes."
+  },
+  "rounding_rule": "realized sigma may differ from requested by at most 0.5/max(W,H), realized rho by at most 0.5/spots (half_up rounding of an integer). Larger deviations or a capped jam threshold make the adjustment type 'adjusted' and the L2 case kind 'interaction'.",
+  "sources": "experiments/E022_cases/constraints_sources.md"
+ },
+ "cases_sha256_canonical": "07cbbfc2be151af3743c463aa77be2214c4f8dd018ffaa9d9b49207ab242b4fc"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the frozen dev and holdout instance sets into data/instances/.
+"""Generate the frozen instance sets into data/instances/ (dev, holdout, ..., and dev_tr with road noise).
 
 python scripts/gen_instances.py                    # writes missing files, never overwrites
 python scripts/gen_instances.py --replace dev      # delete and regenerate a whole set
@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.lab.generator import generate, GENERATOR_VERSION, TIERS
 from src.lab.instances import SETS
+from src.lab.traffic import SCENARIOS, make_variant
 
 # Tier A: fuel bin x agents x brands (18 cells). Tier B: fuel bin only (its maps fix agents/brands).
 STRATA_A = list(itertools.product(range(len(TIERS["A"]["fuel_bins"])), [4, 5, 6], [15, 20]))
@@ -68,9 +69,25 @@ def plan(set_name: str):
         yield f"{tag}_B{j:02d}", "B", seed0 + j - 1, {"fuel_bin": 0}
 
 
+# Sets derived from another set: every tier A/B map of the source under each traffic scenario
+# (src/lab/traffic.py, E020). The source set is never modified.
+TRAFFIC_SETS = {"dev_tr": ("dev", "DEV", "DEVTR")}
+
+
+def traffic_plan(set_name: str):
+    """Yield (variant name, source file, scenario) in a fixed order."""
+    source, src_tag, tag = TRAFFIC_SETS[set_name]
+    for f in sorted(SETS[source].glob("*.json")):
+        base = f.stem
+        if not base.startswith((f"{src_tag}_A", f"{src_tag}_B")):
+            continue
+        for scenario in SCENARIOS:
+            yield f"{tag}{base[len(src_tag):]}_{scenario}", f, scenario
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--replace", action="append", choices=list(COUNTS), default=[],
+    ap.add_argument("--replace", action="append", choices=list(COUNTS) + list(TRAFFIC_SETS), default=[],
                     help="delete and regenerate this set")
     a = ap.parse_args()
     for set_name in COUNTS:
@@ -92,6 +109,23 @@ def main():
             print(f"{set_name:8s} {name}  {m['width']}x{m['height']}  days={len(data['daySteps'])} "
                   f"agents={len(data['teams'][0]['agents'])} spots={len(data['spots'])} "
                   f"brands={len({s['brand'] for s in data['spots']})} fuel={data['fuelLimits']}")
+
+    for set_name in TRAFFIC_SETS:
+        out_dir = SETS[set_name]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if set_name in a.replace:
+            for f in out_dir.glob("*.json"):
+                f.unlink()
+        for name, source, scenario in traffic_plan(set_name):
+            path = out_dir / f"{name}.json"
+            if path.exists():
+                continue
+            payload = make_variant(json.loads(source.read_text(encoding="utf-8")), name, scenario)
+            path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+            m = payload["metadata"]
+            print(f"{set_name:8s} {name}  teams={payload['data']['traffic']['teams']} " + (
+                f"busy={m['busy_rate_upper']:.3f} jam={m['jam_rate_upper']:.3f} r={m['r']} hotspots={m['hotspots']}"
+                if m["target"] is not None else "no outside load"))
 
 
 if __name__ == "__main__":

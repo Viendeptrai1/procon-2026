@@ -171,11 +171,21 @@ class HexudonApp {
       const res = await fetch("/api/maps");
       const maps = await res.json();
       this.mapSelect.innerHTML = "";
+      const groups = {};
       maps.forEach((m) => {
         const opt = document.createElement("option");
         opt.value = m.name;
         opt.textContent = `${m.name} (${m.width}x${m.height} • ${m.players} Đội)`;
-        this.mapSelect.appendChild(opt);
+        let parent = this.mapSelect;
+        if (m.group) {
+          if (!groups[m.group]) {
+            groups[m.group] = document.createElement("optgroup");
+            groups[m.group].label = `Lô case ${m.group} (mô phỏng)`;
+            this.mapSelect.appendChild(groups[m.group]);
+          }
+          parent = groups[m.group];
+        }
+        parent.appendChild(opt);
       });
       if (maps.length > 0) {
         this.onMapChanged();
@@ -271,6 +281,10 @@ class HexudonApp {
         body: JSON.stringify({ question_id: qName, solver: solverName }),
       });
       const data = await res.json();
+      if (data.error) {
+        alert("Không chạy được: " + data.error);
+        return;
+      }
 
       if (mode === "online") {
         alert(`Đã nộp lên Live Server BTC thành công!\nKết quả: ${JSON.stringify(data.score_data)}`);

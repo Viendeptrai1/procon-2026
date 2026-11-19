@@ -8,6 +8,7 @@ from .models import (
     Spot,
     BoardConfig,
     TeamConfig,
+    ExtTraffic,
     AgentState,
     DayState,
     GameScore,

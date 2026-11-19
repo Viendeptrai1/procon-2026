@@ -1,0 +1,31 @@
+{
+  "purpose": "Technical correctness pilot, not solver ranking",
+  "first_day_only": [
+    "CASE_K001_quiet",
+    "CASE_K009_mid",
+    "CASE_K012_heavy",
+    "CASE_K026_heavy",
+    "CASE_K033_quiet",
+    "CASE_K052_mid",
+    "CASE_K066_mid",
+    "CASE_K069_heavy",
+    "CASE_K085_mid",
+    "CASE_K091_mid",
+    "CASE_K093_mid",
+    "CASE_K094_mid"
+  ],
+  "full_matches": [
+    "CASE_K085_mid",
+    "CASE_K091_mid"
+  ],
+  "params": {
+    "width": 16,
+    "partial_width": 16,
+    "rollout_every": 16,
+    "rollout_candidates": 4,
+    "refuel_count": 1,
+    "time_fraction": 0.8
+  },
+  "seed": 0,
+  "jobs": 1
+}

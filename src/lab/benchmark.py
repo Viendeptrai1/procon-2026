@@ -25,10 +25,10 @@ def git_fingerprint() -> dict[str, Any]:
 
 
 def _run_one(solver: str, q_name: str, board, team_config, params: dict[str, Any], seed: Optional[int],
-             bnd: dict[str, Any], verbose: bool) -> dict[str, Any]:
+             bnd: dict[str, Any], verbose: bool, traffic=None) -> dict[str, Any]:
     kw = dict(params, **({"seed": seed} if seed is not None else {}))
     s = make_solver(solver, **kw)
-    res = LabRunner.run_offline(solver=s, board=board, team_config=team_config, verbose=verbose)
+    res = LabRunner.run_offline(solver=s, board=board, team_config=team_config, verbose=verbose, traffic=traffic)
     brands = len({sp.brand for sp in board.spots})
     days = len(board.day_steps)
     rec = {
@@ -51,9 +51,19 @@ def _run_one(solver: str, q_name: str, board, team_config, params: dict[str, Any
         "cumulative_bound": bnd["cumulative_bound"],
         "servings_bound": bnd["servings_bound"],
     }
+    if traffic is not None:
+        rec["scenario"] = traffic.scenario
+        rec["base_map"] = traffic.base_map
+        rec["teams"] = traffic.teams
+        # Road cells congested / jammed at the start of each following day: the status this solver
+        # actually met (outside load plus its own stays divided by the team count).
+        rec["congested_next"] = [d.congested_next for d in res.day_results]
+        rec["jammed_next"] = [d.jammed_next for d in res.day_results]
     for attr in ("fallback_days", "capped_days", "depot_fallback_days", "guard_days", "start_picks", "skipped_starts", "packed_days", "extra_plans"):
         if hasattr(s, attr):
             rec[attr] = getattr(s, attr)
+    if hasattr(s, "daily_diagnostics"):
+        rec["daily_diagnostics"] = s.daily_diagnostics
     return rec
 
 
@@ -68,18 +78,25 @@ def run_benchmark(
     jobs: int = 1,
     label: Optional[str] = None,
     remote: bool = False,
+    traffic: Optional[dict[str, Any]] = None,
+    keys: Optional[dict[str, str]] = None,
 ) -> dict[str, Any]:
     """Run `solver` on every instance for every seed and return a result document.
 
     jobs > 1 runs (instance, seed) pairs in parallel processes; records keep the sequential order.
     Per-day runtimes are then measured under load, which only makes the time check stricter.
-    remote runs every pair in its own Modal container instead (src/lab/modal_bench.py)."""
+    remote runs every pair in its own Modal container instead (src/lab/modal_bench.py).
+    traffic maps instance name -> ExtTraffic (instances.load_traffic); instances without an entry run
+    with the practice rule (own road stays, one team).
+    keys maps instance name -> benchmark_instance_key (a manifest batch); every record then carries it, so results
+    are joined across runs on the key, never on a source game id."""
     params = params or {}
+    traffic = traffic or {}
     tasks = []
     for q_name, board, team_config in instances:
         bnd = bounds(board, team_config)
         for seed in seeds:
-            tasks.append((solver, q_name, board, team_config, params, seed, bnd, verbose))
+            tasks.append((solver, q_name, board, team_config, params, seed, bnd, verbose, traffic.get(q_name)))
     records: list[Optional[dict[str, Any]]] = [None] * len(tasks)
     started = time.perf_counter()
 
@@ -104,6 +121,9 @@ def run_benchmark(
         for i, t in enumerate(tasks):
             records[i] = _run_one(*t)
             progress(i + 1)
+    if keys:
+        for rec in records:
+            rec["benchmark_instance_key"] = keys[rec["instance"]]
     return {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "git": git_fingerprint(),

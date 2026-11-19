@@ -1,0 +1,227 @@
+{
+ "dropped_constant_features": [
+  "unreachable",
+  "spot_road",
+  "start_road"
+ ],
+ "n_real": 12,
+ "n_dev": 48,
+ "n_stress": 12,
+ "dev_leave_one_out_nn": {
+  "A": {
+   "n": 36,
+   "median": 2.992133129997799,
+   "p90": 3.588711159557917,
+   "max": 4.1328073693117995
+  },
+  "B": {
+   "n": 12,
+   "median": 2.450618845415334,
+   "p90": 3.455687402470512,
+   "max": 3.5664446259971627
+  }
+ },
+ "real": [
+  {
+   "name": "Q01",
+   "source": "practice",
+   "also_in": [
+    "practice:Q02",
+    "mock:Q01"
+   ],
+   "template": "A",
+   "nearest_dev": "DEV_A33",
+   "distance": 3.771,
+   "within_p90": false,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q03",
+   "source": "practice",
+   "also_in": [
+    "mock:Q03"
+   ],
+   "template": "A",
+   "nearest_dev": "DEV_A24",
+   "distance": 2.779,
+   "within_p90": true,
+   "outside_dev_range": [
+    {
+     "feature": "fuel",
+     "value": 161,
+     "dev_min": 173,
+     "dev_max": 521
+    },
+    {
+     "feature": "fuel_hops",
+     "value": 28.3077,
+     "dev_min": 30.0,
+     "dev_max": 123.7815
+    }
+   ]
+  },
+  {
+   "name": "Q04",
+   "source": "practice",
+   "also_in": [
+    "mock:Q04"
+   ],
+   "template": "A",
+   "nearest_dev": "DEV_A04",
+   "distance": 3.158,
+   "within_p90": true,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q06",
+   "source": "practice",
+   "also_in": [
+    "mock:Q06"
+   ],
+   "template": "A",
+   "nearest_dev": "DEV_A21",
+   "distance": 2.994,
+   "within_p90": true,
+   "outside_dev_range": [
+    {
+     "feature": "day_hops",
+     "value": 19.7647,
+     "dev_min": 19.8905,
+     "dev_max": 41.0752
+    }
+   ]
+  },
+  {
+   "name": "Q07",
+   "source": "practice",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A15",
+   "distance": 2.206,
+   "within_p90": true,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q08",
+   "source": "practice",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A13",
+   "distance": 3.09,
+   "within_p90": true,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q09",
+   "source": "practice",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A29",
+   "distance": 2.923,
+   "within_p90": true,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q10",
+   "source": "practice",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A29",
+   "distance": 2.123,
+   "within_p90": true,
+   "outside_dev_range": []
+  },
+  {
+   "name": "Q02",
+   "source": "mock",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A34",
+   "distance": 3.909,
+   "within_p90": false,
+   "outside_dev_range": [
+    {
+     "feature": "fuel",
+     "value": 526,
+     "dev_min": 173,
+     "dev_max": 521
+    }
+   ]
+  },
+  {
+   "name": "Q05",
+   "source": "mock",
+   "also_in": [],
+   "template": "A",
+   "nearest_dev": "DEV_A09",
+   "distance": 2.563,
+   "within_p90": true,
+   "outside_dev_range": [
+    {
+     "feature": "road_parts",
+     "value": 65.0,
+     "dev_min": 66.0,
+     "dev_max": 91.0
+    }
+   ]
+  },
+  {
+   "name": "Q11",
+   "source": "mock",
+   "also_in": [],
+   "template": "B",
+   "nearest_dev": "DEV_B01",
+   "distance": 3.618,
+   "within_p90": false,
+   "outside_dev_range": [
+    {
+     "feature": "fuel",
+     "value": 233,
+     "dev_min": 61,
+     "dev_max": 232
+    },
+    {
+     "feature": "jam",
+     "value": 10,
+     "dev_min": 4,
+     "dev_max": 8
+    },
+    {
+     "feature": "spacing",
+     "value": 0.19,
+     "dev_min": 0.2154,
+     "dev_max": 0.286
+    },
+    {
+     "feature": "fuel_hops",
+     "value": 65.6338,
+     "dev_min": 12.7083,
+     "dev_max": 53.9535
+    }
+   ]
+  },
+  {
+   "name": "Q18",
+   "source": "mock",
+   "also_in": [],
+   "template": "B",
+   "nearest_dev": "DEV_B05",
+   "distance": 2.62,
+   "within_p90": true,
+   "outside_dev_range": [
+    {
+     "feature": "steps_cv",
+     "value": 0.4836,
+     "dev_min": 0.1822,
+     "dev_max": 0.4588
+    },
+    {
+     "feature": "spacing",
+     "value": 0.1954,
+     "dev_min": 0.2154,
+     "dev_max": 0.286
+    }
+   ]
+  }
+ ]
+}

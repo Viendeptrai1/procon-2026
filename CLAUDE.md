@@ -144,3 +144,22 @@ Breaking any of these invalidates the whole day's submission. The full rules are
 ## Environment
 
 `ProconClient` reads `.env` (gitignored) for `PROCON_BASE_URL`, `PROCON_ACCOUNT`, `PROCON_PASSWORD`, and optionally `PROCON_TOKEN` and `PROCON_TEAM_ID` (see `.env.example`).
+
+## Cộng tác với Codex
+
+Repo này có hai AI. Claude **viết** (ý tưởng, phương án, code, fix bug, test, thí nghiệm); Codex **phản biện và kiểm tra**. Quy trình đầy đủ nằm trong [COLLAB.md](COLLAB.md).
+
+Trước khi làm:
+1. Đọc `COLLAB.md`, `PRODUCT.md`, `TASK.md`.
+2. Xem **Trạng thái** ở đầu `TASK.md`. Chỉ hành động khi đến lượt Claude: `PLANNING`, `IMPLEMENTING`, `CHANGES_REQUESTED`. Nếu chưa đến lượt, báo cho người dùng và dừng.
+3. Với `CHANGES_REQUESTED`: đọc `REVIEW.md` trước.
+
+Theo từng trạng thái:
+- **`PLANNING`:** viết mục *Phương án* trong `TASK.md` (ý tưởng, giả thuyết và tiêu chí chấp nhận/bác bỏ, file sẽ sửa, cách kiểm tra, rủi ro), rồi chuyển sang `PLAN_REVIEW`. Không code trước khi phương án qua phản biện.
+- **`IMPLEMENTING`:** code, viết test, chạy thí nghiệm theo mục *Developing a solution*. Commit, ghi `HANDOFF.md` (commit, thay đổi, lệnh đã chạy và kết quả, điểm chưa xong), rồi chuyển sang `IN_REVIEW`.
+- **`CHANGES_REQUESTED`:** xử lý từng mã `R-NNN`. Trả lời **mọi** mã trong `HANDOFF.md`: đã sửa (kèm commit) hoặc không sửa (kèm lý do). Commit, rồi chuyển sang `IN_REVIEW`.
+
+Quyền hạn:
+- Không sửa `PRODUCT.md`, `COLLAB.md`, `AGENTS.md`, `REVIEW.md`. Trong `TASK.md` chỉ sửa mục *Phương án* và dòng *Trạng thái*.
+- Không tự chuyển sang `DONE` hay ra khỏi `BLOCKED`; đó là quyền người dùng.
+- Nếu không đồng ý một nhận xét, ghi lý do. Nếu thiếu yêu cầu hoặc cần chạy lệnh đụng server thật, chuyển sang `BLOCKED` và ghi lý do vào `TASK.md`.

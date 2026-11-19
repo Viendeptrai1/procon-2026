@@ -1,0 +1,193 @@
+{
+ "batch_id": "draft1_seed0",
+ "expected_instances": 400,
+ "built": 400,
+ "failed": 0,
+ "by_layer": {
+  "L1": {
+   "expected": 48,
+   "success": 48,
+   "failed": 0
+  },
+  "L2": {
+   "expected": 288,
+   "success": 288,
+   "failed": 0
+  },
+  "L3": {
+   "expected": 48,
+   "success": 48,
+   "failed": 0
+  },
+  "L4": {
+   "expected": 16,
+   "success": 16,
+   "failed": 0
+  }
+ },
+ "design_cases": 148,
+ "independent_map_configurations": 148,
+ "note_counts": "400 instances = 12 real maps x 4 + 72 L2 maps x 4 + 64 maps x 1; the four traffic levels of one map share its geometry, so they are not independent maps. L1 maps are the real ones; repeating a map seed would add no new L1 geometry.",
+ "duplicate_instance_names": [],
+ "duplicate_instance_ids": [
+  "5bc8fbbc-bde5-c099-4164-d8399f767c45#trf-heavy",
+  "5bc8fbbc-bde5-c099-4164-d8399f767c45#trf-light",
+  "5bc8fbbc-bde5-c099-4164-d8399f767c45#trf-mid",
+  "5bc8fbbc-bde5-c099-4164-d8399f767c45#trf-quiet",
+  "e60922ca-8aba-63ed-64d9-4a354580711b#trf-heavy",
+  "e60922ca-8aba-63ed-64d9-4a354580711b#trf-light",
+  "e60922ca-8aba-63ed-64d9-4a354580711b#trf-mid",
+  "e60922ca-8aba-63ed-64d9-4a354580711b#trf-quiet"
+ ],
+ "duplicate_files": [],
+ "duplicate_payload_hashes": [],
+ "geometries_shared_by_two_cases": [],
+ "cases_with_postcondition_violations": [],
+ "unrealizable_or_error": [],
+ "requested_vs_realized_synthetic": {
+  "abs_diff_s": {
+   "n": 136,
+   "median": 0.0,
+   "p90": 0.002,
+   "max": 0.003
+  },
+  "abs_diff_phi": {
+   "n": 136,
+   "median": 0.0,
+   "p90": 0.006,
+   "max": 0.008
+  },
+  "abs_diff_rho": {
+   "n": 136,
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "abs_diff_sigma": {
+   "n": 136,
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "max_abs_diff_terrain_fraction": {
+   "n": 136,
+   "median": 0.002,
+   "p90": 0.005,
+   "max": 0.008
+  },
+  "agent_min_spacing_counts": {
+   "14": 4,
+   "13": 2,
+   "12": 5,
+   "11": 15,
+   "10": 30,
+   "9": 74,
+   "8": 5,
+   "7": 1
+  },
+  "share_spacing_below_9": 0.044
+ },
+ "coverage_design_probe_distance": {
+  "n_probes": 2000,
+  "probe_seed": 20261115,
+  "n_maps_realized": 148,
+  "design_requested_vectors": {
+   "median": 0.767,
+   "p90": 0.901,
+   "p95": 0.94,
+   "max": 1.178
+  },
+  "built_maps_realized_vectors": {
+   "median": 0.766,
+   "p90": 0.903,
+   "p95": 0.936,
+   "max": 1.178
+  },
+  "gate": {
+   "p95_max": 0.944,
+   "max_max": 1.122,
+   "note": "threshold of the design (R-033); not changed, only reported on realized vectors"
+  }
+ },
+ "coverage_e021_features": {
+  "L1": {
+   "maps": 12,
+   "maps_with_a_feature_outside_real_range": 0,
+   "distance_to_nearest_real": {
+    "n": 12,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "distance_to_nearest_dev": {
+    "n": 12,
+    "median": 2.958,
+    "p90": 3.755,
+    "max": 3.909
+   }
+  },
+  "L2": {
+   "maps": 72,
+   "maps_with_a_feature_outside_real_range": 67,
+   "distance_to_nearest_real": {
+    "n": 72,
+    "median": 3.918,
+    "p90": 5.724,
+    "max": 11.494
+   },
+   "distance_to_nearest_dev": {
+    "n": 72,
+    "median": 3.29,
+    "p90": 5.4,
+    "max": 11.714
+   }
+  },
+  "L3": {
+   "maps": 48,
+   "maps_with_a_feature_outside_real_range": 48,
+   "distance_to_nearest_real": {
+    "n": 48,
+    "median": 8.346,
+    "p90": 10.865,
+    "max": 13.694
+   },
+   "distance_to_nearest_dev": {
+    "n": 48,
+    "median": 7.568,
+    "p90": 10.283,
+    "max": 12.211
+   }
+  },
+  "L4": {
+   "maps": 16,
+   "maps_with_a_feature_outside_real_range": 16,
+   "distance_to_nearest_real": {
+    "n": 16,
+    "median": 9.1,
+    "p90": 12.965,
+    "max": 15.407
+   },
+   "distance_to_nearest_dev": {
+    "n": 16,
+    "median": 9.573,
+    "p90": 13.075,
+    "max": 14.535
+   }
+  }
+ },
+ "old_set_fingerprints": {
+  "before": {
+   "dev": "2d82b50941c62751",
+   "dev_tr": "cfab6949823cbffe"
+  },
+  "after": {
+   "dev": "2d82b50941c62751",
+   "dev_tr": "cfab6949823cbffe"
+  },
+  "expected": {
+   "dev": "2d82b50941c62751",
+   "dev_tr": "cfab6949823cbffe"
+  },
+  "unchanged": true
+ }
+}

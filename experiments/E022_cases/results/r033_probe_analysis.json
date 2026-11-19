@@ -1,0 +1,904 @@
+{
+ "probe_seed": 20261115,
+ "n_probes": 2000,
+ "n_cases": 148,
+ "distance": {
+  "median": 0.767,
+  "p90": 0.901,
+  "p95": 0.94,
+  "max": 1.178
+ },
+ "n_over_p95_gate_0.944": 87,
+ "n_over_max_gate_1.122": 2,
+ "reference_uniform_148_points_in_unit_cube": {
+  "median_of_p95": 0.864,
+  "median_of_max": 1.044
+ },
+ "extreme_axes_per_probe": {
+  "mean_all": 4.32,
+  "mean_far_over_0.944": 6.08,
+  "mean_far_over_1.122": 7.5,
+  "corr_distance_vs_extreme_count": 0.341,
+  "corr_distance_vs_dist_from_centre": 0.371,
+  "share_far_when_extreme_axes_0-2": {
+   "n": 245,
+   "share_over_0.944": 0.0
+  },
+  "share_far_when_extreme_axes_3-3": {
+   "n": 359,
+   "share_over_0.944": 0.006
+  },
+  "share_far_when_extreme_axes_4-4": {
+   "n": 504,
+   "share_over_0.944": 0.014
+  },
+  "share_far_when_extreme_axes_5-10": {
+   "n": 892,
+   "share_over_0.944": 0.087
+  }
+ },
+ "one_axis_thirds": {
+  "side": [
+   {
+    "third": "low",
+    "n": 642,
+    "share_far": 0.048,
+    "lift": 1.11
+   },
+   {
+    "third": "mid",
+    "n": 654,
+    "share_far": 0.029,
+    "lift": 0.67
+   },
+   {
+    "third": "high",
+    "n": 704,
+    "share_far": 0.053,
+    "lift": 1.21
+   }
+  ],
+  "days": [
+   {
+    "third": "low",
+    "n": 575,
+    "share_far": 0.052,
+    "lift": 1.2
+   },
+   {
+    "third": "mid",
+    "n": 568,
+    "share_far": 0.026,
+    "lift": 0.61
+   },
+   {
+    "third": "high",
+    "n": 857,
+    "share_far": 0.049,
+    "lift": 1.13
+   }
+  ],
+  "agents": [
+   {
+    "third": "low",
+    "n": 480,
+    "share_far": 0.044,
+    "lift": 1.01
+   },
+   {
+    "third": "mid",
+    "n": 494,
+    "share_far": 0.028,
+    "lift": 0.65
+   },
+   {
+    "third": "high",
+    "n": 1026,
+    "share_far": 0.051,
+    "lift": 1.17
+   }
+  ],
+  "rho": [
+   {
+    "third": "low",
+    "n": 674,
+    "share_far": 0.062,
+    "lift": 1.43
+   },
+   {
+    "third": "mid",
+    "n": 672,
+    "share_far": 0.018,
+    "lift": 0.41
+   },
+   {
+    "third": "high",
+    "n": 654,
+    "share_far": 0.05,
+    "lift": 1.16
+   }
+  ],
+  "sigma": [
+   {
+    "third": "low",
+    "n": 687,
+    "share_far": 0.076,
+    "lift": 1.74
+   },
+   {
+    "third": "mid",
+    "n": 621,
+    "share_far": 0.018,
+    "lift": 0.41
+   },
+   {
+    "third": "high",
+    "n": 692,
+    "share_far": 0.035,
+    "lift": 0.8
+   }
+  ],
+  "s": [
+   {
+    "third": "low",
+    "n": 671,
+    "share_far": 0.067,
+    "lift": 1.54
+   },
+   {
+    "third": "mid",
+    "n": 634,
+    "share_far": 0.024,
+    "lift": 0.54
+   },
+   {
+    "third": "high",
+    "n": 695,
+    "share_far": 0.039,
+    "lift": 0.89
+   }
+  ],
+  "phi": [
+   {
+    "third": "low",
+    "n": 677,
+    "share_far": 0.05,
+    "lift": 1.15
+   },
+   {
+    "third": "mid",
+    "n": 635,
+    "share_far": 0.022,
+    "lift": 0.51
+   },
+   {
+    "third": "high",
+    "n": 688,
+    "share_far": 0.057,
+    "lift": 1.3
+   }
+  ],
+  "busy": [
+   {
+    "third": "low",
+    "n": 906,
+    "share_far": 0.052,
+    "lift": 1.19
+   },
+   {
+    "third": "mid",
+    "n": 424,
+    "share_far": 0.019,
+    "lift": 0.43
+   },
+   {
+    "third": "high",
+    "n": 670,
+    "share_far": 0.048,
+    "lift": 1.1
+   }
+  ],
+  "gap": [
+   {
+    "third": "low",
+    "n": 893,
+    "share_far": 0.05,
+    "lift": 1.16
+   },
+   {
+    "third": "mid",
+    "n": 594,
+    "share_far": 0.024,
+    "lift": 0.54
+   },
+   {
+    "third": "high",
+    "n": 513,
+    "share_far": 0.055,
+    "lift": 1.25
+   }
+  ],
+  "t": [
+   {
+    "third": "low",
+    "n": 647,
+    "share_far": 0.043,
+    "lift": 0.99
+   },
+   {
+    "third": "mid",
+    "n": 664,
+    "share_far": 0.036,
+    "lift": 0.83
+   },
+   {
+    "third": "high",
+    "n": 689,
+    "share_far": 0.051,
+    "lift": 1.17
+   }
+  ]
+ },
+ "pair_cells_top_lift": [
+  {
+   "axes": [
+    "sigma",
+    "s"
+   ],
+   "cell": [
+    "low",
+    "low"
+   ],
+   "n_probes": 233,
+   "mean_distance": 0.805,
+   "share_over_0.944": 0.129,
+   "lift": 2.96,
+   "design_cases_in_cell": 8,
+   "design_cases_expected_uniform": 17.2
+  },
+  {
+   "axes": [
+    "rho",
+    "sigma"
+   ],
+   "cell": [
+    "low",
+    "low"
+   ],
+   "n_probes": 250,
+   "mean_distance": 0.801,
+   "share_over_0.944": 0.112,
+   "lift": 2.57,
+   "design_cases_in_cell": 9,
+   "design_cases_expected_uniform": 18.5
+  },
+  {
+   "axes": [
+    "sigma",
+    "phi"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 244,
+   "mean_distance": 0.805,
+   "share_over_0.944": 0.111,
+   "lift": 2.54,
+   "design_cases_in_cell": 7,
+   "design_cases_expected_uniform": 18.1
+  },
+  {
+   "axes": [
+    "rho",
+    "s"
+   ],
+   "cell": [
+    "low",
+    "low"
+   ],
+   "n_probes": 227,
+   "mean_distance": 0.788,
+   "share_over_0.944": 0.11,
+   "lift": 2.53,
+   "design_cases_in_cell": 14,
+   "design_cases_expected_uniform": 16.8
+  },
+  {
+   "axes": [
+    "rho",
+    "t"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 222,
+   "mean_distance": 0.791,
+   "share_over_0.944": 0.099,
+   "lift": 2.28,
+   "design_cases_in_cell": 9,
+   "design_cases_expected_uniform": 16.4
+  },
+  {
+   "axes": [
+    "s",
+    "phi"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 225,
+   "mean_distance": 0.801,
+   "share_over_0.944": 0.098,
+   "lift": 2.25,
+   "design_cases_in_cell": 14,
+   "design_cases_expected_uniform": 16.6
+  },
+  {
+   "axes": [
+    "days",
+    "sigma"
+   ],
+   "cell": [
+    "low",
+    "low"
+   ],
+   "n_probes": 205,
+   "mean_distance": 0.794,
+   "share_over_0.944": 0.098,
+   "lift": 2.24,
+   "design_cases_in_cell": 12,
+   "design_cases_expected_uniform": 15.2
+  },
+  {
+   "axes": [
+    "sigma",
+    "busy"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 233,
+   "mean_distance": 0.796,
+   "share_over_0.944": 0.094,
+   "lift": 2.17,
+   "design_cases_in_cell": 8,
+   "design_cases_expected_uniform": 17.2
+  },
+  {
+   "axes": [
+    "days",
+    "rho"
+   ],
+   "cell": [
+    "low",
+    "low"
+   ],
+   "n_probes": 204,
+   "mean_distance": 0.793,
+   "share_over_0.944": 0.093,
+   "lift": 2.14,
+   "design_cases_in_cell": 15,
+   "design_cases_expected_uniform": 15.1
+  },
+  {
+   "axes": [
+    "side",
+    "gap"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 163,
+   "mean_distance": 0.796,
+   "share_over_0.944": 0.092,
+   "lift": 2.12,
+   "design_cases_in_cell": 4,
+   "design_cases_expected_uniform": 12.1
+  },
+  {
+   "axes": [
+    "sigma",
+    "t"
+   ],
+   "cell": [
+    "low",
+    "high"
+   ],
+   "n_probes": 243,
+   "mean_distance": 0.789,
+   "share_over_0.944": 0.091,
+   "lift": 2.08,
+   "design_cases_in_cell": 8,
+   "design_cases_expected_uniform": 18.0
+  },
+  {
+   "axes": [
+    "days",
+    "s"
+   ],
+   "cell": [
+    "high",
+    "low"
+   ],
+   "n_probes": 299,
+   "mean_distance": 0.785,
+   "share_over_0.944": 0.087,
+   "lift": 2.0,
+   "design_cases_in_cell": 13,
+   "design_cases_expected_uniform": 22.1
+  }
+ ],
+ "pair_cells_total": 405,
+ "pair_cells_with_lift_over_1.5": 68,
+ "farthest_probes": [
+  {
+   "distance": 1.178,
+   "nearest_case": "K112",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 29.5,
+    "days": 10,
+    "agents": 6,
+    "s": 1.75,
+    "phi": 2.89,
+    "busy": 4,
+    "gap": 1,
+    "t": 0.7
+   },
+   "extreme_axes": [
+    "side:high",
+    "days:high",
+    "rho:high",
+    "sigma:low",
+    "phi:high",
+    "gap:low"
+   ]
+  },
+  {
+   "distance": 1.141,
+   "nearest_case": "K138",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 29.0,
+    "days": 5,
+    "agents": 7,
+    "s": 3.75,
+    "phi": 1.01,
+    "busy": 5,
+    "gap": 1,
+    "t": 0.91
+   },
+   "extreme_axes": [
+    "side:high",
+    "days:low",
+    "agents:high",
+    "sigma:high",
+    "s:high",
+    "phi:low",
+    "busy:high",
+    "gap:low",
+    "t:high"
+   ]
+  },
+  {
+   "distance": 1.104,
+   "nearest_case": "K030",
+   "layer_of_nearest": "L2",
+   "values": {
+    "side": 19.0,
+    "days": 9,
+    "agents": 4,
+    "s": 1.38,
+    "phi": 2.54,
+    "busy": 5,
+    "gap": 5,
+    "t": 0.06
+   },
+   "extreme_axes": [
+    "side:low",
+    "days:high",
+    "agents:low",
+    "rho:low",
+    "sigma:low",
+    "s:low",
+    "busy:high",
+    "t:low"
+   ]
+  },
+  {
+   "distance": 1.069,
+   "nearest_case": "K120",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 16.5,
+    "days": 4,
+    "agents": 4,
+    "s": 1.68,
+    "phi": 2.85,
+    "busy": 1,
+    "gap": 7,
+    "t": 0.63
+   },
+   "extreme_axes": [
+    "side:low",
+    "days:low",
+    "agents:low",
+    "rho:low",
+    "sigma:low",
+    "s:low",
+    "phi:high",
+    "busy:low",
+    "gap:high"
+   ]
+  },
+  {
+   "distance": 1.068,
+   "nearest_case": "K108",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 32.0,
+    "days": 6,
+    "agents": 7,
+    "s": 3.13,
+    "phi": 1.16,
+    "busy": 2,
+    "gap": 1,
+    "t": 0.11
+   },
+   "extreme_axes": [
+    "side:high",
+    "agents:high",
+    "sigma:low",
+    "phi:low",
+    "gap:low",
+    "t:low"
+   ]
+  },
+  {
+   "distance": 1.064,
+   "nearest_case": "K111",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 16.5,
+    "days": 9,
+    "agents": 4,
+    "s": 3.78,
+    "phi": 2.1,
+    "busy": 1,
+    "gap": 1,
+    "t": 0.95
+   },
+   "extreme_axes": [
+    "side:low",
+    "days:high",
+    "agents:low",
+    "rho:high",
+    "sigma:high",
+    "s:high",
+    "busy:low",
+    "gap:low",
+    "t:high"
+   ]
+  },
+  {
+   "distance": 1.063,
+   "nearest_case": "K105",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 24.5,
+    "days": 10,
+    "agents": 7,
+    "s": 1.83,
+    "phi": 2.91,
+    "busy": 3,
+    "gap": 3,
+    "t": 0.82
+   },
+   "extreme_axes": [
+    "days:high",
+    "agents:high",
+    "rho:low",
+    "phi:high",
+    "t:high"
+   ]
+  },
+  {
+   "distance": 1.054,
+   "nearest_case": "K062",
+   "layer_of_nearest": "L2",
+   "values": {
+    "side": 29.0,
+    "days": 8,
+    "agents": 7,
+    "s": 1.32,
+    "phi": 2.56,
+    "busy": 5,
+    "gap": 5,
+    "t": 0.94
+   },
+   "extreme_axes": [
+    "side:high",
+    "agents:high",
+    "sigma:low",
+    "s:low",
+    "busy:high",
+    "t:high"
+   ]
+  },
+  {
+   "distance": 1.051,
+   "nearest_case": "K148",
+   "layer_of_nearest": "L3",
+   "values": {
+    "side": 19.5,
+    "days": 4,
+    "agents": 4,
+    "s": 1.31,
+    "phi": 2.83,
+    "busy": 1,
+    "gap": 6,
+    "t": 0.7
+   },
+   "extreme_axes": [
+    "days:low",
+    "agents:low",
+    "rho:low",
+    "s:low",
+    "phi:high",
+    "busy:low"
+   ]
+  },
+  {
+   "distance": 1.047,
+   "nearest_case": "K012",
+   "layer_of_nearest": "L1",
+   "values": {
+    "side": 23.0,
+    "days": 4,
+    "agents": 4,
+    "s": 2.74,
+    "phi": 2.33,
+    "busy": 1,
+    "gap": 8,
+    "t": 0.86
+   },
+   "extreme_axes": [
+    "days:low",
+    "agents:low",
+    "rho:high",
+    "sigma:low",
+    "busy:low",
+    "gap:high",
+    "t:high"
+   ]
+  }
+ ],
+ "what_if_cross_fitted": {
+  "note": "extra cases are valid random cases picked from half A of the validation probes (greedy: always the probe currently farthest from the design); the gate-style statistics are measured on half B only",
+  "before_on_B": {
+   "median": 0.767,
+   "p90": 0.906,
+   "p95": 0.947,
+   "max": 1.178
+  },
+  "rows": [
+   {
+    "added_cases": 4,
+    "greedy_far_on_B": {
+     "median": 0.763,
+     "p90": 0.901,
+     "p95": 0.938,
+     "max": 1.141
+    },
+    "random_add_on_B_median_of_20": {
+     "p95": 0.944,
+     "max": 1.175
+    }
+   },
+   {
+    "added_cases": 8,
+    "greedy_far_on_B": {
+     "median": 0.76,
+     "p90": 0.899,
+     "p95": 0.932,
+     "max": 1.141
+    },
+    "random_add_on_B_median_of_20": {
+     "p95": 0.934,
+     "max": 1.175
+    }
+   },
+   {
+    "added_cases": 12,
+    "greedy_far_on_B": {
+     "median": 0.756,
+     "p90": 0.895,
+     "p95": 0.932,
+     "max": 1.141
+    },
+    "random_add_on_B_median_of_20": {
+     "p95": 0.929,
+     "max": 1.141
+    }
+   },
+   {
+    "added_cases": 16,
+    "greedy_far_on_B": {
+     "median": 0.753,
+     "p90": 0.888,
+     "p95": 0.927,
+     "max": 1.141
+    },
+    "random_add_on_B_median_of_20": {
+     "p95": 0.923,
+     "max": 1.141
+    }
+   },
+   {
+    "added_cases": 24,
+    "greedy_far_on_B": {
+     "median": 0.746,
+     "p90": 0.881,
+     "p95": 0.916,
+     "max": 1.141
+    },
+    "random_add_on_B_median_of_20": {
+     "p95": 0.915,
+     "max": 1.137
+    }
+   }
+  ]
+ },
+ "max_stability_other_probe_sets": {
+  "runs": [
+   {
+    "seed": 9001,
+    "p95": 0.943,
+    "max": 1.087
+   },
+   {
+    "seed": 9002,
+    "p95": 0.94,
+    "max": 1.1
+   },
+   {
+    "seed": 9003,
+    "p95": 0.942,
+    "max": 1.133
+   },
+   {
+    "seed": 9004,
+    "p95": 0.942,
+    "max": 1.153
+   },
+   {
+    "seed": 9005,
+    "p95": 0.94,
+    "max": 1.147
+   }
+  ],
+  "max_range": [
+   1.087,
+   1.153
+  ],
+  "p95_range": [
+   0.94,
+   0.943
+  ],
+  "note": "raw design p95 and max only. The thresholds 0.944 / 1.122 belong to seed 20261115, so these runs say nothing about passing; see per_probe_set_control for the same-set control (R-047)."
+ },
+ "per_probe_set_control": {
+  "rule": "design p95 and max <= the 10th percentile of the 200 random L3 designs, on the same probe set (design.py, unchanged)",
+  "n_controls": 200,
+  "baseline_rebuilt_matches_design_L3_selection": true,
+  "rows": [
+   {
+    "probe_seed": 20261115,
+    "role": "validation (design)",
+    "design_p95": 0.939971,
+    "control_p10_p95": 0.943671,
+    "ratio_p95": 0.9961,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.98,
+    "design_max": 1.178175,
+    "control_p10_max": 1.121975,
+    "ratio_max": 1.0501,
+    "share_of_controls_design_max_is_at_least_as_good": 0.4,
+    "pass_p95": true,
+    "pass_max": false,
+    "pass_both": false
+   },
+   {
+    "probe_seed": 9001,
+    "role": "analysis",
+    "design_p95": 0.942979,
+    "control_p10_p95": 0.936835,
+    "ratio_p95": 1.0066,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.745,
+    "design_max": 1.086637,
+    "control_p10_max": 1.11617,
+    "ratio_max": 0.9735,
+    "share_of_controls_design_max_is_at_least_as_good": 0.995,
+    "pass_p95": false,
+    "pass_max": true,
+    "pass_both": false
+   },
+   {
+    "probe_seed": 9002,
+    "role": "analysis",
+    "design_p95": 0.940364,
+    "control_p10_p95": 0.932476,
+    "ratio_p95": 1.0085,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.645,
+    "design_max": 1.100205,
+    "control_p10_max": 1.116678,
+    "ratio_max": 0.9852,
+    "share_of_controls_design_max_is_at_least_as_good": 0.98,
+    "pass_p95": false,
+    "pass_max": true,
+    "pass_both": false
+   },
+   {
+    "probe_seed": 9003,
+    "role": "analysis",
+    "design_p95": 0.942335,
+    "control_p10_p95": 0.937911,
+    "ratio_p95": 1.0047,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.785,
+    "design_max": 1.133141,
+    "control_p10_max": 1.117957,
+    "ratio_max": 1.0136,
+    "share_of_controls_design_max_is_at_least_as_good": 0.785,
+    "pass_p95": false,
+    "pass_max": false,
+    "pass_both": false
+   },
+   {
+    "probe_seed": 9004,
+    "role": "analysis",
+    "design_p95": 0.941822,
+    "control_p10_p95": 0.942782,
+    "ratio_p95": 0.999,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.925,
+    "design_max": 1.152815,
+    "control_p10_max": 1.11869,
+    "ratio_max": 1.0305,
+    "share_of_controls_design_max_is_at_least_as_good": 0.535,
+    "pass_p95": true,
+    "pass_max": false,
+    "pass_both": false
+   },
+   {
+    "probe_seed": 9005,
+    "role": "analysis",
+    "design_p95": 0.93985,
+    "control_p10_p95": 0.938088,
+    "ratio_p95": 1.0019,
+    "share_of_controls_design_p95_is_at_least_as_good": 0.84,
+    "design_max": 1.146882,
+    "control_p10_max": 1.116113,
+    "ratio_max": 1.0276,
+    "share_of_controls_design_max_is_at_least_as_good": 0.515,
+    "pass_p95": false,
+    "pass_max": false,
+    "pass_both": false
+   }
+  ],
+  "analysis_sets": {
+   "n": 5,
+   "pass_p95": 1,
+   "pass_max": 2,
+   "pass_both": 0
+  },
+  "note": "diagnostic, not a new gate. All these seeds have been looked at: they are validation or analysis sets, not a clean holdout."
+ },
+ "gate": {
+  "p95": 0.944,
+  "max": 1.122,
+  "unchanged": true
+ }
+}

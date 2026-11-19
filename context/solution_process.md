@@ -46,6 +46,7 @@ Có bốn cách một solver tốt offline lại thua khi thi thật. Mỗi các
 | `practice` | `data/questions/` (8 đề khác nhau) | Kiểm tra trên đề thật của server. Chỉ là một lát cắt hẹp của luật |
 | `mock` | `data/mock/`: 8 đề của Mock Contest #14; 4 đề trùng bản đồ luyện tập | Đề chính thức của mức A và B, dùng làm mốc so độ giống thật. Có thể bench, nhưng ít đề |
 | `dev` | `data/instances/dev/`: 36 đề mức A (`DEV_A*`, phân tầng nhiên liệu 3 khoảng × số xe 4/5/6 × số chuỗi 15/20, 2 đề mỗi ô), 12 đề mức B (`DEV_B*`, 2 khoảng nhiên liệu), 12 đề stress (`DEV_S*`) | Phát triển, xem thoải mái |
+| `dev_tr` | `data/instances/dev_tr/`: 48 map `DEV_A*`, `DEV_B*`, mỗi map 4 kịch bản nhiễu giao thông (`quiet`, `light`, `mid`, `heavy`), sinh bởi [traffic.py](../src/lab/traffic.py) (E020) | Phát triển và đo: solver có còn tốt khi tắc đường không do mình gây ra (xe mình chia cho 46 đội, cộng một bảng tải ngoài cố định). So với `dev` (tự tắc, chia cho 1). `compare --by scenario`. Chưa là cổng thăng hạng |
 | `holdout` | `data/instances/holdout/`: 18 đề `HO_A*`, 6 đề `HO_B*`, 12 đề `HO_S*`, seed khác dev | Chỉ dùng để xác nhận thăng hạng. Phải có `--reason`, mỗi lần mở đều được ghi log |
 
 Bộ đề do [generator.py](../src/lab/generator.py) sinh ra và được commit vào git.
