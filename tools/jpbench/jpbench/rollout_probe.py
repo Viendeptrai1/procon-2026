@@ -30,11 +30,11 @@ EVALS = {"base": None, "A": {"rollout_meet": True}, "B": {"rollout_meet": True, 
 
 def _play(args):
     name, seed = args
-    from src.lab.instances import load_set
     from src.lab.runner import LabRunner
     from src.solvers.route_planner import RoutePlannerSolver
 
-    inst = next(i for i in _SET if i.name == name)
+    _, board, team = next(i for i in _SET if i[0] == name)
+    traffic = _TRAFFIC.get(name)
 
     class Probe(RoutePlannerSolver):
         def __init__(self, **kw):
@@ -66,19 +66,24 @@ def _play(args):
             return super()._tomorrow(day, sim, board, team_config, seen, score, seed_, t0, total)
 
     s = Probe(**CH, meet=True, seed=seed, time_limit=1e9)
-    res = LabRunner.run_offline(s, inst.board, inst.team, traffic=getattr(inst, "traffic", None))
+    res = LabRunner.run_offline(s, board, team, traffic=traffic)
     return {"instance": name, "seed": seed, "valid": res.valid,
             "score": [res.score.distinct_types, res.score.cumulative_daily_types, res.score.total_servings],
             "rows": s.probe}
 
 
 _SET = None
+_TRAFFIC: dict = {}
 
 
 def _init(set_name):
-    global _SET
-    from src.lab.instances import load_set
+    global _SET, _TRAFFIC
+    from src.lab.instances import load_set, load_traffic
     _SET = load_set(set_name)[0]
+    try:
+        _TRAFFIC = load_traffic(set_name)
+    except Exception:
+        _TRAFFIC = {}
 
 
 def summarize(results: list[dict]) -> dict:
@@ -123,7 +128,7 @@ def main() -> None:
     ap.add_argument("--out", default="results/rollout_probe.json")
     a = ap.parse_args()
     _init(a.set)
-    names = [i.name for i in _SET]
+    names = [i[0] for i in _SET]
     tasks = [(n, s) for n in names for s in a.seeds]
     print(f"[probe] set={a.set} instances={len(names)} seeds={a.seeds} matches={len(tasks)} jobs={a.jobs}", flush=True)
     results, t0 = [], time.time()
