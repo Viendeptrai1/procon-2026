@@ -58,6 +58,10 @@ def run_one(name: str, board, team, traffic, *, solver: str, params: dict, seed:
     info = getattr(s, "kinds_info", None)
     if info:
         rec["kinds_info"] = info
+    for attr in ("judge_log", "reach_log", "alns_log", "multi_log"):  # E029-E032 diagnostics
+        log = getattr(s, attr, None)
+        if log:
+            rec[attr] = log
     if key:
         rec["benchmark_instance_key"] = key
     return rec
