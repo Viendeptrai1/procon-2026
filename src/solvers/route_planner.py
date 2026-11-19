@@ -47,7 +47,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  judge: bool = False, judge_days: int = 2, judge_scen: int = 2, judge_frac: float = 0.4,
                  reach: bool = False, reach_brands: int = 2, reach_patrols: int = 2,
                  alns: bool = False, rrt: float = 0.03, regret: bool = False, alns_react: float = 0.2,
-                 alns_segment: int = 20, multi_stop: int = 0):
+                 alns_segment: int = 20, multi_stop: int = 0,
+                 meet: bool = False, steady: bool = False, steady_margin: float = 0.01, steady_seeds: int = 2,
+                 carry: bool = True):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -129,7 +131,23 @@ class RoutePlannerSolver(GreedyBfsSolver):
         along the map's longer axis, one plain station per third, visited as a sweep from the end nearer
         the refuel agent; switches at (1/3, 2/3), (1/4, 1/2) and (1/2, 3/4) of the day). They compete with
         the two-station schedules inside the "m" start and, as before, are kept only through the rollout's
-        (today + tomorrow) choice, never against today's brands. 0 = off, 3 = three stations."""
+        (today + tomorrow) choice, never against today's brands. 0 = off, 3 = three stations.
+        meet (E033, step 1): inside guard, also build a rendezvous plan: the refuel agent drives to meet patrols
+        on their own routes (at most one meeting per patrol per day, at one of the spots of its route) instead
+        of waiting at a depot. Routes are filled with an optimistic fuel budget (current fuel + one tank); then
+        each patrol over its fuel gets the latest spot of its route where it still has fuel and the rest of the
+        route fits one tank; the refuel agent visits the meeting spots in the patrols' arrival order and the
+        later of the two waits for the other; tails that no longer fit the day or the fuel are cut. After its
+        last meeting the refuel agent drives to the end cell of the patrol with the least fuel, if in time.
+        The rendezvous plan is built only in one extra start (the first start's settings), where it replaces
+        that start's guard choice if the simulator ranks it strictly higher today; that start then competes in
+        the rollout (today + tomorrow) like the others, as E019 does for the moving refuel agent.
+        steady (E034, step 1): a steadier choice between the day's plans. (1) tomorrow is planned with
+        `steady_seeds` seeds and the two-day score is (min new brands, min brands, mean servings) over them;
+        (2) a plan replaces the first plan only if its two-day (new brands, brands) is higher, or equal with at
+        least (1 + steady_margin) x the first plan's two-day servings; (3) with `carry`, the kept plan's
+        planned tomorrow is kept and offered the next day as one more candidate (its trailing wait refitted to
+        the real traffic), judged like the others."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.kinds_rollout = kinds_rollout
         self.kinds_screen_days = max(1, int(kinds_screen_days))
@@ -143,6 +161,14 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.alns_react, self.alns_segment = alns_react, alns_segment
         self.alns_log: list[dict] = []
         self.multi_stop = multi_stop
+        self.meet = meet
+        self.meet_log: list[dict] = []
+        self._meet_now = False
+        self.meet_start = None
+        self.steady, self.steady_margin, self.steady_seeds, self.carry = steady, steady_margin, steady_seeds, carry
+        self._carry: Optional[tuple[int, list[list[int]]]] = None
+        self._quick_plan: Optional[list[list[int]]] = None
+        self.steady_log: list[dict] = []
         self.multi_log: list[dict] = []
         self.iterations = iterations
         self.seed = seed
@@ -175,6 +201,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.kappa = 0.0  # planning-only surcharge per move from a road cell (set per plan by `starts`)
         self.kappa_smooth = False  # charge kappa only on road cells that are smooth today
         self._legs_cache: dict = {}  # Dijkstra results of the current traffic (see _legs_from)
+        if self.meet and self.starts:  # E033: one more start, the first start's settings plus the rendezvous plan
+            self.meet_start = len(self.starts)
+            self.starts.append(self.starts[0])
         self._graphs: dict = {}
         self._sig_of = None
         self.road_stays: dict[int, list[int]] = {}  # our own road occupancy so far, as the simulator records it
@@ -416,6 +445,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
         pool: list = []
         best = first_today = first_secs = None
         best_b1 = None
+        primary = best_q = None
         n_brands = len({s.brand for s in board.spots})
         extra_seed = max(o for _, _, o, _ in self.starts) + 1
         until = self.complete_until * board.day_seconds[day] if board.day_seconds else None
@@ -450,6 +480,7 @@ class RoutePlannerSolver(GreedyBfsSolver):
                     break
                 self.kappa, self.kappa_smooth, self.seed, self.time_limit = kappa, smooth, seed + offset, left
                 self.mobile = mobile or mob
+                self._meet_now = n == self.meet_start
                 self.collected_brands_all_match = set(seen)
                 plan = self._solve_one(day, day_state, board, team_config)
                 after = set(self.collected_brands_all_match)
@@ -471,13 +502,52 @@ class RoutePlannerSolver(GreedyBfsSolver):
                     first_today = today
                 elif self.rollout and today < first_today:
                     continue
+                qplan = None
                 if self.rollout and not last:
-                    score = self._tomorrow(day, sim, board, team_config, seen | b1, score, seed, t0, total)
+                    if self.steady:
+                        score, qplan = self._steady_score(day, sim, board, team_config, seen | b1, score, seed, t0,
+                                                          total)
+                    else:
+                        score = self._tomorrow(day, sim, board, team_config, seen | b1, score, seed, t0, total)
+                if self.steady:
+                    if primary is None:
+                        primary = score
+                    elif not self._beats(score, primary):
+                        continue
                 if best is None or score > best[0]:
                     best = (score, n, plan, after, today)
                     best_b1 = set(b1)
+                    best_q = qplan
+            # E034: yesterday's planned continuation as one more candidate
+            if self.steady and self.carry and self._carry is not None and self._carry[0] == day and best is not None:
+                cplan = self._refit(self._carry[1], day_state, board, board.day_steps[day])
+                left = None if total is None else total - (time.perf_counter() - t0)
+                if cplan is not None and (left is None or left > 0):
+                    sim = self._sim_from(board, day_state)
+                    res = sim.simulate_day(cplan)
+                    entry = {"day": day, "carry": "invalid"}
+                    if res.valid:
+                        b1 = res.brands_collected_today
+                        today = (len(b1 - seen), len(b1))
+                        entry["carry"] = "worse_today"
+                        if not (self.rollout and first_today is not None and today < first_today):
+                            score, qplan = (*today, res.servings_collected_today), None
+                            if self.rollout and not last:
+                                score, qplan = self._steady_score(day, sim, board, team_config, seen | b1, score,
+                                                                  seed, t0, total)
+                            entry["carry"] = "lost"
+                            if (primary is None or self._beats(score, primary)) and score > best[0]:
+                                best = (score, -1, cplan, seen | b1, today)
+                                best_b1, best_q = set(b1), qplan
+                                entry["carry"] = "kept"
+                    self.steady_log.append(entry)
         finally:
             self.kappa, self.kappa_smooth, self.seed, self.time_limit, self.mobile = 0.0, False, seed, limit, mobile
+            self._meet_now = False
+        if self.steady:
+            self._carry = (day + 1, best_q) if (best is not None and best_q is not None) else None
+            if best is not None:
+                self.steady_log.append({"day": day, "pick": best[1]})
         if best is None:  # every plan failed the check: the single-plan path has its own fallbacks
             self.collected_brands_all_match = set(seen)
             return self._solve_one(day, day_state, board, team_config)
@@ -706,6 +776,56 @@ class RoutePlannerSolver(GreedyBfsSolver):
             return out
         return None
 
+    # ------------------------------------------------------------------------------------- E034
+    def _beats(self, score: tuple, primary: tuple) -> bool:
+        """A challenger replaces the first plan only with more (new brands, brands), or the same and clearly
+        more servings."""
+        if score[:2] != primary[:2]:
+            return score[:2] > primary[:2]
+        return score[2] >= primary[2] * (1.0 + self.steady_margin)
+
+    def _steady_score(self, day: int, sim: HexudonSimulator, board: BoardConfig, team_config: TeamConfig,
+                      seen: set[int], score: tuple, seed: int, t0: float, total: Optional[float]):
+        """Two-day score over several tomorrow seeds: (min, min, mean); also the first seed's tomorrow plan."""
+        import copy as _copy
+        outs, qplan = [], None
+        k = max(1, int(self.steady_seeds))
+        for j in range(k):
+            s2 = sim if j == k - 1 else _copy.deepcopy(sim)
+            self._quick_plan = None
+            outs.append(self._tomorrow(day, s2, board, team_config, set(seen), score, seed + 7919 * j, t0, total))
+            if j == 0:
+                qplan = self._quick_plan
+        out = (min(o[0] for o in outs), min(o[1] for o in outs), sum(o[2] for o in outs) / len(outs))
+        return out, qplan
+
+    def _refit(self, plan: list[list[int]], day_state: DayState, board: BoardConfig, S: int) -> Optional[list[list[int]]]:
+        """Yesterday's planned actions for today, each agent's trailing wait refitted to today's traffic;
+        None if some agent no longer fits the day (the simulator checks everything else)."""
+        if plan is None or len(plan) != len(day_state.agents):
+            return None
+        grid = HexGrid(board.width, board.height, board.cells)
+        out = []
+        for i, acts in enumerate(plan):
+            acts = list(acts)
+            while acts and acts[-1] < 0:
+                acts.pop()
+            pos, t = day_state.agents[i].pos, 0
+            for a in acts:
+                if a < 0:
+                    t += -a
+                else:
+                    t += self._get_step_duration(grid, board, pos, day_state.traffics)
+                    pos = grid.get_neighbor_pos(pos, a)
+                    if pos is None:
+                        return None
+            if t > S:
+                return None
+            if t < S:
+                acts.append(-(S - t))
+            out.append(acts)
+        return out
+
     def _tomorrow(self, day: int, sim: HexudonSimulator, board: BoardConfig, team_config: TeamConfig,
                   seen: set[int], score: tuple[int, int, int], seed: int, t0: float,
                   total: Optional[float]) -> tuple[int, int, int]:
@@ -717,7 +837,10 @@ class RoutePlannerSolver(GreedyBfsSolver):
         for d in range(day + 1, min(day + 1 + self.rollout_days, len(board.day_steps))):
             if total is not None:
                 quick.time_limit = max(0.0, total - (time.perf_counter() - t0))
-            res = sim.simulate_day(quick.solve_day(d, sim.get_day_state(), board, team_config))
+            qp = quick.solve_day(d, sim.get_day_state(), board, team_config)
+            if d == day + 1:
+                self._quick_plan = qp
+            res = sim.simulate_day(qp)
             if not res.valid:
                 break
             b2 = res.brands_collected_today
@@ -757,17 +880,34 @@ class RoutePlannerSolver(GreedyBfsSolver):
             depot = self._plan(day, day_state, board, True)
         finally:
             self.time_limit = limit
+        choice, choice_brands = plain, plain_brands
         if depot is None:
             self.depot_fallback_days += 1
         else:
             plain_rank = rank(plain) if plain is not None else None
             if plain_rank is None or rank(depot) >= plain_rank:
-                return depot
-            self.guard_days += 1
-        self.collected_brands_all_match = plain_brands
-        return plain
+                choice, choice_brands = depot, set(self.collected_brands_all_match)
+            else:
+                self.guard_days += 1
+        if self._meet_now:  # E033: the rendezvous plan, kept only if it ranks strictly higher
+            self.collected_brands_all_match = set(seen)
+            if limit is not None:
+                self.time_limit = max(0.0, limit - (time.perf_counter() - t0))
+            try:
+                mplan = self._plan(day, day_state, board, False, meet=True)
+            finally:
+                self.time_limit = limit
+            if mplan is not None:
+                mr, cr = rank(mplan), (rank(choice) if choice is not None else None)
+                if mr is not None and (cr is None or mr > cr):
+                    self.meet_log.append({"day": day, "kept": True, "meet": mr, "other": cr})
+                    return mplan
+                self.meet_log.append({"day": day, "kept": False, "meet": mr, "other": cr})
+        self.collected_brands_all_match = choice_brands
+        return choice
 
-    def _plan(self, day: int, day_state: DayState, board: BoardConfig, depot: bool = False) -> Optional[list[list[int]]]:
+    def _plan(self, day: int, day_state: DayState, board: BoardConfig, depot: bool = False,
+              meet: bool = False) -> Optional[list[list[int]]]:
         t0 = time.perf_counter()
         grid = HexGrid(board.width, board.height, board.cells)
         S = board.day_steps[day]
@@ -781,7 +921,9 @@ class RoutePlannerSolver(GreedyBfsSolver):
         roots = set(spots) | {agents[i].pos for i in patrols}
         legs = {r: self._legs_from(grid, board, r, traffics, lam) for r in roots}
         refuel_idx = next((i for i, a in enumerate(agents) if a.kind == AgentKind.REFUEL), None)
-        if depot and self.depot_lam and refuel_idx is not None:
+        if meet and refuel_idx is None:
+            return None
+        if (depot or meet) and self.depot_lam and refuel_idx is not None:
             central = self._central_cell(grid, board, legs, spots)
             if central is not None:
                 lam = self.lam_scale * 2 * sum(legs[s][0][central] for s in spots) / len(spots) / board.fuel_limits
@@ -790,7 +932,13 @@ class RoutePlannerSolver(GreedyBfsSolver):
         args = (patrols, {p: agents[p].pos for p in patrols}, {p: agents[p].fuel for p in patrols}, S, lam, spots,
                 {s.pos: s.brand for s in board.spots}, {s.pos: s.max_stocks for s in board.spots},
                 set(self.collected_brands_all_match), legs)
-        if depot and refuel_idx is not None:
+        if meet:
+            depot = False
+            rstart = agents[refuel_idx].pos
+            rlegs = lambda c: self._legs_from(grid, board, c, traffics, 0.0)
+            day_routes = MeetRoutes(*args, tank=board.fuel_limits, rstart=rstart, rlegs=rlegs)
+            day_routes.fill()
+        elif depot and refuel_idx is not None:
             day_routes, refuel_steps, refuel_prev = self._depot_routes(
                 grid, board, day, traffics, agents[refuel_idx].pos, legs, args)
         else:
@@ -904,6 +1052,15 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 self.packed_days += 1
         day_routes = best
 
+        if meet:
+            plans = self._meet_actions(day_routes, legs, refuel_idx, len(agents), grid, board, traffics)
+            res = HexudonSimulator.from_day_state(board, day_state).simulate_day(plans) if plans else None
+            if res is None or not res.valid:
+                self.meet_log.append({"day": day, "valid": False, "err": getattr(res, "error_message", "build")})
+                return None
+            self.meet_log.append({"day": day, "valid": True, "meets": len(day_routes.schedule)})
+            self.collected_brands_all_match |= day_routes.today()
+            return plans
         if depot:
             rescue_legs = self._legs_from(grid, board, day_routes.depot, traffics, 0.0) if self.rescue else None
             tour = (lambda c: self._legs_from(grid, board, c, traffics, 0.0)) if self.rescue_tour else None
@@ -1171,6 +1328,51 @@ class RoutePlannerSolver(GreedyBfsSolver):
             out.append(r)
         self.multi_log.append({"day": day, "stations": stations, "schedules": len(out)})
         return out
+
+    def _meet_actions(self, routes: "MeetRoutes", legs, refuel_idx: int, n_agents: int, grid, board, traffics):
+        """E033: patrols follow their routes and wait at their meeting spot until the refuel agent is there;
+        the refuel agent visits the meeting spots in order, waiting for late patrols, then (rescue) drives to
+        the end cell of the patrol with the least fuel if it gets there before the day ends."""
+        S = routes.S
+        plans: list[list[int]] = [[] for _ in range(n_agents)]
+        for p in routes.patrols:
+            actions: list[int] = []
+            node = routes.start[p]
+            mk = routes.meet.get(p)
+            for k, v in enumerate(routes.route[p]):
+                actions += self._directions(legs[node][2], node, v)
+                node = v
+                if mk is not None and mk[0] == k and mk[1] > 0:
+                    actions.append(-mk[1])
+            used = routes.tot_s[p] + (mk[1] if mk is not None else 0)
+            if used > S:
+                return None
+            if used < S:
+                actions.append(-(S - used))
+            plans[p] = actions
+        actions, t, cell = [], 0, routes.rstart
+        for p, cell_k, m in routes.schedule:
+            steps, _, prev = routes.rlegs(cell)
+            if cell_k != cell:
+                actions += self._directions(prev, cell, cell_k)
+                t += steps[cell_k]
+            if m > t:
+                actions.append(-(m - t))
+                t = m
+            cell = cell_k
+        if self.rescue and routes.schedule:
+            end, fuel = routes.end_state()
+            tgt = end[min(routes.patrols, key=lambda p: fuel[p])]
+            steps, _, prev = routes.rlegs(cell)
+            if tgt != cell and tgt in steps and t + steps[tgt] <= S:
+                actions += self._directions(prev, cell, tgt)
+                t += steps[tgt]
+        if t > S:
+            return None
+        if t < S:
+            actions.append(-(S - t))
+        plans[refuel_idx] = actions
+        return plans
 
     def _depot_actions(self, routes: "DepotRoutes", legs, refuel_prev, refuel_pos: int, refuel_idx: int,
                        n_agents: int, rescue_legs=None, tour=None) -> list[list[int]]:
@@ -1922,3 +2124,102 @@ class MobileRoutes(DepotRoutes):
             DayRoutes.ruin(self, rng)
         for p in self.patrols:
             self.repair(p)
+
+
+class MeetRoutes(DayRoutes):
+    """E033 step 1: DayRoutes where each patrol may meet the refuel agent once, at a spot of its own route.
+    Insertion uses an optimistic fuel budget (fuel + tank); `compile` then fixes the meetings and the refuel
+    agent's schedule and cuts what does not fit. `meet[p] = (index in route, wait)`, `schedule` = [(patrol,
+    cell, meeting step)] in the refuel agent's order."""
+
+    def __init__(self, *args, tank: int, rstart: int, rlegs):
+        super().__init__(*args)
+        self.tank, self.rstart, self.rlegs = tank, rstart, rlegs
+        self.fuel0 = dict(self.fuel)
+        self.fuel = {p: self.fuel0[p] + tank for p in self.patrols}  # insertion budget: one refill
+        self.meet: dict[int, tuple[int, int]] = {}
+        self.schedule: list[tuple[int, int, int]] = []
+
+    def copy(self) -> "MeetRoutes":
+        c = super().copy()
+        c.meet = dict(self.meet)
+        c.schedule = list(self.schedule)
+        return c
+
+    def fill(self) -> None:
+        DayRoutes.fill(self)
+        self.compile()
+
+    def _prefix(self, p: int) -> tuple[list[int], list[int]]:
+        """Arrival step and fuel used at each node of p's route (no waits)."""
+        s = f = 0
+        node = self.start[p]
+        ts, fs = [], []
+        for v in self.route[p]:
+            ls, lf, _ = self.leg(node, v)
+            s += ls
+            f += lf
+            ts.append(int(s))
+            fs.append(int(f))
+            node = v
+        return ts, fs
+
+    def _cut(self, p: int, keep: int) -> None:
+        self.route[p] = self.route[p][:keep]
+        self.recompute(p)
+
+    def compile(self) -> None:
+        self.meet, self.schedule = {}, []
+        want = []
+        for p in self.patrols:
+            while True:
+                ts, fs = self._prefix(p)
+                if not fs or fs[-1] <= self.fuel0[p]:
+                    break
+                ks = [k for k in range(len(fs)) if fs[k] <= self.fuel0[p] and fs[-1] - fs[k] <= self.tank]
+                if ks:
+                    want.append((ts[ks[-1]], p, ks[-1]))
+                    break
+                self._cut(p, len(self.route[p]) - 1)
+        want.sort()
+        t, cell = 0, self.rstart
+        for a, p, k in want:
+            ck = self.route[p][k]
+            steps = self.rlegs(cell)[0]
+            if ck not in steps:
+                self._drop_meet(p)
+                continue
+            r = t + steps[ck]
+            m = max(a, r)
+            wait = m - a
+            if self.tot_s[p] + wait > self.S:  # cut the tail after the meeting until the day fits
+                while len(self.route[p]) > k + 1 and self.tot_s[p] + wait > self.S:
+                    self._cut(p, len(self.route[p]) - 1)
+                if self.tot_s[p] + wait > self.S or m > self.S:
+                    self._drop_meet(p)
+                    continue
+            self.meet[p] = (k, wait)
+            self.schedule.append((p, ck, m))
+            t, cell = m, ck
+
+    def _drop_meet(self, p: int) -> None:
+        """No meeting for p: cut its route until it fits its own fuel."""
+        while self.route[p] and self._prefix(p)[1][-1] > self.fuel0[p]:
+            self._cut(p, len(self.route[p]) - 1)
+        self.meet.pop(p, None)
+
+    def feasible(self, p: int) -> bool:
+        wait = self.meet[p][1] if p in self.meet else 0
+        return self.tot_s[p] + wait <= self.S
+
+    def end_state(self) -> tuple[dict[int, int], dict[int, int]]:
+        end = {p: (self.route[p][-1] if self.route[p] else self.start[p]) for p in self.patrols}
+        fuel = {}
+        for p in self.patrols:
+            ts, fs = self._prefix(p)
+            if p in self.meet:
+                k = self.meet[p][0]
+                fuel[p] = self.tank - (fs[-1] - fs[k])
+            else:
+                fuel[p] = self.fuel0[p] - (fs[-1] if fs else 0)
+        return end, fuel

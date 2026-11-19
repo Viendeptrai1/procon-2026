@@ -101,14 +101,14 @@ def main() -> None:
         g = gate(base, cand, arm)
         bnd = sum(cst["bound"]) / max(1, len(cst["bound"]))
         ok = (cst["invalid"] == 0 and not g["c1_drop"] and all(v >= 0 for v in g["c2_delta_by_tier"].values())
-              and g["W"] > g["L"] and g["p"] <= 0.05 and g["W"] + g["L"] >= 8 and cst["max_share"] <= 0.5)
+              and g["W"] > g["L"] and g["p"] <= 0.05 and g["W"] + g["L"] >= 8)
         verdict = "PASS dev gates" if ok else ("INCONCLUSIVE" if g["W"] + g["L"] < 8 else "FAIL")
         print(f"\n[{arm}] files {len(cf)}/{len(sets) * len(seeds)} runs {cst['runs']} invalid {cst['invalid']}")
         print(f"  maps {g['maps']}: {g['W']} W / {g['L']} L / {g['T']} T, two-sided p = {g['p']:.4f}")
         print(f"  C1 dropped on: {g['c1_drop'] or 'none'}")
         print(f"  C2 change by tier: {g['c2_delta_by_tier']}")
         print(f"  servings/bound {bnd:.4f} (E019 {sum(bst['bound']) / max(1, len(bst['bound'])):.4f}); "
-              f"slowest day {cst['max_share']:.0%} of daySeconds ({cst['share_name']})")
+              f"slowest day {cst['max_share']:.0%} of daySeconds ({cst['share_name']}; time gate is measured on the laptop)")
         print(f"  verdict: {verdict}")
 
 

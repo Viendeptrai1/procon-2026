@@ -3,13 +3,15 @@
 #   ./run_arms.sh e029            # dev + lowtune, seeds 0 1 2 (decision run of that experiment)
 #   ./run_arms.sh all             # e029, e030, e031, e032 one after another
 #   ./run_arms.sh pilot e031      # tune, seed 0 only (probe, never decides)
+#   SEEDS="0 1 2 3 4 5" ./run_arms.sh e033   # more seeds (E019 base for seeds 3-5 comes from run_e028.sh noise)
+# Run one arm at a time with the same JOBS as the E019 base: a busier machine lowers time-capped scores.
 # The E019 arm is reused from results/e028/ (E028 decide/noise) when it exists, otherwise it is run once here.
 # JOBS=<matches in parallel> (default 30). Re-running the same command resumes. Analysis:
 #   PYTHONPATH="$REPO:." python3 -m jpbench.arms results/arms   (map-level gates of the PROTOCOLs)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="${REPO:-$(cd "$HERE/../.." && pwd)}"
-PY="${PY:-python3}"; JOBS="${JOBS:-30}"
+PY="${PY:-python3}"; JOBS="${JOBS:-30}"; SEEDS="${SEEDS:-0 1 2}"
 cd "$HERE"; mkdir -p results/arms results/e028
 CH=(--param iterations=200 --param depot=true --param rescue=true --param guard=true --param depot_lam=true
     --param beam=200 --param 'starts="0:0,0.5:0,0:1,0:0m"' --param rollout=40 --param admit=1.25
@@ -20,6 +22,8 @@ arm_params() {
     e030) echo "--param reach=true" ;;
     e031) echo "--param alns=true --param regret=true" ;;
     e032) echo "--param multi_stop=3" ;;
+    e033) echo "--param meet=true" ;;
+    e034) echo "--param steady=true" ;;
     *) echo "unknown arm $1" >&2; exit 2 ;;
   esac
 }
@@ -42,8 +46,8 @@ one() {  # arm sets seeds
   done; done
 }
 case "${1:-}" in
-  e029|e030|e031|e032) one "$1" "dev lowtune" "0 1 2" ;;
-  all) for a in e029 e030 e031 e032; do one "$a" "dev lowtune" "0 1 2"; done ;;
+  e029|e030|e031|e032|e033|e034) one "$1" "dev lowtune" "$SEEDS" ;;
+  all) for a in e029 e030 e031 e032; do one "$a" "dev lowtune" "$SEEDS"; done ;;
   pilot) one "${2:?arm}" "tune" "0" ;;
   *) echo "usage: $0 e029|e030|e031|e032|all|pilot <arm>"; exit 2 ;;
 esac
