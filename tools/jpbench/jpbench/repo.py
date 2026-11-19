@@ -55,6 +55,9 @@ def run_one(name: str, board, team, traffic, *, solver: str, params: dict, seed:
         rec.update(scenario=traffic.scenario, base_map=traffic.base_map, teams=traffic.teams,
                    congested_next=[d.congested_next for d in res.day_results],
                    jammed_next=[d.jammed_next for d in res.day_results])
+    info = getattr(s, "kinds_info", None)
+    if info:
+        rec["kinds_info"] = info
     if key:
         rec["benchmark_instance_key"] = key
     return rec

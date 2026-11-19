@@ -42,7 +42,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
                  starts: str = "", rollout: int = 0, budget: float = 0.8, admit: float = 0.0,
                  rollout_days: int = 1, pack: float = 0.0, pack_beam: int = 0, lam_scale: float = 1.0,
                  mobile: bool = False, mobile_gate: float = 0.0, rescue_tour: bool = False,
-                 refuel_agent: int = -1, complete: int = 0, complete_until: float = 0.5):
+                 refuel_agent: int = -1, complete: int = 0, complete_until: float = 0.5,
+                 kinds_rollout: bool = False, kinds_screen_days: int = 2, kinds_budget: float = 0.5):
         """iterations: ruin-and-recreate rounds per day after the cheapest-insertion build (0 = E003b).
         The search also stops at time_fraction * daySeconds or time_limit seconds, whichever is first.
         lookahead: judge candidate routes on today plus an estimate of tomorrow (E008).
@@ -90,8 +91,17 @@ class RoutePlannerSolver(GreedyBfsSolver):
         to measure what the choice is worth; -1 = the usual choice).
         complete: with starts, while the kept plan misses some of the board's brands today, make up to this
         many more plans (kappa 0, new seeds), each only if it can start and finish (by the first plan's
-        time) within complete_until * daySeconds; they are judged like the other starts (E018)."""
+        time) within complete_until * daySeconds; they are judged like the other starts (E018).
+        kinds_rollout: choose the agent kinds by playing the match (E028): the `need` rule's kinds G, one
+        refuel agent at every other position, and no refuel agent are screened on the first
+        `kinds_screen_days` days with a cheap planner (20 rounds); the top 2 plus G are then played day by
+        day with the rollout planner (40 rounds) and compared on the days all of them finished; ties and
+        no finished day keep G. Total time <= kinds_budget * agent_selection_time_limit. Off by default."""
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
+        self.kinds_rollout = kinds_rollout
+        self.kinds_screen_days = max(1, int(kinds_screen_days))
+        self.kinds_budget = kinds_budget
+        self.kinds_info: Optional[dict] = None
         self.iterations = iterations
         self.seed = seed
         self.time_limit = time_limit
@@ -136,6 +146,8 @@ class RoutePlannerSolver(GreedyBfsSolver):
         self.packed_days = 0     # plans where set packing over the route pool beat the search (E017)
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
+        if self.kinds_rollout:
+            return self._kinds_by_rollout(board, initial_agents)
         types = super().select_agent_types(board, initial_agents)
         if 1 in types and 0 <= self.refuel_agent < len(types):
             return [int(i == self.refuel_agent) for i in range(len(types))]
@@ -163,6 +175,96 @@ class RoutePlannerSolver(GreedyBfsSolver):
                 best = (score, cand)
         self.collected_brands_all_match.clear()
         return types if best is None else best[1]
+
+    # ------------------------------------------------------------------------------------- E028
+    def _kinds_probe(self, iterations: int) -> "RoutePlannerSolver":
+        """A fresh planner for trial play: no cache, RNG or brand memory shared with this solver."""
+        return RoutePlannerSolver(iterations=iterations, seed=self.seed, depot=self.depot, rescue=self.rescue,
+                                  guard=self.guard, depot_lam=self.depot_lam, time_fraction=self.time_fraction)
+
+    def _kinds_by_rollout(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
+        from ..core.models import TeamConfig as _Team
+        t0 = time.perf_counter()
+        budget = self.kinds_budget * float(board.agent_selection_time_limit)
+        n, D = len(initial_agents), len(board.day_steps)
+        G = GreedyBfsSolver.select_agent_types(self, board, initial_agents)
+        cands = [list(G)]
+        for k in range(n):
+            c = [int(i == k) for i in range(n)]
+            if c not in cands:
+                cands.append(c)
+        if [0] * n not in cands:
+            cands.append([0] * n)
+        team = _Team(game_id=board.game_id, agents=list(initial_agents))
+        info = {"kinds_rule": list(G), "kinds": list(G), "screened": len(cands), "h": 0, "finalists": []}
+
+        def left() -> float:
+            return budget - (time.perf_counter() - t0)
+
+        def play(group: list[list[int]], iterations: int, max_days: int, share: float):
+            """Play the group day by day, interleaved, so on running out of time all have the same number
+            of finished days. Returns (days finished by all, [cumulative score per day] per candidate)."""
+            sims, probes, seen, cum = [], [], [], []
+            for kinds in group:
+                sim = HexudonSimulator(board, team)
+                sim.initialize_match(kinds)
+                sims.append(sim)
+                probes.append(self._kinds_probe(iterations))
+                seen.append(set())
+                cum.append([])
+            stop_at = time.perf_counter() + share
+            done = 0
+            for d in range(min(max_days, D)):
+                ok = True
+                for j in range(len(group)):
+                    rem = stop_at - time.perf_counter()
+                    if rem <= 0:
+                        ok = False
+                        break
+                    probes[j].time_limit = max(0.05, rem / max(1, len(group) - j))
+                    state = sims[j].get_day_state()
+                    res = sims[j].simulate_day(probes[j].solve_day(d, state, board, team))
+                    if not res.valid:                       # a probe plan the simulator rejects scores nothing
+                        b2, sv = set(), 0
+                    else:
+                        b2, sv = res.brands_collected_today, res.servings_collected_today
+                    prev = cum[j][-1] if cum[j] else (0, 0, 0)
+                    cum[j].append((prev[0] + len(b2 - seen[j]), prev[1] + len(b2), prev[2] + sv))
+                    seen[j] |= b2
+                if not ok:
+                    break
+                done = d + 1
+            return done, cum
+
+        # 1) screen every candidate on the first k days with the cheap planner
+        k = min(self.kinds_screen_days, D)
+        h1, cum1 = play(cands, 20, k, 0.4 * max(0.0, left()))
+        if h1 > 0:
+            order = sorted(range(len(cands)), key=lambda j: cum1[j][h1 - 1], reverse=True)
+            final = [cands[j] for j in order[:2]]
+        else:
+            final = []
+        if list(G) not in final:
+            final.append(list(G))
+        # 2) the finalists, same planner, same days; compare only on the days all of them finished
+        h2, cum2 = play(final, 40, D, max(0.0, left()))
+        info["h"] = h2
+        info["finalists"] = [{"kinds": final[j], "score": list(cum2[j][h2 - 1]) if h2 else None}
+                             for j in range(len(final))]
+        chosen = list(G)
+        if h2 > 0:
+            gi = final.index(list(G))
+            best = gi
+            for j in range(len(final)):
+                if cum2[j][h2 - 1] > cum2[best][h2 - 1]:
+                    best = j
+            chosen = final[best]
+        info["kinds"] = chosen
+        info["seconds"] = round(time.perf_counter() - t0, 3)
+        info["screen_days"] = h1
+        self.kinds_info = info
+        self.collected_brands_all_match.clear()
+        return chosen
 
     def _legs_from(self, grid: HexGrid, board: BoardConfig, root: int, traffics: dict[int, TrafficStatus],
                    lam: float) -> tuple[dict[int, int], dict[int, int], dict[int, tuple[int, int]]]:
