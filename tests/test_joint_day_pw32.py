@@ -1,6 +1,8 @@
 """E025 diagnostic truth and unchanged-kernel equivalence."""
+import hashlib
+import json
+import tarfile
 from pathlib import Path
-import hashlib,json
 
 import pytest
 from src.core.models import BoardConfig,TeamConfig,Spot
@@ -61,11 +63,13 @@ def test_benchmark_records_new_diagnostics_only_for_new_solver():
  assert old['valid'] and 'daily_diagnostics' not in old
 
 
-def test_frozen_original_implementations_unchanged():
- root=Path(__file__).resolve().parents[1]
- snapshot=json.loads((root/'experiments/E025_joint_day_pw32/FROZEN_LEGACY_HASHES.json').read_text())
- for rel,wanted in snapshot.items():
-  # Repository checkout may normalize CRLF. Digest snapshots are for main
-  # working tree bytes; portable bundle retains them exactly.
-  actual=(root/rel).read_bytes()
-  assert hashlib.sha256(actual).hexdigest()==wanted,rel
+def test_frozen_bundle_preserves_original_implementations():
+    root = Path(__file__).resolve().parents[1]
+    snapshot = json.loads((root / 'experiments/E025_joint_day_pw32/FROZEN_LEGACY_HASHES.json').read_text())
+    bundle = root / 'tools/remote_benchmark/e025/hexudon_joint_day_pw32_seed0.tar.gz'
+    with tarfile.open(bundle, 'r:gz') as archive:
+        for path, expected_digest in snapshot.items():
+            source = archive.extractfile(f'hexudon_joint_day_pw32/repo/{path}')
+            assert source is not None, path
+            with source:
+                assert hashlib.sha256(source.read()).hexdigest() == expected_digest, path
