@@ -83,6 +83,7 @@ def run_one(name: str, board, team, traffic, *, binary: str, workdir: Path, seed
             solver_args: Optional[list[str]] = None) -> dict[str, Any]:
     """Play one instance. `time_scale` shrinks every time limit (1.0 = the VN board's own limits).
     A reply later than limit + `grace` seconds counts as late: the day is played as all-wait."""
+    workdir = Path(workdir).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     sim = HexudonSimulator(board, team, traffic=traffic)
     roads = road_cells(board)

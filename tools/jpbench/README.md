@@ -76,3 +76,9 @@ Nếu máy tính toán không ra được internet, chạy `./setup.sh` ở mộ
 ## Đã kiểm tra trên máy dev
 - Sendai: chạy trọn vẹn trên K049_quiet, K012_heavy và K069_heavy với `--time-scale 0.5–0.6`. 7/7 ngày được nhận; trạng thái giao thông 1/2 đi tới client; không ngày nào phải sửa.
 - Akashi: chưa build được trên máy dev vì không có mạng để tải crates. Driver đã thử với một solver giả nói cùng giao thức (`tests/mock_akashi.py`), gồm cả đường sửa kế hoạch thiếu xăng (`tests/test_repair.py`). Lần chạy thật đầu tiên ở bước 3 là lần kiểm tra giao thức với binary thật.
+
+## Đo lợi ích phần cứng của Sendai (8 worker so với 2)
+
+`./run_workers_ab.sh` chạy cùng 20 instance trong `sets/l12_lost_20.txt` hai lần: lần đầu `--workers 8`, lần
+sau `--workers 2` làm đối chứng. Cả hai lần đều chạy 7 trận song song. Script in bảng so sánh giữa hai lần,
+kèm E019. Có thể chạy lại một phần bằng `--names a,b` hoặc `--names @file`.

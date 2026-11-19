@@ -73,6 +73,14 @@ def _git(path: Path) -> str:
         return "-"
 
 
+def _dirty(path: Path) -> bool:
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=path, capture_output=True, text=True)
+        return bool(out.stdout.strip())
+    except OSError:
+        return True
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", choices=["akashi", "sendai"], required=True)
@@ -81,6 +89,8 @@ def main(argv=None) -> int:
     ap.add_argument("--files", nargs="+", default=None,
                     help="run these instance JSON files instead of --set (smoke tests; no batch verification)")
     ap.add_argument("--only", default=None, help="one instance / case id (load_for_runner semantics)")
+    ap.add_argument("--names", default=None,
+                    help="only these instances: comma-separated names, or @file with one name per line")
     ap.add_argument("--limit", type=int, default=None, help="first N instances (sorted by name)")
     ap.add_argument("--shard", default=None, help="i/k: run every k-th instance starting at i (0-based)")
     ap.add_argument("--jobs", type=int, default=None, help="matches in parallel (default: cores // workers)")
@@ -105,7 +115,7 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     ckpt = out.with_suffix(out.suffix + "l") if out.suffix == ".json" else Path(str(out) + ".jsonl")
-    workroot = Path(a.workroot or str(out) + ".work")
+    workroot = Path(a.workroot or str(out) + ".work").resolve()   # absolute: client.py runs with another cwd
 
     files = None
     if a.files:
@@ -119,6 +129,14 @@ def main(argv=None) -> int:
         print(f"set fingerprint {fp} != expected {a.expect_fingerprint}", file=sys.stderr)
         return 2
     names = sorted(i[0] for i in loaded["instances"])
+    if a.names:
+        raw = Path(a.names[1:]).read_text(encoding="utf-8") if a.names.startswith("@") else a.names.replace(",", "\n")
+        wanted = [x.strip() for x in raw.splitlines() if x.strip() and not x.strip().startswith("#")]
+        unknown = [x for x in wanted if x not in names]
+        if unknown:
+            print(f"unknown instances: {unknown}", file=sys.stderr)
+            return 2
+        names = [n for n in names if n in set(wanted)]
     if a.shard:
         i, k = map(int, a.shard.split("/"))
         names = names[i::k]
@@ -211,8 +229,13 @@ def main(argv=None) -> int:
     label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}[a.team]
     result = {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
-        "git": {"sha": "jpbench-" + _git(HERE.parent), "dirty": False},
-        "set": a.set + (f"/{a.only}" if a.only else ""),
+        "git": {"sha": "jpbench-" + _git(HERE.parent), "dirty": _dirty(HERE.parent)},
+        "host": {"hostname": __import__("socket").gethostname(), "cpu_count": os.cpu_count(), "jobs": a.jobs,
+                 "python": sys.version.split()[0],
+                 "sendai_commit": _git(Path(a.sendai_dir)) if a.team == "sendai" else None,
+                 "akashi_commit": _git(Path(a.akashi_bin).parent) if a.team == "akashi" else None},
+        "set": a.set + (f"/{a.only}" if a.only else "") + ("/names" if a.names else ""),
+        "names_arg": a.names,
         "set_fingerprint": fp if (len(recs) == len(loaded["instances"])) else fp + "-partial",
         "solver": label,
         "label": label,

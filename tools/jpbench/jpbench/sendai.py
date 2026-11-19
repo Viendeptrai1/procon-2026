@@ -48,6 +48,7 @@ class FakeJPServer:
         for L in self.day_len:
             t += L
             self.day_end.append(t)
+        self.day_open = [e - L for e, L in zip(self.day_end, self.day_len)]   # fixed; never moved
         self.D = len(board.day_steps)
         self.problem = jp_problem(board, team, starts_at=self.starts_at, day_seconds=self.day_len)
         self.kinds: Optional[list[int]] = None
@@ -84,7 +85,7 @@ class FakeJPServer:
             elapsed = self.day_len[d]
         else:
             plan, how = repair(self.sim, self.pending)
-            elapsed = max(0.0, self.pending_at - (self.day_end[d] - self.day_len[d]))
+            elapsed = max(0.0, self.pending_at - self.day_open[d])
             if how == "repaired":
                 self.stats["repaired_days"] += 1
             elif how == "wait":
@@ -220,6 +221,7 @@ def _fresh_copy(src: Path, dst: Path):
 def run_one(name: str, board, team, traffic, *, sendai_dir: str, workdir: Path, workers: int = 4,
             time_scale: float = 1.0, key: Optional[str] = None, keep_copy: bool = False,
             extra_config: Optional[dict] = None) -> dict[str, Any]:
+    workdir = Path(workdir).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     srv = FakeJPServer(board, team, traffic, time_scale=time_scale, name=name, workdir=workdir)
     write_progress(workdir, name, 0, len(board.day_steps), phase="select")
@@ -247,7 +249,15 @@ def run_one(name: str, board, team, traffic, *, sendai_dir: str, workdir: Path, 
     try:
         deadline = time.time() + total + 60
         while not srv.finished.is_set() and time.time() < deadline:
-            if proc.poll() is not None:            # client died: play the rest as all-wait at once
+            if proc.poll() is not None:
+                with srv.lock:
+                    submitted = srv.started and srv.pending is not None and srv.sim.current_day == srv.D - 1
+                if submitted:
+                    # normal end: client.py sent the last day and exited; let that day close on its own clock
+                    srv.stats["client_exit_after_last_submit"] = True
+                    srv.finished.wait(max(0.0, srv.day_end[-1] - time.time()) + 2.0)
+                    break
+                # client died: play the rest as all-wait at once
                 srv.stats["client_died_day"] = srv.sim.current_day if srv.started else -1
                 with srv.lock:
                     srv.starts_at = min(srv.starts_at, time.time())
