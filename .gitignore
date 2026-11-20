@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+src/solvers/cpp_core/*.dylib
+src/solvers/cpp_core/*.so
+src/solvers/cpp_core/.libhex_engine.*
 
 # Environments
 .env

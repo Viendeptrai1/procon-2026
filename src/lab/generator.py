@@ -34,6 +34,10 @@ TIERS = {
           "fuel_bins": [(160, 282), (283, 406), (407, 530)]},
     "B": {"fracs": {ROAD: 0.24, MOUNTAIN: 0.15, POND: 0.15},
           "fuel_bins": [(60, 149), (150, 240)]},
+    # Tier C ("Tight-A", Practice Match #28 regime): 32x32 Tier-A terrain, 32 spots = 32 unique brands,
+    # short days (64-112), tight fuel (90-115), busy/jam thresholds down to 1/2.
+    "C": {"fracs": {ROAD: 0.34, MOUNTAIN: 0.20, POND: 0.25},
+          "fuel_bins": [(90, 115)]},
 }
 
 
@@ -105,6 +109,17 @@ def _params(rng: random.Random, profile: str, pins: dict[str, Any]) -> dict[str,
             "spots": 20, "brands": pins.get("brands") or 16,
             "stocks": lambda: agents,
             "busy": busy, "jammed": busy + rng.randint(2, 6),
+        }
+    if profile == "C":
+        agents = pins.get("agents") or 5
+        busy = pins.get("busy") or rng.randint(1, 4)
+        return {
+            "w": 32, "h": 32, "fracs": TIERS["C"]["fracs"],
+            "agents": agents, "days": 10, "day_steps": (64, 112), "day_seconds": 30,
+            "fuel": rng.randint(lo, hi),
+            "spots": 32, "brands": 32,
+            "stocks": lambda: agents,
+            "busy": busy, "jammed": busy + rng.randint(1, 4),
         }
     if profile == "stress":
         w, h = rng.randint(8, 32), rng.randint(8, 32)

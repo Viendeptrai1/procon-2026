@@ -11,6 +11,7 @@ from .jp_sendai import SendaiSolver
 from .baseline_wait import WaitSolver
 from .greedy_bfs import GreedyBfsSolver
 from .route_planner import RoutePlannerSolver
+from .cpp_planner import CppRoutePlannerSolver
 from .joint_day_beam import JointDayBeamSolver
 from .joint_day_pw32 import JointDayPW32Solver
 
@@ -22,6 +23,7 @@ SOLVERS: dict[str, type[BaseSolver]] = {
     "wait": WaitSolver,
     "greedy": GreedyBfsSolver,
     "planner": RoutePlannerSolver,
+    "cpp_planner": CppRoutePlannerSolver,
     "joint_day": JointDayBeamSolver,
     "joint_day_pw32": JointDayPW32Solver,
     "akashi": AkashiSolver,

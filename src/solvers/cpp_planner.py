@@ -1,0 +1,259 @@
+"""Multi-threaded C++17 RoutePlanner solver (`cpp_planner`) using Apple M2 / native multi-core search.
+
+Compiles `src/solvers/cpp_core/hex_engine.cpp` on demand into a native shared library loaded via ctypes,
+runs parallel multi-start MeetRoutes v2 + DepotRoutes + MobileRoutes + Route-Pool Set Packing +
+Segmented Proactive Multi-Patrol Refuel Tours + Multi-Day C++ Rollout across all CPU cores, and verifies
+every returned day plan with `HexudonSimulator` before submission.
+"""
+
+from __future__ import annotations
+
+import ctypes
+import os
+import platform
+import subprocess
+from pathlib import Path
+from typing import Optional
+
+from .greedy_bfs import GreedyBfsSolver
+from ..core.hex_grid import HexGrid
+from ..core.models import BoardConfig, DayState, TeamConfig
+from ..core.simulator import HexudonSimulator
+
+_CPP_DIR = Path(__file__).resolve().parent / "cpp_core"
+_SRC_PATH = _CPP_DIR / "hex_engine.cpp"
+_LIB_EXT = ".dylib" if platform.system() == "Darwin" else ".so"
+_LIB_PATH = _CPP_DIR / f"libhex_engine{_LIB_EXT}"
+_LOADED_LIB: Optional[ctypes.CDLL] = None
+
+
+def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
+    global _LOADED_LIB
+    if _LOADED_LIB is not None and not force:
+        return _LOADED_LIB
+    need_build = force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime)
+    if need_build:
+        compiler = os.environ.get("CXX", "clang++")
+        tmp_path = _CPP_DIR / f".libhex_engine.{os.getpid()}{_LIB_EXT}"
+        cmd = [
+            compiler,
+            "-O3",
+            "-march=native",
+            "-std=c++17",
+            "-pthread",
+            "-shared",
+            "-fPIC",
+            str(_SRC_PATH),
+            "-o",
+            str(tmp_path),
+        ]
+        subprocess.run(cmd, check=True)
+        os.replace(tmp_path, _LIB_PATH)
+    lib = ctypes.CDLL(str(_LIB_PATH))
+    lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+    lib.solve_day_c.restype = ctypes.c_int
+    lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+    lib.select_types_c.restype = ctypes.c_int
+    _LOADED_LIB = lib
+    return lib
+
+
+class CppRoutePlannerSolver(GreedyBfsSolver):
+    def __init__(
+        self,
+        name: str = "CppRoutePlanner",
+        iterations: int = 4000,
+        beam_width: int = 400,
+        rollout_iters: int = 250,
+        rollout_beam: int = 100,
+        rollout_days: int = 3,
+        threads: int = 0,
+        budget: float = 0.35,
+        time_limit: Optional[float] = None,
+        seed: int = 0,
+        pass_through: bool = True,
+        use_pool_pack: bool = True,
+        anneal: float = 1.5,
+        pick_mode: str = "central",
+        kind_time: float = 4.0,
+    ):
+        """High-throughput multi-threaded C++17 solver.
+
+        threads: worker threads inside C++ (0 = os.cpu_count(), e.g. 8 on Apple M2).
+        pick_mode: 'need' (last agent refuel if fuel needed), 'central' (most central agent), or
+                   'rollout' (parallel multi-seed full-match C++ evaluation of 0 and 1 refuel placements).
+        """
+        super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
+        self.iterations = iterations
+        self.beam_width = beam_width
+        self.rollout_iters = rollout_iters
+        self.rollout_beam = rollout_beam
+        self.rollout_days = rollout_days
+        self.threads = threads if threads > 0 else (os.cpu_count() or 4)
+        self.budget = budget
+        self.time_limit = time_limit
+        self.seed = seed
+        self.pass_through = pass_through
+        self.use_pool_pack = use_pool_pack
+        self.anneal = anneal
+        self.pick_mode = pick_mode
+        self.kind_time = kind_time
+        self.road_stays: dict[int, list[int]] = {}
+        self.fallback_days = 0
+        self.capped_days = 0
+        self.start_picks: list[int] = []
+        self.day_telemetry: list[dict] = []
+        self._lib = build_and_load_lib()
+
+    def _serialize_request(
+        self,
+        board: BoardConfig,
+        day: int,
+        kinds: list[int],
+        pos: list[int],
+        fuels: list[int],
+        traffics: dict[int, int],
+        prev_stays: list[tuple[int, int]],
+        seen_brands: set[int],
+        time_budget: float,
+    ) -> bytes:
+        brand_vals = sorted({s.brand for s in board.spots})
+        b2idx = {b: i for i, b in enumerate(brand_vals)}
+        parts: list[str] = []
+        parts.append(
+            f"{board.width} {board.height} {len(board.day_steps)} {board.fuel_limits} "
+            f"{board.busy_threshold} {board.jammed_threshold} {len(kinds)} {len(board.spots)} {len(brand_vals)}"
+        )
+        parts.append(" ".join(str(int(c)) for row in board.cells for c in row))
+        parts.append(" ".join(str(int(s)) for s in board.day_steps))
+        parts.append(" ".join(f"{float(s):.4f}" for s in (board.day_seconds or [30.0] * len(board.day_steps))))
+        parts.append(" ".join(f"{s.pos} {b2idx[s.brand]} {s.max_stocks}" for s in board.spots))
+        parts.append(str(day))
+        parts.append(" ".join(f"{int(k)} {int(p)} {int(f)}" for k, p, f in zip(kinds, pos, fuels)))
+        tr_items = [(int(p), int(st)) for p, st in traffics.items() if int(st) > 0]
+        parts.append(f"{len(tr_items)} " + " ".join(f"{p} {st}" for p, st in tr_items))
+        parts.append(f"{len(prev_stays)} " + " ".join(f"{p} {st}" for p, st in prev_stays))
+        seen_idx = [b2idx[b] for b in seen_brands if b in b2idx]
+        parts.append(f"{len(seen_idx)} " + " ".join(str(i) for i in seen_idx))
+        parts.append(
+            f"{self.iterations} {self.beam_width} {self.rollout_iters} {self.rollout_beam} "
+            f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
+            f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f}"
+        )
+        return ("\n".join(parts) + "\n").encode("ascii")
+
+    def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
+        self.collected_brands_all_match.clear()
+        self.road_stays = {}
+        self.day_telemetry = []
+        types = super().select_agent_types(board, initial_agents)
+        n = len(initial_agents)
+        if n <= 1:
+            return [0] * n
+        if self.pick_mode == "need":
+            return types
+        if self.pick_mode == "central":
+            if 1 not in types or not board.spots:
+                return types
+            grid = HexGrid(board.width, board.height, board.cells)
+            spots = [s.pos for s in board.spots]
+            best_k = min(range(n), key=lambda k: (sum(grid.hex_distance(initial_agents[k], s) for s in spots), -k))
+            return [int(i == best_k) for i in range(n)]
+        if self.pick_mode == "rollout":
+            req = self._serialize_request(
+                board=board,
+                day=0,
+                kinds=[0] * n,
+                pos=list(initial_agents),
+                fuels=[board.fuel_limits] * n,
+                traffics={},
+                prev_stays=[],
+                seen_brands=set(),
+                time_budget=self.kind_time,
+            )
+            out_buf = ctypes.create_string_buffer(4096)
+            rc = self._lib.select_types_c(req, out_buf, len(out_buf))
+            if rc > 0:
+                parsed = [int(x) for x in out_buf.value.decode("ascii").split()]
+                if len(parsed) == n and all(x in (0, 1) for x in parsed):
+                    return parsed
+            return types
+        return types
+
+    def solve_day(
+        self,
+        day: int,
+        day_state: DayState,
+        board: BoardConfig,
+        team_config: TeamConfig,
+    ) -> list[list[int]]:
+        if day == 0:
+            self.collected_brands_all_match.clear()
+            self.road_stays = {}
+            self.fallback_days = 0
+            self.capped_days = 0
+            self.start_picks = []
+            self.day_telemetry = []
+
+        day_sec = float(board.day_seconds[day]) if board.day_seconds else 30.0
+        time_budget = self.time_limit if self.time_limit is not None else self.budget * day_sec
+
+        prev_stays: list[tuple[int, int]] = []
+        if day > 0:
+            for pos, arr in self.road_stays.items():
+                if day - 1 < len(arr) and arr[day - 1] > 0:
+                    prev_stays.append((int(pos), int(arr[day - 1])))
+
+        req = self._serialize_request(
+            board=board,
+            day=day,
+            kinds=[int(a.kind) for a in day_state.agents],
+            pos=[int(a.pos) for a in day_state.agents],
+            fuels=[int(a.fuel) for a in day_state.agents],
+            traffics={int(p): int(st) for p, st in day_state.traffics.items()},
+            prev_stays=prev_stays,
+            seen_brands=set(self.collected_brands_all_match),
+            time_budget=time_budget,
+        )
+        out_buf = ctypes.create_string_buffer(262144)
+        rc = self._lib.solve_day_c(req, out_buf, len(out_buf))
+        plan: Optional[list[list[int]]] = None
+        if rc > 0:
+            lines = out_buf.value.decode("ascii").strip().splitlines()
+            if len(lines) >= 1 + len(day_state.agents):
+                hdr = lines[0].split()
+                ok_flag = int(hdr[0])
+                if ok_flag == 1:
+                    parsed: list[list[int]] = []
+                    for i in range(len(day_state.agents)):
+                        toks = [int(x) for x in lines[1 + i].split()]
+                        parsed.append(toks[1 : 1 + toks[0]])
+                    # Mandatory exact check with official Python simulator
+                    sim = HexudonSimulator.from_day_state(board, day_state)
+                    sim.road_stays = {p: list(v) for p, v in self.road_stays.items()}
+                    res = sim.simulate_day(parsed)
+                    if res.valid:
+                        plan = parsed
+                        self.collected_brands_all_match |= res.brands_collected_today
+                        self.road_stays = sim.road_stays
+                        cpp_ms = float(hdr[5])
+                        if cpp_ms >= 980.0 * time_budget:
+                            self.capped_days += 1
+                        self.start_picks.append(int(hdr[4]))
+                        self.day_telemetry.append({
+                            "day": day,
+                            "start_id": int(hdr[4]),
+                            "cpp_ms": cpp_ms,
+                            "c2": len(res.brands_collected_today),
+                            "c3": res.servings_collected_today,
+                        })
+        if plan is None:
+            self.fallback_days += 1
+            plan = super().solve_day(day, day_state, board, team_config)
+            sim = HexudonSimulator.from_day_state(board, day_state)
+            sim.road_stays = {p: list(v) for p, v in self.road_stays.items()}
+            res = sim.simulate_day(plan)
+            if res.valid:
+                self.collected_brands_all_match |= res.brands_collected_today
+                self.road_stays = sim.road_stays
+        return plan

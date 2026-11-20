@@ -44,9 +44,14 @@ COUNTS = {  # set: (reps per A cell, reps per B cell, stress count, seed base)
     # lowtune is for probes; lowho decides, like holdout (opened once per promotion, logged).
     "lowtune": (0, 0, 0, 7501),
     "lowho": (0, 0, 0, 5501),
+    # Tight-A (Tier C, Match #28 regime: 32x32, 32 spots = 32 brands, short days 64..112, fuel 90..115, busy 1..4)
+    "tight_dev": (0, 0, 0, 8001),
+    "tight_ho": (0, 0, 0, 8501),
 }
 LOWFUEL = {"lowtune": 30, "lowho": 30}
-TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN", "tune": "TU", "lowtune": "LT", "lowho": "LH"}
+TIGHT_A = {"tight_dev": 20, "tight_ho": 20}
+TAGS = {"dev": "DEV", "holdout": "HO", "final": "FN", "tune": "TU", "lowtune": "LT", "lowho": "LH",
+        "tight_dev": "TD", "tight_ho": "TH"}
 
 
 def plan(set_name: str):
@@ -67,6 +72,9 @@ def plan(set_name: str):
         yield f"{tag}_S{j:02d}", "stress", seed0 + j - 1, {}
     for j in range(1, LOWFUEL.get(set_name, 0) + 1):
         yield f"{tag}_B{j:02d}", "B", seed0 + j - 1, {"fuel_bin": 0}
+    for j in range(1, TIGHT_A.get(set_name, 0) + 1):
+        # Stratify busy_threshold evenly across 1, 2, 3, 4 (5 maps each -> 20 maps)
+        yield f"{tag}_C{j:02d}", "C", seed0 + j - 1, {"fuel_bin": 0, "busy": 1 + ((j - 1) % 4)}
 
 
 # Sets derived from another set: every tier A/B map of the source under each traffic scenario

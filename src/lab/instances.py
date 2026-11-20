@@ -11,12 +11,15 @@ from ..infra.storage import QuestionStorage
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
     "practice": ROOT / "data" / "questions",
+    "practice_m28": ROOT / "data" / "practice_m28",  # Practice Match #28 (2026-11-20, 5 maps: 32 brands = 32 spots, short days, low fuel)
     "dev": ROOT / "data" / "instances" / "dev",
     "holdout": ROOT / "data" / "instances" / "holdout",
     "final": ROOT / "data" / "instances" / "final",  # sealed: run once, just before the contest
     "tune": ROOT / "data" / "instances" / "tune",  # pilot probes only, never a promotion decision
     "lowtune": ROOT / "data" / "instances" / "lowtune",  # tier B, fuel 60-149: probes only (E019)
     "lowho": ROOT / "data" / "instances" / "lowho",  # tier B, fuel 60-149: decides, logged like holdout
+    "tight_dev": ROOT / "data" / "instances" / "tight_dev",  # tier C (Match #28 regime: 32 spots=32 brands, S=64..112, fuel=90..115): dev probes
+    "tight_ho": ROOT / "data" / "instances" / "tight_ho",    # tier C unseen holdout (seed 8501): confirms anti-overfit on Match #28 regime
     "mock": ROOT / "data" / "mock",          # Mock Contest #14 questions (official, read-only)
     # dev tier A/B maps under fixed outside road load, 4 scenarios each (E020, src/lab/traffic.py)
     "dev_tr": ROOT / "data" / "instances" / "dev_tr",
