@@ -159,6 +159,32 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             spots = [s.pos for s in board.spots]
             best_k = min(range(n), key=lambda k: (sum(grid.hex_distance(initial_agents[k], s) for s in spots), -k))
             return [int(i == best_k) for i in range(n)]
+        if self.pick_mode == "dijkstra_central":
+            if 1 not in types or not board.spots:
+                return types
+            import heapq
+            grid = HexGrid(board.width, board.height, board.cells)
+            flat = [c for row in board.cells for c in row]
+            spots = [s.pos for s in board.spots]
+            N = board.width * board.height
+            def sum_steps(start: int) -> int:
+                dist = [10**9] * N
+                dist[start] = 0
+                pq = [(0, start)]
+                while pq:
+                    d, u = heapq.heappop(pq)
+                    if d > dist[u]:
+                        continue
+                    t = flat[u]
+                    dur = 1 if t == 1 else (3 if t == 2 else 2)
+                    for _, v in grid.get_all_neighbors(u, check_passable=True):
+                        nd = d + dur
+                        if nd < dist[v]:
+                            dist[v] = nd
+                            heapq.heappush(pq, (nd, v))
+                return sum(dist[s] for s in spots)
+            best_k = min(range(n), key=lambda k: (sum_steps(initial_agents[k]), -k))
+            return [int(i == best_k) for i in range(n)]
         if self.pick_mode == "rollout":
             req = self._serialize_request(
                 board=board,

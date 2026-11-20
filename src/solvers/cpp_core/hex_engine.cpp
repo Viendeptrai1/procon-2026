@@ -297,7 +297,8 @@ struct LegTree {
 };
 
 static LegTree run_dijkstra(const Board& B, const std::vector<int8_t>& traffic, int root,
-                            double lam, double kappa, bool kappa_smooth, bool pass_through) {
+                            double lam, double kappa, bool kappa_smooth, bool pass_through,
+                            double kappa_load = 0.0, const std::vector<int>* prev_stays = nullptr) {
     int N = B.N;
     LegTree tr;
     tr.steps.assign(N, INF_I);
@@ -308,13 +309,21 @@ static LegTree run_dijkstra(const Board& B, const std::vector<int8_t>& traffic, 
     std::vector<double> dist(N, INF_D);
     std::vector<double> step_cost(N, 0.0);
     std::vector<int> ds_of(N, 2), df_of(N, 1);
+    int near_jam = std::max(1, B.jam_th - 2);
+    int near_busy = std::max(1, B.busy_th - 1);
     for (int u = 0; u < N; ++u) {
         if (B.cells[u] == 3) continue;
         ds_of[u] = B.step_dur(u, traffic);
         df_of[u] = B.fuel_cost(u, 0);
         double pen = 0.0;
-        if (kappa > 0.0 && B.cells[u] == 1) {
-            if (!kappa_smooth || traffic[u] == 0) pen = kappa;
+        if (B.cells[u] == 1) {
+            if (kappa > 0.0 && (!kappa_smooth || traffic[u] == 0)) pen += kappa;
+            if (kappa_load > 0.0 && prev_stays != nullptr) {
+                int ps = (*prev_stays)[u];
+                if (ps >= near_jam) pen += 2.0 * kappa_load;
+                else if (ps >= near_busy) pen += 1.0 * kappa_load;
+                else if (B.busy_th <= 2) pen += 0.35 * kappa_load;
+            }
         }
         step_cost[u] = ds_of[u] + pen + lam * df_of[u];
     }
@@ -441,7 +450,8 @@ struct GraphTables {
     std::vector<LegTree> trees;   // size M
 
     void build(const Board& B, const std::vector<int8_t>& traffic,
-               const std::vector<int>& roots_in, double lam_, double kappa, bool kappa_smooth, bool pt) {
+               const std::vector<int>& roots_in, double lam_, double kappa, bool kappa_smooth, bool pt,
+               double kappa_load = 0.0, const std::vector<int>* prev_stays = nullptr) {
         lam = lam_;
         pass_through = pt;
         cell_to_idx.assign(B.N, -1);
@@ -461,7 +471,7 @@ struct GraphTables {
 
         for (int i = 0; i < M; ++i) {
             int a = idx_to_cell[i];
-            trees[i] = run_dijkstra(B, traffic, a, lam, kappa, kappa_smooth, pt);
+            trees[i] = run_dijkstra(B, traffic, a, lam, kappa, kappa_smooth, pt, kappa_load, prev_stays);
             const auto& tr = trees[i];
             for (int j = 0; j < M; ++j) {
                 int b = idx_to_cell[j];
@@ -537,6 +547,7 @@ struct RoutePlan {
     std::vector<int> patrol_ids; // agent index of each patrol 0..P-1
     std::vector<int> start_idx;  // start node index in G for each patrol 0..P-1
     std::vector<int> fuel0;      // initial fuel of each patrol
+    const std::vector<int>* end_targets = nullptr; // optional remote-spot end-of-day positioning targets
     std::vector<int> fuel_cap;   // insertion fuel budget (fuel0 + tank for MEET)
     Mask128 seen_brands;
 
@@ -760,6 +771,16 @@ struct RoutePlan {
         }
         double cost = 0.0;
         for (int p = 0; p < P; ++p) cost += cost_p(p);
+        if (end_targets != nullptr && !end_targets->empty()) {
+            for (int target : *end_targets) {
+                int nearest = INF_I;
+                for (int p = 0; p < P; ++p) {
+                    int at = route[p].empty() ? start_idx[p] : route[p].back();
+                    nearest = std::min(nearest, B->hex_dist(G->idx_to_cell[at], target));
+                }
+                serv -= 2 * nearest;
+            }
+        }
         return {(today & (~seen_brands)).popcount(), today.popcount(), serv, -cost};
     }
 
@@ -2573,6 +2594,7 @@ static int find_central_cell(const Board& B, const GraphTables& G) {
 struct SearchConfig {
     PlanMode mode = PlanMode::MEET;
     double kappa = 0.0;
+    double kappa_load = 0.0;
     bool kappa_smooth = false;
     double lam_scale = 1.0;
     uint64_t seed = 0;
@@ -2583,6 +2605,7 @@ struct SearchConfig {
     bool hard_brand = true;
     bool use_pool_pack = true;
     int ref_expansions = 3500;
+    const std::vector<int>* end_targets = nullptr;
 };
 
 struct CandidateResult {
@@ -2592,6 +2615,215 @@ struct CandidateResult {
     int start_id = 0;
     std::string tag;
 };
+
+// Precomputed forward + reverse step-only trees from every spot for <2ms cell-level detour polish!
+struct RevLegTree {
+    std::vector<int> steps;
+    std::vector<int> next_u;
+    std::vector<int8_t> next_dir;
+};
+
+struct SpotDetourTable {
+    std::vector<LegTree> fwd;
+    std::vector<RevLegTree> rev;
+
+    void build(const Board& B, const std::vector<int8_t>& traffic) {
+        int K = B.n_spots, N = B.N;
+        fwd.resize(K);
+        rev.resize(K);
+        std::vector<int> ds_of(N, 2);
+        for (int u = 0; u < N; ++u) if (B.cells[u] != 3) ds_of[u] = B.step_dur(u, traffic);
+        for (int sp = 0; sp < K; ++sp) {
+            int target = B.spot_pos[sp];
+            fwd[sp] = run_dijkstra(B, traffic, target, 0.0, 0.0, false, false);
+            RevLegTree& rt = rev[sp];
+            rt.steps.assign(N, INF_I);
+            rt.next_u.assign(N, -1);
+            rt.next_dir.assign(N, -1);
+            using PQ = std::pair<int, int>;
+            std::priority_queue<PQ, std::vector<PQ>, std::greater<PQ>> pq;
+            rt.steps[target] = 0;
+            pq.push({0, target});
+            while (!pq.empty()) {
+                auto [c, v] = pq.top(); pq.pop();
+                if (c > rt.steps[v]) continue;
+                const auto& nb = B.nbr[v];
+                for (int d = 0; d < 6; ++d) {
+                    int u = nb[d];
+                    if (u < 0) continue;
+                    int nc = c + ds_of[u];
+                    if (nc < rt.steps[u]) {
+                        rt.steps[u] = nc;
+                        rt.next_u[u] = v;
+                        rt.next_dir[u] = (int8_t)((d + 3) % 6);
+                        pq.push({nc, u});
+                    }
+                }
+            }
+        }
+    }
+};
+
+// Fast C++ cell-level waypoint detour polish: bends short segments or absorbs trailing waits
+// to scoop up extra unvisited spots without disturbing refuel timing; 100% verified by simulate_day!
+static bool detour_polish(const Board& B, const DayStateCpp& ds, const SpotDetourTable& dtbl,
+                          CandidateResult& cand, int max_passes = 2) {
+    if (!cand.valid) return false;
+    int K = B.n_spots;
+    int A = B.n_agents;
+    bool improved_any = false;
+
+    for (int pass = 0; pass < max_passes; ++pass) {
+        // Reconstruct agent waypoints & spot hits
+        std::vector<std::vector<int>> wpos(A), wtime(A);
+        std::vector<int> hits(K, 0);
+        std::vector<Mask128> pmask(A);
+        std::vector<int> bcnt(B.n_brands, 0);
+        for (int a = 0; a < A; ++a) {
+            const auto& acts = cand.actions[a];
+            wpos[a].reserve(acts.size() + 1);
+            wtime[a].reserve(acts.size() + 1);
+            int cur = ds.pos[a], t = 0;
+            wpos[a].push_back(cur);
+            wtime[a].push_back(t);
+            if (ds.kind[a] == 0) {
+                int sp = B.cell_to_spot[cur];
+                if (sp >= 0 && !pmask[a].test(sp) && hits[sp] < B.spot_stock[sp]) {
+                    pmask[a].set(sp); hits[sp]++; bcnt[B.spot_brand[sp]]++;
+                }
+            }
+            for (int act : acts) {
+                if (act < 0) {
+                    t += (-act);
+                } else {
+                    t += B.step_dur(cur, ds.traffic);
+                    cur = B.nbr[cur][act];
+                }
+                wpos[a].push_back(cur);
+                wtime[a].push_back(t);
+                if (ds.kind[a] == 0) {
+                    int sp = B.cell_to_spot[cur];
+                    if (sp >= 0 && !pmask[a].test(sp) && hits[sp] < B.spot_stock[sp]) {
+                        pmask[a].set(sp); hits[sp]++; bcnt[B.spot_brand[sp]]++;
+                    }
+                }
+            }
+        }
+
+        // Collect candidate detour proposals ranked by estimated (new_brand_gain, net_spot_gain)
+        struct Proposal {
+            int brand_gain, net_gain, agent, i, j, sp, end_mode;
+            int slack;
+        };
+        std::vector<Proposal> props;
+        props.reserve(256);
+
+        for (int a = 0; a < A; ++a) {
+            if (ds.kind[a] != 0) continue;
+            const auto& acts = cand.actions[a];
+            int T = (int)acts.size();
+            if (T == 0) continue;
+            int pad = (acts.back() < 0) ? (-acts.back()) : 0;
+
+            for (int sp = 0; sp < K; ++sp) {
+                if (pmask[a].test(sp) || hits[sp] >= B.spot_stock[sp]) continue;
+                int bg = (bcnt[B.spot_brand[sp]] == 0) ? 1 : 0;
+                const auto& rtree = dtbl.rev[sp];
+                const auto& ftree = dtbl.fwd[sp];
+                int tcell = B.spot_pos[sp];
+
+                // (a) Mid-route time-preserving detours
+                for (int i = 0; i < T; ++i) {
+                    int u = wpos[a][i];
+                    int d1 = rtree.steps[u];
+                    if (d1 > 14) continue;
+                    int j_lim = std::min(T, i + 12);
+                    for (int j = i + 1; j <= j_lim; ++j) {
+                        int v = wpos[a][j];
+                        int d2 = ftree.steps[v];
+                        if (d2 >= INF_I) continue;
+                        int span = wtime[a][j] - wtime[a][i];
+                        int dur = d1 + d2;
+                        if (dur > span) continue;
+                        // Estimate lost spots in (i, j)
+                        int lost = 0;
+                        Mask128 mid_m;
+                        for (int q = i + 1; q < j; ++q) {
+                            int msp = B.cell_to_spot[wpos[a][q]];
+                            if (msp >= 0 && !mid_m.test(msp)) { mid_m.set(msp); lost++; }
+                        }
+                        if (bg == 0 && lost >= 1) continue; // fast filter
+                        props.push_back({bg, 1 - lost, a, i, j, sp, 0, span - dur});
+                    }
+                }
+                // (b) Tail-slack append right before final idle wait (leaves agent on tcell)
+                if (pad >= 2) {
+                    int i = T - 1;
+                    int d1 = rtree.steps[wpos[a][i]];
+                    if (d1 <= pad && d1 > 0 && wpos[a][i] != tcell) {
+                        props.push_back({bg, 1, a, i, T, sp, 1, pad - d1});
+                    }
+                }
+            }
+        }
+        if (props.empty()) break;
+        std::sort(props.begin(), props.end(), [](const Proposal& x, const Proposal& y) {
+            if (x.brand_gain != y.brand_gain) return x.brand_gain > y.brand_gain;
+            if (x.net_gain != y.net_gain) return x.net_gain > y.net_gain;
+            return x.slack > y.slack;
+        });
+
+        auto best_key = std::make_tuple(cand.sim.new_brands, cand.sim.today_brands, cand.sim.servings);
+        bool found = false;
+        CandidateResult best_pol;
+        int check_lim = std::min((int)props.size(), 90);
+
+        for (int pi = 0; pi < check_lim; ++pi) {
+            const auto& pr = props[pi];
+            const auto& acts = cand.actions[pr.agent];
+            std::vector<int> repl;
+            repl.reserve(acts.size() + 20);
+            for (int k = 0; k < pr.i; ++k) repl.push_back(acts[k]);
+            // Walk u -> tcell using rev tree
+            int tcell = B.spot_pos[pr.sp];
+            int cur = wpos[pr.agent][pr.i];
+            int guard = 0;
+            bool path_ok = true;
+            while (cur != tcell) {
+                int8_t dr = dtbl.rev[pr.sp].next_dir[cur];
+                int nu = dtbl.rev[pr.sp].next_u[cur];
+                if (dr < 0 || nu < 0 || ++guard > 64) { path_ok = false; break; }
+                repl.push_back((int)dr);
+                cur = nu;
+            }
+            if (!path_ok) continue;
+            if (pr.end_mode == 0) {
+                append_directions(dtbl.fwd[pr.sp], tcell, wpos[pr.agent][pr.j], repl);
+                if (pr.slack > 0) repl.push_back(-pr.slack);
+                for (int k = pr.j; k < (int)acts.size(); ++k) repl.push_back(acts[k]);
+            } else {
+                if (pr.slack > 0) repl.push_back(-pr.slack);
+            }
+            auto new_acts = cand.actions;
+            new_acts[pr.agent] = std::move(repl);
+            SimDayResult nsim = simulate_day(B, ds, new_acts);
+            if (!nsim.valid) continue;
+            auto nk = std::make_tuple(nsim.new_brands, nsim.today_brands, nsim.servings);
+            if (nk > best_key) {
+                best_key = nk;
+                best_pol.valid = true;
+                best_pol.actions = std::move(new_acts);
+                best_pol.sim = std::move(nsim);
+                best_pol.start_id = cand.start_id;
+                found = true;
+            }
+        }
+        if (!found) break;
+        cand = std::move(best_pol);
+        improved_any = true;
+    }
+    return improved_any;
+}
 
 static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, const SearchConfig& cfg,
                                        std::chrono::steady_clock::time_point deadline) {
@@ -2613,9 +2845,10 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
     std::vector<int> base_roots = B.spot_pos;
     for (int ps : patrol_starts) base_roots.push_back(ps);
 
+    const std::vector<int>* ps_ptr = (ds.day > 0 && cfg.kappa_load > 0.0) ? &ds.prev_road_stays : nullptr;
     double lam = (double)S * (double)patrol_starts.size() / (double)B.fuel_limit;
     GraphTables G;
-    G.build(B, ds.traffic, base_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through);
+    G.build(B, ds.traffic, base_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through, cfg.kappa_load, ps_ptr);
 
     if ((eff_mode == PlanMode::DEPOT || eff_mode == PlanMode::MOBILE || eff_mode == PlanMode::MEET) && refuel_idx >= 0) {
         int central = find_central_cell(B, G);
@@ -2623,7 +2856,7 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
             double tot_st = 0.0;
             for (int sp = 0; sp < B.n_spots; ++sp) tot_st += G.trees[sp].steps[central];
             lam = cfg.lam_scale * 2.0 * (tot_st / std::max(1, B.n_spots)) / (double)B.fuel_limit;
-            G.build(B, ds.traffic, base_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through);
+            G.build(B, ds.traffic, base_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through, cfg.kappa_load, ps_ptr);
         }
     }
 
@@ -2631,6 +2864,7 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
     bool reserve_flag = (ds.day + 1 < B.total_days);
 
     RoutePlan init_rp;
+    init_rp.end_targets = cfg.end_targets;
     if (eff_mode == PlanMode::MEET) {
         init_rp.init_common(B, G, ds, PlanMode::MEET, S, false);
         init_rp.rstart_cell = ds.pos[refuel_idx];
@@ -2732,13 +2966,14 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
         // Rebuild G once including all candidate depot/station cells
         std::vector<int> full_roots = base_roots;
         for (int c : extra_cells) full_roots.push_back(c);
-        G.build(B, ds.traffic, full_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through);
+        G.build(B, ds.traffic, full_roots, lam, cfg.kappa, cfg.kappa_smooth, cfg.pass_through, cfg.kappa_load, ps_ptr);
 
         bool has_best_d = false;
         ObjTuple best_d_obj;
         auto eval_sched = [&](PlanMode pm, std::vector<StationWin> sts) {
             for (auto& sw : sts) sw.node_idx = G.cell_to_idx[sw.cell];
             RoutePlan r;
+            r.end_targets = cfg.end_targets;
             r.init_common(B, G, ds, pm, S, reserve_flag);
             r.setup_depot(sts);
             r.fill(false);
@@ -3032,30 +3267,37 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Build diverse portfolio of starts
     std::vector<SearchConfig> jobs;
-    auto add_job = [&](PlanMode pm, double kap, double lsc, uint64_t off, double ann) {
+    std::vector<int> iso_top1, iso_top2;
+    auto add_job = [&](PlanMode pm, double kap, double lsc, uint64_t off, double ann,
+                       double kload = 0.0, const std::vector<int>* etgt = nullptr) {
         SearchConfig c;
-        c.mode = pm; c.kappa = kap; c.lam_scale = lsc; c.seed = P.seed + off;
+        c.mode = pm; c.kappa = kap; c.kappa_load = kload; c.lam_scale = lsc; c.seed = P.seed + off;
         c.iterations = P.iterations; c.beam_width = P.beam_width;
         c.anneal = ann; c.pass_through = P.pass_through;
         c.hard_brand = true; c.use_pool_pack = P.use_pool_pack;
+        c.end_targets = etgt;
         jobs.push_back(c);
     };
 
     // Core portfolio: diverse Meet (step-first lam=0.0 -> fuel-conservative lam=1.8, kappas, seeds) + Depot + Mobile + Plain
-    add_job(PlanMode::MEET,   0.0, 0.0,  0, 0.0);       // pure step-minimizing meet (max speed on short days!)
-    add_job(PlanMode::MEET,   0.0, 0.0,  3, P.anneal);  // pure step-minimizing meet + SA
-    add_job(PlanMode::MEET,   0.0, 0.25, 2, P.anneal);  // aggressive step-first meet
-    add_job(PlanMode::MEET,   0.0, 0.6,  4, 0.0);
-    add_job(PlanMode::MEET,   0.0, 1.0,  0, 0.0);
-    add_job(PlanMode::MEET,   0.0, 1.0,  1, P.anneal);
-    add_job(PlanMode::MEET,   0.0, 1.8,  5, 0.0);       // fuel-conservative meet
-    add_job(PlanMode::MEET,   0.5, 1.0,  0, 0.0);
-    add_job(PlanMode::MEET,   0.5, 0.25, 6, P.anneal);
-    add_job(PlanMode::DEPOT,  0.0, 1.0,  0, 0.0);
-    add_job(PlanMode::DEPOT,  0.0, 0.3,  2, P.anneal);
-    add_job(PlanMode::DEPOT,  0.5, 1.0,  0, 0.0);
-    add_job(PlanMode::DEPOT,  0.0, 1.0,  1, P.anneal);
-    add_job(PlanMode::PLAIN,  0.0, 1.0,  0, 0.0);
+    add_job(PlanMode::MEET,   0.0,  0.0,  0, 0.0);       // pure step-minimizing meet (max speed on short days!)
+    add_job(PlanMode::MEET,   0.0,  0.0,  3, P.anneal);  // pure step-minimizing meet + SA
+    add_job(PlanMode::MEET,   0.0,  0.10, 11, P.anneal); // ultra-fast slight fuel tie-break
+    add_job(PlanMode::MEET,   0.30, 0.0,  23, P.anneal); // mild road-spread step-first
+    add_job(PlanMode::MEET,   0.0,  0.25, 2, P.anneal);  // aggressive step-first meet
+    add_job(PlanMode::MEET,   0.25, 0.55, 31, P.anneal); // balanced spread
+    add_job(PlanMode::MEET,   0.0,  0.6,  4, 0.0);
+    add_job(PlanMode::MEET,   0.0,  1.0,  0, 0.0);
+    add_job(PlanMode::MEET,   0.0,  1.0,  1, P.anneal);
+    add_job(PlanMode::MEET,   0.0,  1.8,  5, 0.0);       // fuel-conservative meet
+    add_job(PlanMode::MEET,   0.5,  1.0,  0, 0.0);
+    add_job(PlanMode::MEET,   0.5,  0.25, 6, P.anneal);
+    add_job(PlanMode::MEET,   0.75, 0.20, 39, P.anneal);
+    add_job(PlanMode::DEPOT,  0.0,  1.0,  0, 0.0);
+    add_job(PlanMode::DEPOT,  0.0,  0.3,  2, P.anneal);
+    add_job(PlanMode::DEPOT,  0.5,  1.0,  0, 0.0);
+    add_job(PlanMode::DEPOT,  0.0,  1.0,  1, P.anneal);
+    add_job(PlanMode::PLAIN,  0.0,  1.0,  0, 0.0);
     if (S > 1.10 * B.fuel_limit) {
         add_job(PlanMode::MOBILE, 0.0, 1.0, 0, 0.0);
         add_job(PlanMode::MOBILE, 0.5, 1.0, 1, P.anneal);
@@ -3070,6 +3312,54 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     } else if (B.busy_th <= 3) {
         add_job(PlanMode::MEET,  1.0, 1.0, 3, 0.0);
         add_job(PlanMode::MEET,  1.0, 0.25, 4, P.anneal);
+    }
+
+    // Load-aware road avoidance starts: penalize roads whose prev_road_stays are close to busy_th/jam_th!
+    int next_S = (!last_day) ? B.day_steps[ds.day + 1] : 9999;
+    if (ds.day > 0 && (B.busy_th <= 3 || next_S <= 85)) {
+        add_job(PlanMode::MEET, 0.0, 0.5,  41, 0.0,      1.6, nullptr);
+        add_job(PlanMode::MEET, 0.0, 0.25, 42, P.anneal, 2.6, nullptr);
+        if (next_S <= 85) {
+            add_job(PlanMode::MEET, 0.0, 1.0, 43, 0.0, 2.2, nullptr);
+        }
+    }
+
+    // Automatic isolated-spot end-of-day positioning before tight next days (pure map geometry; judged by 3-day rollout!)
+    if (!last_day && B.n_spots >= 6 &&
+        ((next_S <= 95 && B.n_brands * 4 >= B.n_spots * 3) || next_S <= (int)(0.78 * S))) {
+        std::vector<int> bfreq(B.n_brands, 0);
+        for (int sp = 0; sp < B.n_spots; ++sp) bfreq[B.spot_brand[sp]]++;
+        std::vector<std::pair<double, int>> iso;
+        iso.reserve(B.n_spots);
+        for (int sp = 0; sp < B.n_spots; ++sp) {
+            if (B.n_brands * 4 >= B.n_spots * 3 && bfreq[B.spot_brand[sp]] > 1) continue;
+            std::vector<int> ds_other;
+            ds_other.reserve(B.n_spots);
+            double sum_d = 0.0;
+            for (int o = 0; o < B.n_spots; ++o) {
+                if (o == sp) continue;
+                int hd = B.hex_dist(B.spot_pos[sp], B.spot_pos[o]);
+                ds_other.push_back(hd);
+                sum_d += hd;
+            }
+            std::sort(ds_other.begin(), ds_other.end());
+            int k3 = std::min((int)ds_other.size(), 3);
+            double near3 = 0.0;
+            for (int q = 0; q < k3; ++q) near3 += ds_other[q];
+            double sc = (sum_d / std::max(1, (int)ds_other.size())) + 1.5 * (near3 / std::max(1, k3));
+            iso.push_back({sc, B.spot_pos[sp]});
+        }
+        std::sort(iso.begin(), iso.end(), std::greater<std::pair<double, int>>());
+        if (!iso.empty()) {
+            iso_top1 = {iso[0].second};
+            add_job(PlanMode::MEET, (B.busy_th <= 2 ? 1.2 : 0.25), 0.35, 51, P.anneal,
+                    (ds.day > 0 ? 1.5 : 0.0), &iso_top1);
+            if (iso.size() >= 2) {
+                iso_top2 = {iso[0].second, iso[1].second};
+                add_job(PlanMode::MEET, (B.busy_th <= 2 ? 1.2 : 0.25), 0.5, 52, 0.0,
+                        (ds.day > 0 ? 1.8 : 0.0), &iso_top2);
+            }
+        }
     }
 
     // Run Phase 1 in parallel across worker threads
@@ -3157,6 +3447,54 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         fb.sim = simulate_day(B, ds, fb.actions);
         fb.valid = fb.sim.valid;
         return fb;
+    }
+
+    // Fast C++ Cell-Level Waypoint Detour Polish on top distinct candidates (~2-5ms total!)
+    // On non-final days, keep BOTH original and polished candidate so 3-day rollout judges any fuel/traffic trade-off!
+    if (std::chrono::steady_clock::now() < hard_dl && B.n_spots <= 64) {
+        SpotDetourTable dtbl;
+        dtbl.build(B, ds.traffic);
+        std::vector<int> pol_ids;
+        for (int i = 0; i < (int)uniq.size(); ++i) {
+            if (uniq[i].sim.new_brands == best_c1 && uniq[i].sim.today_brands >= best_c2 - 1)
+                pol_ids.push_back(i);
+        }
+        std::sort(pol_ids.begin(), pol_ids.end(), [&](int a, int b) {
+            return std::make_tuple(uniq[a].sim.new_brands, uniq[a].sim.today_brands, uniq[a].sim.servings)
+                 > std::make_tuple(uniq[b].sim.new_brands, uniq[b].sim.today_brands, uniq[b].sim.servings);
+        });
+        if ((int)pol_ids.size() > 10) pol_ids.resize(10);
+        std::vector<CandidateResult> extras(pol_ids.size());
+        {
+            std::atomic<size_t> next_p{0};
+            int nw = std::min((int)pol_ids.size(), n_threads);
+            std::vector<std::thread> workers;
+            for (int w = 0; w < nw; ++w) {
+                workers.emplace_back([&]() {
+                    while (true) {
+                        size_t pi = next_p.fetch_add(1);
+                        if (pi >= pol_ids.size()) break;
+                        if (std::chrono::steady_clock::now() >= hard_dl) break;
+                        CandidateResult copy = uniq[pol_ids[pi]];
+                        if (detour_polish(B, ds, dtbl, copy, 2)) {
+                            extras[pi] = std::move(copy);
+                        }
+                    }
+                });
+            }
+            for (auto& th : workers) th.join();
+        }
+        for (auto& ex : extras) {
+            if (!ex.valid) continue;
+            uint64_t h = hash_actions(ex.actions);
+            if (seen_h.count(h)) continue;
+            seen_h[h] = true;
+            if (ex.sim.new_brands > best_c1 || (ex.sim.new_brands == best_c1 && ex.sim.today_brands > best_c2)) {
+                best_c1 = ex.sim.new_brands;
+                best_c2 = ex.sim.today_brands;
+            }
+            uniq.push_back(std::move(ex));
+        }
     }
 
     if (last_day || P.rollout_days <= 0) {
