@@ -35,9 +35,7 @@ from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
-CHAMPION = ("planner", {"iterations": 200, "depot": True, "rescue": True, "guard": True, "depot_lam": True, "beam": 200,
-                         "starts": "0:0,0.5:0,0:1,0:0m", "rollout": 40, "admit": 1.25,
-                         "mobile_gate": 1.3, "complete": 8})  # E019
+CHAMPION = ("cpp_planner", {})  # E037 (C++17 multi-threaded v3.1)
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 
