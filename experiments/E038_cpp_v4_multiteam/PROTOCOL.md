@@ -45,4 +45,7 @@ python3 scripts/run_lab.py compare experiments/E037_cpp_planner/results/dev__cpp
 
 ## Sửa đổi
 
-- (Chưa có)
+- **2026-11-21 (trước khi mở `holdout`, sửa 2 lỗi kỹ thuật phát hiện trên `mock` offline & `dev_tr` + bổ sung 2 cải tiến trong `v4.1`):**
+  1. Đổi `traffic_mode="auto"` sang **tự hiệu chuẩn từ quan sát thực tế** (`day_state.others` ở Ngày 0 và so sánh `obs != pred_self` từ Ngày 1) để tránh lệch vật lý trên `mock` offline (`teams=1`) đồng thời tự kích hoạt `multi=True` trên cả `dev_tr` lẫn trận thi thật.
+  2. Thêm **định vị trước xe tiếp xăng cuối ngày thuần ô không phải đường** trong `build_proactive_refuel` (0 nhiên liệu, 0 tải đường), thêm `MEET(0.0, 0.0)` vào `rollout_future` (nâng `rollout_iters/beam = 320/120`), và mở rộng `detour_polish` (`max_passes=5`, `K<=96`, `pad>=1`, `d1<=18`).
+  - Thăm dò nhanh (`diag_v41.py`): `DEV-12` thắng `v4.0` **`9W/2L/1T (+20)`** (`maxd=2.93s`), `mock` seed 0 thắng `v31` **`5W/2L/1T (+27)`** (`det_multi=False` 8/8), `dev_tr` 8 trận thắng `self` **`7W/1L/0T (+13)`** (`det_multi=True` 8/8).

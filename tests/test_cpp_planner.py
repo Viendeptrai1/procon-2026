@@ -45,10 +45,11 @@ def test_cpp_planner_multi_team_and_dijkstra_central():
     tr = load_traffic("dev_tr")["DEVTR_B01_heavy"]
     solver = make_solver("cpp_planner", threads=4, iterations=200, beam_width=60,
                          rollout_iters=40, rollout_beam=20, rollout_days=2,
-                         pick_mode="dijkstra_central", traffic_mode="multi", seed=0)
+                         pick_mode="dijkstra_central", traffic_mode="auto", seed=0)
     res = LabRunner.run_offline(solver, board, team, traffic=tr)
     assert res.valid, res.error_message
     assert solver.fallback_days == 0
+    assert solver._detected_multi is True
     assert res.score.distinct_types == 16
     assert res.score.cumulative_daily_types == 112
 

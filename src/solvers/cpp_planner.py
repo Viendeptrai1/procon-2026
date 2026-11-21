@@ -69,8 +69,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         name: str = "CppRoutePlanner",
         iterations: int = 4000,
         beam_width: int = 400,
-        rollout_iters: int = 250,
-        rollout_beam: int = 100,
+        rollout_iters: int = 320,
+        rollout_beam: int = 120,
         rollout_days: int = 3,
         threads: int = 0,
         budget: float = 0.35,
@@ -108,6 +108,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.kind_time = kind_time
         self.traffic_mode = traffic_mode
         self.road_stays: dict[int, list[int]] = {}
+        self._detected_multi: bool = False
         self.fallback_days = 0
         self.capped_days = 0
         self.start_picks: list[int] = []
@@ -125,6 +126,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         prev_stays: list[tuple[int, int]],
         seen_brands: set[int],
         time_budget: float,
+        is_multi: bool = False,
     ) -> bytes:
         brand_vals = sorted({s.brand for s in board.spots})
         b2idx = {b: i for i, b in enumerate(brand_vals)}
@@ -144,10 +146,6 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         parts.append(f"{len(prev_stays)} " + " ".join(f"{p} {st}" for p, st in prev_stays))
         seen_idx = [b2idx[b] for b in seen_brands if b in b2idx]
         parts.append(f"{len(seen_idx)} " + " ".join(str(i) for i in seen_idx))
-        is_multi = (
-            self.traffic_mode == "multi"
-            or (self.traffic_mode == "auto" and (not board.is_practice) and board.players > 1)
-        )
         parts.append(
             f"{self.iterations} {self.beam_width} {self.rollout_iters} {self.rollout_beam} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
@@ -155,6 +153,30 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             f"{1 if is_multi else 0}"
         )
         return ("\n".join(parts) + "\n").encode("ascii")
+
+    def _resolve_multi_team(self, day: int, day_state: DayState, board: BoardConfig) -> bool:
+        if self.traffic_mode == "multi":
+            return True
+        if self.traffic_mode == "self":
+            return False
+        # Self-calibrating 'auto': Day 0 checks observable `others` (non-empty on live multi-team server);
+        # Day >= 1 compares exact 1-team predicted traffic vs observed `day_state.traffics`.
+        if day == 0:
+            self._detected_multi = bool(day_state.others)
+        elif not self._detected_multi:
+            pred_self: dict[int, int] = {}
+            for pos, arr in self.road_stays.items():
+                load = (arr[day - 1] if day - 1 < len(arr) else 0) + (
+                    arr[day - 2] if day >= 2 and day - 2 < len(arr) else 0
+                )
+                if load >= board.jammed_threshold:
+                    pred_self[pos] = 2
+                elif load >= board.busy_threshold:
+                    pred_self[pos] = 1
+            obs = {int(p): int(st) for p, st in day_state.traffics.items() if int(st) > 0}
+            if obs != pred_self:
+                self._detected_multi = True
+        return self._detected_multi
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
         self.collected_brands_all_match.clear()
@@ -230,10 +252,13 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         if day == 0:
             self.collected_brands_all_match.clear()
             self.road_stays = {}
+            self._detected_multi = False
             self.fallback_days = 0
             self.capped_days = 0
             self.start_picks = []
             self.day_telemetry = []
+
+        is_multi = self._resolve_multi_team(day, day_state, board)
 
         day_sec = float(board.day_seconds[day]) if board.day_seconds else 30.0
         time_budget = self.time_limit if self.time_limit is not None else self.budget * day_sec
@@ -254,6 +279,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             prev_stays=prev_stays,
             seen_brands=set(self.collected_brands_all_match),
             time_budget=time_budget,
+            is_multi=is_multi,
         )
         out_buf = ctypes.create_string_buffer(262144)
         rc = self._lib.solve_day_c(req, out_buf, len(out_buf))

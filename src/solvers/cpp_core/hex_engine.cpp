@@ -2325,6 +2325,7 @@ static bool build_proactive_refuel(
     bool has_best = false;
     std::tuple<double, int, int> best_sc;
     std::vector<std::pair<int, int>> best_stops;
+    std::vector<int> best_fuels = base_ef;
     std::vector<int> fuels = base_ef;
     std::vector<std::pair<int, int>> chosen;
     int expansions = 0;
@@ -2339,6 +2340,7 @@ static bool build_proactive_refuel(
                 has_best = true;
                 best_sc = sc;
                 best_stops = chosen;
+                best_fuels = fuels;
             }
         }
         if (expansions >= max_expansions) return;
@@ -2419,6 +2421,68 @@ static bool build_proactive_refuel(
         }
     }
     if (t > S) return false;
+    // End-of-day non-road refueler prepositioning: use leftover idle slack to move strictly on
+    // non-road cells (0 fuel, 0 road traffic) toward the weighted centroid of needy patrols for tomorrow!
+    if (ds.day + 1 < B.total_days && t < S - 1 && P > 0) {
+        int rem_t = S - t;
+        std::vector<double> wp(P, 1.0);
+        for (int pi = 0; pi < P; ++pi) {
+            double deficit = (double)std::max(0, tank - best_fuels[pi]) / (double)std::max(1, tank);
+            wp[pi] = 1.0 + 3.5 * deficit;
+        }
+        auto cell_score = [&](int c) {
+            double sc = 0.0;
+            for (int pi = 0; pi < P; ++pi) sc += wp[pi] * (double)B.hex_dist(c, end_pos[pi]);
+            return sc;
+        };
+        std::vector<int> dist(B.N, INF_I);
+        std::vector<int> prev_u(B.N, -1);
+        std::vector<int8_t> prev_d(B.N, -1);
+        using PQ = std::pair<int, int>;
+        std::priority_queue<PQ, std::vector<PQ>, std::greater<PQ>> pq;
+        dist[cell] = 0;
+        pq.push({0, cell});
+        int best_end = cell;
+        double best_es = cell_score(cell);
+        while (!pq.empty()) {
+            auto [d, u] = pq.top(); pq.pop();
+            if (d > dist[u]) continue;
+            if (u != cell) {
+                double sc = cell_score(u);
+                if (sc < best_es - 1e-6 || (std::abs(sc - best_es) <= 1e-6 && d < dist[best_end])) {
+                    best_es = sc;
+                    best_end = u;
+                }
+            }
+            int dur = B.step_dur(u, ds.traffic);
+            if (d + dur > rem_t) continue;
+            const auto& nb = B.nbr[u];
+            for (int dir = 0; dir < 6; ++dir) {
+                int v = nb[dir];
+                if (v < 0 || B.cells[v] == 1) continue; // strictly avoid entering road cells (0 extra traffic!)
+                int nd = d + dur;
+                if (nd < dist[v]) {
+                    dist[v] = nd;
+                    prev_u[v] = u;
+                    prev_d[v] = (int8_t)dir;
+                    pq.push({nd, v});
+                }
+            }
+        }
+        if (best_end != cell) {
+            std::vector<int> rev_dirs;
+            int cur = best_end;
+            while (cur != cell && prev_u[cur] >= 0) {
+                rev_dirs.push_back((int)prev_d[cur]);
+                cur = prev_u[cur];
+            }
+            if (cur == cell) {
+                for (int i = (int)rev_dirs.size() - 1; i >= 0; --i) out_actions.push_back(rev_dirs[i]);
+                t += dist[best_end];
+                cell = best_end;
+            }
+        }
+    }
     if (t < S) out_actions.push_back(-(S - t));
     return true;
 }
@@ -2736,8 +2800,8 @@ static bool detour_polish(const Board& B, const DayStateCpp& ds, const SpotDetou
                 for (int i = 0; i < T; ++i) {
                     int u = wpos[a][i];
                     int d1 = rtree.steps[u];
-                    if (d1 > 14) continue;
-                    int j_lim = std::min(T, i + 12);
+                    if (d1 > 18) continue;
+                    int j_lim = std::min(T, i + 16);
                     for (int j = i + 1; j <= j_lim; ++j) {
                         int v = wpos[a][j];
                         int d2 = ftree.steps[v];
@@ -2757,7 +2821,7 @@ static bool detour_polish(const Board& B, const DayStateCpp& ds, const SpotDetou
                     }
                 }
                 // (b) Tail-slack append right before final idle wait (leaves agent on tcell)
-                if (pad >= 2) {
+                if (pad >= 1) {
                     int i = T - 1;
                     int d1 = rtree.steps[wpos[a][i]];
                     if (d1 <= pad && d1 > 0 && wpos[a][i] != tcell) {
@@ -2776,7 +2840,7 @@ static bool detour_polish(const Board& B, const DayStateCpp& ds, const SpotDetou
         auto best_key = std::make_tuple(cand.sim.new_brands, cand.sim.today_brands, cand.sim.servings);
         bool found = false;
         CandidateResult best_pol;
-        int check_lim = std::min((int)props.size(), 90);
+        int check_lim = std::min((int)props.size(), 120);
 
         for (int pi = 0; pi < check_lim; ++pi) {
             const auto& pr = props[pi];
@@ -3183,7 +3247,6 @@ static RolloutScore rollout_future(
     for (int step = 0; step < rollout_days && cur_ds.day < B.total_days; ++step) {
         if (std::chrono::steady_clock::now() >= deadline) break;
         discount *= 0.82;
-        int cur_S = B.day_steps[cur_ds.day];
         CandidateResult best_r;
         auto try_mode = [&](PlanMode pm, double kap, double lsc, bool use_pack) {
             if (std::chrono::steady_clock::now() >= deadline) return;
@@ -3205,8 +3268,8 @@ static RolloutScore rollout_future(
                                    : std::make_tuple(-1, -1, -1);
             if (rk > bk) best_r = std::move(r);
         };
+        try_mode(PlanMode::MEET, 0.0, 0.0, false);
         try_mode(PlanMode::MEET, 0.0, 1.0, false);
-        if (cur_S <= (int)(1.18 * B.fuel_limit)) try_mode(PlanMode::MEET, 0.0, 0.2, false);
         try_mode(PlanMode::DEPOT, 0.0, 1.0, false);
         if (!multi_team && B.busy_th <= 2) try_mode(PlanMode::MEET, 1.5, 1.0, false);
         if (best_r.valid && best_r.sim.today_brands < B.n_brands) {
@@ -3463,7 +3526,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Fast C++ Cell-Level Waypoint Detour Polish on top distinct candidates (~2-5ms total!)
     // On non-final days, keep BOTH original and polished candidate so 3-day rollout judges any fuel/traffic trade-off!
-    if (std::chrono::steady_clock::now() < hard_dl && B.n_spots <= 64) {
+    if (std::chrono::steady_clock::now() < hard_dl && B.n_spots <= 96) {
         SpotDetourTable dtbl;
         dtbl.build(B, ds.traffic);
         std::vector<int> pol_ids;
@@ -3488,7 +3551,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                         if (pi >= pol_ids.size()) break;
                         if (std::chrono::steady_clock::now() >= hard_dl) break;
                         CandidateResult copy = uniq[pol_ids[pi]];
-                        if (detour_polish(B, ds, dtbl, copy, 2)) {
+                        if (detour_polish(B, ds, dtbl, copy, 5)) {
                             extras[pi] = std::move(copy);
                         }
                     }
