@@ -12,6 +12,7 @@ import ctypes
 import os
 import platform
 import subprocess
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -25,37 +26,41 @@ _SRC_PATH = _CPP_DIR / "hex_engine.cpp"
 _LIB_EXT = ".dylib" if platform.system() == "Darwin" else ".so"
 _LIB_PATH = _CPP_DIR / f"libhex_engine{_LIB_EXT}"
 _LOADED_LIB: Optional[ctypes.CDLL] = None
+_BUILD_LOCK = threading.Lock()
 
 
 def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
     global _LOADED_LIB
     if _LOADED_LIB is not None and not force:
         return _LOADED_LIB
-    need_build = force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime)
-    if need_build:
-        compiler = os.environ.get("CXX", "clang++")
-        tmp_path = _CPP_DIR / f".libhex_engine.{os.getpid()}{_LIB_EXT}"
-        cmd = [
-            compiler,
-            "-O3",
-            "-march=native",
-            "-std=c++17",
-            "-pthread",
-            "-shared",
-            "-fPIC",
-            str(_SRC_PATH),
-            "-o",
-            str(tmp_path),
-        ]
-        subprocess.run(cmd, check=True)
-        os.replace(tmp_path, _LIB_PATH)
-    lib = ctypes.CDLL(str(_LIB_PATH))
-    lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
-    lib.solve_day_c.restype = ctypes.c_int
-    lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
-    lib.select_types_c.restype = ctypes.c_int
-    _LOADED_LIB = lib
-    return lib
+    with _BUILD_LOCK:
+        if _LOADED_LIB is not None and not force:
+            return _LOADED_LIB
+        need_build = force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime)
+        if need_build:
+            compiler = os.environ.get("CXX", "clang++")
+            tmp_path = _CPP_DIR / f".libhex_engine.{os.getpid()}{_LIB_EXT}"
+            cmd = [
+                compiler,
+                "-O3",
+                "-march=native",
+                "-std=c++17",
+                "-pthread",
+                "-shared",
+                "-fPIC",
+                str(_SRC_PATH),
+                "-o",
+                str(tmp_path),
+            ]
+            subprocess.run(cmd, check=True)
+            os.replace(tmp_path, _LIB_PATH)
+        lib = ctypes.CDLL(str(_LIB_PATH))
+        lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+        lib.solve_day_c.restype = ctypes.c_int
+        lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+        lib.select_types_c.restype = ctypes.c_int
+        _LOADED_LIB = lib
+        return lib
 
 
 class CppRoutePlannerSolver(GreedyBfsSolver):
@@ -76,12 +81,15 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         anneal: float = 1.5,
         pick_mode: str = "central",
         kind_time: float = 4.0,
+        traffic_mode: str = "auto",
     ):
         """High-throughput multi-threaded C++17 solver.
 
         threads: worker threads inside C++ (0 = os.cpu_count(), e.g. 8 on Apple M2).
         pick_mode: 'need' (last agent refuel if fuel needed), 'central' (most central agent), or
                    'rollout' (parallel multi-seed full-match C++ evaluation of 0 and 1 refuel placements).
+        traffic_mode: 'auto' ('multi' when not board.is_practice and players > 1, else 'self'),
+                      'self' (1-team self-traffic model), or 'multi' (exogenous multi-team traffic persistence).
         """
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
         self.iterations = iterations
@@ -98,6 +106,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.anneal = anneal
         self.pick_mode = pick_mode
         self.kind_time = kind_time
+        self.traffic_mode = traffic_mode
         self.road_stays: dict[int, list[int]] = {}
         self.fallback_days = 0
         self.capped_days = 0
@@ -135,10 +144,15 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         parts.append(f"{len(prev_stays)} " + " ".join(f"{p} {st}" for p, st in prev_stays))
         seen_idx = [b2idx[b] for b in seen_brands if b in b2idx]
         parts.append(f"{len(seen_idx)} " + " ".join(str(i) for i in seen_idx))
+        is_multi = (
+            self.traffic_mode == "multi"
+            or (self.traffic_mode == "auto" and (not board.is_practice) and board.players > 1)
+        )
         parts.append(
             f"{self.iterations} {self.beam_width} {self.rollout_iters} {self.rollout_beam} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
-            f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f}"
+            f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
+            f"{1 if is_multi else 0}"
         )
         return ("\n".join(parts) + "\n").encode("ascii")
 

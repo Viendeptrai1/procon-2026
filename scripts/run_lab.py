@@ -421,7 +421,7 @@ def main():
     target.add_argument("-g", "--game-id", help="Raw game id from the server")
     target.add_argument("--match", type=int, help="Autopilot: join every game of this match as it opens")
     play_parser.add_argument("--set", default="practice", choices=["practice", "mock"], help="Where -q is cached")
-    play_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Main solver (default: champion planner_e019_mstart)")
+    play_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Main solver (default: CHAMPION)")
     play_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Main solver parameter (JSON value)")
     play_parser.add_argument("--margin", type=float, default=3.0, help="Seconds kept free before each day's deadline")
     play_parser.add_argument("--fake", action="store_true", help="Rehearse offline against FakeServer with the real clock")

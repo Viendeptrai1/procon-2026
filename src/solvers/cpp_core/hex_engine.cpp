@@ -3165,7 +3165,7 @@ struct RolloutScore {
 static RolloutScore rollout_future(
     const Board& B, const DayStateCpp& ds0, const SimDayResult& sim0,
     int rollout_days, int rollout_iters, int rollout_beam, uint64_t seed, bool pass_through,
-    std::chrono::steady_clock::time_point deadline) {
+    std::chrono::steady_clock::time_point deadline, bool multi_team = false) {
 
     RolloutScore sc_out{sim0.new_brands, sim0.today_brands, (double)sim0.servings, sim0.servings};
     DayStateCpp cur_ds;
@@ -3173,7 +3173,9 @@ static RolloutScore rollout_future(
     cur_ds.kind = ds0.kind;
     cur_ds.pos = sim0.end_pos;
     cur_ds.fuel = sim0.end_fuel;
-    cur_ds.traffic = sim0.next_traffic;
+    // In multi-team live matches (players >> 1), our single team contributes ~1/players of traffic;
+    // tomorrow's traffic is exogenous (best predicted by persisting today's observed traffic).
+    cur_ds.traffic = multi_team ? ds0.traffic : sim0.next_traffic;
     cur_ds.prev_road_stays = sim0.cur_road_stays;
     cur_ds.seen_brands = ds0.seen_brands | sim0.brands_mask;
 
@@ -3206,7 +3208,7 @@ static RolloutScore rollout_future(
         try_mode(PlanMode::MEET, 0.0, 1.0, false);
         if (cur_S <= (int)(1.18 * B.fuel_limit)) try_mode(PlanMode::MEET, 0.0, 0.2, false);
         try_mode(PlanMode::DEPOT, 0.0, 1.0, false);
-        if (B.busy_th <= 2) try_mode(PlanMode::MEET, 1.5, 1.0, false);
+        if (!multi_team && B.busy_th <= 2) try_mode(PlanMode::MEET, 1.5, 1.0, false);
         if (best_r.valid && best_r.sim.today_brands < B.n_brands) {
             try_mode(PlanMode::MEET, 0.0, 0.0, true);
         }
@@ -3220,7 +3222,7 @@ static RolloutScore rollout_future(
         cur_ds.day++;
         cur_ds.pos = best_r.sim.end_pos;
         cur_ds.fuel = best_r.sim.end_fuel;
-        cur_ds.traffic = best_r.sim.next_traffic;
+        cur_ds.traffic = multi_team ? ds0.traffic : best_r.sim.next_traffic;
         cur_ds.prev_road_stays = best_r.sim.cur_road_stays;
         cur_ds.seen_brands |= best_r.sim.brands_mask;
     }
@@ -3239,6 +3241,7 @@ struct SolverParams {
     bool pass_through = true;
     bool use_pool_pack = true;
     double anneal = 1.5;
+    bool multi_team = false;
 };
 
 static uint64_t hash_actions(const std::vector<std::vector<int>>& acts) {
@@ -3302,7 +3305,16 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         add_job(PlanMode::MOBILE, 0.0, 1.0, 0, 0.0);
         add_job(PlanMode::MOBILE, 0.5, 1.0, 1, P.anneal);
     }
-    if (B.busy_th <= 2) {
+    if (P.multi_team) {
+        // Multi-team live match: our single team cannot prevent exogenous road jams; invest thread slots
+        // in extra diverse high-yield (lam_scale, seed, SA) starts instead of heavy self-traffic avoidance!
+        add_job(PlanMode::MEET,  0.0, 0.0,  61, P.anneal);
+        add_job(PlanMode::MEET,  0.0, 0.15, 62, 0.0);
+        add_job(PlanMode::MEET,  0.0, 0.40, 63, P.anneal);
+        add_job(PlanMode::MEET,  0.0, 0.80, 64, P.anneal);
+        add_job(PlanMode::MEET,  0.0, 1.25, 65, 0.0);
+        add_job(PlanMode::DEPOT, 0.0, 0.60, 66, P.anneal);
+    } else if (B.busy_th <= 2) {
         add_job(PlanMode::MEET,  1.2, 1.0, 0, 0.0);
         add_job(PlanMode::MEET,  2.0, 1.0, 1, 0.0);
         add_job(PlanMode::MEET,  3.0, 0.5, 2, P.anneal);
@@ -3314,9 +3326,9 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         add_job(PlanMode::MEET,  1.0, 0.25, 4, P.anneal);
     }
 
-    // Load-aware road avoidance starts: penalize roads whose prev_road_stays are close to busy_th/jam_th!
+    // Load-aware road avoidance starts (only when our own stays drive traffic, i.e. !multi_team)
     int next_S = (!last_day) ? B.day_steps[ds.day + 1] : 9999;
-    if (ds.day > 0 && (B.busy_th <= 3 || next_S <= 85)) {
+    if (!P.multi_team && ds.day > 0 && (B.busy_th <= 3 || next_S <= 85)) {
         add_job(PlanMode::MEET, 0.0, 0.5,  41, 0.0,      1.6, nullptr);
         add_job(PlanMode::MEET, 0.0, 0.25, 42, P.anneal, 2.6, nullptr);
         if (next_S <= 85) {
@@ -3517,7 +3529,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         const auto& s = uniq[i].sim;
         if (s.new_brands == best_c1 && s.today_brands == best_c2) {
             eval_ids.push_back(i);
-        } else if (B.busy_th <= 2 && s.new_brands >= best_c1 && s.today_brands >= best_c2 - 1 &&
+        } else if (!P.multi_team && B.busy_th <= 2 && s.new_brands >= best_c1 && s.today_brands >= best_c2 - 1 &&
                    s.jammed_next < min_jam_at_best) {
             eval_ids.push_back(i);
         }
@@ -3537,7 +3549,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                     if (ei >= eval_ids.size()) break;
                     const auto& cand = uniq[eval_ids[ei]];
                     r1_scores[ei] = rollout_future(B, ds, cand.sim, 1, P.rollout_iters, P.rollout_beam,
-                                                   P.seed, P.pass_through, hard_dl);
+                                                   P.seed, P.pass_through, hard_dl, P.multi_team);
                 }
             });
         }
@@ -3568,7 +3580,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                 workers.emplace_back([&, t]() {
                     const auto& cand = uniq[eval_ids[rank_idx[t]]];
                     r_scores[t] = rollout_future(B, ds, cand.sim, eff_horizon, P.rollout_iters, P.rollout_beam,
-                                                 P.seed, P.pass_through, hard_dl);
+                                                 P.seed, P.pass_through, hard_dl, P.multi_team);
                 });
             }
             for (auto& th : workers) th.join();
@@ -3596,7 +3608,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                 workers.emplace_back([&, i]() {
                     const auto& cand = uniq[eval_ids[rank_idx[t_ord[i]]]];
                     r_scores2[i] = rollout_future(B, ds, cand.sim, eff_horizon, P.rollout_iters, P.rollout_beam,
-                                                  P.seed + 31ULL, P.pass_through, hard_dl);
+                                                  P.seed + 31ULL, P.pass_through, hard_dl, P.multi_team);
                 });
             }
             for (auto& th : workers) th.join();
@@ -3752,9 +3764,10 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
     ds.seen_brands = Mask128{};
     for (int i = 0; i < n_seen; ++i) { int b; in >> b; ds.seen_brands.set(b); }
 
-    int pt, pk;
+    int pt, pk, mt = 0;
     in >> P.iterations >> P.beam_width >> P.rollout_iters >> P.rollout_beam
        >> P.rollout_days >> P.threads >> P.time_limit >> P.seed >> pt >> pk >> P.anneal;
+    if (in >> mt) P.multi_team = (mt != 0);
     P.pass_through = (pt != 0);
     P.use_pool_pack = (pk != 0);
     return true;
