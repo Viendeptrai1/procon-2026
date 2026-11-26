@@ -94,16 +94,22 @@ class LiveMatch:
                 f.write(json.dumps({"t": round(self.clock(), 3), "kind": kind, **data}) + "\n")
 
     def _call(self, fn: Callable[..., tuple[int, Any]], *args: Any, tries: int = 3) -> tuple[Optional[int], Any]:
-        """A server call that never raises: network errors are retried, then reported as (None, error)."""
-        err: Any = None
+        """A server call that never raises: network errors and transient 429/5xx are retried."""
+        last_status: Optional[int] = None
+        last_body: Any = None
         for attempt in range(tries):
             try:
-                return fn(*args)
+                status, body = fn(*args)
+                last_status, last_body = status, body
+                if status not in (429, 502, 503, 504):
+                    return status, body
+                self._log("transient_http", fn=getattr(fn, "__name__", "?"), status=status, attempt=attempt)
             except Exception as exc:
-                err = f"{type(exc).__name__}: {exc}"
-                self._log("network_error", fn=getattr(fn, "__name__", "?"), error=err, attempt=attempt)
-                self.sleep(0.3)
-        return None, err
+                last_status, last_body = None, f"{type(exc).__name__}: {exc}"
+                self._log("network_error", fn=getattr(fn, "__name__", "?"), error=last_body, attempt=attempt)
+            if attempt + 1 < tries:
+                self.sleep(0.35 * (attempt + 1))
+        return last_status, last_body
 
     def _state(self) -> dict[str, Any]:
         status, body = self._call(self.client.game_state, self.game_id)

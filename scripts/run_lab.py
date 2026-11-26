@@ -312,15 +312,23 @@ def _autopilot(args, solver_name, params):
             print(f"[{name}] CRASHED, will rejoin while the game is open:\n{__import__('traceback').format_exc()}", flush=True)
 
     while True:
+        try:
+            games = _match_games(client, args.match)
+        except Exception as exc:
+            print(f"[autopilot] refresh questions failed ({type(exc).__name__}: {exc}), keeping {len(games)} cached", flush=True)
         for name, gid in games:
             if gid in started and started[gid].is_alive():
                 continue
-            status, st = client.game_state(gid)
+            try:
+                status, st = client.game_state(gid)
+            except Exception as exc:
+                print(f"[{name}] poll error ({type(exc).__name__}: {exc}), will retry", flush=True)
+                continue
             if status == 200 and isinstance(st, dict) and st.get("status") in ("selecting_agents", "in_progress"):
                 print(f"[{name}] {st['status']} -> joining", flush=True)
                 started[gid] = threading.Thread(target=run, args=(name, gid), daemon=True)
                 started[gid].start()
-        time.sleep(5.0)
+        time.sleep(2.0)
 
 
 def cmd_play(args):
