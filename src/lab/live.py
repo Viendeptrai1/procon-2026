@@ -162,12 +162,26 @@ class LiveMatch:
         return board, team
 
     def _select_types(self, board: BoardConfig, team: TeamConfig) -> None:
-        types = self.solver.select_agent_types(board, team.agents)
+        state = self._state()
+        if state.get("status") not in (None, "selecting_agents", "pending"):
+            # Window already closed (late start or restart): the server keeps what it has.
+            self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
+            self._log("selection_missed", state_status=state.get("status"))
+            return
+        orig_lim = getattr(board, "agent_selection_time_limit", 60.0)
+        rem = state.get("selection_deadline_in")
+        if rem is not None:
+            try:
+                board.agent_selection_time_limit = min(float(orig_lim), max(0.0, float(rem) - self.margin))
+            except (TypeError, ValueError):
+                pass
+        try:
+            types = self.solver.select_agent_types(board, team.agents)
+        finally:
+            board.agent_selection_time_limit = orig_lim
         self.safe.select_agent_types(board, team.agents)
         while True:
-            state = self._state()
             if state.get("status") not in (None, "selecting_agents", "pending"):
-                # Window already closed (late start or restart): the server keeps what it has.
                 self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
                 self._log("selection_missed", state_status=state.get("status"))
                 return
@@ -179,6 +193,7 @@ class LiveMatch:
                     return
                 self.out(f"[live] agent types rejected: {status} {body}")
             self.sleep(self.poll)
+            state = self._state()
 
     def _deadline(self, state: dict[str, Any], day_body: dict[str, Any], day: int) -> float:
         """Local-clock deadline of the open day: the earlier of endsAt and now + day_deadline_in (the

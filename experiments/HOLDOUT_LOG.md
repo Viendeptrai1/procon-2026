@@ -42,3 +42,5 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-11-27T00:43:08 | 338219c | cpp_v44 | {} | E038: xác nhận thăng hạng cpp_v4.4 (spread_mode + detour_polish + auto multi_team) |
 | 2026-11-27T00:45:01 | 338219c | cpp_v44 | {} | [LOWHO] E038: xác nhận thăng hạng cpp_planner v4.4 |
 | 2026-11-27T00:49:13 | 338219c | cpp_v44 | {} | [LOWHO] E038: xác nhận thăng hạng cpp_v4.4 trên lowho |
+| 2026-11-27T06:31:29 | 848ac70 | cpp_v44_rollout | {"pick_mode": "rollout", "kind_time": 8.0} | E039: xác nhận pick_mode=rollout_v3 vs central trên holdout |
+| 2026-11-27T06:34:16 | 848ac70 | cpp_v44_rollout | {"pick_mode": "rollout", "kind_time": 8.0} | [LOWHO] [LOWHO] E039: xác nhận pick_mode=rollout_v3 vs central trên lowho |

@@ -35,7 +35,7 @@ from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
-CHAMPION = ("cpp_planner", {})  # E038 (C++17 multi-threaded v4.4: detour_polish + spread_mode + auto multi-team)
+CHAMPION = ("cpp_planner", {})  # E039 (C++17 multi-threaded v4.5: v4.4 + 4-seed rollout_v3 agent selection)
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 

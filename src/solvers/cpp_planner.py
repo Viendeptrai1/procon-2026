@@ -79,16 +79,17 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         pass_through: bool = True,
         use_pool_pack: bool = True,
         anneal: float = 1.5,
-        pick_mode: str = "central",
-        kind_time: float = 4.0,
+        pick_mode: str = "rollout",
+        kind_time: float = 8.0,
         traffic_mode: str = "auto",
     ):
         """High-throughput multi-threaded C++17 solver.
 
         threads: worker threads inside C++ (0 = os.cpu_count(), e.g. 8 on Apple M2).
-        pick_mode: 'need' (last agent refuel if fuel needed), 'central' (most central agent), or
-                   'rollout' (parallel multi-seed full-match C++ evaluation of 0 and 1 refuel placements).
-        traffic_mode: 'auto' ('multi' when not board.is_practice and players > 1, else 'self'),
+        pick_mode: 'need' (last agent refuel if fuel needed), 'central' (most central agent),
+                   'dijkstra_central' (min terrain-step sum), or
+                   'rollout' (4-seed C++ full-match evaluation of 0 and 1 refuel placements with central hysteresis).
+        traffic_mode: 'auto' (self-calibrating multi-team detection from day_state.others and traffic residuals),
                       'self' (1-team self-traffic model), or 'multi' (exogenous multi-team traffic persistence).
         """
         super().__init__(name=name, refuel_policy="need", path_metric="steps_fuel")
