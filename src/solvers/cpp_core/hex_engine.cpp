@@ -773,7 +773,7 @@ struct RoutePlan {
         }
         double cost = 0.0;
         for (int p = 0; p < P; ++p) cost += cost_p(p);
-        if (spread_mode == 1) {
+        if (spread_mode == 1 || spread_mode == 3) {
             int ecell[16];
             for (int p = 0; p < P; ++p) {
                 int at = route[p].empty() ? start_idx[p] : route[p].back();
@@ -787,8 +787,13 @@ struct RoutePlan {
                 sum_d += md;
                 if (md > max_d) max_d = md;
             }
-            int excess = std::max(0, serv - today.popcount());
-            serv = -(sum_d + 4 * max_d) - 2 * excess;
+            if (spread_mode == 1) {
+                int excess = std::max(0, serv - today.popcount());
+                serv = -(sum_d + 4 * max_d) - 2 * excess;
+            } else {
+                // spread_mode == 3: keep servings valuable while dispersing endpoints to outer Voronoi corners!
+                serv = 4 * serv - (sum_d + 4 * max_d);
+            }
         } else if (spread_mode == 2 && end_targets != nullptr && !end_targets->empty()) {
             int pen = 0;
             for (int target : *end_targets) {
@@ -3464,33 +3469,35 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                         (ds.day > 0 ? 1.8 : 0.0), &iso_top2);
             }
         }
-        // General C2-Preservation Spread Mode (only on tight-C2 regimes; zero overhead on easy-C2 maps!):
-        // stop stuffing redundant C3 once all brands covered & disperse patrols to P K-center/Voronoi anchors.
-        if (tight_c2_regime) {
-            int n_pat = 0;
-            for (int i = 0; i < B.n_agents; ++i) if (ds.kind[i] == 0) n_pat++;
-            int k_anc = std::max(1, std::min(n_pat, B.n_spots));
-            kcenter_anchors.clear();
-            if (!iso.empty()) kcenter_anchors.push_back(iso[0].second);
-            else kcenter_anchors.push_back(B.spot_pos[0]);
-            while ((int)kcenter_anchors.size() < k_anc) {
-                int best_cell = -1, best_d = -1;
-                for (int sp = 0; sp < B.n_spots; ++sp) {
-                    int sc = B.spot_pos[sp];
-                    int md = INF_I;
-                    for (int ac : kcenter_anchors) md = std::min(md, B.hex_dist(sc, ac));
-                    if (md > best_d) { best_d = md; best_cell = sc; }
-                }
-                if (best_cell < 0 || best_d <= 0) break;
-                kcenter_anchors.push_back(best_cell);
+        // General C2-Preservation Spread Mode: compute P K-center anchors across all spots.
+        // Always add 1 high-C3 + Voronoi-endpoint start before shorter days (helps Tier A/B & C alike!);
+        // additionally add clean brand-only Voronoi/K-center starts on tight-C2 regimes.
+        int n_pat = 0;
+        for (int i = 0; i < B.n_agents; ++i) if (ds.kind[i] == 0) n_pat++;
+        int k_anc = std::max(1, std::min(n_pat, B.n_spots));
+        kcenter_anchors.clear();
+        if (!iso.empty()) kcenter_anchors.push_back(iso[0].second);
+        else kcenter_anchors.push_back(B.spot_pos[0]);
+        while ((int)kcenter_anchors.size() < k_anc) {
+            int best_cell = -1, best_d = -1;
+            for (int sp = 0; sp < B.n_spots; ++sp) {
+                int sc = B.spot_pos[sp];
+                int md = INF_I;
+                for (int ac : kcenter_anchors) md = std::min(md, B.hex_dist(sc, ac));
+                if (md > best_d) { best_d = md; best_cell = sc; }
             }
-            double sk1 = (!P.multi_team && B.busy_th <= 2) ? 1.8 : 0.3;
-            double sk2 = (!P.multi_team && B.busy_th <= 2) ? 2.6 : 0.5;
-            double skl = (!P.multi_team && ds.day > 0) ? 2.2 : 0.0;
+            if (best_cell < 0 || best_d <= 0) break;
+            kcenter_anchors.push_back(best_cell);
+        }
+        double sk1 = (!P.multi_team && B.busy_th <= 2) ? 1.8 : 0.3;
+        double sk2 = (!P.multi_team && B.busy_th <= 2) ? 2.6 : 0.5;
+        double skl = (!P.multi_team && ds.day > 0) ? 2.2 : 0.0;
+        add_job(PlanMode::MEET, sk1, 0.5, 74, P.anneal, skl, &kcenter_anchors, false, 3);
+        if (tight_c2_regime) {
             add_job(PlanMode::MEET,  sk1, 0.8, 71, 0.0,      skl, &kcenter_anchors, true, 1);
             add_job(PlanMode::MEET,  sk2, 0.4, 72, P.anneal, skl, &kcenter_anchors, true, 1);
             add_job(PlanMode::MEET,  sk1, 0.6, 73, P.anneal, skl, &kcenter_anchors, true, 2);
-            add_job(PlanMode::DEPOT, sk1, 0.8, 74, 0.0,      skl, &kcenter_anchors, true, 1);
+            add_job(PlanMode::DEPOT, sk1, 0.8, 75, 0.0,      skl, &kcenter_anchors, true, 1);
         }
     }
 
@@ -3509,7 +3516,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                     if (std::chrono::steady_clock::now() >= gen_dl) break;
                     results[idx] = run_single_plan(B, ds, jobs[idx], gen_dl);
                     results[idx].start_id = (int)idx;
-                    results[idx].is_spread = (jobs[idx].spread_mode > 0);
+                    results[idx].is_spread = jobs[idx].stop_after_brands;
                 }
             });
         }
