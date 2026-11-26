@@ -38,3 +38,7 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-11-03T15:16:59 | 0cf7297 | planner_e019_mstart | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true, "beam": 200, "rollout": 40, "admit": 1.25, "starts": "0:0,0.5:0,0:1,0:0m", "mobile_gate": 1.3, "complete": 8} | E019: thăng hạng (lần mở thứ hai của 5001) |
 | 2026-11-20T18:19:48 | d2dea66 | cpp_v31 | {} | E037: xác nhận thăng hạng cpp_planner v3.1 |
 | 2026-11-20T18:23:12 | d2dea66 | cpp_v31 | {} | [LOWHO] E037: xác nhận thăng hạng cpp_planner v3.1 |
+| 2026-11-27T00:38:35 | 338219c | cpp_v44 | {} | E038: xác nhận thăng hạng cpp_planner v4.4 |
+| 2026-11-27T00:43:08 | 338219c | cpp_v44 | {} | E038: xác nhận thăng hạng cpp_v4.4 (spread_mode + detour_polish + auto multi_team) |
+| 2026-11-27T00:45:01 | 338219c | cpp_v44 | {} | [LOWHO] E038: xác nhận thăng hạng cpp_planner v4.4 |
+| 2026-11-27T00:49:13 | 338219c | cpp_v44 | {} | [LOWHO] E038: xác nhận thăng hạng cpp_v4.4 trên lowho |
