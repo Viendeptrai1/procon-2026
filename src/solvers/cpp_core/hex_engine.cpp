@@ -547,7 +547,9 @@ struct RoutePlan {
     std::vector<int> patrol_ids; // agent index of each patrol 0..P-1
     std::vector<int> start_idx;  // start node index in G for each patrol 0..P-1
     std::vector<int> fuel0;      // initial fuel of each patrol
-    const std::vector<int>* end_targets = nullptr; // optional remote-spot end-of-day positioning targets
+    const std::vector<int>* end_targets = nullptr;
+    bool stop_after_brands = false;
+    int spread_mode = 0; // 0=normal, 1=Voronoi K-dispersion, 2=K-center corner anchors // optional remote-spot end-of-day positioning targets
     std::vector<int> fuel_cap;   // insertion fuel budget (fuel0 + tank for MEET)
     Mask128 seen_brands;
 
@@ -771,7 +773,35 @@ struct RoutePlan {
         }
         double cost = 0.0;
         for (int p = 0; p < P; ++p) cost += cost_p(p);
-        if (end_targets != nullptr && !end_targets->empty()) {
+        if (spread_mode == 1) {
+            int ecell[16];
+            for (int p = 0; p < P; ++p) {
+                int at = route[p].empty() ? start_idx[p] : route[p].back();
+                ecell[p] = G->idx_to_cell[at];
+            }
+            int sum_d = 0, max_d = 0;
+            for (int sp = 0; sp < B->n_spots; ++sp) {
+                int sc = B->spot_pos[sp];
+                int md = INF_I;
+                for (int p = 0; p < P; ++p) md = std::min(md, B->hex_dist(ecell[p], sc));
+                sum_d += md;
+                if (md > max_d) max_d = md;
+            }
+            int excess = std::max(0, serv - today.popcount());
+            serv = -(sum_d + 4 * max_d) - 2 * excess;
+        } else if (spread_mode == 2 && end_targets != nullptr && !end_targets->empty()) {
+            int pen = 0;
+            for (int target : *end_targets) {
+                int nearest = INF_I;
+                for (int p = 0; p < P; ++p) {
+                    int at = route[p].empty() ? start_idx[p] : route[p].back();
+                    nearest = std::min(nearest, B->hex_dist(G->idx_to_cell[at], target));
+                }
+                pen += nearest;
+            }
+            int excess = std::max(0, serv - today.popcount());
+            serv = -4 * pen - 2 * excess;
+        } else if (end_targets != nullptr && !end_targets->empty()) {
             for (int target : *end_targets) {
                 int nearest = INF_I;
                 for (int p = 0; p < P; ++p) {
@@ -969,6 +999,7 @@ struct RoutePlan {
         std::vector<int> b_pat_mask(B->n_brands), b_bp(B->n_brands), b_bv(B->n_brands);
 
         for (int phase = 0; phase < 3; ++phase) {
+            if (stop_after_brands && phase == 2) break;
             while (true) {
                 cands.clear();
                 for (int v = 0; v < K; ++v) {
@@ -1941,6 +1972,49 @@ struct RoutePlan {
         two_opt();
     }
 
+    // For spread_mode: try moving any visited spot to the tail of its patrol route,
+    // or appending a target/outer anchor spot at the tail, to maximize tomorrow-readiness dispersion.
+    void optimize_endpoints() {
+        if (spread_mode == 0) return;
+        int K = B->n_spots;
+        ObjTuple cur_obj = objective();
+        for (int round = 0; round < 3; ++round) {
+            bool imp = false;
+            for (int p = 0; p < P; ++p) {
+                int L = (int)route[p].size();
+                for (int i = 0; i < L - 1; ++i) {
+                    int v = route[p][i];
+                    if (v >= K) continue;
+                    RoutePlan cand = *this;
+                    cand.route[p].erase(cand.route[p].begin() + i);
+                    cand.route[p].push_back(v);
+                    cand.recompute(p);
+                    if (mode == PlanMode::MEET) cand.compile_meet();
+                    if (!cand.all_feasible()) continue;
+                    ObjTuple ob = cand.objective();
+                    if (ob > cur_obj) { *this = std::move(cand); cur_obj = ob; imp = true; break; }
+                }
+                if (end_targets != nullptr) {
+                    for (int tcell : *end_targets) {
+                        int sp = B->cell_to_spot[tcell];
+                        if (sp < 0) continue;
+                        bool has_sp = (B->cell_to_spot[G->idx_to_cell[start_idx[p]]] == sp);
+                        for (int x : route[p]) if (x == sp) { has_sp = true; break; }
+                        if (has_sp) continue;
+                        RoutePlan cand = *this;
+                        cand.route[p].push_back(sp);
+                        cand.recompute(p);
+                        if (mode == PlanMode::MEET) cand.compile_meet();
+                        if (!cand.all_feasible()) continue;
+                        ObjTuple ob = cand.objective();
+                        if (ob > cur_obj) { *this = std::move(cand); cur_obj = ob; imp = true; break; }
+                    }
+                }
+            }
+            if (!imp) break;
+        }
+    }
+
     // Targeted brand-completion ejection chain: inserts missed brands by ejecting a redundant spot
     // or relocating one spot to another patrol so the tight patrol has room for the missed brand!
     bool repair_missing_brands() {
@@ -2606,6 +2680,8 @@ struct SearchConfig {
     bool use_pool_pack = true;
     int ref_expansions = 3500;
     const std::vector<int>* end_targets = nullptr;
+    bool stop_after_brands = false;
+    int spread_mode = 0; // 0=normal, 1=Voronoi K-dispersion, 2=K-center corner anchors
 };
 
 struct CandidateResult {
@@ -2613,6 +2689,7 @@ struct CandidateResult {
     std::vector<std::vector<int>> actions;
     SimDayResult sim;
     int start_id = 0;
+    bool is_spread = false;
     std::string tag;
 };
 
@@ -2865,6 +2942,8 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
 
     RoutePlan init_rp;
     init_rp.end_targets = cfg.end_targets;
+    init_rp.stop_after_brands = cfg.stop_after_brands;
+    init_rp.spread_mode = cfg.spread_mode;
     if (eff_mode == PlanMode::MEET) {
         init_rp.init_common(B, G, ds, PlanMode::MEET, S, false);
         init_rp.rstart_cell = ds.pos[refuel_idx];
@@ -2974,6 +3053,8 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
             for (auto& sw : sts) sw.node_idx = G.cell_to_idx[sw.cell];
             RoutePlan r;
             r.end_targets = cfg.end_targets;
+            r.stop_after_brands = cfg.stop_after_brands;
+            r.spread_mode = cfg.spread_mode;
             r.init_common(B, G, ds, pm, S, reserve_flag);
             r.setup_depot(sts);
             r.fill(false);
@@ -3031,7 +3112,7 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
         hb.fill(true);
         if (hb.all_feasible()) { starts.push_back(hb); collect_pool(hb); }
     }
-    if (cfg.beam_width > 0) {
+    if (cfg.beam_width > 0 && !cfg.stop_after_brands) {
         std::vector<int> ord_fwd(init_rp.P), ord_rev(init_rp.P), ord_lowf(init_rp.P);
         std::iota(ord_fwd.begin(), ord_fwd.end(), 0);
         std::iota(ord_rev.begin(), ord_rev.end(), 0);
@@ -3132,6 +3213,10 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
         }
     }
 
+    if (cfg.spread_mode > 0) {
+        best.optimize_endpoints();
+        best_obj = best.objective();
+    }
     std::vector<std::vector<int>> acts;
     if (!build_actions(B, ds, best, refuel_idx, rlegs, acts, cfg.ref_expansions)) return out;
     SimDayResult sim = simulate_day(B, ds, acts);
@@ -3270,15 +3355,19 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Build diverse portfolio of starts
     std::vector<SearchConfig> jobs;
-    std::vector<int> iso_top1, iso_top2;
+    std::vector<int> iso_top1, iso_top2, kcenter_anchors;
     auto add_job = [&](PlanMode pm, double kap, double lsc, uint64_t off, double ann,
-                       double kload = 0.0, const std::vector<int>* etgt = nullptr) {
+                       double kload = 0.0, const std::vector<int>* etgt = nullptr,
+                       bool stop_br = false, int smode = 0) {
         SearchConfig c;
         c.mode = pm; c.kappa = kap; c.kappa_load = kload; c.lam_scale = lsc; c.seed = P.seed + off;
-        c.iterations = P.iterations; c.beam_width = P.beam_width;
+        c.iterations = stop_br ? std::max(600, P.iterations / 2) : P.iterations;
+        c.beam_width = stop_br ? std::min(P.beam_width, 200) : P.beam_width;
         c.anneal = ann; c.pass_through = P.pass_through;
-        c.hard_brand = true; c.use_pool_pack = P.use_pool_pack;
+        c.hard_brand = true; c.use_pool_pack = !stop_br && P.use_pool_pack;
         c.end_targets = etgt;
+        c.stop_after_brands = stop_br;
+        c.spread_mode = smode;
         jobs.push_back(c);
     };
 
@@ -3328,6 +3417,9 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Load-aware road avoidance starts (only when our own stays drive traffic, i.e. !multi_team)
     int next_S = (!last_day) ? B.day_steps[ds.day + 1] : 9999;
+    int next2_S = (ds.day + 2 < B.total_days) ? B.day_steps[ds.day + 2] : 9999;
+    bool tight_c2_regime = (!last_day && B.n_spots >= 6) &&
+        ((B.n_brands * 4 >= B.n_spots * 3 && (next_S <= 105 || next2_S <= 95)) || (next_S <= 72));
     if (!P.multi_team && ds.day > 0 && (B.busy_th <= 3 || next_S <= 85)) {
         add_job(PlanMode::MEET, 0.0, 0.5,  41, 0.0,      1.6, nullptr);
         add_job(PlanMode::MEET, 0.0, 0.25, 42, P.anneal, 2.6, nullptr);
@@ -3338,7 +3430,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Automatic isolated-spot end-of-day positioning before tight next days (pure map geometry; judged by 3-day rollout!)
     if (!last_day && B.n_spots >= 6 &&
-        ((next_S <= 95 && B.n_brands * 4 >= B.n_spots * 3) || next_S <= (int)(0.78 * S))) {
+        ((next_S <= 95 && B.n_brands * 4 >= B.n_spots * 3) || next_S <= (int)(0.78 * S) || tight_c2_regime)) {
         std::vector<int> bfreq(B.n_brands, 0);
         for (int sp = 0; sp < B.n_spots; ++sp) bfreq[B.spot_brand[sp]]++;
         std::vector<std::pair<double, int>> iso;
@@ -3372,6 +3464,34 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                         (ds.day > 0 ? 1.8 : 0.0), &iso_top2);
             }
         }
+        // General C2-Preservation Spread Mode (only on tight-C2 regimes; zero overhead on easy-C2 maps!):
+        // stop stuffing redundant C3 once all brands covered & disperse patrols to P K-center/Voronoi anchors.
+        if (tight_c2_regime) {
+            int n_pat = 0;
+            for (int i = 0; i < B.n_agents; ++i) if (ds.kind[i] == 0) n_pat++;
+            int k_anc = std::max(1, std::min(n_pat, B.n_spots));
+            kcenter_anchors.clear();
+            if (!iso.empty()) kcenter_anchors.push_back(iso[0].second);
+            else kcenter_anchors.push_back(B.spot_pos[0]);
+            while ((int)kcenter_anchors.size() < k_anc) {
+                int best_cell = -1, best_d = -1;
+                for (int sp = 0; sp < B.n_spots; ++sp) {
+                    int sc = B.spot_pos[sp];
+                    int md = INF_I;
+                    for (int ac : kcenter_anchors) md = std::min(md, B.hex_dist(sc, ac));
+                    if (md > best_d) { best_d = md; best_cell = sc; }
+                }
+                if (best_cell < 0 || best_d <= 0) break;
+                kcenter_anchors.push_back(best_cell);
+            }
+            double sk1 = (!P.multi_team && B.busy_th <= 2) ? 1.8 : 0.3;
+            double sk2 = (!P.multi_team && B.busy_th <= 2) ? 2.6 : 0.5;
+            double skl = (!P.multi_team && ds.day > 0) ? 2.2 : 0.0;
+            add_job(PlanMode::MEET,  sk1, 0.8, 71, 0.0,      skl, &kcenter_anchors, true, 1);
+            add_job(PlanMode::MEET,  sk2, 0.4, 72, P.anneal, skl, &kcenter_anchors, true, 1);
+            add_job(PlanMode::MEET,  sk1, 0.6, 73, P.anneal, skl, &kcenter_anchors, true, 2);
+            add_job(PlanMode::DEPOT, sk1, 0.8, 74, 0.0,      skl, &kcenter_anchors, true, 1);
+        }
     }
 
     // Run Phase 1 in parallel across worker threads
@@ -3389,6 +3509,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                     if (std::chrono::steady_clock::now() >= gen_dl) break;
                     results[idx] = run_single_plan(B, ds, jobs[idx], gen_dl);
                     results[idx].start_id = (int)idx;
+                    results[idx].is_spread = (jobs[idx].spread_mode > 0);
                 }
             });
         }
@@ -3468,7 +3589,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         dtbl.build(B, ds.traffic);
         std::vector<int> pol_ids;
         for (int i = 0; i < (int)uniq.size(); ++i) {
-            if (uniq[i].sim.new_brands == best_c1 && uniq[i].sim.today_brands >= best_c2 - 1)
+            if (!uniq[i].is_spread && uniq[i].sim.new_brands == best_c1 && uniq[i].sim.today_brands >= best_c2 - 1)
                 pol_ids.push_back(i);
         }
         std::sort(pol_ids.begin(), pol_ids.end(), [&](int a, int b) {
@@ -3572,15 +3693,33 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     size_t best_ei = rank_idx[0];
     if (eff_horizon >= 2 && rank_idx.size() > 1 && std::chrono::steady_clock::now() < hard_dl) {
         int top_k = std::min((int)rank_idx.size(), std::max(4, std::min(8, n_threads)));
+        bool c2_at_risk = (r1_scores[rank_idx[0]].c2 < best_c2 + B.n_brands) || (next2_S <= 85 && tight_c2_regime);
+        if (c2_at_risk && (int)rank_idx.size() > top_k) {
+            int spread_in = 0;
+            for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_spread) spread_in++;
+            for (size_t ri = top_k; ri < rank_idx.size() && spread_in < 2; ++ri) {
+                if (uniq[eval_ids[rank_idx[ri]]].is_spread) {
+                    std::swap(rank_idx[top_k], rank_idx[ri]);
+                    top_k++;
+                    spread_in++;
+                }
+            }
+        }
         std::vector<RolloutScore> r_scores(top_k);
         {
+            std::atomic<int> next_t{0};
+            int nw = std::min(top_k, n_threads);
             std::vector<std::thread> workers;
-            workers.reserve(top_k);
-            for (int t = 0; t < top_k; ++t) {
-                workers.emplace_back([&, t]() {
-                    const auto& cand = uniq[eval_ids[rank_idx[t]]];
-                    r_scores[t] = rollout_future(B, ds, cand.sim, eff_horizon, P.rollout_iters, P.rollout_beam,
-                                                 P.seed, P.pass_through, hard_dl, P.multi_team);
+            workers.reserve(nw);
+            for (int w = 0; w < nw; ++w) {
+                workers.emplace_back([&]() {
+                    while (true) {
+                        int t = next_t.fetch_add(1);
+                        if (t >= top_k) break;
+                        const auto& cand = uniq[eval_ids[rank_idx[t]]];
+                        r_scores[t] = rollout_future(B, ds, cand.sim, eff_horizon, P.rollout_iters, P.rollout_beam,
+                                                     P.seed, P.pass_through, hard_dl, P.multi_team);
+                    }
                 });
             }
             for (auto& th : workers) th.join();
