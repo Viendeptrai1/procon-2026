@@ -26,8 +26,9 @@ Toàn bộ đối chiếu với champion `E037` (`cpp_v31`) trên **203 bản đ
 
 ### Đối chiếu chế độ nhiều đội (mô phỏng ngày thi thật `46` đội — `dev_tr`)
 
-- Trên 24 trận `dev_tr` (6 map `A/B` × 4 kịch bản `quiet / light / mid / heavy`, `teams = 46`): `multi` thắng `self` **`19 W / 3 L / 2 T` (`p = 0.00086`, `+56 C3`)** và nhanh hơn (`4.18s → 3.21s`).
-- Trên 8 trận kiểm định `traffic_mode="auto"` tự hiệu chuẩn (so sánh `day_state.others` ở Ngày 0 và `obs != pred_self` từ Ngày 1): tự động nhận diện `det_multi = True` **8/8** trên `dev_tr` (kể cả `quiet`), thắng `self` **`7 W / 1 L / 0 T` (`+13 C3`)**, đồng thời giữ đúng `det_multi = False` **8/8** trên `mock` offline (`teams = 1`).
+- Trên 24 trận `dev_tr` (6 map `A/B` × 4 kịch bản `quiet / light / mid / heavy`, `teams = 46`):
+  - **`cpp_v4.4` (`traffic_mode="auto"` tự hiệu chuẩn) vs `self`:** **`18 W / 5 L / 1 T` (`p = 0.01062`, `+44 C3`)** — `quiet: 5W/0L/1T (+10)`, `light: 5W/1L/0T (+17)`, `mid: 4W/2L/0T (+4)`, `heavy: 4W/2L/0T (+13)`, tự động nhận diện `det_multi = True` **24/24** (kể cả `quiet`), đồng thời giữ đúng `det_multi = False` **8/8** trên `mock` offline (`teams = 1`).
+  - Thăm dò `multi` thuần vs `self` (24 trận `dev_tr`): **`19 W / 3 L / 2 T` (`p = 0.00086`, `+56 C3`)**, nhanh hơn (`4.18s → 3.21s`).
 
 ## So với dự đoán
 
