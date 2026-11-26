@@ -3781,13 +3781,26 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
 // Evaluate all candidate agent-type assignments (0 refuel + 1 refuel at each agent) via parallel full-match C++ rollout
 static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& init_pos,
-                                        int threads, uint64_t seed, double time_limit) {
+                                        int threads, uint64_t seed, double time_limit, bool multi_team = false) {
     int A = B.n_agents;
     auto t0 = std::chrono::steady_clock::now();
     auto dl = t0 + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
         std::chrono::duration<double>(time_limit));
 
-    // Check fuel need
+    // Geometric central prior (matches pick_mode='central')
+    int central_k = A - 1;
+    if (B.n_spots > 0) {
+        int best_dist = INF_I;
+        for (int k = 0; k < A; ++k) {
+            int sd = 0;
+            for (int sp = 0; sp < B.n_spots; ++sp) sd += B.hex_dist(init_pos[k], B.spot_pos[sp]);
+            if (sd < best_dist || (sd == best_dist && k > central_k)) {
+                best_dist = sd;
+                central_k = k;
+            }
+        }
+    }
+
     std::vector<std::vector<int>> options;
     for (int k = 0; k < A; ++k) {
         std::vector<int> t(A, 0);
@@ -3796,15 +3809,18 @@ static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& 
     }
     options.push_back(std::vector<int>(A, 0)); // 0-refuel option too!
 
-    // Evaluate each option over 2 seeds in parallel
-    int n_seeds = 2;
+    // Evaluate each option over 4 seeds in parallel (central_k and 0-refuel prioritized first)
+    int n_seeds = 4;
     struct EvalJob { int opt_i; uint64_t sd; };
     std::vector<EvalJob> jobs;
-    for (int i = 0; i < (int)options.size(); ++i)
-        for (int s = 0; s < n_seeds; ++s)
-            jobs.push_back({i, seed + (uint64_t)s * 17ULL});
+    std::vector<int> opt_ord = {central_k, A};
+    for (int k = 0; k < A; ++k) if (k != central_k) opt_ord.push_back(k);
+    for (int s = 0; s < n_seeds; ++s)
+        for (int oi : opt_ord)
+            jobs.push_back({oi, seed + (uint64_t)s * 17ULL});
 
     std::vector<std::tuple<int, int, int>> scores(jobs.size(), {0, 0, 0});
+    std::vector<bool> completed(jobs.size(), false);
     {
         std::atomic<size_t> next_j{0};
         int nw = std::min((int)jobs.size(), std::max(1, threads));
@@ -3814,6 +3830,7 @@ static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& 
                 while (true) {
                     size_t ji = next_j.fetch_add(1);
                     if (ji >= jobs.size()) break;
+                    if (std::chrono::steady_clock::now() >= dl) break;
                     const auto& kind = options[jobs[ji].opt_i];
                     DayStateCpp ds;
                     ds.day = 0;
@@ -3826,14 +3843,16 @@ static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& 
                     ds.seen_brands = Mask128{};
 
                     int c1 = 0, c2 = 0, c3 = 0;
+                    bool full = true;
                     for (int d = 0; d < B.total_days; ++d) {
-                        if (std::chrono::steady_clock::now() >= dl) break;
+                        if (std::chrono::steady_clock::now() >= dl) { full = false; break; }
                         ds.day = d;
                         CandidateResult best_r;
-                        auto eval_pm = [&](PlanMode pm, double kap) {
+                        auto eval_pm = [&](PlanMode pm, double kap, double lsc) {
+                            if (std::chrono::steady_clock::now() >= dl) return;
                             SearchConfig sc;
-                            sc.mode = pm; sc.kappa = kap; sc.seed = jobs[ji].sd;
-                            sc.iterations = 150; sc.beam_width = 80;
+                            sc.mode = pm; sc.kappa = kap; sc.lam_scale = lsc; sc.seed = jobs[ji].sd;
+                            sc.iterations = 350; sc.beam_width = 120;
                             sc.pass_through = true; sc.hard_brand = true;
                             sc.use_pool_pack = false; sc.ref_expansions = 800;
                             auto r = run_single_plan(B, ds, sc, dl);
@@ -3844,36 +3863,70 @@ static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& 
                                 if (rk > bk) best_r = std::move(r);
                             }
                         };
-                        eval_pm(PlanMode::MEET, 0.0);
-                        eval_pm(PlanMode::DEPOT, 0.0);
-                        if (B.busy_th <= 2) eval_pm(PlanMode::MEET, 1.5);
-                        if (!best_r.valid) break;
+                        eval_pm(PlanMode::MEET, 0.0, 1.0);
+                        if (B.day_steps[d] <= (int)(1.18 * B.fuel_limit)) eval_pm(PlanMode::MEET, 0.0, 0.2);
+                        eval_pm(PlanMode::DEPOT, 0.0, 1.0);
+                        if (!multi_team && B.busy_th <= 2) eval_pm(PlanMode::MEET, 1.5, 1.0);
+                        if (!best_r.valid) { full = false; break; }
                         c1 += best_r.sim.new_brands;
                         c2 += best_r.sim.today_brands;
                         c3 += best_r.sim.servings;
                         ds.pos = best_r.sim.end_pos;
                         ds.fuel = best_r.sim.end_fuel;
-                        ds.traffic = best_r.sim.next_traffic;
+                        if (!multi_team) ds.traffic = best_r.sim.next_traffic;
                         ds.prev_road_stays = best_r.sim.cur_road_stays;
                         ds.seen_brands |= best_r.sim.brands_mask;
                     }
-                    scores[ji] = {c1, c2, c3};
+                    if (full) {
+                        scores[ji] = {c1, c2, c3};
+                        completed[ji] = true;
+                    }
                 }
             });
         }
         for (auto& th : workers) th.join();
     }
 
-    int best_opt = A - 1;
-    std::tuple<int, int, int> best_sum = {-1, -1, -1};
-    for (int i = 0; i < (int)options.size(); ++i) {
-        int s1 = 0, s2 = 0, s3 = 0;
-        for (int s = 0; s < n_seeds; ++s) {
-            auto [a, b, c] = scores[i * n_seeds + s];
-            s1 += a; s2 += b; s3 += c;
+    int n_opt = (int)options.size();
+    std::vector<int> cnt(n_opt, 0);
+    std::vector<double> m1(n_opt, -1.0), m2(n_opt, -1.0), m3(n_opt, -1.0);
+    for (size_t ji = 0; ji < jobs.size(); ++ji) {
+        if (!completed[ji]) continue;
+        int oi = jobs[ji].opt_i;
+        auto [a, b, c] = scores[ji];
+        if (cnt[oi] == 0) { m1[oi] = a; m2[oi] = b; m3[oi] = c; }
+        else { m1[oi] += a; m2[oi] += b; m3[oi] += c; }
+        cnt[oi]++;
+    }
+    for (int i = 0; i < n_opt; ++i) {
+        if (cnt[i] > 0) { m1[i] /= cnt[i]; m2[i] /= cnt[i]; m3[i] /= cnt[i]; }
+    }
+    if (cnt[central_k] == 0) return options[central_k];
+
+    // Switch away from central_k only when the fast greedy rollout is well-calibrated (>= 99% of C2 ceiling)
+    // and another option beats central_k by a clear margin (>=0.49 C1/C2 or >=0.8% C3 / 1.0% for 0-refuel),
+    // or on any map where another option unlocks strictly more distinct match brands (C1).
+    double c2_ceil = (double)B.total_days * (double)B.n_brands;
+    bool noisy_c2 = (m2[central_k] < 0.99 * c2_ceil);
+
+    int best_opt = central_k;
+    double b1 = m1[central_k], b2 = m2[central_k], b3 = m3[central_k];
+    for (int i = 0; i < n_opt; ++i) {
+        if (i == central_k || cnt[i] < std::min(2, cnt[central_k])) continue;
+        bool better = false;
+        if (m1[i] > b1 + 0.49) {
+            better = true;
+        } else if (!noisy_c2 && std::abs(m1[i] - b1) <= 0.49) {
+            if (m2[i] > b2 + 0.49) {
+                better = true;
+            } else if (std::abs(m2[i] - b2) <= 0.49) {
+                double req = (i == A) ? std::max(4.0, 0.010 * m3[central_k])
+                                      : std::max(4.0, 0.008 * m3[central_k]);
+                double base_c3 = (best_opt == central_k) ? (m3[central_k] + req) : b3;
+                if (m3[i] > base_c3) better = true;
+            }
         }
-        auto cur = std::make_tuple(s1, s2, s3);
-        if (cur > best_sum) { best_sum = cur; best_opt = i; }
+        if (better) { best_opt = i; b1 = m1[i]; b2 = m2[i]; b3 = m3[i]; }
     }
     return options[best_opt];
 }
@@ -3959,7 +4012,7 @@ int select_types_c(const char* req, char* out_buf, int out_cap) {
     hex::SolverParams P;
     if (!hex::parse_board_and_state(in, B, ds, P)) return -2;
     if (B.n_spots > 128 || B.n_brands > 128 || B.n_agents > 16) return -4;
-    auto kinds = hex::select_types_mt(B, ds.pos, P.threads, P.seed, P.time_limit);
+    auto kinds = hex::select_types_mt(B, ds.pos, P.threads, P.seed, P.time_limit, P.multi_team);
     std::ostringstream oss;
     for (size_t i = 0; i < kinds.size(); ++i) {
         if (i) oss << " ";

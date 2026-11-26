@@ -222,6 +222,17 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             best_k = min(range(n), key=lambda k: (sum_steps(initial_agents[k]), -k))
             return [int(i == best_k) for i in range(n)]
         if self.pick_mode == "rollout":
+            # Compute central prior as instant fallback for very short selection windows
+            central_types = types
+            if 1 in types and board.spots:
+                grid = HexGrid(board.width, board.height, board.cells)
+                spots = [s.pos for s in board.spots]
+                best_k = min(range(n), key=lambda k: (sum(grid.hex_distance(initial_agents[k], s) for s in spots), -k))
+                central_types = [int(i == best_k) for i in range(n)]
+            win_lim = float(getattr(board, "agent_selection_time_limit", 60.0) or 60.0)
+            if win_lim < 2.5:
+                return central_types
+            eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
             req = self._serialize_request(
                 board=board,
                 day=0,
@@ -231,7 +242,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 traffics={},
                 prev_stays=[],
                 seen_brands=set(),
-                time_budget=self.kind_time,
+                time_budget=eff_kind_time,
+                is_multi=(self.traffic_mode == "multi"),
             )
             out_buf = ctypes.create_string_buffer(4096)
             rc = self._lib.select_types_c(req, out_buf, len(out_buf))
@@ -239,7 +251,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 parsed = [int(x) for x in out_buf.value.decode("ascii").split()]
                 if len(parsed) == n and all(x in (0, 1) for x in parsed):
                     return parsed
-            return types
+            return central_types
         return types
 
     def solve_day(
