@@ -320,9 +320,11 @@ static LegTree run_dijkstra(const Board& B, const std::vector<int8_t>& traffic, 
             if (kappa > 0.0 && (!kappa_smooth || traffic[u] == 0)) pen += kappa;
             if (kappa_load > 0.0 && prev_stays != nullptr) {
                 int ps = (*prev_stays)[u];
-                if (ps >= near_jam) pen += 2.0 * kappa_load;
-                else if (ps >= near_busy) pen += 1.0 * kappa_load;
-                else if (B.busy_th <= 2) pen += 0.35 * kappa_load;
+                if (ps + 1 >= B.jam_th) pen += 3.0 * kappa_load;
+                else if (ps >= near_jam) pen += 2.0 * kappa_load;
+                else if (ps >= near_busy) pen += 1.1 * kappa_load;
+                else if (ps >= 1) pen += 0.45 * kappa_load;
+                else if (B.busy_th <= 2) pen += 0.30 * kappa_load;
             }
         }
         step_cost[u] = ds_of[u] + pen + lam * df_of[u];
@@ -374,17 +376,28 @@ static void append_directions(const LegTree& tr, int root, int target, std::vect
 
 // Reverse Dijkstra: exact shortest steps from EVERY cell u -> target (for refuel agent, lam=0)
 static std::vector<int> run_reverse_dijkstra_steps(const Board& B, const std::vector<int8_t>& traffic,
-                                                   int target, double kappa, bool kappa_smooth) {
+                                                   int target, double kappa, bool kappa_smooth,
+                                                   double kappa_load = 0.0, const std::vector<int>* prev_stays = nullptr) {
     int N = B.N;
     std::vector<int> steps(N, INF_I);
     std::vector<double> dist(N, INF_D);
     std::vector<int> ds_of(N, 2);
     std::vector<double> sc_of(N, 2.0);
+    int near_jam = std::max(1, B.jam_th - 2);
+    int near_busy = std::max(1, B.busy_th - 1);
     for (int u = 0; u < N; ++u) {
         if (B.cells[u] == 3) continue;
         ds_of[u] = B.step_dur(u, traffic);
         double pen = 0.0;
-        if (kappa > 0.0 && B.cells[u] == 1 && (!kappa_smooth || traffic[u] == 0)) pen = kappa;
+        if (B.cells[u] == 1) {
+            if (kappa > 0.0 && (!kappa_smooth || traffic[u] == 0)) pen += kappa;
+            if (kappa_load > 0.0 && prev_stays != nullptr) {
+                int ps = (*prev_stays)[u];
+                if (ps >= near_jam) pen += 2.5 * kappa_load;
+                else if (ps >= near_busy) pen += 1.2 * kappa_load;
+                else if (B.busy_th <= 4) pen += 0.35 * kappa_load;
+            }
+        }
         sc_of[u] = ds_of[u] + pen;
     }
     using PQItem = std::pair<double, int>;
@@ -420,18 +433,20 @@ struct RefuelLegsCache {
     bool kappa_smooth;
     std::unordered_map<int, LegTree> cache;
     std::unordered_map<int, std::vector<int>> rev_cache;
+    double kappa_load = 0.0;
+    const std::vector<int>* prev_stays = nullptr;
 
     const LegTree& get(int root) {
         auto it = cache.find(root);
         if (it != cache.end()) return it->second;
-        auto [ins, _] = cache.emplace(root, run_dijkstra(*B, *traffic, root, 0.0, kappa, kappa_smooth, false));
+        auto [ins, _] = cache.emplace(root, run_dijkstra(*B, *traffic, root, 0.0, kappa, kappa_smooth, false, kappa_load, prev_stays));
         return ins->second;
     }
 
     const std::vector<int>& get_rev_steps(int target) {
         auto it = rev_cache.find(target);
         if (it != rev_cache.end()) return it->second;
-        auto [ins, _] = rev_cache.emplace(target, run_reverse_dijkstra_steps(*B, *traffic, target, kappa, kappa_smooth));
+        auto [ins, _] = rev_cache.emplace(target, run_reverse_dijkstra_steps(*B, *traffic, target, kappa, kappa_smooth, kappa_load, prev_stays));
         return ins->second;
     }
 };
@@ -773,26 +788,40 @@ struct RoutePlan {
         }
         double cost = 0.0;
         for (int p = 0; p < P; ++p) cost += cost_p(p);
-        if (spread_mode == 1 || spread_mode == 3) {
-            int ecell[16];
+        if (spread_mode == 1 || spread_mode == 3 || spread_mode == 4) {
+            int enode[16], ecell[16];
             for (int p = 0; p < P; ++p) {
                 int at = route[p].empty() ? start_idx[p] : route[p].back();
+                enode[p] = at;
                 ecell[p] = G->idx_to_cell[at];
             }
             int sum_d = 0, max_d = 0;
             for (int sp = 0; sp < B->n_spots; ++sp) {
                 int sc = B->spot_pos[sp];
                 int md = INF_I;
-                for (int p = 0; p < P; ++p) md = std::min(md, B->hex_dist(ecell[p], sc));
+                for (int p = 0; p < P; ++p) {
+                    int sd;
+                    if (spread_mode == 1) {
+                        // Traffic-invariant geometric Voronoi dispersion (avoids overfitting to today's transient jams!)
+                        sd = B->hex_dist(ecell[p], sc);
+                    } else {
+                        sd = G->s(enode[p], sp);
+                        if (sd >= INF_I) sd = 2 * B->hex_dist(ecell[p], sc);
+                    }
+                    md = std::min(md, sd);
+                }
                 sum_d += md;
                 if (md > max_d) max_d = md;
             }
             if (spread_mode == 1) {
                 int excess = std::max(0, serv - today.popcount());
                 serv = -(sum_d + 4 * max_d) - 2 * excess;
+            } else if (spread_mode == 3) {
+                // spread_mode == 3: keep servings valuable while dispersing endpoints using true step-Voronoi!
+                serv = 6 * serv - (sum_d + 4 * max_d);
             } else {
-                // spread_mode == 3: keep servings valuable while dispersing endpoints to outer Voronoi corners!
-                serv = 4 * serv - (sum_d + 4 * max_d);
+                // spread_mode == 4: tighter worst-case reachability (max_d) while still collecting extra servings!
+                serv = 3 * serv - (sum_d + 6 * max_d);
             }
         } else if (spread_mode == 2 && end_targets != nullptr && !end_targets->empty()) {
             int pen = 0;
@@ -2328,12 +2357,66 @@ static bool build_proactive_refuel(
     const std::vector<std::vector<int>>& plans, int S, int start_t, int start_cell,
     const std::vector<int>& prefix_acts, RefuelLegsCache& rlegs,
     const std::vector<int>& min_step_p, const std::vector<SegSpec>& segs,
-    std::vector<int>& out_actions, int max_expansions = 3500) {
+    std::vector<int>& out_actions, int max_expansions = 3500, bool multi_team = false) {
 
     out_actions = prefix_acts;
     int P = (int)patrol_ids.size();
     int tank = B.fuel_limit;
     if (start_t >= S && segs.size() == 1 && segs[0].next_cell < 0) return true;
+
+    // On the final day of the match, never waste refueler moves on proactive tail refueling!
+    if (ds.day + 1 >= B.total_days) {
+        int t = start_t, cell = start_cell;
+        for (const auto& sg : segs) {
+            if (sg.next_cell < 0) break;
+            if (sg.next_cell != cell) {
+                const auto& tr = rlegs.get(cell);
+                int d = tr.steps[sg.next_cell];
+                if (d >= INF_I || t + d > sg.deadline) return false;
+                append_directions(tr, cell, sg.next_cell, out_actions);
+                t += d;
+                cell = sg.next_cell;
+            }
+            if (sg.hold_until > t) {
+                out_actions.push_back(-(sg.hold_until - t));
+                t = sg.hold_until;
+            }
+        }
+        if (t > S) return false;
+        if (t < S) out_actions.push_back(-(S - t));
+        return true;
+    }
+
+    // Build live patrol road load (yesterday's stays + today's patrol stays) so the refueler
+    // avoids piling onto hot arterial roads in 1-team / self-traffic matches!
+    // Skip inside fast rollout_future (max_expansions <= 1000) to keep rollout blazing fast.
+    bool use_load_ref = (!multi_team && max_expansions > 1000);
+    std::vector<int> live_load;
+    if (use_load_ref) {
+        live_load.assign(B.N, 0);
+        if (ds.day > 0 && (int)ds.prev_road_stays.size() == B.N) live_load = ds.prev_road_stays;
+        for (int pi = 0; pi < P; ++pi) {
+            int aid = patrol_ids[pi];
+            int curr = ds.pos[aid];
+            for (int act : plans[aid]) {
+                if (act < 0) {
+                    if (B.cells[curr] == 1) live_load[curr] += (-act);
+                } else {
+                    int dur = B.step_dur(curr, ds.traffic);
+                    if (B.cells[curr] == 1) live_load[curr] += dur;
+                    curr = B.nbr[curr][act];
+                }
+            }
+        }
+    }
+    RefuelLegsCache load_rlegs{
+        &B, &ds.traffic,
+        (use_load_ref ? std::max(rlegs.kappa, (B.busy_th <= 2 ? 0.8 : (B.busy_th <= 4 ? 1.8 : 0.6))) : rlegs.kappa),
+        rlegs.kappa_smooth, {}, {},
+        (use_load_ref ? (B.busy_th <= 2 ? 1.5 : (B.jam_th <= 8 ? 4.0 : 1.8)) : 0.0),
+        (use_load_ref ? &live_load : nullptr)
+    };
+    RefuelLegsCache& use_legs = use_load_ref ? load_rlegs : rlegs;
 
     // Allow refuel interception on ANY non-road passable cell (spots + plain + mountain + end_pos):
     // zero extra road traffic while multiplying mid-route refuel opportunities!
@@ -2352,8 +2435,9 @@ static bool build_proactive_refuel(
     std::vector<int> dep_f(S + 1);
     std::vector<int> after(S + 1);
 
+    int skip_full_th = (!multi_team && B.busy_th >= 3 && B.busy_th <= 4) ? (int)(0.92 * tank) : tank;
     for (int pi = 0; pi < P; ++pi) {
-        if (base_ef[pi] >= tank) continue;
+        if (base_ef[pi] >= skip_full_th) continue;
         int aid = patrol_ids[pi];
         int min_t = std::max(1, min_step_p[pi] + 1);
         std::fill(dep_f.begin(), dep_f.end(), 0);
@@ -2422,11 +2506,15 @@ static bool build_proactive_refuel(
         }
         if (expansions >= max_expansions) return;
         expansions++;
-        const auto& st_dist = rlegs.get(cur_cell).steps;
+        const auto& st_dist = use_legs.get(cur_cell).steps;
+        const auto& fast_dist = rlegs.get(cur_cell).steps;
 
-        // Branch 1 first: guarantee mandatory stops are always reached
+        // Branch 1 first: guarantee mandatory stops are always reached (prefer load-aware leg, fallback to fast leg)
         if (sg.next_cell >= 0) {
             int d_next = (cur_cell == sg.next_cell) ? 0 : st_dist[sg.next_cell];
+            if (d_next >= INF_I || cur_t + d_next > sg.deadline) {
+                d_next = (cur_cell == sg.next_cell) ? 0 : fast_dist[sg.next_cell];
+            }
             if (d_next < INF_I && cur_t + d_next <= sg.deadline) {
                 chosen.push_back({sg.next_cell, sg.hold_until});
                 self(self, seg_i + 1, sg.hold_until, sg.next_cell, mask);
@@ -2449,6 +2537,9 @@ static bool build_proactive_refuel(
             for (const auto& st : stays_p[pi]) {
                 if (st.t_in > sg.deadline || st.t_out < cur_t) continue;
                 int d = (st.cell == cur_cell) ? 0 : st_dist[st.cell];
+                if ((d >= INF_I || cur_t + d > st.t_out) && fuels[pi] < (int)(0.65 * tank)) {
+                    d = (st.cell == cur_cell) ? 0 : fast_dist[st.cell];
+                }
                 if (d >= INF_I) continue;
                 int arr = cur_t + d;
                 if (arr > st.t_out) continue;
@@ -2487,9 +2578,16 @@ static bool build_proactive_refuel(
     int t = start_t, cell = start_cell;
     for (const auto& [c, m] : best_stops) {
         if (c != cell) {
-            const auto& tr = rlegs.get(cell);
-            append_directions(tr, cell, c, out_actions);
-            t += tr.steps[c];
+            const auto& tr_load = use_legs.get(cell);
+            if (tr_load.steps[c] < INF_I && t + tr_load.steps[c] <= m) {
+                append_directions(tr_load, cell, c, out_actions);
+                t += tr_load.steps[c];
+            } else {
+                const auto& tr_fast = rlegs.get(cell);
+                if (tr_fast.steps[c] >= INF_I || t + tr_fast.steps[c] > S) return false;
+                append_directions(tr_fast, cell, c, out_actions);
+                t += tr_fast.steps[c];
+            }
             cell = c;
         }
         if (m > t) {
@@ -2505,7 +2603,8 @@ static bool build_proactive_refuel(
 // Convert a RoutePlan into full valid action lists for all agents
 static bool build_actions(const Board& B, const DayStateCpp& ds, const RoutePlan& rp,
                           int refuel_idx, RefuelLegsCache& rlegs,
-                          std::vector<std::vector<int>>& plans, int ref_expansions = 3500) {
+                          std::vector<std::vector<int>>& plans, int ref_expansions = 3500,
+                          bool multi_team = false) {
     int S = rp.S;
     const GraphTables& G = *rp.G;
     plans.assign(B.n_agents, {});
@@ -2560,7 +2659,7 @@ static bool build_actions(const Board& B, const DayStateCpp& ds, const RoutePlan
             for (const auto& [p, cell_k, m] : rp.schedule) segs.push_back({m, cell_k, m});
             segs.push_back({S, -1, S});
             if (!build_proactive_refuel(B, ds, rp.patrol_ids, epos, efuel, plans, S, 0, rp.rstart_cell,
-                                        {}, rlegs, min_step, segs, plans[refuel_idx], ref_expansions))
+                                        {}, rlegs, min_step, segs, plans[refuel_idx], ref_expansions, multi_team))
                 return false;
         }
         return true;
@@ -2596,14 +2695,14 @@ static bool build_actions(const Board& B, const DayStateCpp& ds, const RoutePlan
             }
             if (uses.empty()) {
                 return build_proactive_refuel(B, ds, rp.patrol_ids, epos, efuel, plans, S, 0, rpos,
-                                              {}, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions);
+                                              {}, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions, multi_team);
             }
             if (rp.stations.size() == 1) {
                 int u_first = *std::min_element(uses.begin(), uses.end());
                 int u_last = *std::max_element(uses.begin(), uses.end());
                 std::vector<SegSpec> segs = {{u_first, rp.stations[0].cell, u_last}, {S, -1, S}};
                 if (build_proactive_refuel(B, ds, rp.patrol_ids, epos, efuel, plans, S, 0, rpos,
-                                           {}, rlegs, min_step, segs, plans[refuel_idx], ref_expansions))
+                                           {}, rlegs, min_step, segs, plans[refuel_idx], ref_expansions, multi_team))
                     return true;
             }
             // Multi-station prefix then proactive tail
@@ -2625,7 +2724,7 @@ static bool build_actions(const Board& B, const DayStateCpp& ds, const RoutePlan
             int leave = std::max(t, *std::max_element(uses.begin(), uses.end()));
             if (leave > t) { pref.push_back(-(leave - t)); t = leave; }
             return build_proactive_refuel(B, ds, rp.patrol_ids, epos, efuel, plans, S, t, cell,
-                                          pref, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions);
+                                          pref, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions, multi_team);
         }
         return true;
     }
@@ -2647,7 +2746,7 @@ static bool build_actions(const Board& B, const DayStateCpp& ds, const RoutePlan
         rp.end_state(epos, efuel);
         std::vector<int> min_step(rp.P, 0);
         return build_proactive_refuel(B, ds, rp.patrol_ids, epos, efuel, plans, S, 0, ds.pos[refuel_idx],
-                                      {}, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions);
+                                      {}, rlegs, min_step, {{S, -1, S}}, plans[refuel_idx], ref_expansions, multi_team);
     }
     return true;
 }
@@ -2686,7 +2785,8 @@ struct SearchConfig {
     int ref_expansions = 3500;
     const std::vector<int>* end_targets = nullptr;
     bool stop_after_brands = false;
-    int spread_mode = 0; // 0=normal, 1=Voronoi K-dispersion, 2=K-center corner anchors
+    int spread_mode = 0; // 0=normal, 1=Voronoi K-dispersion, 2=K-center corner anchors, 3/4=high-C3 step-Voronoi
+    bool multi_team = false;
 };
 
 struct CandidateResult {
@@ -2695,6 +2795,7 @@ struct CandidateResult {
     SimDayResult sim;
     int start_id = 0;
     bool is_spread = false;
+    bool is_decongested = false;
     std::string tag;
 };
 
@@ -2903,6 +3004,309 @@ static bool detour_polish(const Board& B, const DayStateCpp& ds, const SpotDetou
         if (!found) break;
         cand = std::move(best_pol);
         improved_any = true;
+    }
+    return improved_any;
+}
+
+// Zero-Loss Intra-Day Multi-Agent Road Decongestion Polish (E040):
+// Sequentially re-routes patrol and refueler move segments between critical anchors (spot collections
+// and refuel meetings) around road cells approaching busy_th/jam_th, using spare step slack and
+// moving off hot roads onto parallel plains/clean corridors. Every accepted move is verified by
+// exact simulate_day with non-decreasing (C1, C2, C3) and strictly fewer jammed/congested roads!
+static bool decongest_candidate(const Board& B, const DayStateCpp& ds, CandidateResult& cand, int max_passes = 2) {
+    if (!cand.valid) return false;
+    if (cand.sim.jammed_next == 0 && cand.sim.congested_next == 0) return false;
+    int S = B.day_steps[ds.day];
+    int A = B.n_agents;
+    int N = B.N;
+    bool improved_any = false;
+
+    auto sum_patrol_fuel = [&](const SimDayResult& sm) -> int {
+        int tot = 0;
+        for (int i = 0; i < A; ++i) if (ds.kind[i] == 0) tot += sm.end_fuel[i];
+        return tot;
+    };
+
+    for (int pass = 0; pass < max_passes; ++pass) {
+        if (cand.sim.jammed_next == 0 && cand.sim.congested_next == 0) break;
+        bool pass_imp = false;
+
+        // Pass 0: patrols first then refueler; Pass 1: refueler first then patrols
+        std::vector<int> aorder;
+        aorder.reserve(A);
+        if (pass == 0) {
+            for (int a = 0; a < A; ++a) if (ds.kind[a] == 0) aorder.push_back(a);
+            for (int a = 0; a < A; ++a) if (ds.kind[a] == 1) aorder.push_back(a);
+        } else {
+            for (int a = 0; a < A; ++a) if (ds.kind[a] == 1) aorder.push_back(a);
+            for (int a = 0; a < A; ++a) if (ds.kind[a] == 0) aorder.push_back(a);
+        }
+
+        for (int a : aorder) {
+            // Re-trace current cand.actions to get exact event steps, fuel timeline, and live road load
+            std::vector<std::vector<int>> timeline(A);
+            std::vector<std::vector<int>> dep_pos(A, std::vector<int>(S + 1, -1));
+            std::vector<std::vector<int8_t>> dep_fuel(A, std::vector<int8_t>(S + 1, 0));
+            for (int i = 0; i < A; ++i) {
+                timeline[i].reserve(S + 1);
+                int cur = ds.pos[i], t = 0, knd = ds.kind[i];
+                for (int act : cand.actions[i]) {
+                    if (act < 0) {
+                        int w = -act;
+                        for (int q = 0; q < w; ++q) timeline[i].push_back(cur);
+                        t += w;
+                    } else {
+                        int dur = B.step_dur(cur, ds.traffic);
+                        int fc = B.fuel_cost(cur, knd);
+                        int nxt = B.nbr[cur][act];
+                        for (int q = 0; q < dur; ++q) timeline[i].push_back(cur);
+                        t += dur;
+                        dep_pos[i][t] = nxt;
+                        dep_fuel[i][t] = (int8_t)fc;
+                        cur = nxt;
+                    }
+                }
+                timeline[i].push_back(cur);
+            }
+
+            std::vector<int> cpos = ds.pos;
+            std::vector<int> cfuel = ds.fuel;
+            std::vector<int> stock = B.spot_stock;
+            std::vector<Mask128> got(A);
+            std::vector<bool> evt_a(S + 1, false);
+            std::vector<bool> ref_a(S + 1, false);
+            std::vector<int> fuel_tl_a(S + 1, ds.fuel[a]);
+
+            for (int t = 1; t <= S; ++t) {
+                for (int i = 0; i < A; ++i) {
+                    if (dep_pos[i][t] >= 0) {
+                        if (ds.kind[i] == 0) cfuel[i] -= dep_fuel[i][t];
+                        cpos[i] = dep_pos[i][t];
+                    }
+                }
+                for (int i = 0; i < A; ++i) {
+                    if (ds.kind[i] == 0) {
+                        int sp = B.cell_to_spot[cpos[i]];
+                        if (sp >= 0 && stock[sp] > 0 && !got[i].test(sp)) {
+                            stock[sp]--;
+                            got[i].set(sp);
+                            if (i == a) evt_a[t] = true;
+                        }
+                    }
+                }
+                for (int i = 0; i < A; ++i) {
+                    if (ds.kind[i] == 0 && cfuel[i] < B.fuel_limit) {
+                        for (int r = 0; r < A; ++r) {
+                            if (ds.kind[r] == 1 && cpos[r] == cpos[i]) {
+                                cfuel[i] = B.fuel_limit;
+                                if (i == a || r == a) { evt_a[t] = true; ref_a[t] = true; }
+                                break;
+                            }
+                        }
+                    }
+                }
+                fuel_tl_a[t] = cfuel[a];
+            }
+
+            // Build live road load = prev_road_stays + current cand.sim.cur_road_stays
+            std::vector<int> live_load(N, 0);
+            if (ds.day > 0 && (int)ds.prev_road_stays.size() == N) live_load = ds.prev_road_stays;
+            for (int u : B.road_cells) live_load[u] += cand.sim.cur_road_stays[u];
+
+            // Identify move-only segments between anchors in cand.actions[a]
+            const auto& acts = cand.actions[a];
+            int M_a = (int)acts.size();
+            if (M_a == 0) continue;
+
+            std::vector<int> a_t0(M_a), a_t1(M_a), a_c0(M_a), a_c1(M_a), a_fc(M_a);
+            int cur = ds.pos[a], t = 0, knd = ds.kind[a];
+            for (int idx = 0; idx < M_a; ++idx) {
+                a_t0[idx] = t;
+                a_c0[idx] = cur;
+                int act = acts[idx];
+                if (act < 0) {
+                    t += (-act);
+                    a_c1[idx] = cur;
+                    a_fc[idx] = 0;
+                } else {
+                    int dur = B.step_dur(cur, ds.traffic);
+                    a_fc[idx] = B.fuel_cost(cur, knd);
+                    cur = B.nbr[cur][act];
+                    t += dur;
+                    a_c1[idx] = cur;
+                }
+                a_t1[idx] = t;
+            }
+
+            // Suffix flag: any refuel event at step >= t
+            std::vector<bool> ref_from(S + 2, false);
+            for (int step = S; step >= 0; --step) ref_from[step] = ref_from[step + 1] || ref_a[step];
+
+            // Trailing wait steps at end of actions[a] (only if no refuel event happens during it)
+            int trailing_wait = (acts.back() < 0 && !ref_from[a_t0[M_a - 1] + 1]) ? (-acts.back()) : 0;
+
+            struct Seg { int i0, i1; };
+            std::vector<Seg> segs;
+            int idx = 0;
+            while (idx < M_a) {
+                if (acts[idx] < 0) { idx++; continue; }
+                int i0 = idx;
+                while (idx < M_a && acts[idx] >= 0) {
+                    bool hit_evt = false;
+                    for (int st = a_t0[idx] + 1; st <= a_t1[idx]; ++st) {
+                        if (evt_a[st]) { hit_evt = true; break; }
+                    }
+                    if (hit_evt) { idx++; break; }
+                    idx++;
+                }
+                segs.push_back({i0, idx - 1});
+            }
+
+            // Try to decongest each hot segment one at a time (re-syncing on accept)
+            bool agent_changed = false;
+            for (const auto& sg : segs) {
+                if (agent_changed) break; // re-trace cleanly on next agent/pass if modified
+                int u_start = a_c0[sg.i0];
+                int u_end = a_c1[sg.i1];
+                if (u_start == u_end) continue;
+                int orig_steps = a_t1[sg.i1] - a_t0[sg.i0];
+                int orig_fuel = 0;
+                bool is_hot = false;
+                for (int k = sg.i0; k <= sg.i1; ++k) {
+                    orig_fuel += a_fc[k];
+                    int u = a_c0[k];
+                    if (B.cells[u] == 1 && (live_load[u] >= B.busy_th || live_load[u] >= B.jam_th - 1)) {
+                        is_hot = true;
+                    }
+                }
+                if (!is_hot) continue;
+
+                // Build base_load = live_load minus THIS segment's own road stays
+                std::vector<int> base_load = live_load;
+                for (int k = sg.i0; k <= sg.i1; ++k) {
+                    int u = a_c0[k];
+                    if (B.cells[u] == 1) base_load[u] = std::max(0, base_load[u] - (a_t1[k] - a_t0[k]));
+                }
+
+                bool downstream_ref = ref_from[a_t1[sg.i1]];
+                int extra_steps = (!downstream_ref && trailing_wait > 0) ? std::min(trailing_wait, 8) : 0;
+                int max_steps = orig_steps + extra_steps;
+
+                int extra_fuel = INF_I;
+                if (knd == 0) {
+                    // Never drain patrol fuel during decongestion (moving road->plain saves fuel anyway!).
+                    extra_fuel = 0;
+                }
+                int max_fuel = (extra_fuel >= INF_I / 2) ? INF_I : (orig_fuel + extra_fuel);
+
+                // Fast admissible-pruned bounded Dijkstra from u_start -> u_end avoiding busy/jam thresholds
+                std::vector<double> dist(N, INF_D);
+                std::vector<int> st_v(N, INF_I);
+                std::vector<int> fu_v(N, INF_I);
+                std::vector<int> prev_u(N, -1);
+                std::vector<int8_t> prev_d(N, -1);
+
+                using PQItem = std::pair<double, int>;
+                std::priority_queue<PQItem, std::vector<PQItem>, std::greater<PQItem>> pq;
+                dist[u_start] = 0.0;
+                st_v[u_start] = 0;
+                fu_v[u_start] = 0;
+                pq.push({0.0, u_start});
+
+                while (!pq.empty()) {
+                    auto [c, u] = pq.top();
+                    pq.pop();
+                    if (c > dist[u]) continue;
+                    if (u == u_end) break;
+                    int du = B.step_dur(u, ds.traffic);
+                    int nst = st_v[u] + du;
+                    if (nst > max_steps) continue;
+                    int fu_step = B.fuel_cost(u, knd);
+                    int nfu = fu_v[u] + fu_step;
+                    if (nfu > max_fuel) continue;
+
+                    double edge_c = 1.0 * du + (knd == 0 ? 0.35 * fu_step : 0.0);
+                    if (B.cells[u] == 1) {
+                        int b0 = base_load[u];
+                        int b1 = b0 + du;
+                        if (b0 < B.jam_th && b1 >= B.jam_th) edge_c += 140.0;
+                        else if (b0 < B.busy_th && b1 >= B.busy_th) edge_c += 28.0;
+                        else if (b1 >= B.jam_th - 1) edge_c += 6.0;
+                        else if (b1 >= B.busy_th - 1) edge_c += 2.0;
+                    }
+                    const auto& nb = B.nbr[u];
+                    for (int d = 0; d < 6; ++d) {
+                        int v = nb[d];
+                        if (v < 0) continue;
+                        if (nst + B.hex_dist(v, u_end) > max_steps) continue;
+                        double nc = c + edge_c;
+                        if (nc < dist[v] - 1e-9) {
+                            dist[v] = nc;
+                            st_v[v] = nst;
+                            fu_v[v] = nfu;
+                            prev_u[v] = u;
+                            prev_d[v] = (int8_t)d;
+                            pq.push({nc, v});
+                        }
+                    }
+                }
+                if (prev_u[u_end] < 0) continue;
+
+                // Reconstruct new segment directions
+                std::vector<int> rev_d;
+                int v = u_end;
+                while (v != u_start && v >= 0) {
+                    rev_d.push_back((int)prev_d[v]);
+                    v = prev_u[v];
+                }
+                if (v != u_start) continue;
+                std::reverse(rev_d.begin(), rev_d.end());
+                int new_s = st_v[u_end];
+
+                // Assemble new action list for agent a
+                std::vector<int> repl;
+                repl.reserve(acts.size() + 12);
+                for (int k = 0; k < sg.i0; ++k) repl.push_back(acts[k]);
+                for (int d : rev_d) repl.push_back(d);
+                if (new_s < orig_steps && downstream_ref) {
+                    repl.push_back(-(orig_steps - new_s));
+                }
+                for (int k = sg.i1 + 1; k < M_a; ++k) repl.push_back(acts[k]);
+                if (!downstream_ref) {
+                    int delta = new_s - orig_steps;
+                    if (delta > 0) {
+                        if (repl.empty() || repl.back() >= 0 || (-repl.back()) < delta) continue;
+                        repl.back() += delta;
+                        if (repl.back() == 0) repl.pop_back();
+                    } else if (delta < 0) {
+                        if (!repl.empty() && repl.back() < 0) repl.back() += delta;
+                        else repl.push_back(delta);
+                    }
+                }
+
+                auto new_acts = cand.actions;
+                new_acts[a] = std::move(repl);
+                SimDayResult nsim = simulate_day(B, ds, new_acts);
+                if (!nsim.valid) continue;
+                auto old_sc = std::make_tuple(cand.sim.new_brands, cand.sim.today_brands, cand.sim.servings);
+                auto new_sc = std::make_tuple(nsim.new_brands, nsim.today_brands, nsim.servings);
+                if (new_sc < old_sc) continue;
+
+                int old_tr = cand.sim.jammed_next * 5 + cand.sim.congested_next;
+                int new_tr = nsim.jammed_next * 5 + nsim.congested_next;
+                int f_drop = sum_patrol_fuel(cand.sim) - sum_patrol_fuel(nsim);
+                int f_allow = 8 * std::max(0, cand.sim.jammed_next - nsim.jammed_next)
+                            + 2 * std::max(0, cand.sim.congested_next - nsim.congested_next);
+                if ((new_sc > old_sc && new_tr <= old_tr) || (new_tr < old_tr && f_drop <= f_allow)) {
+                    cand.actions = std::move(new_acts);
+                    cand.sim = std::move(nsim);
+                    improved_any = true;
+                    pass_imp = true;
+                    agent_changed = true;
+                }
+            }
+        }
+        if (!pass_imp) break;
     }
     return improved_any;
 }
@@ -3223,7 +3627,7 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
         best_obj = best.objective();
     }
     std::vector<std::vector<int>> acts;
-    if (!build_actions(B, ds, best, refuel_idx, rlegs, acts, cfg.ref_expansions)) return out;
+    if (!build_actions(B, ds, best, refuel_idx, rlegs, acts, cfg.ref_expansions, cfg.multi_team)) return out;
     SimDayResult sim = simulate_day(B, ds, acts);
     if (!sim.valid) return out;
     out.valid = true;
@@ -3269,10 +3673,10 @@ static RolloutScore rollout_future(
     cur_ds.prev_road_stays = sim0.cur_road_stays;
     cur_ds.seen_brands = ds0.seen_brands | sim0.brands_mask;
 
-    double discount = 1.0;
+    static constexpr double kStepWeights[4] = {0.72, 0.32, 0.12, 0.05};
     for (int step = 0; step < rollout_days && cur_ds.day < B.total_days; ++step) {
         if (std::chrono::steady_clock::now() >= deadline) break;
-        discount *= 0.82;
+        double discount = kStepWeights[std::min(step, 3)];
         int cur_S = B.day_steps[cur_ds.day];
         CandidateResult best_r;
         auto try_mode = [&](PlanMode pm, double kap, double lsc, bool use_pack) {
@@ -3288,6 +3692,7 @@ static RolloutScore rollout_future(
             sc.hard_brand = true;
             sc.use_pool_pack = use_pack;
             sc.ref_expansions = 800;
+            sc.multi_team = multi_team;
             auto r = run_single_plan(B, cur_ds, sc, deadline);
             if (!r.valid) return;
             auto rk = std::make_tuple(r.sim.new_brands, r.sim.today_brands, r.sim.servings);
@@ -3298,7 +3703,7 @@ static RolloutScore rollout_future(
         try_mode(PlanMode::MEET, 0.0, 1.0, false);
         if (cur_S <= (int)(1.18 * B.fuel_limit)) try_mode(PlanMode::MEET, 0.0, 0.2, false);
         try_mode(PlanMode::DEPOT, 0.0, 1.0, false);
-        if (!multi_team && B.busy_th <= 2) try_mode(PlanMode::MEET, 1.5, 1.0, false);
+        if (!multi_team && B.busy_th <= 3) try_mode(PlanMode::MEET, (B.busy_th <= 2 ? 1.5 : 0.8), 0.6, false);
         if (best_r.valid && best_r.sim.today_brands < B.n_brands) {
             try_mode(PlanMode::MEET, 0.0, 0.0, true);
         }
@@ -3373,6 +3778,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         c.end_targets = etgt;
         c.stop_after_brands = stop_br;
         c.spread_mode = smode;
+        c.multi_team = P.multi_team;
         jobs.push_back(c);
     };
 
@@ -3418,6 +3824,9 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     } else if (B.busy_th <= 3) {
         add_job(PlanMode::MEET,  1.0, 1.0, 3, 0.0);
         add_job(PlanMode::MEET,  1.0, 0.25, 4, P.anneal);
+    } else if (B.busy_th <= 4) {
+        add_job(PlanMode::MEET,  0.9, 0.4, 3, P.anneal);
+        add_job(PlanMode::MEET,  1.2, 1.0, 4, 0.0);
     }
 
     // Load-aware road avoidance starts (only when our own stays drive traffic, i.e. !multi_team)
@@ -3425,10 +3834,10 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     int next2_S = (ds.day + 2 < B.total_days) ? B.day_steps[ds.day + 2] : 9999;
     bool tight_c2_regime = (!last_day && B.n_spots >= 6) &&
         ((B.n_brands * 4 >= B.n_spots * 3 && (next_S <= 105 || next2_S <= 95)) || (next_S <= 72));
-    if (!P.multi_team && ds.day > 0 && (B.busy_th <= 3 || next_S <= 85)) {
+    if (!P.multi_team && !last_day && ds.day > 0 && (B.busy_th <= 5 || next_S <= 85)) {
         add_job(PlanMode::MEET, 0.0, 0.5,  41, 0.0,      1.6, nullptr);
         add_job(PlanMode::MEET, 0.0, 0.25, 42, P.anneal, 2.6, nullptr);
-        if (next_S <= 85) {
+        if (next_S <= 85 || B.busy_th <= 4) {
             add_job(PlanMode::MEET, 0.0, 1.0, 43, 0.0, 2.2, nullptr);
         }
     }
@@ -3494,6 +3903,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         double skl = (!P.multi_team && ds.day > 0) ? 2.2 : 0.0;
         add_job(PlanMode::MEET, sk1, 0.5, 74, P.anneal, skl, &kcenter_anchors, false, 3);
         if (tight_c2_regime) {
+            add_job(PlanMode::MEET,  sk2, 0.35, 76, P.anneal, skl, &kcenter_anchors, false, 4);
             add_job(PlanMode::MEET,  sk1, 0.8, 71, 0.0,      skl, &kcenter_anchors, true, 1);
             add_job(PlanMode::MEET,  sk2, 0.4, 72, P.anneal, skl, &kcenter_anchors, true, 1);
             add_job(PlanMode::MEET,  sk1, 0.6, 73, P.anneal, skl, &kcenter_anchors, true, 2);
@@ -3547,6 +3957,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
             c.pass_through = P.pass_through;
             c.hard_brand = true;
             c.use_pool_pack = true;
+            c.multi_team = P.multi_team;
             blitz.push_back(c);
         }
         std::vector<CandidateResult> bres(blitz.size());
@@ -3637,6 +4048,62 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         }
     }
 
+    // Zero-Loss Intra-Day Multi-Agent Road Decongestion Polish on top candidates (!multi_team && !last_day)
+    // Keeps BOTH original and decongested twin in `uniq` so 3-day rollout judges any fuel/endpoint trade-off!
+    if (!P.multi_team && !last_day && std::chrono::steady_clock::now() < hard_dl) {
+        std::vector<int> dec_ids;
+        for (int i = 0; i < (int)uniq.size(); ++i) {
+            if (uniq[i].sim.new_brands == best_c1 && uniq[i].sim.today_brands >= best_c2 - 1 &&
+                (uniq[i].sim.jammed_next > 0 || uniq[i].sim.congested_next > 2)) {
+                dec_ids.push_back(i);
+            }
+        }
+        std::sort(dec_ids.begin(), dec_ids.end(), [&](int a, int b) {
+            return std::make_tuple(uniq[a].sim.new_brands, uniq[a].sim.today_brands, uniq[a].sim.servings, -uniq[a].sim.jammed_next)
+                 > std::make_tuple(uniq[b].sim.new_brands, uniq[b].sim.today_brands, uniq[b].sim.servings, -uniq[b].sim.jammed_next);
+        });
+        if ((int)dec_ids.size() > 8) {
+            std::vector<int> kept(dec_ids.begin(), dec_ids.begin() + 8);
+            int sp_added = 0;
+            for (size_t i = 8; i < dec_ids.size() && sp_added < 2; ++i) {
+                if (uniq[dec_ids[i]].is_spread) { kept.push_back(dec_ids[i]); sp_added++; }
+            }
+            dec_ids = std::move(kept);
+        }
+        std::vector<CandidateResult> dec_extras(dec_ids.size());
+        {
+            std::atomic<size_t> next_d{0};
+            int nw = std::min((int)dec_ids.size(), n_threads);
+            std::vector<std::thread> workers;
+            for (int w = 0; w < nw; ++w) {
+                workers.emplace_back([&]() {
+                    while (true) {
+                        size_t di = next_d.fetch_add(1);
+                        if (di >= dec_ids.size()) break;
+                        if (std::chrono::steady_clock::now() >= hard_dl) break;
+                        CandidateResult copy = uniq[dec_ids[di]];
+                        if (decongest_candidate(B, ds, copy, 3)) {
+                            copy.is_decongested = true;
+                            dec_extras[di] = std::move(copy);
+                        }
+                    }
+                });
+            }
+            for (auto& th : workers) th.join();
+        }
+        for (auto& ex : dec_extras) {
+            if (!ex.valid) continue;
+            uint64_t h = hash_actions(ex.actions);
+            if (seen_h.count(h)) continue;
+            seen_h[h] = true;
+            if (ex.sim.new_brands > best_c1 || (ex.sim.new_brands == best_c1 && ex.sim.today_brands > best_c2)) {
+                best_c1 = ex.sim.new_brands;
+                best_c2 = ex.sim.today_brands;
+            }
+            uniq.push_back(std::move(ex));
+        }
+    }
+
     if (last_day || P.rollout_days <= 0) {
         auto best_it = std::max_element(uniq.begin(), uniq.end(), [](const CandidateResult& a, const CandidateResult& b) {
             return std::make_tuple(a.sim.new_brands, a.sim.today_brands, a.sim.servings)
@@ -3695,12 +4162,16 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
              > std::make_tuple(sb.new_brands, sb.today_brands, sb.servings);
     });
 
-    // Phase 2b: Multi-day Discounted Rollout on top 8 candidates in parallel across all cores!
-    int eff_horizon = std::min(P.rollout_days, B.total_days - 1 - ds.day);
+    // Phase 2b: Adaptive Multi-day Discounted Rollout on top 8 candidates in parallel across all cores!
+    // Use clean 2-day horizon (0.72/0.32) by default to avoid Day-3 noise drowning exact Day-0 C3,
+    // and expand to 3-day horizon whenever C2 is genuinely at risk (short upcoming day or incomplete R1 C2).
+    bool c2_at_risk = (r1_scores[rank_idx[0]].c2 < best_c2 + B.n_brands) ||
+                      (tight_c2_regime && (next_S <= 75 || next2_S <= 72));
+    int want_horizon = c2_at_risk ? P.rollout_days : std::min(P.rollout_days, 2);
+    int eff_horizon = std::min(want_horizon, B.total_days - 1 - ds.day);
     size_t best_ei = rank_idx[0];
     if (eff_horizon >= 2 && rank_idx.size() > 1 && std::chrono::steady_clock::now() < hard_dl) {
         int top_k = std::min((int)rank_idx.size(), std::max(4, std::min(8, n_threads)));
-        bool c2_at_risk = (r1_scores[rank_idx[0]].c2 < best_c2 + B.n_brands) || (next2_S <= 85 && tight_c2_regime);
         if (c2_at_risk && (int)rank_idx.size() > top_k) {
             int spread_in = 0;
             for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_spread) spread_in++;
@@ -3709,6 +4180,31 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                     std::swap(rank_idx[top_k], rank_idx[ri]);
                     top_k++;
                     spread_in++;
+                }
+            }
+        }
+        // Also ensure up to 2 top low-jam decongested twins get evaluated over the full 3-day horizon
+        // (2-day road jam savings often show up most strongly on Day d+2, beyond 1-day Phase 2a!).
+        if (!P.multi_team && (int)rank_idx.size() > top_k) {
+            int dec_in = 0;
+            for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_decongested) dec_in++;
+            for (size_t ri = top_k; ri < rank_idx.size() && dec_in < 2; ++ri) {
+                if (uniq[eval_ids[rank_idx[ri]]].is_decongested) {
+                    std::swap(rank_idx[top_k], rank_idx[ri]);
+                    top_k++;
+                    dec_in++;
+                }
+            }
+        }
+        // Also ensure up to 2 decongested low-jam candidates get evaluated in 2-day rollout!
+        if (!P.multi_team && (int)rank_idx.size() > top_k) {
+            int dec_in = 0;
+            for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_decongested) dec_in++;
+            for (size_t ri = top_k; ri < rank_idx.size() && dec_in < 2; ++ri) {
+                if (uniq[eval_ids[rank_idx[ri]]].is_decongested) {
+                    std::swap(rank_idx[top_k], rank_idx[ri]);
+                    top_k++;
+                    dec_in++;
                 }
             }
         }
@@ -3855,6 +4351,7 @@ static std::vector<int> select_types_mt(const Board& B, const std::vector<int>& 
                             sc.iterations = 350; sc.beam_width = 120;
                             sc.pass_through = true; sc.hard_brand = true;
                             sc.use_pool_pack = false; sc.ref_expansions = 800;
+                            sc.multi_team = multi_team;
                             auto r = run_single_plan(B, ds, sc, dl);
                             if (r.valid) {
                                 auto rk = std::make_tuple(r.sim.new_brands, r.sim.today_brands, r.sim.servings);
