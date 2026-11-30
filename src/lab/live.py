@@ -26,6 +26,7 @@ from ..solvers.base import BaseSolver
 
 
 LIVE_RESULT_PREFIX = "@@HEXUDON_RESULT "
+LIVE_PROGRESS_PREFIX = "@@HEXUDON_PROGRESS "
 
 
 def board_score_ceilings(payload):
@@ -113,6 +114,7 @@ class LiveMatch:
         clock: Callable[[], float] = time.time,
         sleep: Callable[[float], None] = time.sleep,
         out: Callable[[str], None] = print,
+        progress: Optional[Callable[[dict[str, Any]], None]] = None,
     ):
         self.client = client
         self.game_id = game_id
@@ -124,6 +126,7 @@ class LiveMatch:
         self.clock = clock
         self.sleep = sleep
         self.out = out
+        self.progress = progress
         self.log_dir = Path(log_dir) if log_dir else None
         if self.log_dir:
             self.log_dir.mkdir(parents=True, exist_ok=True)
@@ -203,13 +206,22 @@ class LiveMatch:
                 self.sleep(self.poll)
                 continue
             seen = set(state.get("teams", {}).get(self.team_key, {}).get("distinct_types") or [])
-            self.days[day_state.day] = self._play_day(board, team, day_state, deadline, seen)
+            timing = {"day": day + 1, "total_days": n_days, "deadline": deadline}
+            if self.progress is not None:
+                self.progress({**timing, "phase": "solving"})
+            record = self._play_day(board, team, day_state, deadline, seen)
+            self.days[day] = record
+            if self.progress is not None:
+                self.progress({**timing, "phase": "waiting", "final": record["final"],
+                               "solver_seconds": record["main"]["secs"] if record["main"]["error"] != "deadline" else None})
             # Nothing to do until this day closes; the next one opens right after.
             self.sleep(max(0.0, deadline - self.clock()))
         status, result = self._call(self.client.game_result, self.game_id)
         summary = {"game_id": self.game_id, "days": self.days, "result": result if status == 200 else None,
                    "ceilings": board.score_ceilings()}
         self._log("finished", result=summary["result"])
+        if self.progress is not None:
+            self.progress({"phase": "finished"})
         return summary
 
     def _wait_for_config(self) -> tuple[BoardConfig, TeamConfig]:

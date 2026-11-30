@@ -12,7 +12,7 @@ from uuid import UUID
 
 from requests import RequestException
 
-from .live import LIVE_RESULT_PREFIX, board_score_ceilings, official_team_score
+from .live import LIVE_PROGRESS_PREFIX, LIVE_RESULT_PREFIX, board_score_ceilings, official_team_score
 from .practice_web import server_name
 
 
@@ -89,6 +89,7 @@ class ContestRun:
         self._state = {"status": "idle"}
         self._lines = deque(maxlen=160)
         self._results = {}
+        self._progress = {}
         if results_path is not None:
             try:
                 saved = json.loads(results_path.read_text(encoding="utf-8"))
@@ -103,7 +104,8 @@ class ContestRun:
 
     def snapshot(self):
         with self._lock:
-            return {**self._state, "lines": list(self._lines), "results": list(self._results.values())}
+            return {**self._state, "lines": list(self._lines), "results": list(self._results.values()),
+                    "progress": list(self._progress.values())}
 
     def start(self, target: int | str) -> bool:
         if not self.gate.acquire(blocking=False):
@@ -113,6 +115,7 @@ class ContestRun:
         with self._lock:
             self._lines.clear()
             self._results.clear()
+            self._progress.clear()
             self._state = {"status": "running", "target_id": target}
             try:
                 self._process = subprocess.Popen(command, cwd=self.repo, stdout=subprocess.PIPE,
@@ -131,6 +134,17 @@ class ContestRun:
         with process.stdout as output:
             for line in output:
                 with self._lock:
+                    if line.startswith(LIVE_PROGRESS_PREFIX):
+                        try:
+                            progress = json.loads(line[len(LIVE_PROGRESS_PREFIX):])
+                            game_id = progress["id"]
+                            if progress["phase"] == "finished":
+                                self._progress.pop(game_id, None)
+                            else:
+                                self._progress[game_id] = progress
+                        except (ValueError, TypeError, KeyError):
+                            pass
+                        continue
                     if line.startswith(LIVE_RESULT_PREFIX):
                         try:
                             result = json.loads(line[len(LIVE_RESULT_PREFIX):])
@@ -144,6 +158,7 @@ class ContestRun:
         with self._lock:
             stopped = self._state["status"] == "stopping"
             self._state.update(status="stopped" if stopped else ("finished" if code == 0 else "failed"), exit_code=code)
+            self._progress.clear()
             if self._results and self._results_path is not None:
                 snapshot = {"target_id": self._state["target_id"], "results": list(self._results.values())}
                 temporary = self._results_path.with_suffix(".tmp")

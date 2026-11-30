@@ -35,7 +35,7 @@ from src.lab.compare import collapse_by, IncompleteResult, PairMismatch, check_c
 from src.lab import holdout as hold
 from src.lab.benchmark import git_fingerprint
 from src.lab.instances import batch_reference, load_set, load_meta, load_traffic, load_batch_meta, load_for_runner, BatchError, BATCHES, SETS
-from src.lab.live import LIVE_RESULT_PREFIX, LiveMatch, board_score_ceilings, official_team_score
+from src.lab.live import LIVE_PROGRESS_PREFIX, LIVE_RESULT_PREFIX, LiveMatch, board_score_ceilings, official_team_score
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
@@ -323,6 +323,12 @@ def _web_game_result(game_id, name, result, team_id, ceilings=None):
     return True
 
 
+def _web_game_progress(game_id, name, progress):
+    record = {"id": game_id, "name": name, **progress}
+    sys.stdout.write(LIVE_PROGRESS_PREFIX + json.dumps(record) + "\n")
+    sys.stdout.flush()
+
+
 def _autopilot(args, solver_name, params):
     """Join every game of the match as soon as it opens (games can overlap), one thread per game."""
     import threading, time
@@ -340,8 +346,10 @@ def _autopilot(args, solver_name, params):
         c = ProconClient(token=client.token, team_id=client.team_id)
         log_dir = Path(__file__).resolve().parent.parent / "runs" / f"{time.strftime('%Y%m%d_%H%M%S')}_{name}_{gid[:8]}"
         try:
+            progress = (lambda event: _web_game_progress(gid, name, event)) if args.web_events else None
             summary = LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
-                                margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+                                margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True),
+                                progress=progress).play()
             if args.web_events and _web_game_result(gid, name, summary["result"], client.team_id, summary["ceilings"]):
                 reported.add(gid)
         except Exception:
@@ -429,11 +437,14 @@ def cmd_play(args):
         client = ProconClient()
         client.ensure_authenticated()
         team_id = client.team_id
-    summary = LiveMatch(client, game_id, team_id, solver, safe, margin=args.margin, log_dir=log_dir).play()
+    name = args.question or "Câu thi đấu"
+    progress = (lambda event: _web_game_progress(game_id, name, event)) if args.web_events else None
+    summary = LiveMatch(client, game_id, team_id, solver, safe, margin=args.margin, log_dir=log_dir,
+                        progress=progress).play()
     print("\n=== MATCH FINISHED ===")
     print(json.dumps((summary["result"] or {}).get("detail", {}).get(str(team_id)), indent=1))
     if args.web_events:
-        _web_game_result(game_id, args.question or "Câu thi đấu", summary["result"], team_id, summary["ceilings"])
+        _web_game_result(game_id, name, summary["result"], team_id, summary["ceilings"])
 
 
 def main():

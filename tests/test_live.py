@@ -30,10 +30,11 @@ def _safe():
     return make_solver("greedy", refuel_policy="need", path_metric="steps_fuel")
 
 
-def _play(board, team, solver, safe, clock=None):
+def _play(board, team, solver, safe, clock=None, progress=None):
     clock = clock or FakeClock()
     server = FakeServer(board, team, clock=clock)
-    match = LiveMatch(server, "g", 58, solver, safe, clock=clock, sleep=clock.sleep, out=lambda s: None)
+    match = LiveMatch(server, "g", 58, solver, safe, clock=clock, sleep=clock.sleep, out=lambda s: None,
+                      progress=progress)
     summary = match.play()
     return server, summary
 
@@ -45,11 +46,19 @@ def _score(summary):
 
 def test_live_equals_offline_when_safe_plan_is_waiting():
     board, team = _instance()
-    server, summary = _play(board, team, make_solver("planner", iterations=20), make_solver("wait"))
+    progress = []
+    server, summary = _play(board, team, make_solver("planner", iterations=20), make_solver("wait"),
+                            progress=progress.append)
     offline = LabRunner.run_offline(make_solver("planner", iterations=20), board, team).score
     assert server.types == make_solver("planner").select_agent_types(board, team.agents)
     assert all(r["final"] == "main" for r in summary["days"].values())
     assert _score(summary) == (offline.distinct_types, offline.cumulative_daily_types, offline.total_servings)
+    assert [(event["day"], event["phase"]) for event in progress[:-1]] == [
+        (day, phase) for day in range(1, len(board.day_steps) + 1) for phase in ("solving", "waiting")
+    ]
+    assert progress[1]["deadline"] == progress[0]["deadline"]
+    assert progress[1]["final"] == "main"
+    assert progress[-1] == {"phase": "finished"}
 
 
 def test_each_day_keeps_the_better_of_safe_and_main():

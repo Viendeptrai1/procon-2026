@@ -203,6 +203,7 @@ def test_contest_page_checks_match_and_controls_the_cli(practice_server, monkeyp
     with urllib.request.urlopen(base + "/contest/", timeout=5) as page:
         html = page.read().decode("utf-8")
         assert 'id="contest-id"' in html and 'id="contest-results"' in html
+        assert 'id="contest-progress"' in html
     assert request(base, "/api/contest/match?match_id=1")[0] == 400
     assert request(base, "/api/contest/match?match_id=2") == (
         200, {"id": 2, "name": "Competition", "server": "practice.example",
@@ -212,31 +213,43 @@ def test_contest_page_checks_match_and_controls_the_cli(practice_server, monkeyp
     assert client.calls == []
 
     spawn = subprocess.Popen
+    progress = {"phase": "waiting", "day": 7, "total_days": 10, "deadline": 1234,
+                "final": "main", "solver_seconds": .52}
 
     def offline_runner(args, **kwargs):
         assert args[-4:] == ["play", "--web-events", "--match", "2"]
-        return spawn([sys.executable, "-u", "-c", "import time; print('waiting for game'); time.sleep(20)"], **kwargs)
+        command = (
+            "import time\n"
+            "from scripts.run_lab import _web_game_progress\n"
+            f"_web_game_progress('contest-question', 'Thi Q1', {progress!r})\n"
+            "print('waiting for game')\n"
+            "time.sleep(20)"
+        )
+        return spawn([sys.executable, "-X", "utf8", "-u", "-c", command], **kwargs)
 
     monkeypatch.setattr(contest_web.subprocess, "Popen", offline_runner)
     assert request(base, "/api/contest/run", {"match_id": 2, "live": True})[0] == 202
     practice = {"match_id": 1, "question_id": "question", "solver": "wait", "reset": True}
     assert request(base, "/api/practice/run", practice)[0] == 409
-    deadline = time.monotonic() + 2
+    deadline = time.monotonic() + 5
     while time.monotonic() < deadline:
         _, state = request(base, "/api/contest/run")
-        if state["lines"] == ["waiting for game"]:
+        if state["lines"][-1:] == ["waiting for game"]:
             break
         time.sleep(.02)
     else:
         pytest.fail("CLI log was not available in the web status")
+    assert state["progress"] == [{"id": "contest-question", "name": "Thi Q1", **progress}]
     assert request(base, "/api/contest/stop", {})[0] == 200
     deadline = time.monotonic() + 2
     while time.monotonic() < deadline:
-        if request(base, "/api/contest/run")[1]["status"] == "stopped":
+        _, state = request(base, "/api/contest/run")
+        if state["status"] == "stopped":
             break
         time.sleep(.02)
     else:
         pytest.fail("Contest runner did not stop")
+    assert state["progress"] == []
 
 
 def test_contest_accepts_bare_uuid_and_blocks_finished_games(practice_server, monkeypatch):

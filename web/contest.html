@@ -43,6 +43,10 @@
           <h2 id="log-heading">Nhật ký thi đấu</h2>
           <span class="badge" id="contest-status" role="status">Sẵn sàng</span>
         </div>
+        <section class="result" id="contest-progress" aria-labelledby="contest-progress-heading" hidden>
+          <h3 id="contest-progress-heading">Tiến độ nộp bài</h3>
+          <ul class="contest-questions" id="contest-progress-rows"></ul>
+        </section>
         <section class="result" id="contest-results" aria-labelledby="contest-results-heading" hidden>
           <h3 id="contest-results-heading">Kết quả chính thức của đội</h3>
           <p class="hint" id="contest-result-message" role="status" hidden></p>
@@ -63,6 +67,7 @@
               <tbody id="contest-result-rows"></tbody>
             </table>
             <p class="hint" id="contest-result-ceilings" hidden>Mẫu số là mức tối đa theo map và tồn kho, chưa tính đường đi, xăng và giao thông.</p>
+            <p class="hint">BTC cộng thời gian từ lúc mở mỗi ngày đến lần nộp hợp lệ cuối cùng của ngày đó.</p>
           </div>
         </section>
         <pre class="contest-log" id="contest-log" tabindex="0" aria-label="Log runner thi đấu">Nhật ký sẽ xuất hiện sau khi bắt đầu.</pre>

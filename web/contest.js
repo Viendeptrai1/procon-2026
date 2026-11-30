@@ -6,6 +6,7 @@ const feedback = byId('contest-feedback');
 const states = { idle: 'Sẵn sàng', running: 'Đang theo dõi', stopping: 'Đang dừng', stopped: 'Đã dừng', finished: 'Đã xong', failed: 'Lỗi runner' };
 const gameStates = { pending: 'Chưa mở', selecting_agents: 'Đang chọn xe', in_progress: 'Đang thi', finished: 'Đã kết thúc' };
 const formatNumber = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 });
+const progressPrefix = '@@HEXUDON_PROGRESS ';
 let match;
 let lastRun;
 let busy = false;
@@ -124,6 +125,45 @@ byId('contest-form').addEventListener('submit', async (event) => {
   }
 });
 
+function progressFromLog(lines) {
+  const games = new Map();
+  for (const line of lines) {
+    if (!line.startsWith(progressPrefix)) continue;
+    try {
+      const event = JSON.parse(line.slice(progressPrefix.length));
+      if (!event?.id) continue;
+      if (event.phase === 'finished') games.delete(event.id);
+      else games.set(event.id, event);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+    }
+  }
+  return [...games.values()];
+}
+
+function renderProgress(state) {
+  const progress = state.status === 'running' ? (state.progress ?? progressFromLog(state.lines)) : [];
+  const now = Date.now() / 1000;
+  const rows = progress.map(({ name, day, total_days: total, phase, deadline, final, solver_seconds: solverSeconds }) => {
+    const row = document.createElement('li');
+    const remaining = Math.max(0, Math.ceil(deadline - now));
+    const parts = [`Ngày ${day}/${total}`];
+    if (typeof state.target_id === 'number') parts.unshift(name);
+    if (phase === 'solving') {
+      parts.push(remaining ? `Đang tính và nộp bài · Còn ${remaining} giây` : 'Đã tới hạn nộp · Đang kiểm tra phản hồi');
+    } else {
+      parts.push(final ? 'BTC đã nhận bài' : 'Chưa xác nhận nộp thành công');
+      if (solverSeconds != null) parts.push(`Tính phương án chính ${formatNumber.format(solverSeconds)} giây`);
+      parts.push(day === total ? 'Chờ BTC chốt kết quả' : 'Chờ BTC mở ngày tiếp theo');
+      if (remaining) parts.push(`Còn ${remaining} giây tới hạn`);
+    }
+    row.textContent = parts.join(' · ');
+    return row;
+  });
+  byId('contest-progress').hidden = rows.length === 0;
+  byId('contest-progress-rows').replaceChildren(...rows);
+}
+
 function render(state) {
   lastRun = state;
   busy = state.status === 'running' || state.status === 'stopping';
@@ -131,12 +171,14 @@ function render(state) {
   status.dataset.state = state.status;
   status.textContent = [states[state.status], state.target_id].filter(Boolean).join(' · ');
   const log = byId('contest-log');
-  const text = state.lines.join('\n') || (busy ? 'Đang mở runner…' : 'Nhật ký sẽ xuất hiện sau khi bắt đầu.');
+  const text = state.lines.filter((line) => !line.startsWith(progressPrefix)).join('\n')
+    || (busy ? 'Đang mở runner…' : 'Nhật ký sẽ xuất hiện sau khi bắt đầu.');
   if (log.textContent !== text) {
     const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
     log.textContent = text;
     if (nearBottom) log.scrollTop = log.scrollHeight;
   }
+  renderProgress(state);
   renderResults();
   updateControls();
 }
