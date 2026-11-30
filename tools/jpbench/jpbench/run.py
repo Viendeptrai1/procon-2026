@@ -42,18 +42,21 @@ def _task(args_d: dict, name: str, key):
     """Runs in a worker process: reload the one instance (boards are cheap to load) and play it."""
     os.environ.setdefault("RAYON_NUM_THREADS", str(args_d["workers"]))
     os.environ.setdefault("OMP_NUM_THREADS", str(args_d["workers"]))
+    meta = {}
     if args_d.get("files"):
         board, team, traffic = load_file(args_d["files"][name])
     else:
         loaded = load_for_runner(args_d["set"], only=name)
         (_n, board, team), = [i for i in loaded["instances"] if i[0] == name]
         traffic = loaded["traffic"].get(name)
+        meta = loaded.get("meta", {}).get(name, {})
     work = Path(args_d["workroot"]) / name
     try:
         if args_d["team"] == "repo":
             from .repo import run_one
             rec = run_one(name, board, team, traffic, solver=args_d["solver"], params=args_d["params"],
-                          seed=args_d["repo_seed"], workdir=work, key=key)
+                          seed=args_d["repo_seed"], workdir=work, key=key, detail_dir=args_d.get("detail_dir"),
+                          meta=meta, keep_trace=args_d.get("trace", False), label=args_d.get("label"))
         elif args_d["team"] == "akashi":
             from .akashi import run_one
             rec = run_one(name, board, team, traffic, binary=args_d["akashi_bin"], workdir=work,
@@ -116,6 +119,10 @@ def main(argv=None) -> int:
     ap.add_argument("--workroot", default=None, help="per-instance logs (default: <out>.work/)")
     ap.add_argument("--keep", action="store_true", help="keep the per-match Sendai tree (debug)")
     ap.add_argument("--log-every", type=float, default=30.0, help="seconds between progress lines")
+    ap.add_argument("--detail-dir", default=None,
+                    help="with --team repo: write one gzip JSON per match with every day / agent (jpbench/detail.py)")
+    ap.add_argument("--trace", action="store_true", help="with --detail-dir: also keep every agent position per step")
+    ap.add_argument("--label", default=None, help="label stored in the result (default: solver key)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
@@ -178,7 +185,9 @@ def main(argv=None) -> int:
     args_d = {"team": a.team, "set": a.set, "akashi_bin": a.akashi_bin, "sendai_dir": a.sendai_dir,
               "workers": a.workers, "time_scale": a.time_scale, "seed": a.seed, "solver_args": a.solver_arg,
               "workroot": str(workroot), "keep": a.keep, "files": files,
-              "solver": a.solver, "params": params, "repo_seed": a.repo_seed}
+              "solver": a.solver, "params": params, "repo_seed": a.repo_seed,
+              "detail_dir": str(Path(a.detail_dir).resolve()) if a.detail_dir else None, "trace": a.trace,
+              "label": a.label}
     t0 = time.time()
     stop = threading.Event()
     finished: set[str] = set()
@@ -248,7 +257,7 @@ def main(argv=None) -> int:
     if aborted:
         return 3
     recs = [done[n] for n in names if n in done]
-    label = {"akashi": "jp_akashi", "sendai": "jp_sendai"}.get(a.team) or f"{a.solver}"
+    label = a.label or {"akashi": "jp_akashi", "sendai": "jp_sendai"}.get(a.team) or f"{a.solver}"
     result = {
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "git": {"sha": "jpbench-" + _git(HERE.parent), "dirty": _dirty(HERE.parent)},

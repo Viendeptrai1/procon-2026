@@ -93,6 +93,15 @@ class BoardConfig:
     def __post_init__(self):
         self.spots_by_pos = {spot.pos: spot for spot in self.spots}
 
+    def score_ceilings(self) -> dict[str, int]:
+        brands = len({spot.brand for spot in self.spots})
+        days = len(self.day_steps)
+        return {
+            "distinct_types": brands,
+            "cumulative_daily_types": brands * days,
+            "total_servings": sum(spot.max_stocks for spot in self.spots) * days,
+        }
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> BoardConfig:
         map_data = data.get("map", {})

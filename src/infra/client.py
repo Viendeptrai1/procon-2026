@@ -107,7 +107,7 @@ class ProconClient:
             return f"{question_id}:{self.team_id}"
         return question_id
 
-    def get_board(self, game_id: str) -> BoardConfig:
+    def get_board(self, game_id: str, *, require_practice: bool = False) -> BoardConfig:
         """Fetch board configuration from game engine."""
         formatted_id = self.format_game_id(game_id)
         url = f"{self.base_url}/api/game/board"
@@ -118,6 +118,8 @@ class ProconClient:
         )
         resp.raise_for_status()
         data = resp.json()
+        if require_practice and data.get("is_practice") is not True:
+            raise ValueError("Server không xác nhận đây là đề luyện tập có thể chạy.")
         return BoardConfig.from_dict(data)
 
     def get_config(self, game_id: str) -> TeamConfig:
@@ -201,6 +203,10 @@ class ProconClient:
         resp.raise_for_status()
         return resp.json()
 
+    def get_practice_replay(self, game_id: str) -> tuple[int, Any]:
+        """Return the saved per-day replay for our own practice session."""
+        return self._game_get("practice/peer", self.format_game_id(game_id))
+
     # Raw game endpoints for the live (clock-driven) match. They return (HTTP status, JSON body) instead of
     # raising, because 409 "not open yet" and 4xx "invalid plan" are normal answers during a match.
 
@@ -234,8 +240,20 @@ class ProconClient:
         """Current day: agents, traffic, endsAt. 409 before the first day opens."""
         return self._game_get("day", game_id)
 
+    def game_board(self, game_id: str) -> tuple[int, Any]:
+        """Read a clock-driven board using the unmodified game ID."""
+        return self._game_get("board", game_id)
+
     def game_result(self, game_id: str) -> tuple[int, Any]:
         return self._game_get("result", game_id)
+
+    def game_actions(self, game_id: str) -> tuple[int, Any]:
+        """Read submission history for a clock-driven game, using its bare game ID."""
+        return self._game_get("actions", game_id)
+
+    def game_replay(self, game_id: str) -> tuple[int, Any]:
+        """Read the organizer's replay after the game; no actions are sent."""
+        return self._game_get("replay", game_id)
 
     def game_select_types(self, game_id: str, types: list[int]) -> tuple[int, Any]:
         return self._game_post("agent-types", {"game_id": game_id, "types": types})

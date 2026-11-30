@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thi đấu · HEXUDON Lab</title>
+  <link rel="stylesheet" href="/practice.css">
+  <script src="/contest.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/contest/"><span class="hex" aria-hidden="true"></span> HEXUDON Lab</a>
+      <a href="/practice/" class="muted-link">Luyện tập</a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Thi đấu</h1>
+      <p>Nhập ID trận để theo dõi cả trận, hoặc UUID để chơi một câu. Runner dùng C++ v4.5.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="match-heading">
+        <div class="panel-head"><h2 id="match-heading">Trận của đội</h2></div>
+        <form id="contest-form" class="contest-form">
+          <label for="contest-id">ID trận hoặc UUID của câu</label>
+          <div class="contest-lookup">
+            <input id="contest-id" type="text" maxlength="36" spellcheck="false" required>
+            <button type="submit" class="secondary" id="contest-check">Kiểm tra trận</button>
+          </div>
+        </form>
+        <p id="contest-feedback" class="hint" role="status">Kiểm tra trận để xem danh sách câu trước khi nộp.</p>
+        <div id="contest-details" class="match-config" hidden>
+          <h3 id="contest-name"></h3>
+          <p class="hint" id="contest-server"></p>
+          <ul class="contest-questions" id="contest-questions"></ul>
+          <button type="button" class="primary" id="contest-start" disabled>Bắt đầu nộp thi thật</button>
+          <p class="hint timing-note">Chương trình chờ cửa sổ chọn xe và gửi bài tới server đang kết nối.</p>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="log-heading">
+        <div class="panel-head">
+          <h2 id="log-heading">Nhật ký thi đấu</h2>
+          <span class="badge" id="contest-status" role="status">Sẵn sàng</span>
+        </div>
+        <section class="result" id="contest-results" aria-labelledby="contest-results-heading" hidden>
+          <h3 id="contest-results-heading">Kết quả chính thức của đội</h3>
+          <p class="hint" id="contest-result-message" role="status" hidden></p>
+          <p class="hint" id="contest-result-restored" hidden>Kết quả lượt chạy gần nhất đã lưu trên máy.</p>
+          <div class="daily-table" id="contest-result-table" hidden>
+            <table aria-labelledby="contest-results-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Câu</th>
+                  <th scope="col">Hạng</th>
+                  <th scope="col">Số loại cả câu</th>
+                  <th scope="col">Tổng loại theo ngày</th>
+                  <th scope="col">Số phần</th>
+                  <th scope="col">Tổng thời gian phản hồi</th>
+                  <th scope="col">Lỡ chọn xe</th>
+                </tr>
+              </thead>
+              <tbody id="contest-result-rows"></tbody>
+            </table>
+            <p class="hint" id="contest-result-ceilings" hidden>Mẫu số là mức tối đa theo map và tồn kho, chưa tính đường đi, xăng và giao thông.</p>
+          </div>
+        </section>
+        <pre class="contest-log" id="contest-log" tabindex="0" aria-label="Log runner thi đấu">Nhật ký sẽ xuất hiện sau khi bắt đầu.</pre>
+        <button type="button" class="secondary" id="contest-stop" disabled>Dừng runner</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

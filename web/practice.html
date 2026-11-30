@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chạy luyện tập · HEXUDON Lab</title>
+  <link rel="stylesheet" href="/practice.css">
+  <script src="/practice.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/practice/"><span class="hex" aria-hidden="true"></span> HEXUDON Lab</a>
+      <nav class="topbar-nav" aria-label="Chế độ">
+        <a href="/contest/" class="muted-link">Thi đấu</a>
+        <a href="/" class="muted-link">Mô phỏng bản đồ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Chạy luyện tập</h1>
+      <p>Chọn đề và thuật toán. Laptop tính tuyến rồi gửi hành động từng ngày lên server luyện tập.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="configuration">
+        <div class="panel-head">
+          <h2 id="configuration">Chọn bài chạy</h2>
+          <button class="secondary" id="connect" type="button">Tải đề từ server</button>
+        </div>
+        <p id="connection" class="connection" role="status">Chưa tải danh sách đề.</p>
+        <form id="practice-form">
+          <label for="match">Trận luyện tập</label>
+          <select id="match" required disabled><option value="">Chọn trận luyện tập</option></select>
+          <label for="question">Đề</label>
+          <select id="question" required disabled><option value="">Chọn đề</option></select>
+          <label for="solver">Thuật toán</label>
+          <select id="solver" required disabled><option value="">Đang tải thuật toán…</option></select>
+          <button class="primary" id="run" type="submit" disabled>Đặt lại và chạy</button>
+          <p class="hint" id="reset-note">Bàn tập của đề đã chọn sẽ được đặt lại về ngày 1.</p>
+          <p class="error" id="form-error" role="alert" hidden></p>
+        </form>
+        <section class="match-config" aria-labelledby="match-config-title">
+          <h2 id="match-config-title">Cấu hình đề</h2>
+          <p id="config-status" class="hint" role="status">Chọn đề để xem cấu hình và điểm trần.</p>
+          <div id="config-body" hidden>
+            <dl class="config-grid" id="config-facts"></dl>
+            <h3>Điểm trần lý thuyết</h3>
+            <dl class="score-grid" id="ceilings"></dl>
+            <div class="patrol-cap">
+              <h3>Trần số phần theo xe tuần tra</h3>
+              <p><strong id="patrol-cap-value">—</strong> phần</p>
+              <p id="patrol-cap-basis" class="hint"></p>
+            </div>
+            <p class="hint">Mỗi điểm bán giới hạn theo tồn kho và số xe tuần tra. Tuyến đi, nhiên liệu và giao thông có thể khiến điểm thực tế thấp hơn.</p>
+            <details>
+              <summary>Xem cấu hình từng ngày</summary>
+              <table>
+                <thead><tr><th scope="col">Ngày</th><th scope="col">Bước mỗi xe</th><th scope="col">Hạn nộp</th></tr></thead>
+                <tbody id="config-days"></tbody>
+              </table>
+            </details>
+          </div>
+        </section>
+      </section>
+      <section class="panel run-panel" aria-labelledby="activity">
+        <div class="panel-head">
+          <h2 id="activity">Tiến độ nộp</h2>
+          <span class="badge" id="status">Sẵn sàng</span>
+        </div>
+        <div class="run-status" aria-live="polite">
+          <p id="phase">Tiến độ sẽ hiện khi bạn bắt đầu lượt chạy.</p>
+          <p id="board-details" class="hint" hidden></p>
+        </div>
+        <div id="progress-wrap" hidden>
+          <progress id="progress" aria-label="Số ngày đã nộp"></progress>
+          <p class="hint" id="progress-label"></p>
+        </div>
+        <div id="result" class="result" hidden>
+          <h3 id="result-title">Điểm từ server</h3>
+          <p class="error" id="score-error" hidden></p>
+          <dl class="score-grid" id="score-metrics" hidden></dl>
+          <details id="raw-score" hidden>
+            <summary>Xem JSON kết quả</summary>
+            <pre id="score-json"></pre>
+          </details>
+        </div>
+        <div id="days-wrap" hidden>
+          <div class="daily-table" tabindex="0" aria-label="Kết quả từng ngày">
+            <table>
+              <thead><tr><th scope="col">Ngày</th><th scope="col">Số loại</th><th scope="col">Số phần</th><th scope="col">Tính tuyến</th><th scope="col">Hạn nộp</th><th scope="col">Phản hồi</th></tr></thead>
+              <tbody id="days"></tbody>
+              <tfoot><tr><th scope="row">Tổng theo ngày</th><td id="day-total-types">—</td><td id="day-total-servings">—</td><td id="day-total-count" colspan="3"></td></tr></tfoot>
+            </table>
+          </div>
+          <p id="daily-score-source" class="hint timing-note"></p>
+          <p class="hint timing-note">Tính tuyến là thời gian solver chạy trên laptop. Hạn nộp là số giây server cấu hình cho ngày đó.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

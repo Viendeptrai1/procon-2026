@@ -10,6 +10,7 @@ Commands:
   submit --question Q01   Execute a solver and submit actions live to the practice server.
   play -q Q06 --set mock  Play a real, clock-driven match (or rehearse one offline with --fake).
   games --match 14        List a match's games and their live status (read-only).
+  game-report -g ID       Read the result, actions, or replay of a competition game.
 """
 
 from __future__ import annotations
@@ -17,6 +18,9 @@ import sys
 import json
 import argparse
 from pathlib import Path
+
+from dotenv import load_dotenv
+from requests import RequestException
 
 # Add repo root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -31,7 +35,7 @@ from src.lab.compare import collapse_by, IncompleteResult, PairMismatch, check_c
 from src.lab import holdout as hold
 from src.lab.benchmark import git_fingerprint
 from src.lab.instances import batch_reference, load_set, load_meta, load_traffic, load_batch_meta, load_for_runner, BatchError, BATCHES, SETS
-from src.lab.live import LiveMatch
+from src.lab.live import LIVE_RESULT_PREFIX, LiveMatch, board_score_ceilings, official_team_score
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
@@ -293,21 +297,53 @@ def cmd_games(args):
               f"ours: selected={ours.get('types_selected')} missed={ours.get('missed_selection')} days={ours.get('days_submitted')}")
 
 
+def cmd_game_report(args):
+    if ":" in args.game_id:
+        raise SystemExit("Use the bare competition game ID, without a team suffix.")
+    client = ProconClient()
+    read = {"result": client.game_result, "actions": client.game_actions, "replay": client.game_replay}[args.part]
+    status, body = read(args.game_id)
+    if status != 200:
+        raise SystemExit(f"/api/game/{args.part} returned HTTP {status}.")
+    output = json.dumps(body, ensure_ascii=False, indent=2)
+    if args.out:
+        args.out.write_text(output + "\n", encoding="utf-8")
+        print(f"Saved {args.part} to {args.out}")
+    else:
+        print(output)
+
+
+def _web_game_result(game_id, name, result, team_id, ceilings=None):
+    score = official_team_score(result, team_id)
+    if score is None:
+        return False
+    record = {"id": game_id, "name": name, "score": score, "ceilings": ceilings}
+    sys.stdout.write(LIVE_RESULT_PREFIX + json.dumps(record) + "\n")
+    sys.stdout.flush()
+    return True
+
+
 def _autopilot(args, solver_name, params):
     """Join every game of the match as soon as it opens (games can overlap), one thread per game."""
     import threading, time
     client = ProconClient()
     client.ensure_authenticated()
+    match = next((m for m in client.get_matches() if str(m.get("id")) == str(args.match)), None)
+    if not match or match.get("is_practice") is not False:
+        raise SystemExit("play --match requires a visible competition match ID. Use games to list matches.")
     games = _match_games(client, args.match)
     started: dict[str, threading.Thread] = {}
+    reported: set[str] = set()
     print(f"=== AUTOPILOT match #{args.match}: {len(games)} games; Ctrl-C to stop ===")
 
     def run(name, gid):
         c = ProconClient(token=client.token, team_id=client.team_id)
         log_dir = Path(__file__).resolve().parent.parent / "runs" / f"{time.strftime('%Y%m%d_%H%M%S')}_{name}_{gid[:8]}"
         try:
-            LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
-                      margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+            summary = LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
+                                margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+            if args.web_events and _web_game_result(gid, name, summary["result"], client.team_id, summary["ceilings"]):
+                reported.add(gid)
         except Exception:
             print(f"[{name}] CRASHED, will rejoin while the game is open:\n{__import__('traceback').format_exc()}", flush=True)
 
@@ -324,7 +360,28 @@ def _autopilot(args, solver_name, params):
             except Exception as exc:
                 print(f"[{name}] poll error ({type(exc).__name__}: {exc}), will retry", flush=True)
                 continue
-            if status == 200 and isinstance(st, dict) and st.get("status") in ("selecting_agents", "in_progress"):
+            if status != 200 or not isinstance(st, dict):
+                continue
+            if args.web_events and st.get("status") == "finished" and gid not in reported:
+                if str(client.team_id) not in (st.get("teams") or {}):
+                    continue
+                try:
+                    code, result = client.game_result(gid)
+                    if code != 200:
+                        continue
+                    ceilings = None
+                    try:
+                        board_code, board_body = client.game_board(gid)
+                        if board_code == 200:
+                            ceilings = board_score_ceilings(board_body)
+                    except RequestException as exc:
+                        print(f"[{name}] board read failed ({type(exc).__name__}); showing official score", flush=True)
+                    if _web_game_result(gid, name, result, client.team_id, ceilings):
+                        reported.add(gid)
+                except Exception as exc:
+                    print(f"[{name}] result read failed ({type(exc).__name__}), will retry", flush=True)
+            if st.get("status") in ("selecting_agents", "in_progress"):
+                reported.discard(gid)
                 print(f"[{name}] {st['status']} -> joining", flush=True)
                 started[gid] = threading.Thread(target=run, args=(name, gid), daemon=True)
                 started[gid].start()
@@ -332,12 +389,28 @@ def _autopilot(args, solver_name, params):
 
 
 def cmd_play(args):
+    if args.fake and not args.question:
+        raise SystemExit("play --fake requires a cached question with -q. It cannot be used with --match or -g.")
+    if args.set == "dev_tr" and not args.fake:
+        raise SystemExit("The synthetic dev_tr set can only be played with --fake.")
+    if args.question and args.set == "practice" and not args.fake:
+        raise SystemExit("Use submit for practice, or play --fake to rehearse on a cached practice question.")
+    if args.game_id and ":" in args.game_id:
+        raise SystemExit("play -g requires the bare competition game ID, without a team suffix.")
     solver_name, params = (args.solver, _parse_params(args.param)) if args.solver else CHAMPION
     if args.match is not None:
         return _autopilot(args, solver_name, params)
     solver = make_solver(solver_name, **params)
     safe = make_solver(SAFE[0], **SAFE[1])
-    if args.game_id:
+    traffic = None
+    if args.set == "dev_tr":
+        loaded = load_for_runner("dev_tr", only=args.question)
+        if len(loaded["instances"]) != 1:
+            raise SystemExit(f"No dev_tr scenario found for {args.question}.")
+        name, board, team = loaded["instances"][0]
+        game_id, data = board.game_id or name, None
+        traffic = loaded["traffic"][name]
+    elif args.game_id:
         game_id, data = args.game_id, None
     else:
         game_id, data = _find_question(args.question, args.set)
@@ -346,14 +419,12 @@ def cmd_play(args):
     print(f"=== {'FAKE ' if args.fake else 'LIVE '}MATCH {game_id}: main={solver.name} {params}, safe=greedy_sf, "
           f"margin {args.margin}s; log {log_dir} ===")
     if args.fake:
-        if data is None:
-            print("Error: --fake needs -q (a cached question) for the board")
-            sys.exit(1)
-        board = BoardConfig.from_dict(data)
+        if data is not None:
+            board = BoardConfig.from_dict(data)
+            team = TeamConfig(game_id=game_id, agents=data["teams"][0]["agents"])
         if args.day_seconds:
             board.day_seconds = [args.day_seconds] * len(board.day_steps)
-        team = TeamConfig(game_id=game_id, agents=data["teams"][0]["agents"])
-        client, team_id = FakeServer(board, team, selection_seconds=3.0), 58
+        client, team_id = FakeServer(board, team, selection_seconds=3.0, traffic=traffic), 58
     else:
         client = ProconClient()
         client.ensure_authenticated()
@@ -361,10 +432,13 @@ def cmd_play(args):
     summary = LiveMatch(client, game_id, team_id, solver, safe, margin=args.margin, log_dir=log_dir).play()
     print("\n=== MATCH FINISHED ===")
     print(json.dumps((summary["result"] or {}).get("detail", {}).get(str(team_id)), indent=1))
+    if args.web_events:
+        _web_game_result(game_id, args.question or "Câu thi đấu", summary["result"], team_id, summary["ceilings"])
 
 
 def main():
     parser = argparse.ArgumentParser(description="Procon 2026 HEXUDON Solution Lab CLI")
+    parser.add_argument("--env-file", type=Path, help="Load connection settings from this file for the current command")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
     subparsers.add_parser("test-conn", help="Test server connection and authentication")
@@ -428,17 +502,27 @@ def main():
     target.add_argument("-q", "--question", help="Cached question name or ID (e.g. Q06)")
     target.add_argument("-g", "--game-id", help="Raw game id from the server")
     target.add_argument("--match", type=int, help="Autopilot: join every game of this match as it opens")
-    play_parser.add_argument("--set", default="practice", choices=["practice", "mock"], help="Where -q is cached")
+    play_parser.add_argument("--set", default="practice", choices=["practice", "mock", "dev_tr"], help="Where -q is cached; dev_tr requires --fake")
     play_parser.add_argument("-s", "--solver", choices=sorted(SOLVERS), help="Main solver (default: CHAMPION)")
     play_parser.add_argument("--param", action="append", metavar="KEY=VALUE", help="Main solver parameter (JSON value)")
     play_parser.add_argument("--margin", type=float, default=3.0, help="Seconds kept free before each day's deadline")
     play_parser.add_argument("--fake", action="store_true", help="Rehearse offline against FakeServer with the real clock")
     play_parser.add_argument("--day-seconds", type=float, help="--fake only: override every day's response window")
+    play_parser.add_argument("--web-events", action="store_true", help=argparse.SUPPRESS)
 
     games_parser = subparsers.add_parser("games", help="List matches, and a match's games with live status (read-only)")
     games_parser.add_argument("--match", type=int, help="Match id (from the listing)")
 
+    report_parser = subparsers.add_parser("game-report", help="Read competition results, actions, or replay")
+    report_parser.add_argument("-g", "--game-id", required=True, help="Bare competition game ID")
+    report_parser.add_argument("--part", choices=["result", "actions", "replay"], default="result")
+    report_parser.add_argument("--out", type=Path, help="Save the JSON instead of printing it")
+
     args = parser.parse_args()
+    if args.env_file:
+        if not args.env_file.is_file():
+            parser.error("--env-file must point to an existing file")
+        load_dotenv(args.env_file, override=True)
 
     if args.command == "test-conn":
         cmd_test_conn(args)
@@ -460,6 +544,8 @@ def main():
         cmd_play(args)
     elif args.command == "games":
         cmd_games(args)
+    elif args.command == "game-report":
+        cmd_game_report(args)
     else:
         parser.print_help()
 

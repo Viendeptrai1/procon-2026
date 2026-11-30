@@ -6,9 +6,14 @@ import os
 import sys
 import json
 import mimetypes
+import argparse
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from socketserver import ThreadingMixIn
+from urllib.parse import parse_qs, urlsplit
+
+from dotenv import load_dotenv
+from requests import HTTPError, RequestException
 
 # Add repo root to path
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -16,10 +21,15 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from src.infra.storage import QuestionStorage
 from src.infra.client import ProconClient
-from src.solvers import SOLVERS, make_solver
+from src.solvers import SOLVERS, make_solver, solver_labels
 from src.core.simulator import HexudonSimulator
 from src.lab.runner import LabRunner
 from src.lab.instances import BATCHES, BatchError, load_batch_full
+from src.lab.contest_web import ContestRun, contest_game, contest_match, parse_contest_id
+from src.lab.practice_web import (
+    PRACTICE_PRESETS, PracticeRun, make_practice_solver, practice_config, practice_error,
+    practice_matches, practice_questions, practice_solvers, server_name,
+)
 
 # Draft case batch (E022): simulated maps with a fixed outside road load. Shown next to the practice maps; never sent to the live server.
 # v3 is the current batch; HEXUDON_WEB_BATCH=case_batch_draft1_seed0 shows the older v2 draft instead (instance names repeat across batches).
@@ -63,6 +73,8 @@ def is_batch_question(question_id) -> bool:
 class HexudonWebHandler(BaseHTTPRequestHandler):
     storage = QuestionStorage()
     batch = _load_batch()                                  # instance name -> {board, team, traffic, meta}
+    practice = PracticeRun()
+    contest = ContestRun(REPO_ROOT, practice.gate)
 
     @classmethod
     def _resolve(cls, question_id):
@@ -78,21 +90,74 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
+    def _is_local_request(self):
+        host = self.headers.get("Host", "").lower()
+        port = self.server.server_port
+        hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        if port == 80:
+            hosts.update(("127.0.0.1", "localhost"))
+        origin = self.headers.get("Origin")
+        return host in hosts and (origin is None or origin == f"http://{host}")
+
+    def _practice_get(self, path, query):
+        if not self._is_local_request():
+            self._send_json({"error": "Mở trang luyện tập từ địa chỉ localhost."}, status=403)
+            return
+        if path == "/api/practice/run":
+            self._send_json(self.practice.snapshot())
+            return
+        try:
+            client = ProconClient()
+            if path == "/api/practice/matches":
+                self._send_json({"server": server_name(client), "matches": practice_matches(client)})
+            else:
+                params = parse_qs(query)
+                match_id = int(params.get("match_id", [""])[0])
+                if path == "/api/practice/config":
+                    question_id = params.get("question_id", [""])[0]
+                    self._send_json(practice_config(client, match_id, question_id))
+                else:
+                    self._send_json({"questions": practice_questions(client, match_id)})
+        except ValueError as exc:
+            self._send_json({"error": practice_error(exc)}, status=400)
+        except Exception as exc:
+            self._send_json({"error": practice_error(exc)}, status=502)
 
     def do_GET(self):
-        path = self.path.split("?")[0]
+        url = urlsplit(self.path)
+        path = url.path
+
+        if path in ("/api/contest/match", "/api/contest/run"):
+            if not self._is_local_request():
+                self._send_json({"error": "Mở trang thi đấu từ localhost."}, status=403)
+            elif path == "/api/contest/run":
+                self._send_json(self.contest.snapshot())
+            else:
+                try:
+                    params = parse_qs(url.query)
+                    target = parse_contest_id(params.get("id", params.get("match_id", [""]))[0])
+                    client = ProconClient()
+                    self._send_json(contest_match(client, target) if isinstance(target, int) else contest_game(client, target))
+                except ValueError as exc:
+                    self._send_json({"error": str(exc)}, status=400)
+                except HTTPError as exc:
+                    status = exc.response.status_code if exc.response is not None else "?"
+                    self._send_json({"error": f"Server BTC trả HTTP {status}. Kiểm tra URL và tài khoản."}, status=502)
+                except RequestException:
+                    self._send_json({"error": "Không kết nối được server BTC. Kiểm tra cấu hình và LAN."}, status=502)
+            return
+
+        if path == "/api/practice/solvers":
+            self._send_json(practice_solvers())
+            return
+
+        if path in ("/api/practice/matches", "/api/practice/questions", "/api/practice/config", "/api/practice/run"):
+            self._practice_get(path, url.query)
+            return
 
         if path == "/api/maps":
             maps = self.storage.list_saved_questions()
@@ -135,16 +200,21 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/solvers":
-            self._send_json([{"key": k, "name": cls().name} for k, cls in SOLVERS.items()])
+            self._send_json([{"key": key, "name": name} for key, name in solver_labels().items()])
             return
 
         # Static files in web/
         if path == "/" or path == "":
             file_path = WEB_DIR / "index.html"
+        elif path in ("/practice", "/practice/"):
+            file_path = WEB_DIR / "practice.html"
+        elif path in ("/contest", "/contest/"):
+            file_path = WEB_DIR / "contest.html"
         else:
             file_path = WEB_DIR / path.lstrip("/")
 
-        if file_path.exists() and file_path.is_file():
+        file_path = file_path.resolve()
+        if file_path.is_relative_to(WEB_DIR.resolve()) and file_path.is_file():
             mime_type, _ = mimetypes.guess_type(str(file_path))
             mime_type = mime_type or "application/octet-stream"
             with open(file_path, "rb") as f:
@@ -160,9 +230,66 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
             self.wfile.write(b"404 Not Found")
 
     def do_POST(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        post_body = self.rfile.read(content_len).decode("utf-8")
-        payload = json.loads(post_body) if post_body else {}
+        if self.path in ("/api/practice/run", "/api/submit-live", "/api/contest/run", "/api/contest/stop") and not self._is_local_request():
+            self._send_json({"error": "Chỉ nhận lệnh chạy từ trang localhost."}, status=403)
+            return
+        if self.headers.get_content_type() != "application/json":
+            self._send_json({"error": "Yêu cầu phải có nội dung JSON."}, status=415)
+            return
+        try:
+            content_len = int(self.headers.get("Content-Length", "0"))
+            if not 0 < content_len <= 16_384:
+                raise ValueError("invalid request size")
+            payload = json.loads(self.rfile.read(content_len))
+            if not isinstance(payload, dict):
+                raise ValueError("expected a JSON object")
+        except ValueError:
+            self._send_json({"error": "Nội dung JSON không hợp lệ."}, status=400)
+            return
+
+        if self.path == "/api/contest/run":
+            if payload.get("live") is not True:
+                self._send_json({"error": "Chọn ID trận thi và xác nhận chạy thi đấu."}, status=400)
+                return
+            try:
+                target = parse_contest_id(payload.get("id", payload.get("match_id")))
+                if isinstance(target, str):
+                    game = contest_game(ProconClient(), target)
+                    if game["status"] == "finished":
+                        raise ValueError("Câu thi đấu đã kết thúc.")
+                if not self.contest.start(target):
+                    self._send_json({"error": "Đang có một lượt chạy thi đấu hoặc luyện tập."}, status=409)
+                else:
+                    self._send_json(self.contest.snapshot(), status=202)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except RequestException:
+                self._send_json({"error": "Không xác minh được câu thi đấu với server BTC."}, status=502)
+            except (OSError, RuntimeError):
+                self._send_json({"error": "Không khởi động được runner thi đấu trên máy này."}, status=500)
+            return
+
+        if self.path == "/api/contest/stop":
+            self.contest.stop()
+            self._send_json(self.contest.snapshot())
+            return
+
+        if self.path == "/api/practice/run":
+            match_id = payload.get("match_id")
+            question_id = payload.get("question_id")
+            solver_name = payload.get("solver")
+            if (type(match_id) is not int or match_id < 1 or not isinstance(question_id, str) or not question_id
+                    or not isinstance(solver_name, str) or (solver_name not in SOLVERS and solver_name not in PRACTICE_PRESETS)
+                    or payload.get("reset") is not True):
+                self._send_json({"error": "Chọn trận, đề, thuật toán và xác nhận đặt lại bài luyện tập."}, status=400)
+                return
+            started = self.practice.start(match_id=match_id, question_id=question_id, solver_key=solver_name,
+                                          client_factory=ProconClient, solver_factory=make_practice_solver)
+            if not started:
+                self._send_json({"error": "Đang có một lượt chạy luyện tập. Đợi lượt đó kết thúc."}, status=409)
+            else:
+                self._send_json(self.practice.snapshot(), status=202)
+            return
 
         if self.path == "/api/simulate":
             question_id = payload.get("question_id")
@@ -233,6 +360,9 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
             if question_id in self.batch or is_batch_question(question_id):
                 self._send_json({"error": "Map giả lập của lô case_batch không có trên server thật; chỉ chạy Offline Simulation."}, status=400)
                 return
+            if not self.practice.gate.acquire(blocking=False):
+                self._send_json({"error": "Đang có một lượt chạy luyện tập."}, status=409)
+                return
             try:
                 client = ProconClient()
                 solver = make_solver(solver_name)
@@ -242,10 +372,13 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
                     question_id=question_id,
                     reset_practice=True,
                     verbose=False,
+                    practice_only=True,
                 )
                 self._send_json(res)
             except Exception as e:
-                self._send_json({"error": str(e)}, status=500)
+                self._send_json({"error": practice_error(e)}, status=500)
+            finally:
+                self.practice.gate.release()
             return
 
         self.send_response(404)
@@ -253,15 +386,25 @@ class HexudonWebHandler(BaseHTTPRequestHandler):
 
 
 def run_server(port: int = 8000):
-    server = ThreadedHTTPServer(("127.0.0.1", port), HexudonWebHandler)
-    print(f"\n🚀 Procon 2026 HEXUDON Web Lab is running at: http://127.0.0.1:{port}/\n")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nShutting down server...")
-        server.server_close()
+    HexudonWebHandler.contest = ContestRun(REPO_ROOT, HexudonWebHandler.practice.gate,
+                                           REPO_ROOT / "runs" / "contest-result.json")
+    with ThreadedHTTPServer(("127.0.0.1", port), HexudonWebHandler) as server:
+        print(f"\nHEXUDON Practice: http://127.0.0.1:{server.server_port}/practice/\n")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("\nShutting down server...")
+        finally:
+            HexudonWebHandler.contest.close()
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    run_server(port)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("port", nargs="?", type=int, default=8000)
+    parser.add_argument("--env-file", type=Path, help="Read an existing practice .env without copying it.")
+    args = parser.parse_args()
+    if args.env_file:
+        if not args.env_file.is_file():
+            parser.error("--env-file must point to an existing file")
+        load_dotenv(args.env_file, override=True)
+    run_server(args.port)

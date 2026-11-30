@@ -11,6 +11,7 @@ from __future__ import annotations
 import ctypes
 import os
 import platform
+import shutil
 import subprocess
 import threading
 from pathlib import Path
@@ -23,10 +24,52 @@ from ..core.simulator import HexudonSimulator
 
 _CPP_DIR = Path(__file__).resolve().parent / "cpp_core"
 _SRC_PATH = _CPP_DIR / "hex_engine.cpp"
-_LIB_EXT = ".dylib" if platform.system() == "Darwin" else ".so"
+_IS_WINDOWS = platform.system() == "Windows"
+_LIB_EXT = ".dylib" if platform.system() == "Darwin" else (".dll" if _IS_WINDOWS else ".so")
 _LIB_PATH = _CPP_DIR / f"libhex_engine{_LIB_EXT}"
 _LOADED_LIB: Optional[ctypes.CDLL] = None
 _BUILD_LOCK = threading.Lock()
+
+# Windows: MinGW-w64 g++ (the extern "C" functions are exported automatically). Searched on PATH, then here.
+_WINDOWS_GXX = (
+    r"C:\mingw64\bin\g++.exe",
+    r"C:\msys64\ucrt64\bin\g++.exe",
+    r"C:\msys64\mingw64\bin\g++.exe",
+    r"C:\Program Files (x86)\Dev-Cpp\TDM-GCC-64\bin\g++.exe",
+    r"C:\Program Files (x86)\Embarcadero\Dev-Cpp\TDM-GCC-64\bin\g++.exe",
+)
+
+
+def find_compiler() -> str:
+    """CXX if set; clang++ on Linux / macOS (as before); on Windows g++ from PATH or a usual MinGW folder."""
+    env = os.environ.get("CXX")
+    if env:
+        return env
+    if not _IS_WINDOWS:
+        return "clang++"
+    for name in ("g++", "x86_64-w64-mingw32-g++"):
+        found = shutil.which(name)
+        if found:
+            return found
+    for cand in _WINDOWS_GXX:
+        if os.path.exists(cand):
+            return cand
+    raise RuntimeError("cpp_planner: no C++ compiler found. Install MinGW-w64 g++ or set CXX to its full path "
+                       r"(e.g. set CXX=C:\mingw64\bin\g++.exe).")
+
+
+def compile_command(compiler: str, out_path: Path) -> list[str]:
+    """Linux / macOS: unchanged. Windows + g++: a static DLL (no libstdc++ / winpthread DLL needed at load time)
+    and no AVX: MinGW-w64 GCC does not keep the 32-byte stack alignment AVX spills need in new threads, so
+    -march=native can crash there. HEX_CXXFLAGS replaces the optimisation flags if set."""
+    if not _IS_WINDOWS:
+        opt = os.environ.get("HEX_CXXFLAGS", "-O3 -march=native").split()
+        return [compiler, *opt, "-std=c++17", "-pthread", "-shared", "-fPIC", str(_SRC_PATH), "-o", str(out_path)]
+    opt = os.environ.get("HEX_CXXFLAGS", "-O3 -msse4.2 -mpopcnt -mtune=native").split()
+    if "clang" in os.path.basename(compiler).lower():
+        return [compiler, *opt, "-std=c++17", "-shared", str(_SRC_PATH), "-o", str(out_path)]
+    return [compiler, *opt, "-std=c++17", "-pthread", "-shared", "-static", "-static-libgcc", "-static-libstdc++",
+            str(_SRC_PATH), "-o", str(out_path)]
 
 
 def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
@@ -38,22 +81,20 @@ def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
             return _LOADED_LIB
         need_build = force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime)
         if need_build:
-            compiler = os.environ.get("CXX", "clang++")
+            compiler = find_compiler()
             tmp_path = _CPP_DIR / f".libhex_engine.{os.getpid()}{_LIB_EXT}"
-            cmd = [
-                compiler,
-                "-O3",
-                "-march=native",
-                "-std=c++17",
-                "-pthread",
-                "-shared",
-                "-fPIC",
-                str(_SRC_PATH),
-                "-o",
-                str(tmp_path),
-            ]
+            cmd = compile_command(compiler, tmp_path)
             subprocess.run(cmd, check=True)
-            os.replace(tmp_path, _LIB_PATH)
+            try:
+                os.replace(tmp_path, _LIB_PATH)
+            except PermissionError as e:   # Windows: the old DLL is loaded by another process
+                raise RuntimeError(f"cpp_planner: cannot replace {_LIB_PATH} (in use by another process); "
+                                   "stop the other runs, or build once before starting parallel runs") from e
+        if _IS_WINDOWS and hasattr(os, "add_dll_directory"):
+            try:   # only matters if the DLL was not linked statically
+                os.add_dll_directory(os.path.dirname(os.path.abspath(find_compiler())))
+            except (OSError, RuntimeError):
+                pass
         lib = ctypes.CDLL(str(_LIB_PATH))
         lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
         lib.solve_day_c.restype = ctypes.c_int

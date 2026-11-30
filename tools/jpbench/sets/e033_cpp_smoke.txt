@@ -1,0 +1,13 @@
+# 12 instances at evenly spaced quantiles of E019 solve time on case_batch_v3_seed0 (refs/e019_v3_seed0.json)
+CASE_K056_heavy
+CASE_K057_heavy
+CASE_K078_heavy
+CASE_K069_light
+CASE_K060_light
+CASE_K061_heavy
+CASE_K055_mid
+CASE_K016_light
+CASE_K002_heavy
+CASE_K017_mid
+CASE_K042_heavy
+CASE_K039_quiet

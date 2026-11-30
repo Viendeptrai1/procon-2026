@@ -1,0 +1,14072 @@
+{
+ "created": "2026-11-19T11:54:22",
+ "git": {
+  "sha": "jpbench-5f13ac9",
+  "dirty": false
+ },
+ "host": {
+  "hostname": "265fc19f75c9",
+  "cpu_count": 64,
+  "jobs": 30,
+  "python": "3.14.9",
+  "sendai_commit": null,
+  "akashi_commit": null
+ },
+ "set": "dev",
+ "names_arg": null,
+ "set_fingerprint": "2d82b50941c62751",
+ "solver": "planner",
+ "label": "planner",
+ "params": {
+  "team": "repo",
+  "solver": "planner",
+  "iterations": 200,
+  "depot": true,
+  "rescue": true,
+  "guard": true,
+  "depot_lam": true,
+  "beam": 200,
+  "starts": "0:0,0.5:0,0:1,0:0m",
+  "rollout": 40,
+  "admit": 1.25,
+  "mobile_gate": 1.3,
+  "complete": 8,
+  "meet": true,
+  "seed": 4
+ },
+ "seeds": [
+  null
+ ],
+ "records": [
+  {
+   "instance": "DEV_A01",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 597,
+   "runtime_total": 91.4473,
+   "runtime_max_day": 11.853,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1280,
+   "cumulative_bound": 150,
+   "servings_bound": 771,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 71
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 39
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 72
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 48
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 50
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 80
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 31
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 84
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 66
+    }
+   ],
+   "wall_seconds": 91.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      70
+     ],
+     "other": [
+      15,
+      15,
+      70
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      39
+     ],
+     "other": [
+      0,
+      15,
+      39
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      68
+     ],
+     "other": [
+      0,
+      15,
+      72
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      48
+     ],
+     "other": [
+      0,
+      15,
+      46
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      49
+     ],
+     "other": [
+      0,
+      15,
+      50
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      56
+     ],
+     "other": [
+      0,
+      15,
+      54
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      80
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      28
+     ],
+     "other": [
+      0,
+      15,
+      30
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 8,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      88
+     ],
+     "other": [
+      0,
+      15,
+      83
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      66
+     ],
+     "other": [
+      0,
+      15,
+      66
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A02",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 611,
+   "runtime_total": 104.5969,
+   "runtime_max_day": 13.4813,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1280,
+   "cumulative_bound": 200,
+   "servings_bound": 765,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 48
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 78
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 76
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 85
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 72
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 38
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 83
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 35
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 55
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 41
+    }
+   ],
+   "wall_seconds": 104.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      43
+     ],
+     "other": [
+      20,
+      20,
+      48
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      78
+     ],
+     "other": [
+      0,
+      20,
+      78
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      76
+     ],
+     "other": [
+      0,
+      20,
+      75
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      85
+     ],
+     "other": [
+      0,
+      20,
+      84
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      72
+     ],
+     "other": [
+      0,
+      20,
+      72
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      36
+     ],
+     "other": [
+      0,
+      20,
+      38
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      79
+     ],
+     "other": [
+      0,
+      20,
+      83
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      31
+     ],
+     "other": [
+      0,
+      20,
+      35
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      51
+     ],
+     "other": [
+      0,
+      20,
+      54
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      41
+     ],
+     "other": [
+      0,
+      20,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A03",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 879,
+   "runtime_total": 140.5599,
+   "runtime_max_day": 16.6076,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 150,
+   "servings_bound": 1100,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 81
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 116
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 73
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 100
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 87
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 94
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 112
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 66
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 106
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 44
+    }
+   ],
+   "wall_seconds": 140.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      76
+     ],
+     "other": [
+      15,
+      15,
+      81
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      116
+     ],
+     "other": [
+      0,
+      15,
+      115
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      71
+     ],
+     "other": [
+      0,
+      15,
+      73
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      97
+     ],
+     "other": [
+      0,
+      15,
+      100
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      85
+     ],
+     "other": [
+      0,
+      15,
+      87
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      94
+     ],
+     "other": [
+      0,
+      15,
+      94
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      114
+     ],
+     "other": [
+      0,
+      15,
+      115
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      65
+     ],
+     "other": [
+      0,
+      15,
+      66
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      105
+     ],
+     "other": [
+      0,
+      15,
+      106
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      44
+     ],
+     "other": [
+      0,
+      15,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A04",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 872,
+   "runtime_total": 101.4759,
+   "runtime_max_day": 12.7131,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1500,
+   "cumulative_bound": 200,
+   "servings_bound": 1116,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 87
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 114
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 69
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 101
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 107
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 60
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 64
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 91
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 105
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 74
+    }
+   ],
+   "wall_seconds": 101.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      79
+     ],
+     "other": [
+      20,
+      20,
+      87
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      117
+     ],
+     "other": [
+      0,
+      20,
+      114
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      67
+     ],
+     "other": [
+      0,
+      20,
+      70
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      99
+     ],
+     "other": [
+      0,
+      20,
+      99
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      107
+     ],
+     "other": [
+      0,
+      20,
+      107
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      56
+     ],
+     "other": [
+      0,
+      20,
+      58
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      58
+     ],
+     "other": [
+      0,
+      20,
+      64
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      89
+     ],
+     "other": [
+      0,
+      20,
+      91
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      104
+     ],
+     "other": [
+      0,
+      20,
+      105
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      69
+     ],
+     "other": [
+      0,
+      20,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A05",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 1032,
+   "runtime_total": 143.6643,
+   "runtime_max_day": 18.2919,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1330,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 137
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 111
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 78
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 96
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 88
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 124
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 105
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 119
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 114
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 60
+    }
+   ],
+   "wall_seconds": 143.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      136
+     ],
+     "other": [
+      15,
+      15,
+      137
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      106
+     ],
+     "other": [
+      0,
+      15,
+      109
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      76
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      96
+     ],
+     "other": [
+      0,
+      15,
+      96
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      82
+     ],
+     "other": [
+      0,
+      15,
+      88
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      124
+     ],
+     "other": [
+      0,
+      15,
+      124
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      101
+     ],
+     "other": [
+      0,
+      15,
+      105
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      117
+     ],
+     "other": [
+      0,
+      15,
+      119
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      110
+     ],
+     "other": [
+      0,
+      15,
+      114
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      59
+     ],
+     "other": [
+      0,
+      15,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A06",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 1068,
+   "runtime_total": 131.1841,
+   "runtime_max_day": 15.8165,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1345,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 106
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 110
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 103
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 120
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 81
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 124
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 121
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 105
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 103
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 95
+    }
+   ],
+   "wall_seconds": 131.4,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      101
+     ],
+     "other": [
+      20,
+      20,
+      105
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      113
+     ],
+     "other": [
+      0,
+      20,
+      110
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      104
+     ],
+     "other": [
+      0,
+      20,
+      103
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      120
+     ],
+     "other": [
+      0,
+      20,
+      122
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      80
+     ],
+     "other": [
+      0,
+      20,
+      81
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      122
+     ],
+     "other": [
+      0,
+      20,
+      125
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      121
+     ],
+     "other": [
+      0,
+      20,
+      118
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      100
+     ],
+     "other": [
+      0,
+      20,
+      105
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      100
+     ],
+     "other": [
+      0,
+      20,
+      103
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      91
+     ],
+     "other": [
+      0,
+      20,
+      94
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A07",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 584,
+   "runtime_total": 84.7745,
+   "runtime_max_day": 10.707,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1050,
+   "cumulative_bound": 150,
+   "servings_bound": 748,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 26
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 35
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 76
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 65
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 81
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 63
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 48
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 78
+    }
+   ],
+   "wall_seconds": 85.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      22
+     ],
+     "other": [
+      15,
+      15,
+      26
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      31
+     ],
+     "other": [
+      0,
+      15,
+      35
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      73
+     ],
+     "other": [
+      0,
+      15,
+      76
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      60
+     ],
+     "other": [
+      0,
+      15,
+      64
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      56
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      78
+     ],
+     "other": [
+      0,
+      15,
+      81
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      58
+     ],
+     "other": [
+      0,
+      15,
+      63
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      47
+     ],
+     "other": [
+      0,
+      15,
+      48
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      50
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      75
+     ],
+     "other": [
+      0,
+      15,
+      77
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A08",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 518,
+   "runtime_total": 76.6445,
+   "runtime_max_day": 11.2691,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 200,
+   "servings_bound": 719,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 73
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 58
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 49
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 57
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 28
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 38
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 25
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 72
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 50
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 68
+    }
+   ],
+   "wall_seconds": 76.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      69
+     ],
+     "other": [
+      20,
+      20,
+      71
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      54
+     ],
+     "other": [
+      0,
+      20,
+      58
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      48
+     ],
+     "other": [
+      0,
+      20,
+      49
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      56
+     ],
+     "other": [
+      0,
+      20,
+      57
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      28
+     ],
+     "other": [
+      0,
+      20,
+      28
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      36
+     ],
+     "other": [
+      0,
+      20,
+      37
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      24
+     ],
+     "other": [
+      0,
+      20,
+      26
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      70
+     ],
+     "other": [
+      0,
+      20,
+      72
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      47
+     ],
+     "other": [
+      0,
+      20,
+      50
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      66
+     ],
+     "other": [
+      0,
+      20,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A09",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 817,
+   "runtime_total": 130.9475,
+   "runtime_max_day": 16.7175,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 150,
+   "servings_bound": 1076,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 94
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 59
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 59
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 93
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 57
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 91
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 115
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 103
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 75
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 71
+    }
+   ],
+   "wall_seconds": 131.2,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      90
+     ],
+     "other": [
+      15,
+      15,
+      94
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      54
+     ],
+     "other": [
+      0,
+      15,
+      59
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      59
+     ],
+     "other": [
+      0,
+      15,
+      59
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      91
+     ],
+     "other": [
+      0,
+      15,
+      93
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      52
+     ],
+     "other": [
+      0,
+      15,
+      57
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      91
+     ],
+     "other": [
+      0,
+      15,
+      94
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      115
+     ],
+     "other": [
+      0,
+      15,
+      116
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      100
+     ],
+     "other": [
+      0,
+      15,
+      103
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      74
+     ],
+     "other": [
+      0,
+      15,
+      75
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      67
+     ],
+     "other": [
+      0,
+      15,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A10",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 764,
+   "runtime_total": 116.5978,
+   "runtime_max_day": 15.414,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 200,
+   "servings_bound": 1008,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 92
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 83
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 63
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 88
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 72
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 75
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 31
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 80
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 83
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 97
+    }
+   ],
+   "wall_seconds": 116.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      84
+     ],
+     "other": [
+      20,
+      20,
+      90
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      80
+     ],
+     "other": [
+      0,
+      20,
+      83
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      60
+     ],
+     "other": [
+      0,
+      20,
+      63
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      81
+     ],
+     "other": [
+      0,
+      20,
+      87
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      68
+     ],
+     "other": [
+      0,
+      20,
+      71
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      71
+     ],
+     "other": [
+      0,
+      20,
+      75
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      31
+     ],
+     "other": [
+      0,
+      20,
+      31
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      76
+     ],
+     "other": [
+      0,
+      20,
+      80
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      79
+     ],
+     "other": [
+      0,
+      20,
+      83
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      92
+     ],
+     "other": [
+      0,
+      20,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A11",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 915,
+   "runtime_total": 128.7328,
+   "runtime_max_day": 17.6396,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1920,
+   "cumulative_bound": 150,
+   "servings_bound": 1261,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 128
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 111
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 98
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 50
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 91
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 77
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 128
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 109
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 67
+    }
+   ],
+   "wall_seconds": 129.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      49
+     ],
+     "other": [
+      15,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      124
+     ],
+     "other": [
+      0,
+      15,
+      128
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      107
+     ],
+     "other": [
+      0,
+      15,
+      111
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      92
+     ],
+     "other": [
+      0,
+      15,
+      98
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      52
+     ],
+     "other": [
+      0,
+      15,
+      52
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      90
+     ],
+     "other": [
+      0,
+      15,
+      90
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      74
+     ],
+     "other": [
+      0,
+      15,
+      77
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 7,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      128
+     ],
+     "other": [
+      0,
+      15,
+      126
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      106
+     ],
+     "other": [
+      0,
+      15,
+      109
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      62
+     ],
+     "other": [
+      0,
+      15,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A12",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 926,
+   "runtime_total": 130.8439,
+   "runtime_max_day": 17.292,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1264,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 106
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 62
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 87
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 95
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 112
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 76
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 118
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 132
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 69
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 69
+    }
+   ],
+   "wall_seconds": 131.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      97
+     ],
+     "other": [
+      20,
+      20,
+      105
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      60
+     ],
+     "other": [
+      0,
+      20,
+      62
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      84
+     ],
+     "other": [
+      0,
+      20,
+      88
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      90
+     ],
+     "other": [
+      0,
+      20,
+      95
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      110
+     ],
+     "other": [
+      0,
+      20,
+      111
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      74
+     ],
+     "other": [
+      0,
+      20,
+      75
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      113
+     ],
+     "other": [
+      0,
+      20,
+      120
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      131
+     ],
+     "other": [
+      0,
+      20,
+      132
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      65
+     ],
+     "other": [
+      0,
+      20,
+      69
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      66
+     ],
+     "other": [
+      0,
+      20,
+      69
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A13",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 579,
+   "runtime_total": 95.7393,
+   "runtime_max_day": 11.6227,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 150,
+   "servings_bound": 744,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 74
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 68
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 78
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 38
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 62
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 52
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 33
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 62
+    }
+   ],
+   "wall_seconds": 96.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      56
+     ],
+     "other": [
+      15,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      54
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      72
+     ],
+     "other": [
+      0,
+      15,
+      74
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      68
+     ],
+     "other": [
+      0,
+      15,
+      68
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      78
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      38
+     ],
+     "other": [
+      0,
+      15,
+      38
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      62
+     ],
+     "other": [
+      0,
+      15,
+      62
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      51
+     ],
+     "other": [
+      0,
+      15,
+      52
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      32
+     ],
+     "other": [
+      0,
+      15,
+      33
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      61
+     ],
+     "other": [
+      0,
+      15,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A14",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 550,
+   "runtime_total": 86.0158,
+   "runtime_max_day": 11.5622,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 200,
+   "servings_bound": 717,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 51
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 74
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 40
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 79
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 65
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 43
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 55
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 43
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 47
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 53
+    }
+   ],
+   "wall_seconds": 86.2,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      48
+     ],
+     "other": [
+      20,
+      20,
+      51
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      72
+     ],
+     "other": [
+      0,
+      20,
+      74
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      39
+     ],
+     "other": [
+      0,
+      20,
+      39
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      74
+     ],
+     "other": [
+      0,
+      20,
+      77
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      65
+     ],
+     "other": [
+      0,
+      20,
+      65
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      41
+     ],
+     "other": [
+      0,
+      20,
+      43
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      52
+     ],
+     "other": [
+      0,
+      20,
+      55
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      41
+     ],
+     "other": [
+      0,
+      20,
+      42
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      43
+     ],
+     "other": [
+      0,
+      20,
+      47
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      52
+     ],
+     "other": [
+      0,
+      20,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A15",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 769,
+   "runtime_total": 126.587,
+   "runtime_max_day": 17.4045,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 150,
+   "servings_bound": 1032,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 125
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 71
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 69
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 49
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 84
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 76
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 69
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 101
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 91
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 34
+    }
+   ],
+   "wall_seconds": 126.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": true,
+     "meet": [
+      15,
+      15,
+      125
+     ],
+     "other": [
+      15,
+      15,
+      124
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      68
+     ],
+     "other": [
+      0,
+      15,
+      71
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      63
+     ],
+     "other": [
+      0,
+      15,
+      69
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      47
+     ],
+     "other": [
+      0,
+      15,
+      49
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      80
+     ],
+     "other": [
+      0,
+      15,
+      84
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      73
+     ],
+     "other": [
+      0,
+      15,
+      76
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      66
+     ],
+     "other": [
+      0,
+      15,
+      69
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      97
+     ],
+     "other": [
+      0,
+      15,
+      101
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      90
+     ],
+     "other": [
+      0,
+      15,
+      91
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      34
+     ],
+     "other": [
+      0,
+      15,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A16",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 759,
+   "runtime_total": 122.4274,
+   "runtime_max_day": 16.6384,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 200,
+   "servings_bound": 1008,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 73
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 85
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 47
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 103
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 36
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 99
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 83
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 40
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 112
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 81
+    }
+   ],
+   "wall_seconds": 122.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      72
+     ],
+     "other": [
+      20,
+      20,
+      73
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      77
+     ],
+     "other": [
+      0,
+      20,
+      85
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      44
+     ],
+     "other": [
+      0,
+      20,
+      47
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      99
+     ],
+     "other": [
+      0,
+      20,
+      103
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      35
+     ],
+     "other": [
+      0,
+      20,
+      36
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      97
+     ],
+     "other": [
+      0,
+      20,
+      99
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      77
+     ],
+     "other": [
+      0,
+      20,
+      83
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      38
+     ],
+     "other": [
+      0,
+      20,
+      38
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      110
+     ],
+     "other": [
+      0,
+      20,
+      113
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      81
+     ],
+     "other": [
+      0,
+      20,
+      81
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A17",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 852,
+   "runtime_total": 115.0341,
+   "runtime_max_day": 16.064,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1160,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 125
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 64
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 45
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 53
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 97
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 125
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 94
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 82
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 104
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 63
+    }
+   ],
+   "wall_seconds": 115.3,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      119
+     ],
+     "other": [
+      15,
+      15,
+      125
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      62
+     ],
+     "other": [
+      0,
+      15,
+      64
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      43
+     ],
+     "other": [
+      0,
+      15,
+      45
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      50
+     ],
+     "other": [
+      0,
+      15,
+      53
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      94
+     ],
+     "other": [
+      0,
+      15,
+      99
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      120
+     ],
+     "other": [
+      0,
+      15,
+      125
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      88
+     ],
+     "other": [
+      0,
+      15,
+      93
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      79
+     ],
+     "other": [
+      0,
+      15,
+      82
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      101
+     ],
+     "other": [
+      0,
+      15,
+      105
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      55
+     ],
+     "other": [
+      0,
+      15,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A18",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 932,
+   "runtime_total": 120.8344,
+   "runtime_max_day": 15.5662,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1290,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 140
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 54
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 94
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 123
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 44
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 77
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 128
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 69
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 117
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 86
+    }
+   ],
+   "wall_seconds": 121.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      140
+     ],
+     "other": [
+      20,
+      20,
+      140
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      51
+     ],
+     "other": [
+      0,
+      20,
+      54
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      89
+     ],
+     "other": [
+      0,
+      20,
+      94
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      118
+     ],
+     "other": [
+      0,
+      20,
+      122
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      45
+     ],
+     "other": [
+      0,
+      20,
+      44
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      72
+     ],
+     "other": [
+      0,
+      20,
+      77
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      127
+     ],
+     "other": [
+      0,
+      20,
+      128
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      67
+     ],
+     "other": [
+      0,
+      20,
+      69
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      114
+     ],
+     "other": [
+      0,
+      20,
+      117
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      71
+     ],
+     "other": [
+      0,
+      20,
+      86
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A19",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 571,
+   "runtime_total": 78.7841,
+   "runtime_max_day": 12.8112,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 150,
+   "servings_bound": 747,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 88
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 31
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 74
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 68
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 61
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 33
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 55
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 33
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 50
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 78
+    }
+   ],
+   "wall_seconds": 79.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      90
+     ],
+     "other": [
+      15,
+      15,
+      90
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      31
+     ],
+     "other": [
+      0,
+      15,
+      31
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      75
+     ],
+     "other": [
+      0,
+      15,
+      74
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      67
+     ],
+     "other": [
+      0,
+      15,
+      68
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      60
+     ],
+     "other": [
+      0,
+      15,
+      59
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      29
+     ],
+     "other": [
+      0,
+      15,
+      32
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      55
+     ],
+     "other": [
+      0,
+      15,
+      53
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      32
+     ],
+     "other": [
+      0,
+      15,
+      33
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      48
+     ],
+     "other": [
+      0,
+      15,
+      50
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      78
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A20",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 592,
+   "runtime_total": 76.6636,
+   "runtime_max_day": 10.5919,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 200,
+   "servings_bound": 762,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 69
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 37
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 42
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 64
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 66
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 73
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 69
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 60
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 59
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 53
+    }
+   ],
+   "wall_seconds": 76.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      66
+     ],
+     "other": [
+      20,
+      20,
+      68
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      38
+     ],
+     "other": [
+      0,
+      20,
+      37
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      41
+     ],
+     "other": [
+      0,
+      20,
+      42
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      64
+     ],
+     "other": [
+      0,
+      20,
+      64
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      69
+     ],
+     "other": [
+      0,
+      20,
+      65
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      72
+     ],
+     "other": [
+      0,
+      20,
+      73
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      69
+     ],
+     "other": [
+      0,
+      20,
+      68
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      56
+     ],
+     "other": [
+      0,
+      20,
+      60
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      59
+     ],
+     "other": [
+      0,
+      20,
+      59
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      47
+     ],
+     "other": [
+      0,
+      20,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A21",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 766,
+   "runtime_total": 124.4381,
+   "runtime_max_day": 17.4621,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 150,
+   "servings_bound": 964,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 88
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 62
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 79
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 116
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 104
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 48
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 100
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 46
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 67
+    }
+   ],
+   "wall_seconds": 124.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      87
+     ],
+     "other": [
+      15,
+      15,
+      88
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      61
+     ],
+     "other": [
+      0,
+      15,
+      62
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      76
+     ],
+     "other": [
+      0,
+      15,
+      79
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      111
+     ],
+     "other": [
+      0,
+      15,
+      116
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      101
+     ],
+     "other": [
+      0,
+      15,
+      104
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      57
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      43
+     ],
+     "other": [
+      0,
+      15,
+      48
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      98
+     ],
+     "other": [
+      0,
+      15,
+      100
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      44
+     ],
+     "other": [
+      0,
+      15,
+      46
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      62
+     ],
+     "other": [
+      0,
+      15,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A22",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 976,
+   "runtime_total": 146.8177,
+   "runtime_max_day": 16.3868,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 200,
+   "servings_bound": 1163,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 72
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 97
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 90
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 115
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 114
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 89
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 113
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 61
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 109
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 116
+    }
+   ],
+   "wall_seconds": 147.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      67
+     ],
+     "other": [
+      20,
+      20,
+      72
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      95
+     ],
+     "other": [
+      0,
+      20,
+      96
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      90
+     ],
+     "other": [
+      0,
+      20,
+      90
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      114
+     ],
+     "other": [
+      0,
+      20,
+      116
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      113
+     ],
+     "other": [
+      0,
+      20,
+      113
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      86
+     ],
+     "other": [
+      0,
+      20,
+      89
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      112
+     ],
+     "other": [
+      0,
+      20,
+      113
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      57
+     ],
+     "other": [
+      0,
+      20,
+      60
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      106
+     ],
+     "other": [
+      0,
+      20,
+      107
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      116
+     ],
+     "other": [
+      0,
+      20,
+      115
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A23",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 723,
+   "runtime_total": 100.7687,
+   "runtime_max_day": 14.7893,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1920,
+   "cumulative_bound": 150,
+   "servings_bound": 1065,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 49
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 53
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 51
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 92
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 103
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 45
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 96
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 122
+    }
+   ],
+   "wall_seconds": 101.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      49
+     ],
+     "other": [
+      15,
+      15,
+      49
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      50
+     ],
+     "other": [
+      0,
+      15,
+      53
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      44
+     ],
+     "other": [
+      0,
+      15,
+      51
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      55
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      88
+     ],
+     "other": [
+      0,
+      15,
+      92
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      101
+     ],
+     "other": [
+      0,
+      15,
+      103
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      56
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      46
+     ],
+     "other": [
+      0,
+      15,
+      46
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      93
+     ],
+     "other": [
+      0,
+      15,
+      95
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      116
+     ],
+     "other": [
+      0,
+      15,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A24",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 990,
+   "runtime_total": 145.4514,
+   "runtime_max_day": 17.9212,
+   "day_seconds_min": 30.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1920,
+   "cumulative_bound": 200,
+   "servings_bound": 1307,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 82
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 132
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 116
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 118
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 126
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 100
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 50
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 78
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 76
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 112
+    }
+   ],
+   "wall_seconds": 145.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      75
+     ],
+     "other": [
+      20,
+      20,
+      80
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      127
+     ],
+     "other": [
+      0,
+      20,
+      133
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      112
+     ],
+     "other": [
+      0,
+      20,
+      115
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      116
+     ],
+     "other": [
+      0,
+      20,
+      119
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      124
+     ],
+     "other": [
+      0,
+      20,
+      126
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      103
+     ],
+     "other": [
+      0,
+      20,
+      101
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      48
+     ],
+     "other": [
+      0,
+      20,
+      50
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      76
+     ],
+     "other": [
+      0,
+      20,
+      77
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      75
+     ],
+     "other": [
+      0,
+      20,
+      75
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      110
+     ],
+     "other": [
+      0,
+      20,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A25",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 598,
+   "runtime_total": 87.0788,
+   "runtime_max_day": 10.865,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 150,
+   "servings_bound": 723,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 52
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 82
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 34
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 37
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 46
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 76
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 50
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 64
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 73
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 84
+    }
+   ],
+   "wall_seconds": 87.3,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      50
+     ],
+     "other": [
+      15,
+      15,
+      52
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      79
+     ],
+     "other": [
+      0,
+      15,
+      82
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      34
+     ],
+     "other": [
+      0,
+      15,
+      34
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      34
+     ],
+     "other": [
+      0,
+      15,
+      37
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      45
+     ],
+     "other": [
+      0,
+      15,
+      46
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      75
+     ],
+     "other": [
+      0,
+      15,
+      76
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      49
+     ],
+     "other": [
+      0,
+      15,
+      51
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      58
+     ],
+     "other": [
+      0,
+      15,
+      64
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      71
+     ],
+     "other": [
+      0,
+      15,
+      73
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      83
+     ],
+     "other": [
+      0,
+      15,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A26",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 623,
+   "runtime_total": 83.367,
+   "runtime_max_day": 11.1018,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 200,
+   "servings_bound": 813,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 87
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 68
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 36
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 75
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 56
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 35
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 57
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 82
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 43
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 84
+    }
+   ],
+   "wall_seconds": 83.6,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      85
+     ],
+     "other": [
+      20,
+      20,
+      87
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      67
+     ],
+     "other": [
+      0,
+      20,
+      70
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      34
+     ],
+     "other": [
+      0,
+      20,
+      36
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      69
+     ],
+     "other": [
+      0,
+      20,
+      75
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      56
+     ],
+     "other": [
+      0,
+      20,
+      54
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      33
+     ],
+     "other": [
+      0,
+      20,
+      34
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      55
+     ],
+     "other": [
+      0,
+      20,
+      58
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      82
+     ],
+     "other": [
+      0,
+      20,
+      82
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      43
+     ],
+     "other": [
+      0,
+      20,
+      43
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      81
+     ],
+     "other": [
+      0,
+      20,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A27",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 824,
+   "runtime_total": 125.92,
+   "runtime_max_day": 16.7353,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1600,
+   "cumulative_bound": 150,
+   "servings_bound": 1069,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 53
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 63
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 114
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 65
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 55
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 97
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 116
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 35
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 110
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 116
+    }
+   ],
+   "wall_seconds": 126.2,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      47
+     ],
+     "other": [
+      15,
+      15,
+      54
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      57
+     ],
+     "other": [
+      0,
+      15,
+      63
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      108
+     ],
+     "other": [
+      0,
+      15,
+      114
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      56
+     ],
+     "other": [
+      0,
+      15,
+      65
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      54
+     ],
+     "other": [
+      0,
+      15,
+      57
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      93
+     ],
+     "other": [
+      0,
+      15,
+      97
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      112
+     ],
+     "other": [
+      0,
+      15,
+      116
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      33
+     ],
+     "other": [
+      0,
+      15,
+      34
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      108
+     ],
+     "other": [
+      0,
+      15,
+      110
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      111
+     ],
+     "other": [
+      0,
+      15,
+      116
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A28",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 686,
+   "runtime_total": 96.0815,
+   "runtime_max_day": 12.9517,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1500,
+   "cumulative_bound": 200,
+   "servings_bound": 936,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 58
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 90
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 36
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 56
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 94
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 82
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 92
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 66
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 26
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 86
+    }
+   ],
+   "wall_seconds": 96.3,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      55
+     ],
+     "other": [
+      20,
+      20,
+      58
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      90
+     ],
+     "other": [
+      0,
+      20,
+      88
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      35
+     ],
+     "other": [
+      0,
+      20,
+      36
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      49
+     ],
+     "other": [
+      0,
+      20,
+      56
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      93
+     ],
+     "other": [
+      0,
+      20,
+      94
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      77
+     ],
+     "other": [
+      0,
+      20,
+      79
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      90
+     ],
+     "other": [
+      0,
+      20,
+      90
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      64
+     ],
+     "other": [
+      0,
+      20,
+      66
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      26
+     ],
+     "other": [
+      0,
+      20,
+      26
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      78
+     ],
+     "other": [
+      0,
+      20,
+      86
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A29",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 865,
+   "runtime_total": 109.7141,
+   "runtime_max_day": 16.6895,
+   "day_seconds_min": 45.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1195,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 142
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 71
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 107
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 74
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 93
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 58
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 114
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 43
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 78
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 85
+    }
+   ],
+   "wall_seconds": 109.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      141
+     ],
+     "other": [
+      15,
+      15,
+      142
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      69
+     ],
+     "other": [
+      0,
+      15,
+      71
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      108
+     ],
+     "other": [
+      0,
+      15,
+      106
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      73
+     ],
+     "other": [
+      0,
+      15,
+      74
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      86
+     ],
+     "other": [
+      0,
+      15,
+      93
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      53
+     ],
+     "other": [
+      0,
+      15,
+      58
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      114
+     ],
+     "other": [
+      0,
+      15,
+      116
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      43
+     ],
+     "other": [
+      0,
+      15,
+      43
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      68
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      74
+     ],
+     "other": [
+      0,
+      15,
+      85
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A30",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 966,
+   "runtime_total": 130.7434,
+   "runtime_max_day": 17.0923,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 200,
+   "servings_bound": 1258,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 109
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 146
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 78
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 45
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 96
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 103
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 131
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 119
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 66
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 73
+    }
+   ],
+   "wall_seconds": 131.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": true,
+     "meet": [
+      20,
+      20,
+      110
+     ],
+     "other": [
+      20,
+      20,
+      109
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      144
+     ],
+     "other": [
+      0,
+      20,
+      146
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      75
+     ],
+     "other": [
+      0,
+      20,
+      78
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      41
+     ],
+     "other": [
+      0,
+      20,
+      45
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      94
+     ],
+     "other": [
+      0,
+      20,
+      96
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      99
+     ],
+     "other": [
+      0,
+      20,
+      102
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      131
+     ],
+     "other": [
+      0,
+      20,
+      131
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      113
+     ],
+     "other": [
+      0,
+      20,
+      119
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      63
+     ],
+     "other": [
+      0,
+      20,
+      66
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      70
+     ],
+     "other": [
+      0,
+      20,
+      73
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A31",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 537,
+   "runtime_total": 75.4285,
+   "runtime_max_day": 10.4068,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 150,
+   "servings_bound": 682,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 40
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 49
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 70
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 27
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 59
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 27
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 67
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 32
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 82
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 84
+    }
+   ],
+   "wall_seconds": 75.6,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      38
+     ],
+     "other": [
+      15,
+      15,
+      39
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      45
+     ],
+     "other": [
+      0,
+      15,
+      47
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      15,
+      70
+     ],
+     "other": [
+      0,
+      15,
+      69
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      27
+     ],
+     "other": [
+      0,
+      15,
+      27
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      55
+     ],
+     "other": [
+      0,
+      15,
+      59
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      27
+     ],
+     "other": [
+      0,
+      15,
+      27
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      66
+     ],
+     "other": [
+      0,
+      15,
+      67
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      31
+     ],
+     "other": [
+      0,
+      15,
+      31
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      82
+     ],
+     "other": [
+      0,
+      15,
+      82
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      83
+     ],
+     "other": [
+      0,
+      15,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A32",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 590,
+   "runtime_total": 88.9323,
+   "runtime_max_day": 11.3104,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1200,
+   "cumulative_bound": 200,
+   "servings_bound": 740,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 72
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 44
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 52
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 76
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 40
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 50
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 82
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 78
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 75
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 21
+    }
+   ],
+   "wall_seconds": 89.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      68
+     ],
+     "other": [
+      20,
+      20,
+      72
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      44
+     ],
+     "other": [
+      0,
+      20,
+      44
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      51
+     ],
+     "other": [
+      0,
+      20,
+      52
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      75
+     ],
+     "other": [
+      0,
+      20,
+      76
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      39
+     ],
+     "other": [
+      0,
+      20,
+      40
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      49
+     ],
+     "other": [
+      0,
+      20,
+      50
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      81
+     ],
+     "other": [
+      0,
+      20,
+      82
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      76
+     ],
+     "other": [
+      0,
+      20,
+      78
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      72
+     ],
+     "other": [
+      0,
+      20,
+      74
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      18,
+      25
+     ],
+     "other": [
+      0,
+      19,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A33",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 754,
+   "runtime_total": 118.7934,
+   "runtime_max_day": 17.1893,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1390,
+   "cumulative_bound": 150,
+   "servings_bound": 1004,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 43
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 112
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 87
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 66
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 47
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 66
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 61
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 76
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 96
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 100
+    }
+   ],
+   "wall_seconds": 119.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      39
+     ],
+     "other": [
+      15,
+      15,
+      43
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      108
+     ],
+     "other": [
+      0,
+      15,
+      112
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      85
+     ],
+     "other": [
+      0,
+      15,
+      87
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      66
+     ],
+     "other": [
+      0,
+      15,
+      66
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      44
+     ],
+     "other": [
+      0,
+      15,
+      47
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      63
+     ],
+     "other": [
+      0,
+      15,
+      66
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      57
+     ],
+     "other": [
+      0,
+      15,
+      63
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      76
+     ],
+     "other": [
+      0,
+      15,
+      76
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      94
+     ],
+     "other": [
+      0,
+      15,
+      96
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      98
+     ],
+     "other": [
+      0,
+      15,
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A34",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 861,
+   "runtime_total": 106.0409,
+   "runtime_max_day": 13.211,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1500,
+   "cumulative_bound": 200,
+   "servings_bound": 1084,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 95
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 89
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 104
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 109
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 107
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 41
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 64
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 92
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 73
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 87
+    }
+   ],
+   "wall_seconds": 106.2,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      95
+     ],
+     "other": [
+      20,
+      20,
+      95
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      85
+     ],
+     "other": [
+      0,
+      20,
+      89
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      101
+     ],
+     "other": [
+      0,
+      20,
+      104
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      20,
+      111
+     ],
+     "other": [
+      0,
+      20,
+      110
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      106
+     ],
+     "other": [
+      0,
+      20,
+      107
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      38
+     ],
+     "other": [
+      0,
+      20,
+      38
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      64
+     ],
+     "other": [
+      0,
+      20,
+      64
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      91
+     ],
+     "other": [
+      0,
+      20,
+      92
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      70
+     ],
+     "other": [
+      0,
+      20,
+      73
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      87
+     ],
+     "other": [
+      0,
+      20,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A35",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 15,
+   "cumulative": 150,
+   "servings": 784,
+   "runtime_total": 101.8632,
+   "runtime_max_day": 14.7226,
+   "day_seconds_min": 30.0,
+   "brands_total": 15,
+   "days": 10,
+   "cumulative_ceiling": 150,
+   "servings_ceiling": 1800,
+   "cumulative_bound": 150,
+   "servings_bound": 1080,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 15,
+     "servings": 56
+    },
+    {
+     "day": 1,
+     "brands": 15,
+     "servings": 62
+    },
+    {
+     "day": 2,
+     "brands": 15,
+     "servings": 80
+    },
+    {
+     "day": 3,
+     "brands": 15,
+     "servings": 123
+    },
+    {
+     "day": 4,
+     "brands": 15,
+     "servings": 59
+    },
+    {
+     "day": 5,
+     "brands": 15,
+     "servings": 67
+    },
+    {
+     "day": 6,
+     "brands": 15,
+     "servings": 78
+    },
+    {
+     "day": 7,
+     "brands": 15,
+     "servings": 89
+    },
+    {
+     "day": 8,
+     "brands": 15,
+     "servings": 114
+    },
+    {
+     "day": 9,
+     "brands": 15,
+     "servings": 56
+    }
+   ],
+   "wall_seconds": 102.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      15,
+      15,
+      54
+     ],
+     "other": [
+      15,
+      15,
+      56
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      59
+     ],
+     "other": [
+      0,
+      15,
+      61
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      76
+     ],
+     "other": [
+      0,
+      15,
+      80
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      123
+     ],
+     "other": [
+      0,
+      15,
+      123
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      55
+     ],
+     "other": [
+      0,
+      15,
+      58
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      61
+     ],
+     "other": [
+      0,
+      15,
+      68
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      76
+     ],
+     "other": [
+      0,
+      15,
+      78
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      85
+     ],
+     "other": [
+      0,
+      15,
+      89
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      108
+     ],
+     "other": [
+      0,
+      15,
+      114
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      15,
+      48
+     ],
+     "other": [
+      0,
+      15,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_A36",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 20,
+   "cumulative": 200,
+   "servings": 774,
+   "runtime_total": 114.6632,
+   "runtime_max_day": 17.9668,
+   "day_seconds_min": 45.0,
+   "brands_total": 20,
+   "days": 10,
+   "cumulative_ceiling": 200,
+   "servings_ceiling": 1740,
+   "cumulative_bound": 200,
+   "servings_bound": 1155,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 20,
+     "servings": 68
+    },
+    {
+     "day": 1,
+     "brands": 20,
+     "servings": 136
+    },
+    {
+     "day": 2,
+     "brands": 20,
+     "servings": 65
+    },
+    {
+     "day": 3,
+     "brands": 20,
+     "servings": 99
+    },
+    {
+     "day": 4,
+     "brands": 20,
+     "servings": 80
+    },
+    {
+     "day": 5,
+     "brands": 20,
+     "servings": 37
+    },
+    {
+     "day": 6,
+     "brands": 20,
+     "servings": 49
+    },
+    {
+     "day": 7,
+     "brands": 20,
+     "servings": 95
+    },
+    {
+     "day": 8,
+     "brands": 20,
+     "servings": 41
+    },
+    {
+     "day": 9,
+     "brands": 20,
+     "servings": 104
+    }
+   ],
+   "wall_seconds": 114.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      20,
+      20,
+      67
+     ],
+     "other": [
+      20,
+      20,
+      69
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      135
+     ],
+     "other": [
+      0,
+      20,
+      136
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      64
+     ],
+     "other": [
+      0,
+      20,
+      65
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      93
+     ],
+     "other": [
+      0,
+      20,
+      99
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      76
+     ],
+     "other": [
+      0,
+      20,
+      80
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      35
+     ],
+     "other": [
+      0,
+      20,
+      37
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      47
+     ],
+     "other": [
+      0,
+      20,
+      49
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      93
+     ],
+     "other": [
+      0,
+      20,
+      95
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      40
+     ],
+     "other": [
+      0,
+      20,
+      41
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      20,
+      98
+     ],
+     "other": [
+      0,
+      20,
+      104
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B01",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 310,
+   "runtime_total": 23.2167,
+   "runtime_max_day": 4.5223,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 372,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 54
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 48
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 37
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 30
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 49
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 35
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 57
+    }
+   ],
+   "wall_seconds": 23.3,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      50
+     ],
+     "other": [
+      16,
+      16,
+      52
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      44
+     ],
+     "other": [
+      0,
+      16,
+      48
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      38
+     ],
+     "other": [
+      0,
+      16,
+      36
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      30
+     ],
+     "other": [
+      0,
+      16,
+      30
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      49
+     ],
+     "other": [
+      0,
+      16,
+      45
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      35
+     ],
+     "other": [
+      0,
+      16,
+      35
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      57
+     ],
+     "other": [
+      0,
+      16,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B02",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 346,
+   "runtime_total": 27.8982,
+   "runtime_max_day": 4.7549,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 390,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 58
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 42
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 45
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 50
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 58
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 39
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 54
+    }
+   ],
+   "wall_seconds": 28.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 0,
+     "kept": true,
+     "meet": [
+      16,
+      16,
+      58
+     ],
+     "other": [
+      16,
+      16,
+      57
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      42
+     ],
+     "other": [
+      0,
+      16,
+      42
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      43
+     ],
+     "other": [
+      0,
+      16,
+      45
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      49
+     ],
+     "other": [
+      0,
+      16,
+      50
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      58
+     ],
+     "other": [
+      0,
+      16,
+      58
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      38
+     ],
+     "other": [
+      0,
+      16,
+      39
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      54
+     ],
+     "other": [
+      0,
+      16,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B03",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 291,
+   "runtime_total": 24.2762,
+   "runtime_max_day": 4.9023,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 354,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 50
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 52
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 54
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 24
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 25
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 35
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 51
+    }
+   ],
+   "wall_seconds": 24.4,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      48
+     ],
+     "other": [
+      16,
+      16,
+      51
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      52
+     ],
+     "other": [
+      0,
+      16,
+      51
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      55
+     ],
+     "other": [
+      0,
+      16,
+      54
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      24
+     ],
+     "other": [
+      0,
+      16,
+      24
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      25
+     ],
+     "other": [
+      0,
+      16,
+      25
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      35
+     ],
+     "other": [
+      0,
+      16,
+      35
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      51
+     ],
+     "other": [
+      0,
+      16,
+      49
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B04",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 390,
+   "runtime_total": 28.7091,
+   "runtime_max_day": 4.9856,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 411,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 52
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 47
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 56
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 55
+    }
+   ],
+   "wall_seconds": 28.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      48
+     ],
+     "other": [
+      16,
+      16,
+      52
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      45
+     ],
+     "other": [
+      0,
+      16,
+      46
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      55
+     ],
+     "other": [
+      0,
+      16,
+      56
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      53
+     ],
+     "other": [
+      0,
+      16,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B05",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 321,
+   "runtime_total": 23.8442,
+   "runtime_max_day": 4.1147,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 360,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 32
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 31
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 22
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 58
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 58
+    }
+   ],
+   "wall_seconds": 24.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      31
+     ],
+     "other": [
+      16,
+      16,
+      32
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      30
+     ],
+     "other": [
+      0,
+      16,
+      30
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      59
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      22
+     ],
+     "other": [
+      0,
+      16,
+      22
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 5,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      59
+     ],
+     "other": [
+      0,
+      16,
+      58
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      58
+     ],
+     "other": [
+      0,
+      16,
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B06",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 244,
+   "runtime_total": 20.6183,
+   "runtime_max_day": 3.8651,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 306,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 28
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 37
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 38
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 29
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 50
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 25
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 37
+    }
+   ],
+   "wall_seconds": 20.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      25
+     ],
+     "other": [
+      16,
+      16,
+      28
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      35
+     ],
+     "other": [
+      0,
+      16,
+      37
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      37
+     ],
+     "other": [
+      0,
+      16,
+      38
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      28
+     ],
+     "other": [
+      0,
+      16,
+      29
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      50
+     ],
+     "other": [
+      0,
+      16,
+      50
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      25
+     ],
+     "other": [
+      0,
+      16,
+      25
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      37
+     ],
+     "other": [
+      0,
+      16,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B07",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 292,
+   "runtime_total": 20.9034,
+   "runtime_max_day": 3.6116,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 360,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 35
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 36
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 53
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 46
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 48
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 45
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 29
+    }
+   ],
+   "wall_seconds": 21.0,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      33
+     ],
+     "other": [
+      16,
+      16,
+      35
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      36
+     ],
+     "other": [
+      0,
+      16,
+      34
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      47
+     ],
+     "other": [
+      0,
+      16,
+      43
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      48
+     ],
+     "other": [
+      0,
+      16,
+      42
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      40
+     ],
+     "other": [
+      0,
+      16,
+      33
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 5,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      45
+     ],
+     "other": [
+      0,
+      16,
+      40
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      29
+     ],
+     "other": [
+      0,
+      16,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B08",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 349,
+   "runtime_total": 25.777,
+   "runtime_max_day": 4.1118,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 378,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 39
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 52
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 57
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 37
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 44
+    }
+   ],
+   "wall_seconds": 25.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      36
+     ],
+     "other": [
+      16,
+      16,
+      38
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      52
+     ],
+     "other": [
+      0,
+      16,
+      52
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      57
+     ],
+     "other": [
+      0,
+      16,
+      57
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      37
+     ],
+     "other": [
+      0,
+      16,
+      37
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      43
+     ],
+     "other": [
+      0,
+      16,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B09",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 340,
+   "runtime_total": 26.0033,
+   "runtime_max_day": 4.9026,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 381,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 43
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 55
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 28
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 43
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 51
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 60
+    }
+   ],
+   "wall_seconds": 26.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      42
+     ],
+     "other": [
+      16,
+      16,
+      42
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      56
+     ],
+     "other": [
+      0,
+      16,
+      55
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      28
+     ],
+     "other": [
+      0,
+      16,
+      28
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      44
+     ],
+     "other": [
+      0,
+      16,
+      43
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      51
+     ],
+     "other": [
+      0,
+      16,
+      51
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B10",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 110,
+   "servings": 287,
+   "runtime_total": 24.5074,
+   "runtime_max_day": 5.321,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 351,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 53
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 41
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 19
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 38
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 5,
+     "brands": 14,
+     "servings": 19
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 57
+    }
+   ],
+   "wall_seconds": 24.6,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      52
+     ],
+     "other": [
+      16,
+      16,
+      53
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      40
+     ],
+     "other": [
+      0,
+      16,
+      41
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      19
+     ],
+     "other": [
+      0,
+      16,
+      19
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      38
+     ],
+     "other": [
+      0,
+      16,
+      38
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      60
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      14,
+      18
+     ],
+     "other": [
+      0,
+      14,
+      19
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      57
+     ],
+     "other": [
+      0,
+      16,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B11",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 315,
+   "runtime_total": 23.738,
+   "runtime_max_day": 3.7197,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 377,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 27
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 47
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 46
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 56
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 43
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 41
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 55
+    }
+   ],
+   "wall_seconds": 23.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      26
+     ],
+     "other": [
+      16,
+      16,
+      26
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      46
+     ],
+     "other": [
+      0,
+      16,
+      47
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      45
+     ],
+     "other": [
+      0,
+      16,
+      46
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      56
+     ],
+     "other": [
+      0,
+      16,
+      56
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      39
+     ],
+     "other": [
+      0,
+      16,
+      43
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      38
+     ],
+     "other": [
+      0,
+      16,
+      41
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      55
+     ],
+     "other": [
+      0,
+      16,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_B12",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 16,
+   "cumulative": 112,
+   "servings": 314,
+   "runtime_total": 25.273,
+   "runtime_max_day": 5.0013,
+   "day_seconds_min": 45.0,
+   "brands_total": 16,
+   "days": 7,
+   "cumulative_ceiling": 112,
+   "servings_ceiling": 560,
+   "cumulative_bound": 112,
+   "servings_bound": 366,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 16,
+     "servings": 50
+    },
+    {
+     "day": 1,
+     "brands": 16,
+     "servings": 43
+    },
+    {
+     "day": 2,
+     "brands": 16,
+     "servings": 60
+    },
+    {
+     "day": 3,
+     "brands": 16,
+     "servings": 45
+    },
+    {
+     "day": 4,
+     "brands": 16,
+     "servings": 44
+    },
+    {
+     "day": 5,
+     "brands": 16,
+     "servings": 46
+    },
+    {
+     "day": 6,
+     "brands": 16,
+     "servings": 26
+    }
+   ],
+   "wall_seconds": 25.4,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      16,
+      16,
+      50
+     ],
+     "other": [
+      16,
+      16,
+      50
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      40
+     ],
+     "other": [
+      0,
+      16,
+      43
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      16,
+      60
+     ],
+     "other": [
+      0,
+      16,
+      59
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      45
+     ],
+     "other": [
+      0,
+      16,
+      45
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      43
+     ],
+     "other": [
+      0,
+      16,
+      44
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      44
+     ],
+     "other": [
+      0,
+      16,
+      47
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      16,
+      26
+     ],
+     "other": [
+      0,
+      16,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S01",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 51,
+   "cumulative": 306,
+   "servings": 753,
+   "runtime_total": 101.5164,
+   "runtime_max_day": 21.544,
+   "day_seconds_min": 30.0,
+   "brands_total": 51,
+   "days": 6,
+   "cumulative_ceiling": 306,
+   "servings_ceiling": 1038,
+   "cumulative_bound": 306,
+   "servings_bound": 998,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 51,
+     "servings": 154
+    },
+    {
+     "day": 1,
+     "brands": 51,
+     "servings": 128
+    },
+    {
+     "day": 2,
+     "brands": 51,
+     "servings": 139
+    },
+    {
+     "day": 3,
+     "brands": 51,
+     "servings": 77
+    },
+    {
+     "day": 4,
+     "brands": 51,
+     "servings": 92
+    },
+    {
+     "day": 5,
+     "brands": 51,
+     "servings": 163
+    }
+   ],
+   "wall_seconds": 101.9,
+   "meet_log": [
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      51,
+      76
+     ],
+     "other": [
+      0,
+      51,
+      77
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S02",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 8,
+   "cumulative": 56,
+   "servings": 140,
+   "runtime_total": 5.8564,
+   "runtime_max_day": 1.2131,
+   "day_seconds_min": 45.0,
+   "brands_total": 8,
+   "days": 7,
+   "cumulative_ceiling": 56,
+   "servings_ceiling": 140,
+   "cumulative_bound": 56,
+   "servings_bound": 140,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 1,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 2,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 3,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 4,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 5,
+     "brands": 8,
+     "servings": 20
+    },
+    {
+     "day": 6,
+     "brands": 8,
+     "servings": 20
+    }
+   ],
+   "wall_seconds": 5.9,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      8,
+      8,
+      20
+     ],
+     "other": [
+      8,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      8,
+      20
+     ],
+     "other": [
+      0,
+      8,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S03",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 43,
+   "cumulative": 344,
+   "servings": 917,
+   "runtime_total": 198.4485,
+   "runtime_max_day": 31.9721,
+   "day_seconds_min": 45.0,
+   "brands_total": 43,
+   "days": 8,
+   "cumulative_ceiling": 344,
+   "servings_ceiling": 1400,
+   "cumulative_bound": 344,
+   "servings_bound": 1322,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 43,
+     "servings": 134
+    },
+    {
+     "day": 1,
+     "brands": 43,
+     "servings": 135
+    },
+    {
+     "day": 2,
+     "brands": 43,
+     "servings": 93
+    },
+    {
+     "day": 3,
+     "brands": 43,
+     "servings": 92
+    },
+    {
+     "day": 4,
+     "brands": 43,
+     "servings": 131
+    },
+    {
+     "day": 5,
+     "brands": 43,
+     "servings": 129
+    },
+    {
+     "day": 6,
+     "brands": 43,
+     "servings": 125
+    },
+    {
+     "day": 7,
+     "brands": 43,
+     "servings": 78
+    }
+   ],
+   "wall_seconds": 198.7,
+   "meet_log": [
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      43,
+      135
+     ],
+     "other": [
+      0,
+      43,
+      132
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      43,
+      95
+     ],
+     "other": [
+      0,
+      43,
+      93
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      43,
+      92
+     ],
+     "other": [
+      0,
+      43,
+      92
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 5
+    },
+    {
+     "day": 4,
+     "kept": true,
+     "meet": [
+      0,
+      43,
+      135
+     ],
+     "other": [
+      0,
+      43,
+      133
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      43,
+      129
+     ],
+     "other": [
+      0,
+      43,
+      129
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      43,
+      124
+     ],
+     "other": [
+      0,
+      43,
+      125
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 7,
+     "kept": true,
+     "meet": [
+      0,
+      43,
+      78
+     ],
+     "other": [
+      0,
+      43,
+      73
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S04",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 7,
+   "cumulative": 63,
+   "servings": 207,
+   "runtime_total": 10.5359,
+   "runtime_max_day": 1.3941,
+   "day_seconds_min": 45.0,
+   "brands_total": 7,
+   "days": 9,
+   "cumulative_ceiling": 63,
+   "servings_ceiling": 243,
+   "cumulative_bound": 63,
+   "servings_bound": 243,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 1,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 2,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 3,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 4,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 5,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 6,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 7,
+     "brands": 7,
+     "servings": 23
+    },
+    {
+     "day": 8,
+     "brands": 7,
+     "servings": 23
+    }
+   ],
+   "wall_seconds": 10.6,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      7,
+      7,
+      23
+     ],
+     "other": [
+      7,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      23
+     ],
+     "other": [
+      0,
+      7,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S05",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 43,
+   "cumulative": 172,
+   "servings": 558,
+   "runtime_total": 87.6972,
+   "runtime_max_day": 27.0929,
+   "day_seconds_min": 45.0,
+   "brands_total": 43,
+   "days": 4,
+   "cumulative_ceiling": 172,
+   "servings_ceiling": 892,
+   "cumulative_bound": 172,
+   "servings_bound": 817,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 43,
+     "servings": 199
+    },
+    {
+     "day": 1,
+     "brands": 43,
+     "servings": 141
+    },
+    {
+     "day": 2,
+     "brands": 43,
+     "servings": 113
+    },
+    {
+     "day": 3,
+     "brands": 43,
+     "servings": 105
+    }
+   ],
+   "wall_seconds": 87.9,
+   "meet_log": [
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      43,
+      138
+     ],
+     "other": [
+      0,
+      43,
+      140
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      43,
+      109
+     ],
+     "other": [
+      0,
+      43,
+      113
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      43,
+      105
+     ],
+     "other": [
+      0,
+      43,
+      104
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S06",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 6,
+   "cumulative": 60,
+   "servings": 460,
+   "runtime_total": 120.938,
+   "runtime_max_day": 14.6249,
+   "day_seconds_min": 45.0,
+   "brands_total": 6,
+   "days": 10,
+   "cumulative_ceiling": 60,
+   "servings_ceiling": 830,
+   "cumulative_bound": 60,
+   "servings_bound": 625,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 6,
+     "servings": 46
+    },
+    {
+     "day": 1,
+     "brands": 6,
+     "servings": 43
+    },
+    {
+     "day": 2,
+     "brands": 6,
+     "servings": 35
+    },
+    {
+     "day": 3,
+     "brands": 6,
+     "servings": 40
+    },
+    {
+     "day": 4,
+     "brands": 6,
+     "servings": 39
+    },
+    {
+     "day": 5,
+     "brands": 6,
+     "servings": 53
+    },
+    {
+     "day": 6,
+     "brands": 6,
+     "servings": 47
+    },
+    {
+     "day": 7,
+     "brands": 6,
+     "servings": 56
+    },
+    {
+     "day": 8,
+     "brands": 6,
+     "servings": 53
+    },
+    {
+     "day": 9,
+     "brands": 6,
+     "servings": 48
+    }
+   ],
+   "wall_seconds": 121.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      6,
+      6,
+      45
+     ],
+     "other": [
+      6,
+      6,
+      46
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      42
+     ],
+     "other": [
+      0,
+      6,
+      43
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      35
+     ],
+     "other": [
+      0,
+      6,
+      35
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      39
+     ],
+     "other": [
+      0,
+      6,
+      40
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      38
+     ],
+     "other": [
+      0,
+      6,
+      39
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      51
+     ],
+     "other": [
+      0,
+      6,
+      53
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      46
+     ],
+     "other": [
+      0,
+      6,
+      47
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      54
+     ],
+     "other": [
+      0,
+      6,
+      56
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      52
+     ],
+     "other": [
+      0,
+      6,
+      53
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      6,
+      48
+     ],
+     "other": [
+      0,
+      6,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S07",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 7,
+   "cumulative": 49,
+   "servings": 168,
+   "runtime_total": 4.6616,
+   "runtime_max_day": 0.7935,
+   "day_seconds_min": 45.0,
+   "brands_total": 7,
+   "days": 7,
+   "cumulative_ceiling": 49,
+   "servings_ceiling": 175,
+   "cumulative_bound": 49,
+   "servings_bound": 175,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 1,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 2,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 3,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 4,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 5,
+     "brands": 7,
+     "servings": 24
+    },
+    {
+     "day": 6,
+     "brands": 7,
+     "servings": 24
+    }
+   ],
+   "wall_seconds": 4.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      7,
+      7,
+      24
+     ],
+     "other": [
+      7,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      7,
+      24
+     ],
+     "other": [
+      0,
+      7,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S08",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 1,
+   "cumulative": 9,
+   "servings": 601,
+   "runtime_total": 76.272,
+   "runtime_max_day": 11.1669,
+   "day_seconds_min": 30.0,
+   "brands_total": 1,
+   "days": 9,
+   "cumulative_ceiling": 9,
+   "servings_ceiling": 837,
+   "cumulative_bound": 9,
+   "servings_bound": 837,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 1,
+     "servings": 52
+    },
+    {
+     "day": 1,
+     "brands": 1,
+     "servings": 86
+    },
+    {
+     "day": 2,
+     "brands": 1,
+     "servings": 36
+    },
+    {
+     "day": 3,
+     "brands": 1,
+     "servings": 67
+    },
+    {
+     "day": 4,
+     "brands": 1,
+     "servings": 86
+    },
+    {
+     "day": 5,
+     "brands": 1,
+     "servings": 39
+    },
+    {
+     "day": 6,
+     "brands": 1,
+     "servings": 86
+    },
+    {
+     "day": 7,
+     "brands": 1,
+     "servings": 86
+    },
+    {
+     "day": 8,
+     "brands": 1,
+     "servings": 63
+    }
+   ],
+   "wall_seconds": 76.4,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      1,
+      1,
+      49
+     ],
+     "other": [
+      1,
+      1,
+      52
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      1,
+      86
+     ],
+     "other": [
+      0,
+      1,
+      85
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      35
+     ],
+     "other": [
+      0,
+      1,
+      36
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      64
+     ],
+     "other": [
+      0,
+      1,
+      65
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      86
+     ],
+     "other": [
+      0,
+      1,
+      86
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      36
+     ],
+     "other": [
+      0,
+      1,
+      39
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      86
+     ],
+     "other": [
+      0,
+      1,
+      86
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      86
+     ],
+     "other": [
+      0,
+      1,
+      86
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      1,
+      63
+     ],
+     "other": [
+      0,
+      1,
+      63
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S09",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 21,
+   "cumulative": 168,
+   "servings": 504,
+   "runtime_total": 35.0695,
+   "runtime_max_day": 5.6041,
+   "day_seconds_min": 30.0,
+   "brands_total": 21,
+   "days": 8,
+   "cumulative_ceiling": 168,
+   "servings_ceiling": 528,
+   "cumulative_bound": 168,
+   "servings_bound": 528,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 1,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 2,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 3,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 4,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 5,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 6,
+     "brands": 21,
+     "servings": 63
+    },
+    {
+     "day": 7,
+     "brands": 21,
+     "servings": 63
+    }
+   ],
+   "wall_seconds": 35.1,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      21,
+      21,
+      63
+     ],
+     "other": [
+      21,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 7,
+     "kept": false,
+     "meet": [
+      0,
+      21,
+      63
+     ],
+     "other": [
+      0,
+      21,
+      63
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S10",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 22,
+   "cumulative": 154,
+   "servings": 692,
+   "runtime_total": 60.2167,
+   "runtime_max_day": 9.7749,
+   "day_seconds_min": 30.0,
+   "brands_total": 22,
+   "days": 7,
+   "cumulative_ceiling": 154,
+   "servings_ceiling": 749,
+   "cumulative_bound": 154,
+   "servings_bound": 737,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 22,
+     "servings": 91
+    },
+    {
+     "day": 1,
+     "brands": 22,
+     "servings": 98
+    },
+    {
+     "day": 2,
+     "brands": 22,
+     "servings": 99
+    },
+    {
+     "day": 3,
+     "brands": 22,
+     "servings": 101
+    },
+    {
+     "day": 4,
+     "brands": 22,
+     "servings": 101
+    },
+    {
+     "day": 5,
+     "brands": 22,
+     "servings": 101
+    },
+    {
+     "day": 6,
+     "brands": 22,
+     "servings": 101
+    }
+   ],
+   "wall_seconds": 60.4,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      22,
+      22,
+      90
+     ],
+     "other": [
+      22,
+      22,
+      91
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      22,
+      99
+     ],
+     "other": [
+      0,
+      22,
+      98
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      22,
+      99
+     ],
+     "other": [
+      0,
+      22,
+      99
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 2
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      22,
+      101
+     ],
+     "other": [
+      0,
+      22,
+      101
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      22,
+      101
+     ],
+     "other": [
+      0,
+      22,
+      101
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      22,
+      101
+     ],
+     "other": [
+      0,
+      22,
+      101
+     ]
+    },
+    {
+     "day": 6,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 6,
+     "kept": false,
+     "meet": [
+      0,
+      22,
+      101
+     ],
+     "other": [
+      0,
+      22,
+      101
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S11",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 30,
+   "cumulative": 180,
+   "servings": 660,
+   "runtime_total": 104.6358,
+   "runtime_max_day": 21.0751,
+   "day_seconds_min": 30.0,
+   "brands_total": 30,
+   "days": 6,
+   "cumulative_ceiling": 180,
+   "servings_ceiling": 720,
+   "cumulative_bound": 180,
+   "servings_bound": 720,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 30,
+     "servings": 116
+    },
+    {
+     "day": 1,
+     "brands": 30,
+     "servings": 99
+    },
+    {
+     "day": 2,
+     "brands": 30,
+     "servings": 106
+    },
+    {
+     "day": 3,
+     "brands": 30,
+     "servings": 111
+    },
+    {
+     "day": 4,
+     "brands": 30,
+     "servings": 112
+    },
+    {
+     "day": 5,
+     "brands": 30,
+     "servings": 116
+    }
+   ],
+   "wall_seconds": 104.7,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      30,
+      30,
+      116
+     ],
+     "other": [
+      30,
+      30,
+      116
+     ]
+    },
+    {
+     "day": 1,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 1,
+     "kept": true,
+     "meet": [
+      0,
+      30,
+      100
+     ],
+     "other": [
+      0,
+      30,
+      99
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 2,
+     "kept": false,
+     "meet": [
+      0,
+      30,
+      104
+     ],
+     "other": [
+      0,
+      30,
+      107
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 3,
+     "kept": true,
+     "meet": [
+      0,
+      30,
+      111
+     ],
+     "other": [
+      0,
+      30,
+      110
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      30,
+      110
+     ],
+     "other": [
+      0,
+      30,
+      112
+     ]
+    },
+    {
+     "day": 5,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 5,
+     "kept": false,
+     "meet": [
+      0,
+      30,
+      116
+     ],
+     "other": [
+      0,
+      30,
+      116
+     ]
+    }
+   ]
+  },
+  {
+   "instance": "DEV_S12",
+   "seed": 4,
+   "valid": true,
+   "error": "",
+   "distinct": 23,
+   "cumulative": 230,
+   "servings": 1369,
+   "runtime_total": 192.6487,
+   "runtime_max_day": 23.3288,
+   "day_seconds_min": 30.0,
+   "brands_total": 23,
+   "days": 10,
+   "cumulative_ceiling": 230,
+   "servings_ceiling": 1960,
+   "cumulative_bound": 230,
+   "servings_bound": 1776,
+   "daily_diagnostics": [
+    {
+     "day": 0,
+     "brands": 23,
+     "servings": 114
+    },
+    {
+     "day": 1,
+     "brands": 23,
+     "servings": 154
+    },
+    {
+     "day": 2,
+     "brands": 23,
+     "servings": 139
+    },
+    {
+     "day": 3,
+     "brands": 23,
+     "servings": 89
+    },
+    {
+     "day": 4,
+     "brands": 23,
+     "servings": 130
+    },
+    {
+     "day": 5,
+     "brands": 23,
+     "servings": 169
+    },
+    {
+     "day": 6,
+     "brands": 23,
+     "servings": 159
+    },
+    {
+     "day": 7,
+     "brands": 23,
+     "servings": 151
+    },
+    {
+     "day": 8,
+     "brands": 23,
+     "servings": 106
+    },
+    {
+     "day": 9,
+     "brands": 23,
+     "servings": 158
+    }
+   ],
+   "wall_seconds": 192.8,
+   "meet_log": [
+    {
+     "day": 0,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 0,
+     "kept": false,
+     "meet": [
+      23,
+      23,
+      108
+     ],
+     "other": [
+      23,
+      23,
+      114
+     ]
+    },
+    {
+     "day": 2,
+     "valid": true,
+     "meets": 4
+    },
+    {
+     "day": 2,
+     "kept": true,
+     "meet": [
+      0,
+      23,
+      139
+     ],
+     "other": [
+      0,
+      23,
+      134
+     ]
+    },
+    {
+     "day": 3,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 3,
+     "kept": false,
+     "meet": [
+      0,
+      23,
+      89
+     ],
+     "other": [
+      0,
+      23,
+      89
+     ]
+    },
+    {
+     "day": 4,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 4,
+     "kept": false,
+     "meet": [
+      0,
+      23,
+      128
+     ],
+     "other": [
+      0,
+      23,
+      130
+     ]
+    },
+    {
+     "day": 7,
+     "valid": true,
+     "meets": 3
+    },
+    {
+     "day": 7,
+     "kept": true,
+     "meet": [
+      0,
+      23,
+      153
+     ],
+     "other": [
+      0,
+      23,
+      151
+     ]
+    },
+    {
+     "day": 8,
+     "valid": true,
+     "meets": 1
+    },
+    {
+     "day": 8,
+     "kept": false,
+     "meet": [
+      0,
+      23,
+      104
+     ],
+     "other": [
+      0,
+      23,
+      105
+     ]
+    },
+    {
+     "day": 9,
+     "valid": true,
+     "meets": 0
+    },
+    {
+     "day": 9,
+     "kept": false,
+     "meet": [
+      0,
+      23,
+      153
+     ],
+     "other": [
+      0,
+      23,
+      156
+     ]
+    }
+   ]
+  }
+ ]
+}

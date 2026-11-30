@@ -1,29 +1,64 @@
 # Quy trình ngày thi
 
-Luồng trận thật và các quan sát làm căn cứ nằm ở [rules.md §7](rules.md#7-tiến-trình-trận-và-nộp-bài) và [bằng chứng 2026-10-31](../docs/evidence/2026-10-31_live_match_flow.md).
-Trang này chỉ nói cần làm gì.
+Giao thức dưới đây dùng tên endpoint và payload từ [Swagger của BTC](https://hexudon.hairbui76.id.vn/docs) (đối chiếu OpenAPI ngày 30/11/2026). Luồng đóng/mở theo đồng hồ đã được quan sát trên [Mock #14](../docs/evidence/2026-10-31_live_match_flow.md).
 
-## Trước trận (ít nhất 30 phút)
+## Chuẩn bị kết nối
 
-1. `git status` sạch, trên đúng commit của champion. Chạy `pytest -q`; mọi test phải qua.
-2. Tắt các ứng dụng nặng: champion cần khoảng 1 giây CPU mỗi ngày, nhưng máy quá tải đã từng làm chậm 3 lần (E008).
-3. `python scripts/run_lab.py test-conn`: kiểm tra đăng nhập, xem id của trận thi trong danh sách.
-4. Tập dượt offline với đồng hồ thật: `python scripts/run_lab.py play -q Q06 --set mock --fake --day-seconds 10`. Mỗi ngày phải in `final=main` và còn nhiều giây trước hạn.
-5. `python scripts/run_lab.py games --match <id>`: xem các câu của trận và trạng thái của chúng (chỉ đọc).
+Khi có thông tin BTC cấp, điền `PROCON_BASE_URL`, `PROCON_ACCOUNT` và `PROCON_PASSWORD` trong `.env` của máy thi. Nếu dùng file riêng, thêm `--env-file 'D:\private\.env'` ngay sau `scripts/run_lab.py` trong các lệnh dưới đây và thay đường dẫn bằng file thật. Kết nối LAN theo hướng dẫn BTC. Client lấy token qua `POST /manager/api/team/signin`; gọi `/api/game/*` với `Authorization: Bearer <token>`. Token hết hạn sẽ đăng nhập lại một lần nếu có tài khoản và mật khẩu.
+
+```powershell
+python -X utf8 scripts/run_lab.py test-conn
+python -X utf8 scripts/run_lab.py games --match <match_id>
+```
+
+`match_id` là ID trận từ Team Manager. `game_id` khi thi là ID gốc của từng câu, lấy từ danh sách câu hỏi của trận. Cú pháp `question_id:team_id` dùng cho practice cá nhân. Trang `/practice/` và lệnh `submit` phục vụ luyện tập, còn trận theo đồng hồ dùng `play`.
+
+## Nhận cấu hình và nộp
+
+| Giai đoạn | API đội thi dùng | Dữ liệu và cách xử lý |
+|---|---|---|
+| Khám phá trận | `GET /manager/api/match`, `GET /manager/api/question` | Chọn trận thi và lấy ID từng câu. |
+| Chọn xe | `GET /api/game/config`, `GET /api/game/state` | Đọc map, spot, vị trí xuất phát, xăng, `daySteps`, `daySeconds`, hai ngưỡng đường và cửa sổ chọn xe. `/board` có thể trả `409` trong giai đoạn này. |
+| Gửi loại xe | `POST /api/game/agent-types` | `{"game_id":"ID_CAU","types":[0,0,1]}`. Mỗi phần tử ứng với một xe theo thứ tự: `0` tuần tra, `1` tiếp xăng. Gửi khi trạng thái `selecting_agents` và còn thời gian. Nếu server đã ghi nhận đội hình, tiếp tục dùng đội hình đó. |
+| Đầu ngày | `GET /api/game/state`, `GET /api/game/day` | `state` cho biết ngày, hạn tương đối và loại udon đã thu. `day` cung cấp vị trí, nhiên liệu, `traffics` và `endsAt`. Hai phản hồi phải cùng ngày. |
+| Nộp ngày | `POST /api/game/actions` | `{"game_id":"ID_CAU","day":0,"actions":[[-80],[-80],[-80]]}` minh họa 3 xe đứng chờ cả ngày 80 bước. `day` đếm từ 0. Mỗi xe dùng đúng `daySteps[day]` bước. Lệnh `0..5` là hướng, `-k` là chờ `k` bước. |
+| Cuối trận | `GET /api/game/result` | Bảng điểm chính thức. `GET /api/game/actions` là lịch sử nộp và `GET /api/game/replay` là diễn biến đã xử lý. |
+
+Vòng chạy dựa trên `endsAt` và `day_deadline_in`. `daySteps` là bước trong game, `daySeconds` là thời gian ngoài đời. Trước hạn, runner gửi một phương án an toàn đã kiểm qua simulator. Phương án chính được gửi lại khi hợp lệ và cải thiện điểm dự kiến theo thứ tự loại mới, loại trong ngày, số phần. Giữ nguyên bài nộp sớm khi điểm bằng nhau vì server dùng thời điểm của lần nộp hợp lệ cuối cùng để phân hạng nếu các điểm udon đều hòa.
+
+## Traffic theo hai ngày
+
+Đối với một ô đường, gọi `Ld` là tổng số bước mọi xe của mọi đội có mặt trên ô đó trong ngày `d`, kể cả xe tiếp xăng. `N` là số đội theo cấu hình trận.
+
+| Ngày người chơi thấy | Tải server dùng |
+|---|---|
+| 1 | Mọi ô đường thông thoáng |
+| 2 | `L1 / N` |
+| 3 trở đi | `(L[d-1] + L[d-2]) / N` |
+
+So tải với `busyThreshold` và `jammedThreshold`. Thấp hơn ngưỡng đông thì rời ô đường mất 1 bước; từ ngưỡng đông tới dưới ngưỡng tắc mất 2 bước; từ ngưỡng tắc trở lên mất 4 bước. Trạng thái giữ nguyên trong ngày. Khi thi, chương trình dùng nguyên `traffics` từ server cho ngày đang chơi. Rollout của solver chỉ dự đoán tương lai. Khi chưa có tuyến ngày mai của các đội khác, bản C++ giữ traffic gần nhất làm giả định để chấm các phương án nhiều đội.
+
+Diễn tập offline trên profile giao thông nhiều đội đã lưu:
+
+```powershell
+python -X utf8 scripts/run_lab.py play -q DEVTR_A01_heavy --set dev_tr --fake --day-seconds 10
+```
+
+FakeServer áp dụng hai ngày giống công thức trên. Load nền đã lưu theo từng ô và ngày, có đơn vị sau khi chia cho `N`, được cộng vào phần của đội mình. Solver chỉ nhận trạng thái đường đã tính cho ngày hiện tại.
 
 ## Trong trận
 
-- Chạy **tự lái** trước khi cửa sổ chọn xe mở: `python scripts/run_lab.py play --match <id>`. Lệnh này tự tham gia mọi câu vừa chuyển sang `selecting_agents` hoặc `in_progress`. Các câu có thể chạy chồng lên nhau; mỗi câu có một luồng riêng.
-- Chỉ chơi một câu: `python scripts/run_lab.py play -g <game_id>`.
-- Mỗi ngày, mỗi câu có một dòng `[live] day d/N: final=... score=(mới, loại, phần) safe=... main=... left Xs`.
-  - `final=safe` ở nhiều ngày liên tiếp nghĩa là solver chính gặp lỗi. Xem `main_failed` hoặc `main_late` trong `runs/<thời điểm>_<câu>/events.jsonl`. Ngày đó vẫn có kế hoạch hợp lệ.
-  - Có dòng `REJECTED` nghĩa là server từ chối kế hoạch. Ghi lại nguyên văn để làm bằng chứng.
-- **Nếu chương trình bị tắt hoặc treo:** chạy lại đúng lệnh cũ. Chương trình đọc lại trạng thái từ server, chơi tiếp ngày đang mở với thời gian còn lại, và lấy các chuỗi đã thu từ server. Nếu đã lỡ cửa sổ chọn xe, server giữ loại xe hiện có (mặc định là toàn xe tuần tra).
-  - Đã kiểm trên FakeServer (`tests/test_live.py`): chết trước hoặc sau lần nộp của một ngày rồi chạy lại cho đúng điểm của trận không gián đoạn; vào trận sau cửa sổ chọn xe vẫn nộp đủ mọi ngày.
-  - Chế độ tự lái tự vào lại một câu nếu luồng của câu đó bị lỗi (in `CRASHED`) mà câu vẫn đang mở.
-  - Token hết hạn giữa trận (server trả 401): client tự đăng nhập lại một lần rồi gọi lại.
+- Nếu muốn dùng giao diện, mở `http://127.0.0.1:8000/contest/`. Server web dùng cùng thông tin kết nối đã cấu hình. Nhập `match_id` để theo cả trận hoặc UUID của `game_id` để vào một câu. Bấm **Kiểm tra trận**, rồi **Bắt đầu nộp thi thật** khi mục tiêu còn mở hoặc sắp mở. Với UUID của câu đã kết thúc, trang chỉ hiển thị trạng thái. **Dừng runner** kết thúc tiến trình trên máy.
+- Chạy tự động trước khi cửa sổ chọn xe mở bằng `python -X utf8 scripts/run_lab.py play --match <match_id>`. Với một câu, dùng `python -X utf8 scripts/run_lab.py play -g <game_id>`.
+- Nhật ký `[live] day … final=…` cho biết phương án nào được server nhận và còn bao nhiêu giây. `final=safe` có thể là solver chính hòa điểm hoặc thi xong muộn. Xem `main_failed`, `main_late` và lỗi HTTP trong `runs/<lượt chạy>/events.jsonl` khi cần.
+- Nếu chạy lại giữa trận, chương trình đọc lại ngày và thời gian còn lại từ server, đồng thời lấy danh sách loại udon đã thu. Khi cửa sổ chọn xe đã đóng, chương trình bắt đầu từ đội hình server đang giữ.
 
 ## Sau trận
 
-- `runs/` lưu toàn bộ cấu hình, trạng thái mỗi ngày, các lần nộp và phản hồi của server (gitignored). Nếu có điều gì khác với rules.md, viết bằng chứng mới vào `docs/evidence/`.
-- Lấy kết quả: `GET /api/game/result`. Đối chiếu với điểm `score` cuối mỗi ngày trong log.
+`runs/` lưu cấu hình, traffic theo ngày, các lần gửi và phản hồi của server. Điểm trong log từng ngày là điểm simulator dự kiến của phương án đã gửi. Đối chiếu kết quả với server bằng các lệnh chỉ đọc sau:
+
+```powershell
+python -X utf8 scripts/run_lab.py game-report -g <game_id>
+python -X utf8 scripts/run_lab.py game-report -g <game_id> --part actions
+python -X utf8 scripts/run_lab.py game-report -g <game_id> --part replay --out runs/replay.json
+```

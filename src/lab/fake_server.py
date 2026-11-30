@@ -10,18 +10,19 @@ from __future__ import annotations
 import time
 from typing import Any, Callable, Optional
 
-from ..core.models import AgentKind, BoardConfig, DayState, TeamConfig
+from ..core.models import AgentKind, BoardConfig, DayState, ExtTraffic, TeamConfig
 from ..core.simulator import HexudonSimulator
 from .live import score_plan, wait_plan
 
 
 class FakeServer:
     def __init__(self, board: BoardConfig, team: TeamConfig, team_id: Any = 58, selection_seconds: float = 5.0,
-                 clock: Callable[[], float] = time.time):
+                 clock: Callable[[], float] = time.time, *, traffic: ExtTraffic | None = None):
         self.board = board
         self.team = team
         self.team_key = str(team_id)
         self.clock = clock
+        self.traffic = traffic
         self.t0 = clock()
         self.selection_end = self.t0 + selection_seconds
         self.day_end = []
@@ -46,7 +47,7 @@ class FakeServer:
         """Resolve every day whose deadline has passed, like the server's lazy `_sync_game`."""
         now = self.clock()
         if self.sim is None and now >= self.selection_end:
-            self.sim = HexudonSimulator(self.board, self.team)
+            self.sim = HexudonSimulator(self.board, self.team, traffic=self.traffic)
             self.sim.initialize_match(self.types or [0] * len(self.team.agents))
         while self.sim is not None and self.sim.current_day < len(self.day_end) and now >= self.day_end[self.sim.current_day]:
             d = self.sim.current_day
@@ -84,7 +85,8 @@ class FakeServer:
             "startsAt": self.t0, "daySeconds": b.day_seconds, "daySteps": b.day_steps,
             "map": {"width": b.width, "height": b.height, "cells": b.cells},
             "spots": [{"pos": s.pos, "brand": s.brand, "stocks": s.max_stocks} for s in b.spots],
-            "agents": list(self.team.agents), "fuelLimits": b.fuel_limits, "players": b.players,
+            "agents": list(self.team.agents), "fuelLimits": b.fuel_limits,
+            "players": self.traffic.teams if self.traffic else b.players,
             "busyThreshold": b.busy_threshold, "jammedThreshold": b.jammed_threshold,
             "agent_selection_time_limit": self.selection_end - self.t0,
         }

@@ -2,6 +2,7 @@
 
 import pytest
 
+from src.core.models import BoardConfig, ExtTraffic, TeamConfig, TrafficStatus
 from src.lab.fake_server import FakeServer
 from src.lab.instances import load_set
 from src.lab.live import LiveMatch
@@ -105,6 +106,72 @@ def test_safe_plan_is_submitted_first_and_in_time():
     assert sorted(firsts) == list(range(len(board.day_steps)))
     assert all(t < 1.0 for t in firsts.values())
     assert len(server.submissions) <= 2 * len(board.day_steps)
+
+
+@pytest.mark.parametrize("first_bad_snapshot", ["different_day", "missing_traffic"])
+def test_live_uses_two_day_server_traffic_after_a_stale_snapshot(first_bad_snapshot):
+    board = BoardConfig.from_dict({
+        "map": {"cells": [[0, 1], [0, 0]]}, "daySteps": [4] * 4, "daySeconds": [5] * 4,
+        "busyThreshold": 3, "jammedThreshold": 5,
+    })
+    team = TeamConfig(game_id="g", agents=[0])
+    clock = FakeClock()
+
+    class Server(FakeServer):
+        invalid_once = True
+
+        def game_day(self, game_id):
+            status, day = super().game_day(game_id)
+            if status == 200 and self.invalid_once:
+                self.invalid_once = False
+                if first_bad_snapshot == "different_day":
+                    day["day"] += 1
+                else:
+                    day.pop("traffics")
+            return status, day
+
+    class Observe(BaseSolver):
+        traffic = []
+
+        def select_agent_types(self, board, agents):
+            return [0]
+
+        def solve_day(self, day, state, board, team):
+            self.traffic.append(state.traffics.get(1, TrafficStatus.SMOOTH))
+            return [[-board.day_steps[day]]]
+
+    server = Server(board, team, clock=clock, traffic=ExtTraffic(teams=46, ext=({1: 4}, {1: 1}, {}, {})))
+    main = Observe("Observe")
+    match = LiveMatch(server, "g", 58, main, make_solver("wait"), clock=clock, sleep=clock.sleep, out=lambda _: None)
+    summary = match.play()
+    assert list(summary["days"]) == [0, 1, 2, 3]
+    assert main.traffic == [TrafficStatus.SMOOTH, TrafficStatus.CONGESTED, TrafficStatus.JAMMED, TrafficStatus.SMOOTH]
+    assert len(server.submissions) == 4
+
+
+def test_live_uses_safe_types_when_main_selection_crashes():
+    class BrokenSelection(Crashing):
+        def select_agent_types(self, board, initial_agents):
+            raise RuntimeError("selection failed")
+
+    board, team = _instance()
+    safe = _safe()
+    server, _ = _play(board, team, BrokenSelection(), safe)
+    assert server.types == safe.select_agent_types(board, team.agents)
+    assert len(server.plans) == len(board.day_steps)
+
+
+def test_live_does_not_retry_a_write_after_the_deadline():
+    clock = FakeClock()
+    match = LiveMatch(None, "g", 58, make_solver("wait"), make_solver("wait"), clock=clock, sleep=clock.sleep)
+    attempts = []
+
+    def busy():
+        attempts.append(clock())
+        return 503, {"detail": "busy"}
+
+    status, _ = match._call(busy, deadline=clock() + 0.3)
+    assert status == 503 and len(attempts) == 1
 
 
 class Crash(BaseException):

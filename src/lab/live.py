@@ -8,7 +8,7 @@ docs/evidence/2026-10-31_live_match_flow.md.
 Each day is played "safe first, then improve":
 1. As soon as the day opens, a fast safe solver's plan is checked in the simulator and submitted.
 2. The main solver runs in the time left (minus a margin); its plan is checked and submitted over the
-   safe one only if it is valid, scores at least as well today, and there is still time.
+   safe one only if it is valid, improves today's score, and there is still time.
 A crashing, slow or invalid main solver therefore costs that day's improvement, never the day.
 """
 
@@ -16,12 +16,47 @@ from __future__ import annotations
 import json
 import time
 import traceback
+from math import isfinite
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from ..core.models import BoardConfig, DayState, TeamConfig
+from ..core.models import AgentKind, BoardConfig, DayState, TeamConfig
 from ..core.simulator import HexudonSimulator
 from ..solvers.base import BaseSolver
+
+
+LIVE_RESULT_PREFIX = "@@HEXUDON_RESULT "
+
+
+def board_score_ceilings(payload):
+    """Derive optional ceilings from a board response without affecting official scores."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("spots"), list):
+        return None
+    if not isinstance(payload.get("daySteps"), list) or not payload["daySteps"]:
+        return None
+    try:
+        return BoardConfig.from_dict(payload).score_ceilings()
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError):
+        return None
+
+
+def official_team_score(result, team_id):
+    if not isinstance(result, dict):
+        return None
+    team_key = str(team_id)
+    details = result.get("detail")
+    detail = details.get(team_key) if isinstance(details, dict) else None
+    if not isinstance(detail, dict):
+        return None
+    ranked_teams = result.get("ranking")
+    ranking = list(map(str, ranked_teams)) if isinstance(ranked_teams, list) else []
+    return {
+        "rank": ranking.index(team_key) + 1 if team_key in ranking else None,
+        "teams": len(ranking),
+        **{key: detail.get(key) for key in (
+            "distinct_types", "cumulative_daily_types", "total_servings", "cumulative_response_time", "missed_selection",
+        )},
+    }
 
 
 def score_plan(board: BoardConfig, day_state: DayState, actions: list[list[int]],
@@ -51,6 +86,14 @@ def accepted(status: Optional[int], body: Any) -> bool:
     if isinstance(body, dict):
         return not (body.get("valid") is False or body.get("ok") is False or body.get("success") is False)
     return True
+
+
+def _server_seconds(value: Any) -> float | None:
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
+        return None
+    return seconds if isfinite(seconds) else None
 
 
 class LiveMatch:
@@ -93,11 +136,14 @@ class LiveMatch:
             with open(self.log_dir / "events.jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps({"t": round(self.clock(), 3), "kind": kind, **data}) + "\n")
 
-    def _call(self, fn: Callable[..., tuple[int, Any]], *args: Any, tries: int = 3) -> tuple[Optional[int], Any]:
+    def _call(self, fn: Callable[..., tuple[int, Any]], *args: Any, tries: int = 3,
+              deadline: float | None = None) -> tuple[Optional[int], Any]:
         """A server call that never raises: network errors and transient 429/5xx are retried."""
         last_status: Optional[int] = None
         last_body: Any = None
         for attempt in range(tries):
+            if deadline is not None and self.clock() >= deadline:
+                break
             try:
                 status, body = fn(*args)
                 last_status, last_body = status, body
@@ -108,7 +154,10 @@ class LiveMatch:
                 last_status, last_body = None, f"{type(exc).__name__}: {exc}"
                 self._log("network_error", fn=getattr(fn, "__name__", "?"), error=last_body, attempt=attempt)
             if attempt + 1 < tries:
-                self.sleep(0.35 * (attempt + 1))
+                delay = 0.35 * (attempt + 1)
+                if deadline is not None and self.clock() + delay >= deadline:
+                    break
+                self.sleep(delay)
         return last_status, last_body
 
     def _state(self) -> dict[str, Any]:
@@ -122,6 +171,7 @@ class LiveMatch:
         self._select_types(board, team)
         n_days = len(board.day_steps)
         while True:
+            polled_at = self.clock()
             state = self._state()
             if state.get("status") == "finished":
                 break
@@ -132,24 +182,44 @@ class LiveMatch:
             if status != 200 or not isinstance(body, dict):
                 self.sleep(self.poll)
                 continue
-            day_state = DayState.from_dict(body)
-            if day_state.day in self.days or not 0 <= day_state.day < n_days:
+            day = body.get("day")
+            # /state can be from the previous day if the clock ticks between GETs. In that case its
+            # brand history and relative deadline belong to the previous day too.
+            if type(day) is not int or day != state.get("day") or day in self.days or not 0 <= day < n_days:
                 self.sleep(self.poll)
                 continue
-            deadline = self._deadline(state, body, day_state.day)
+            deadline = self._deadline(state, body, polled_at)
+            if deadline is None or not isinstance(body.get("traffics"), list):
+                self._log("day_not_ready", day=day, has_deadline=deadline is not None, has_traffic="traffics" in body)
+                self.sleep(self.poll)
+                continue
+            try:
+                day_state = DayState.from_dict({**body, "endsAt": deadline})
+            except (KeyError, ValueError, TypeError) as exc:
+                self._log("invalid_day_state", day=day, error=str(exc))
+                self.sleep(self.poll)
+                continue
+            if len(day_state.agents) != len(team.agents) or self.clock() >= deadline:
+                self.sleep(self.poll)
+                continue
             seen = set(state.get("teams", {}).get(self.team_key, {}).get("distinct_types") or [])
             self.days[day_state.day] = self._play_day(board, team, day_state, deadline, seen)
             # Nothing to do until this day closes; the next one opens right after.
             self.sleep(max(0.0, deadline - self.clock()))
         status, result = self._call(self.client.game_result, self.game_id)
-        summary = {"game_id": self.game_id, "days": self.days, "result": result if status == 200 else None}
+        summary = {"game_id": self.game_id, "days": self.days, "result": result if status == 200 else None,
+                   "ceilings": board.score_ceilings()}
         self._log("finished", result=summary["result"])
         return summary
 
     def _wait_for_config(self) -> tuple[BoardConfig, TeamConfig]:
         while True:
             status, body = self._call(self.client.game_config, self.game_id)
+            if status in (400, 401, 403, 404, 422):
+                raise ValueError(f"/api/game/config returned HTTP {status}. Check the competition game ID and team credentials.")
             if status == 200 and isinstance(body, dict) and body.get("map"):
+                if body.get("is_practice") is True:
+                    raise ValueError("This is a practice game. Use the practice runner instead of play.")
                 break
             self._log("config_not_ready", status=status, body=body)
             self.sleep(self.poll)
@@ -162,49 +232,59 @@ class LiveMatch:
         return board, team
 
     def _select_types(self, board: BoardConfig, team: TeamConfig) -> None:
-        state = self._state()
-        if state.get("status") not in (None, "selecting_agents", "pending"):
-            # Window already closed (late start or restart): the server keeps what it has.
-            self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
-            self._log("selection_missed", state_status=state.get("status"))
-            return
-        orig_lim = getattr(board, "agent_selection_time_limit", 60.0)
-        rem = state.get("selection_deadline_in")
-        if rem is not None:
+        def get_types(solver: BaseSolver) -> list[int] | None:
             try:
-                board.agent_selection_time_limit = min(float(orig_lim), max(0.0, float(rem) - self.margin))
-            except (TypeError, ValueError):
-                pass
-        try:
-            types = self.solver.select_agent_types(board, team.agents)
-        finally:
-            board.agent_selection_time_limit = orig_lim
-        self.safe.select_agent_types(board, team.agents)
+                types = list(solver.select_agent_types(board, team.agents))
+            except Exception as exc:
+                self._log("type_solver_failed", solver=solver.name, error=str(exc))
+                return None
+            if len(types) == len(team.agents) and all(kind in (AgentKind.PATROL, AgentKind.REFUEL) for kind in types):
+                return types
+            self._log("invalid_types", solver=solver.name)
+            return None
+
+        types = None
         while True:
+            polled_at = self.clock()
+            state = self._state()
+            if state.get("teams", {}).get(self.team_key, {}).get("types_selected"):
+                self._log("types_already_selected")
+                return
             if state.get("status") not in (None, "selecting_agents", "pending"):
                 self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
                 self._log("selection_missed", state_status=state.get("status"))
                 return
             if state.get("status") == "selecting_agents":
-                status, body = self._call(self.client.game_select_types, self.game_id, types)
-                self._log("select_types", types=types, status=status, body=body)
-                if accepted(status, body):
-                    self.out(f"[live] agent types {types} accepted")
-                    return
-                self.out(f"[live] agent types rejected: {status} {body}")
+                remaining = _server_seconds(state.get("selection_deadline_in"))
+                if remaining is not None and polled_at + remaining > self.clock():
+                    deadline = polled_at + remaining
+                    if types is None:
+                        safe_types = get_types(self.safe) or [0] * len(team.agents)
+                        budget = deadline - self.clock() - self.margin
+                        orig_lim = board.agent_selection_time_limit
+                        try:
+                            if budget > 0:
+                                board.agent_selection_time_limit = min(orig_lim, budget)
+                                types = get_types(self.solver)
+                        finally:
+                            board.agent_selection_time_limit = orig_lim
+                        types = types or safe_types
+                    status, body = self._call(self.client.game_select_types, self.game_id, types, deadline=deadline)
+                    self._log("select_types", types=types, status=status, body=body)
+                    if accepted(status, body):
+                        self.out(f"[live] agent types {types} accepted")
+                        return
+                    self.out(f"[live] agent types rejected: {status} {body}")
             self.sleep(self.poll)
-            state = self._state()
 
-    def _deadline(self, state: dict[str, Any], day_body: dict[str, Any], day: int) -> float:
-        """Local-clock deadline of the open day: the earlier of endsAt and now + day_deadline_in (the
-        latter does not depend on our clock agreeing with the server's)."""
-        now = self.clock()
-        candidates = []
-        if day_body.get("endsAt"):
-            candidates.append(float(day_body["endsAt"]))
-        if state.get("day") == day and state.get("day_deadline_in") is not None:
-            candidates.append(now + float(state["day_deadline_in"]))
-        return min(candidates) if candidates else now + 30.0
+    def _deadline(self, state: dict[str, Any], day_body: dict[str, Any], polled_at: float) -> float | None:
+        """Anchor relative time to the state request so /day latency cannot extend the deadline."""
+        absolute = _server_seconds(day_body.get("endsAt"))
+        relative = _server_seconds(state.get("day_deadline_in"))
+        candidates = [absolute] if absolute is not None and absolute > 0 else []
+        if relative is not None:
+            candidates.append(polled_at + relative)
+        return min(candidates) if candidates else None
 
     def _solve(self, solver: BaseSolver, board: BoardConfig, team: TeamConfig, day_state: DayState,
                seen: set[int]) -> tuple[Optional[list[list[int]]], Optional[str]]:
@@ -216,8 +296,8 @@ class LiveMatch:
         except Exception:
             return None, traceback.format_exc(limit=3)
 
-    def _submit(self, day: int, actions: list[list[int]], label: str) -> bool:
-        status, body = self._call(self.client.game_submit, self.game_id, day, actions)
+    def _submit(self, day: int, actions: list[list[int]], label: str, deadline: float) -> bool:
+        status, body = self._call(self.client.game_submit, self.game_id, day, actions, deadline=deadline)
         ok = accepted(status, body)
         self._log("submit", day=day, label=label, status=status, body=body, ok=ok, actions=actions)
         if not ok:
@@ -241,11 +321,11 @@ class LiveMatch:
             safe = wait_plan(board, day_state)
             safe_score, _ = score_plan(board, day_state, safe, seen)
         best, best_score, best_label = None, None, None
-        if self._submit(d, safe, "safe"):
+        if self._submit(d, safe, "safe", deadline):
             best, best_score, best_label = safe, safe_score, "safe"
         else:
             waiting = wait_plan(board, day_state)
-            if self._submit(d, waiting, "wait"):
+            if waiting != safe and self._submit(d, waiting, "wait", deadline):
                 best, best_score, best_label = waiting, score_plan(board, day_state, waiting, seen)[0], "wait"
         record["safe"] = {"score": safe_score, "at": round(self.clock() - opened, 2)}
 
@@ -253,12 +333,12 @@ class LiveMatch:
         if hasattr(self.solver, "time_limit"):
             self.solver.time_limit = max(0.0, deadline - self.clock() - self.margin - 1.0)
         t0 = self.clock()
-        main, err = self._solve(self.solver, board, team, day_state, seen)
+        main, err = self._solve(self.solver, board, team, day_state, seen) if t0 < deadline - 0.5 else (None, "deadline")
         main_score, check_err = score_plan(board, day_state, main, seen) if main else (None, err)
         record["main"] = {"score": main_score, "secs": round(self.clock() - t0, 2), "error": check_err}
         in_time = self.clock() < deadline - 0.5
-        if main_score is not None and in_time and main != best and (best_score is None or main_score >= best_score):
-            if self._submit(d, main, "main"):
+        if main_score is not None and in_time and main != best and (best_score is None or main_score > best_score):
+            if self._submit(d, main, "main", deadline):
                 best, best_score, best_label = main, main_score, "main"
         elif main_score is None:
             self._log("main_failed", day=d, error=check_err)

@@ -117,6 +117,14 @@ Chạy web server cục bộ:
 ```bash
 python scripts/web_server.py 8000
 ```
+
+Để chạy trên server luyện tập, mở `http://127.0.0.1:8000/practice/`. Chọn **Tải đề từ server**, chọn trận luyện tập, đề và thuật toán, rồi bấm **Đặt lại và chạy**. Nút này đưa bàn tập đã chọn về ngày 1, tự nộp từng ngày và lấy điểm từ server. Thông tin đăng nhập lấy từ `.env` ở máy chạy web.
+
+Nếu `.env` nằm ở bản checkout cũ, có thể dùng lại file đó trực tiếp:
+
+```powershell
+python scripts/web_server.py 8000 --env-file 'D:\duong-dan-checkout-cu\.env'
+```
 Mở trình duyệt tại: **`http://127.0.0.1:8000`**
 - Chọn đề thi trong danh sách (`Q01` đến `Q10`).
 - Chọn Solver (`GreedyBFS` hoặc `WaitBaseline`).

@@ -34,10 +34,22 @@ SOLVERS: dict[str, type[BaseSolver]] = {
 def solver_key(name: str) -> str:
     """Resolve a registry key or a solver display name (case-insensitive) to its registry key."""
     wanted = name.lower()
-    for key, cls in SOLVERS.items():
-        if wanted in (key, cls().name.lower()):
+    if wanted in SOLVERS:
+        return wanted
+    for key, label in solver_labels().items():
+        if wanted == label.lower():
             return key
     raise KeyError(f"Unknown solver '{name}'. Available: {', '.join(SOLVERS)}")
+
+
+def solver_labels() -> dict[str, str]:
+    """List names without constructing solvers or building the C++ library."""
+    named_in_constructor = {"akashi": "Akashi-style SA", "sendai": "Sendai-style portfolio"}
+    labels = {}
+    for key, cls in SOLVERS.items():
+        name = inspect.signature(cls).parameters.get("name")
+        labels[key] = name.default if name and isinstance(name.default, str) else named_in_constructor.get(key, key)
+    return labels
 
 
 def make_solver(name: str, **params: Any) -> BaseSolver:
