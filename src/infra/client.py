@@ -31,6 +31,12 @@ class ProconClient:
         self.team_id: Optional[int] = team_id or (int(os.getenv("PROCON_TEAM_ID")) if os.getenv("PROCON_TEAM_ID") else None)
 
         self.session = requests.Session()
+        if os.getenv("PROCON_NO_PROXY", "").strip().lower() in ("1", "true", "yes"):
+            self.session.trust_env = False
+        if os.getenv("PROCON_VERIFY_SSL", "1").strip().lower() in ("0", "false", "no"):
+            self.session.verify = False
+            import urllib3
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)",
             "Content-Type": "application/json",
