@@ -41,3 +41,14 @@ def test_shared_traffic_divides_the_summed_load_by_team_count():
     assert alone[10] == TrafficStatus.JAMMED and alone[11] == TrafficStatus.CONGESTED
     two = shared_traffic(board, [ours, idle], 1)
     assert two[10] == TrafficStatus.CONGESTED and two[11] == TrafficStatus.SMOOTH
+
+
+def test_idle_teams_only_enlarge_the_divisor():
+    """n_teams counts teams that never move: same loads, larger divisor (a real match of 46 teams where few play)."""
+    from types import SimpleNamespace
+    from src.core.models import TrafficStatus
+    from src.lab.multi import shared_traffic
+    board = SimpleNamespace(busy_threshold=2, jammed_threshold=3)
+    ours = SimpleNamespace(road_stays={10: [4, 0], 11: [2, 0]})
+    idle = SimpleNamespace(road_stays={})
+    assert shared_traffic(board, [ours], 1, n_teams=2) == shared_traffic(board, [ours, idle], 1)

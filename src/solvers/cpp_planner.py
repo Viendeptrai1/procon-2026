@@ -36,7 +36,11 @@ def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
     with _BUILD_LOCK:
         if _LOADED_LIB is not None and not force:
             return _LOADED_LIB
-        need_build = force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime)
+        # A library prebuilt elsewhere (the Modal image, src/lab/modal_bench.py) is loaded as is, never rebuilt.
+        prebuilt = os.environ.get("HEX_ENGINE_LIB")
+        lib_path = Path(prebuilt) if prebuilt else _LIB_PATH
+        need_build = not prebuilt and (
+            force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime))
         if need_build:
             compiler = os.environ.get("CXX", "clang++")
             tmp_path = _CPP_DIR / f".libhex_engine.{os.getpid()}{_LIB_EXT}"
@@ -54,7 +58,7 @@ def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
             ]
             subprocess.run(cmd, check=True)
             os.replace(tmp_path, _LIB_PATH)
-        lib = ctypes.CDLL(str(_LIB_PATH))
+        lib = ctypes.CDLL(str(lib_path))
         lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
         lib.solve_day_c.restype = ctypes.c_int
         lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
