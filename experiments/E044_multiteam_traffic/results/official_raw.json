@@ -1,0 +1,14482 @@
+{
+ "git": {
+  "sha": "c97dcca",
+  "dirty": false
+ },
+ "field": [
+  [
+   "cpp_planner",
+   {
+    "seed": 11,
+    "traffic_mode": "multi",
+    "threads": 8
+   }
+  ],
+  [
+   "cpp_planner",
+   {
+    "seed": 12,
+    "traffic_mode": "multi",
+    "threads": 8
+   }
+  ],
+  [
+   "planner",
+   {
+    "iterations": 200,
+    "depot": true,
+    "rescue": true,
+    "guard": true,
+    "depot_lam": true,
+    "beam": 200,
+    "starts": "0:0,0.5:0,0:1,0:0m",
+    "rollout": 40,
+    "admit": 1.25,
+    "mobile_gate": 1.3,
+    "complete": 8
+   }
+  ]
+ ],
+ "rows": [
+  {
+   "instance": "PR_Q01",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 638,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       46
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       24
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       77
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 641,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       27
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       75
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 638,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       46
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       76
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 629,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       45
+      ],
+      [
+       20,
+       46
+      ],
+      [
+       20,
+       27
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       75
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 115.1
+  },
+  {
+   "instance": "PR_Q01",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 642,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       27
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       73
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 642,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       27
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       74
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 638,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       27
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       72
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 631,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       28
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       70
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 105.6
+  },
+  {
+   "instance": "PR_Q01",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 711,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       83
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 710,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 709,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       20,
+       33
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 695,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       79
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 126.1
+  },
+  {
+   "instance": "PR_Q01",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 704,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       53
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       80
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 708,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       53
+      ],
+      [
+       20,
+       53
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       81
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 708,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       53
+      ],
+      [
+       20,
+       53
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       95
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       80
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 692,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       31
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       80
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 143.3
+  },
+  {
+   "instance": "PR_Q03",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 722,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       55
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       43
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 722,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       31
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       44
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 724,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 678,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       95
+      ],
+      [
+       20,
+       31
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       41
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 131.3
+  },
+  {
+   "instance": "PR_Q03",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 721,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 723,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       33
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       42
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 720,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       41
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 678,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       95
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       39
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 168.1
+  },
+  {
+   "instance": "PR_Q03",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 779,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       105
+      ],
+      [
+       20,
+       36
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       104
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 779,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       105
+      ],
+      [
+       20,
+       36
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       104
+      ],
+      [
+       20,
+       62
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       48
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 782,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       95
+      ],
+      [
+       20,
+       106
+      ],
+      [
+       20,
+       37
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       104
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 733,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       47
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 171.7
+  },
+  {
+   "instance": "PR_Q03",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 775,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       107
+      ],
+      [
+       20,
+       37
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       107
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       48
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 783,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       108
+      ],
+      [
+       20,
+       38
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       108
+      ],
+      [
+       20,
+       62
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 786,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       108
+      ],
+      [
+       20,
+       39
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       108
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 717,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       102
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       45
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 142.9
+  },
+  {
+   "instance": "PR_Q04",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 664,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       65
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 664,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 664,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 640,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       57
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 112.7
+  },
+  {
+   "instance": "PR_Q04",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 672,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       65
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       60
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 674,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       60
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 675,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       65
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       59
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 651,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       76
+      ],
+      [
+       20,
+       59
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 105.5
+  },
+  {
+   "instance": "PR_Q04",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 723,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       66
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 725,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       67
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 724,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       67
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 693,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       70
+      ],
+      [
+       20,
+       55
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       66
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 117.3
+  },
+  {
+   "instance": "PR_Q04",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 721,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       67
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 726,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       68
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 727,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       67
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 691,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       67
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       63
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 142.8
+  },
+  {
+   "instance": "PR_Q06",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 788,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       56
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 789,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       56
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 786,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       73
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 752,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       70
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       56
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 148.5
+  },
+  {
+   "instance": "PR_Q06",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 793,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       121
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       57
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 797,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       121
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       76
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       57
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 794,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       121
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       76
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       53
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 754,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       75
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       60
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 116.0
+  },
+  {
+   "instance": "PR_Q06",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 865,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       132
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       127
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       127
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 869,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       131
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       128
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       126
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 866,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       131
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       128
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       126
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 814,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       122
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       121
+      ],
+      [
+       15,
+       57
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 154.4
+  },
+  {
+   "instance": "PR_Q06",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 863,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       130
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       130
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       125
+      ],
+      [
+       15,
+       59
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 870,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       131
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       127
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       126
+      ],
+      [
+       15,
+       61
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 871,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       131
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       128
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       127
+      ],
+      [
+       15,
+       61
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 824,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       125
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       122
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       60
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 155.5
+  },
+  {
+   "instance": "PR_Q07",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 863,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       84
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 865,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       84
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 866,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 859,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       82
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 149.4
+  },
+  {
+   "instance": "PR_Q07",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 865,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       79
+      ],
+      [
+       15,
+       83
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 868,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       84
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 860,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 860,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       106
+      ],
+      [
+       15,
+       44
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       84
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 107.3
+  },
+  {
+   "instance": "PR_Q07",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 910,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 912,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 913,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       89
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 897,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       88
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 133.6
+  },
+  {
+   "instance": "PR_Q07",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 909,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       86
+      ],
+      [
+       15,
+       88
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 913,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       86
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 910,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       85
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 900,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       88
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 146.6
+  },
+  {
+   "instance": "PR_Q08",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 716,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       79
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       93
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 713,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 715,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 707,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       70
+      ],
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 128.8
+  },
+  {
+   "instance": "PR_Q08",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 719,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 721,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       40
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       50
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 721,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       39
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       48
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       111
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 713,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       48
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 138.6
+  },
+  {
+   "instance": "PR_Q08",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 770,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       101
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 768,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       73
+      ],
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 771,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       37
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       101
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 759,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       70
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       101
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 128.8
+  },
+  {
+   "instance": "PR_Q08",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 763,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       104
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       101
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 763,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       48
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       118
+      ],
+      [
+       15,
+       102
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 758,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       68
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 753,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       62
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 133.7
+  },
+  {
+   "instance": "PR_Q09",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 750,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       90
+      ],
+      [
+       15,
+       48
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 746,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 747,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       58
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 720,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       94
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       44
+      ],
+      [
+       15,
+       56
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 145.2
+  },
+  {
+   "instance": "PR_Q09",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 739,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       85
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 737,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       86
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 736,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       55
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       86
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 713,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       44
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 157.6
+  },
+  {
+   "instance": "PR_Q09",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 810,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       61
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 809,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       61
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 810,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       96
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       61
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 762,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       68
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       92
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       55
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 134.1
+  },
+  {
+   "instance": "PR_Q09",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 816,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       63
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 814,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       63
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       53
+      ],
+      [
+       15,
+       63
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 816,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       72
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       63
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 775,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       52
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       103
+      ],
+      [
+       15,
+       94
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       62
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 158.1
+  },
+  {
+   "instance": "PR_Q10",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 730,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       76
+      ],
+      [
+       15,
+       60
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 731,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       84
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 731,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       61
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       91
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 718,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       111
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       76
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       90
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 128.4
+  },
+  {
+   "instance": "PR_Q10",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 734,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       88
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 733,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       77
+      ],
+      [
+       15,
+       59
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       87
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 731,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       58
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       88
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 720,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       47
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       114
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       75
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       86
+      ],
+      [
+       15,
+       85
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 121.5
+  },
+  {
+   "instance": "PR_Q10",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 778,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       90
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 778,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       90
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       64
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 777,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       57
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       90
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       92
+      ],
+      [
+       15,
+       92
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 759,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       76
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       92
+      ],
+      [
+       15,
+       90
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 128.5
+  },
+  {
+   "instance": "PR_Q10",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 779,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       88
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       95
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 785,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       36
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       95
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 783,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       56
+      ],
+      [
+       15,
+       32
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       35
+      ],
+      [
+       15,
+       83
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       94
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 770,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       54
+      ],
+      [
+       15,
+       31
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       87
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       93
+      ],
+      [
+       15,
+       93
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 137.7
+  },
+  {
+   "instance": "MK_Q02",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 692,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       84
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 688,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       47
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 690,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       79
+      ],
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 684,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       51
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       46
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       20,
+       81
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 123.7
+  },
+  {
+   "instance": "MK_Q02",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 694,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 695,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 693,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       52
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       82
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 680,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       49
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       20,
+       80
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 118.3
+  },
+  {
+   "instance": "MK_Q02",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 760,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       78
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       39
+      ],
+      [
+       20,
+       90
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 758,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       39
+      ],
+      [
+       20,
+       89
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 760,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       39
+      ],
+      [
+       20,
+       89
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 745,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       38
+      ],
+      [
+       20,
+       88
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 153.7
+  },
+  {
+   "instance": "MK_Q02",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 756,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       60
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       37
+      ],
+      [
+       20,
+       88
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 757,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       39
+      ],
+      [
+       20,
+       88
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 759,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       61
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       90
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       38
+      ],
+      [
+       20,
+       89
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 746,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       85
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       89
+      ],
+      [
+       20,
+       86
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       82
+      ],
+      [
+       20,
+       36
+      ],
+      [
+       20,
+       89
+      ]
+     ]
+    }
+   ],
+   "brands_total": 20,
+   "days": 10,
+   "wall": 134.7
+  },
+  {
+   "instance": "MK_Q05",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 855,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       89
+      ],
+      [
+       15,
+       75
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 854,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       90
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 854,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       107
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       91
+      ],
+      [
+       15,
+       73
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 846,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       37
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       46
+      ],
+      [
+       15,
+       67
+      ],
+      [
+       15,
+       105
+      ],
+      [
+       15,
+       110
+      ],
+      [
+       15,
+       91
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       100
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 152.1
+  },
+  {
+   "instance": "MK_Q05",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 849,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       108
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       92
+      ],
+      [
+       15,
+       73
+      ],
+      [
+       15,
+       98
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 854,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       97
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 856,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       42
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       45
+      ],
+      [
+       15,
+       66
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       94
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       97
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 844,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       38
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       43
+      ],
+      [
+       15,
+       65
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       109
+      ],
+      [
+       15,
+       95
+      ],
+      [
+       15,
+       71
+      ],
+      [
+       15,
+       97
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 162.0
+  },
+  {
+   "instance": "MK_Q05",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 906,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       102
+      ],
+      [
+       15,
+       81
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 906,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       105
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 905,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       117
+      ],
+      [
+       15,
+       99
+      ],
+      [
+       15,
+       82
+      ],
+      [
+       15,
+       105
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 893,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       44
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       115
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       78
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 138.6
+  },
+  {
+   "instance": "MK_Q05",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 903,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       51
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 904,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       100
+      ],
+      [
+       15,
+       79
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 905,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       119
+      ],
+      [
+       15,
+       101
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 15,
+     "cumulative": 150,
+     "servings": 894,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       44
+      ],
+      [
+       15,
+       120
+      ],
+      [
+       15,
+       49
+      ],
+      [
+       15,
+       74
+      ],
+      [
+       15,
+       112
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       15,
+       98
+      ],
+      [
+       15,
+       80
+      ],
+      [
+       15,
+       104
+      ]
+     ]
+    }
+   ],
+   "brands_total": 15,
+   "days": 10,
+   "wall": 166.8
+  },
+  {
+   "instance": "MK_Q11",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 303,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       29
+      ],
+      [
+       16,
+       42
+      ],
+      [
+       16,
+       30
+      ],
+      [
+       16,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 303,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       29
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       16,
+       51
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 302,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       30
+      ],
+      [
+       16,
+       51
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 298,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       29
+      ],
+      [
+       16,
+       43
+      ],
+      [
+       16,
+       25
+      ],
+      [
+       16,
+       50
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 34.9
+  },
+  {
+   "instance": "MK_Q11",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 306,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       29
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       31
+      ],
+      [
+       16,
+       51
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 307,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       29
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       31
+      ],
+      [
+       16,
+       51
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 305,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       27
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       30
+      ],
+      [
+       16,
+       52
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 298,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       28
+      ],
+      [
+       16,
+       44
+      ],
+      [
+       16,
+       25
+      ],
+      [
+       16,
+       50
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 38.5
+  },
+  {
+   "instance": "MK_Q11",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 324,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       53
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 324,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       32
+      ],
+      [
+       16,
+       47
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 324,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       53
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 323,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 34.7
+  },
+  {
+   "instance": "MK_Q11",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 319,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       45
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 323,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       32
+      ],
+      [
+       16,
+       47
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 323,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       52
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       53
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 322,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       33
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       34
+      ],
+      [
+       16,
+       53
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 41.2
+  },
+  {
+   "instance": "MK_Q18",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 290,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       48
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       59
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       16,
+       26
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 292,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       48
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       59
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       26
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 292,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       48
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       59
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       26
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 264,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       40
+      ],
+      [
+       16,
+       55
+      ],
+      [
+       16,
+       53
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       24
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 28.5
+  },
+  {
+   "instance": "MK_Q18",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 294,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       49
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 292,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       47
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 293,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       48
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       22
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 249,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       40
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       55
+      ],
+      [
+       16,
+       45
+      ],
+      [
+       16,
+       20
+      ],
+      [
+       16,
+       22
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 33.0
+  },
+  {
+   "instance": "MK_Q18",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 303,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 300,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 300,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 111,
+     "servings": 265,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       41
+      ],
+      [
+       16,
+       49
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       54
+      ],
+      [
+       15,
+       24
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 36.4
+  },
+  {
+   "instance": "MK_Q18",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 302,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       25
+      ],
+      [
+       16,
+       26
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 302,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       26
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 300,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       50
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       57
+      ],
+      [
+       16,
+       24
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 258,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       21
+      ],
+      [
+       16,
+       41
+      ],
+      [
+       16,
+       49
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       51
+      ],
+      [
+       16,
+       20
+      ],
+      [
+       16,
+       25
+      ]
+     ]
+    }
+   ],
+   "brands_total": 16,
+   "days": 7,
+   "wall": 34.9
+  },
+  {
+   "instance": "M28_Q1",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 311,
+     "servings": 407,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       48
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       28,
+       29
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 313,
+     "servings": 399,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       28,
+       32
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 307,
+     "servings": 394,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       28,
+       29
+      ],
+      [
+       24,
+       27
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 285,
+     "servings": 319,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       29,
+       32
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       31,
+       35
+      ],
+      [
+       22,
+       22
+      ],
+      [
+       27,
+       31
+      ],
+      [
+       28,
+       29
+      ],
+      [
+       23,
+       25
+      ],
+      [
+       29,
+       29
+      ],
+      [
+       32,
+       32
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 125.0
+  },
+  {
+   "instance": "M28_Q1",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 311,
+     "servings": 402,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       29,
+       31
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 310,
+     "servings": 395,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       33
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       27,
+       27
+      ],
+      [
+       29,
+       32
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 313,
+     "servings": 403,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       29,
+       29
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 300,
+     "servings": 380,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       26,
+       35
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       31,
+       41
+      ],
+      [
+       29,
+       33
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       39
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 140.5
+  },
+  {
+   "instance": "M28_Q1",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 315,
+     "servings": 452,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       28,
+       28
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 318,
+     "servings": 455,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       56
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 317,
+     "servings": 460,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       30,
+       32
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 297,
+     "servings": 383,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       29,
+       38
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       31,
+       35
+      ],
+      [
+       31,
+       47
+      ],
+      [
+       28,
+       28
+      ],
+      [
+       20,
+       21
+      ],
+      [
+       31,
+       37
+      ],
+      [
+       31,
+       34
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 130.9
+  },
+  {
+   "instance": "M28_Q1",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 317,
+     "servings": 450,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 460,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 318,
+     "servings": 455,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       31,
+       31
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 306,
+     "servings": 403,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       30,
+       34
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       28,
+       35
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       29,
+       34
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       44
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 129.1
+  },
+  {
+   "instance": "M28_Q2",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 542,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       48
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 540,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       48
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 531,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       48
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 454,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       31,
+       36
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       42
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 110.8
+  },
+  {
+   "instance": "M28_Q2",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 540,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 545,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 534,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 318,
+     "servings": 467,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       31,
+       36
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       45
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 110.1
+  },
+  {
+   "instance": "M28_Q2",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 602,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       65
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       72
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       66
+      ],
+      [
+       32,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 601,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       66
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       64
+      ],
+      [
+       32,
+       55
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 590,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       68
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       66
+      ],
+      [
+       32,
+       54
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 317,
+     "servings": 463,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       31,
+       41
+      ],
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       32,
+       36
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 105.3
+  },
+  {
+   "instance": "M28_Q2",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 594,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       68
+      ],
+      [
+       32,
+       65
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       65
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       32,
+       56
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 608,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       66
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       65
+      ],
+      [
+       32,
+       57
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 594,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       70
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       68
+      ],
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       67
+      ],
+      [
+       32,
+       57
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 501,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       31,
+       42
+      ],
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       51
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 128.7
+  },
+  {
+   "instance": "M28_Q3",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 495,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       64
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 503,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       64
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 503,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       64
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 305,
+     "servings": 413,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       28,
+       32
+      ],
+      [
+       31,
+       39
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       58
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 123.6
+  },
+  {
+   "instance": "M28_Q3",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 502,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       65
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 502,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       65
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 492,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       64
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 318,
+     "servings": 451,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       31,
+       36
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       63
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 117.0
+  },
+  {
+   "instance": "M28_Q3",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 519,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       70
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 526,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       69
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 524,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       70
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 317,
+     "servings": 458,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       29,
+       35
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       65
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 110.6
+  },
+  {
+   "instance": "M28_Q3",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 522,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       67
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 524,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       69
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 529,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       53
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       69
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 318,
+     "servings": 451,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       31,
+       35
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       64
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 121.5
+  },
+  {
+   "instance": "M28_Q4",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 429,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       43
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 423,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       64
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       43
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 317,
+     "servings": 426,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       64
+      ],
+      [
+       31,
+       39
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       31,
+       33
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       43
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 310,
+     "servings": 375,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       28,
+       32
+      ],
+      [
+       30,
+       32
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       29,
+       31
+      ],
+      [
+       32,
+       34
+      ],
+      [
+       32,
+       41
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 102.8
+  },
+  {
+   "instance": "M28_Q4",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 414,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       41
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 429,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       42
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 433,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       65
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       31,
+       36
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       38
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 311,
+     "servings": 383,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       35
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       28,
+       30
+      ],
+      [
+       29,
+       34
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       31,
+       39
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       39
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 146.0
+  },
+  {
+   "instance": "M28_Q4",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 473,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       68
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 467,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       67
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       47
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 475,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       49
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 422,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       34
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       42
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 86.6
+  },
+  {
+   "instance": "M28_Q4",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 457,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       67
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 481,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       67
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 483,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       69
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 319,
+     "servings": 426,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       31,
+       33
+      ],
+      [
+       32,
+       37
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       41
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 88.8
+  },
+  {
+   "instance": "M28_Q5",
+   "scenario": "N4",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 464,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       36
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 450,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       38
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 442,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       54
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       36
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 307,
+     "servings": 388,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       22,
+       24
+      ],
+      [
+       29,
+       31
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       33
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 78.4
+  },
+  {
+   "instance": "M28_Q5",
+   "scenario": "N4",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 455,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       37
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 449,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       45
+      ],
+      [
+       32,
+       37
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 455,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       55
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       41
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       43
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       38
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 308,
+     "servings": 395,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       38
+      ],
+      [
+       32,
+       35
+      ],
+      [
+       24,
+       28
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       31,
+       37
+      ],
+      [
+       29,
+       29
+      ],
+      [
+       32,
+       38
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 129.9
+  },
+  {
+   "instance": "M28_Q5",
+   "scenario": "N8",
+   "mode": "multi",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 503,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       43
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 504,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       45
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 494,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       46
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 294,
+     "servings": 382,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       25,
+       27
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       16,
+       17
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 107.9
+  },
+  {
+   "instance": "M28_Q5",
+   "scenario": "N8",
+   "mode": "self",
+   "teams": [
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 488,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       62
+      ],
+      [
+       32,
+       57
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       45
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 507,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       60
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       46
+      ],
+      [
+       32,
+       48
+      ],
+      [
+       32,
+       49
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       46
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 320,
+     "servings": 494,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       61
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       44
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       32,
+       52
+      ],
+      [
+       32,
+       44
+      ]
+     ]
+    },
+    {
+     "valid": true,
+     "error": "",
+     "distinct": 32,
+     "cumulative": 310,
+     "servings": 404,
+     "runtime_max_day": 0.0,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       32,
+       59
+      ],
+      [
+       32,
+       51
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       36
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       25,
+       27
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       42
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       32,
+       37
+      ]
+     ]
+    }
+   ],
+   "brands_total": 32,
+   "days": 10,
+   "wall": 99.8
+  }
+ ]
+}
