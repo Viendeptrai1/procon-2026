@@ -164,23 +164,27 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             return True
         if self.traffic_mode == "self":
             return False
-        # Self-calibrating 'auto': Day 0 checks observable `others` (non-empty on live multi-team server);
-        # Day >= 1 compares exact 1-team predicted traffic vs observed `day_state.traffics`.
+        # Self-calibrating 'auto': observable `others` on ANY day immediately flags a live multi-team match
+        # (including after a mid-match restart / late join when road_stays is empty); otherwise compare
+        # exact 1-team predicted traffic vs observed `day_state.traffics`.
         if day == 0:
             self._detected_multi = bool(day_state.others)
         elif not self._detected_multi:
-            pred_self: dict[int, int] = {}
-            for pos, arr in self.road_stays.items():
-                load = (arr[day - 1] if day - 1 < len(arr) else 0) + (
-                    arr[day - 2] if day >= 2 and day - 2 < len(arr) else 0
-                )
-                if load >= board.jammed_threshold:
-                    pred_self[pos] = 2
-                elif load >= board.busy_threshold:
-                    pred_self[pos] = 1
-            obs = {int(p): int(st) for p, st in day_state.traffics.items() if int(st) > 0}
-            if obs != pred_self:
+            if day_state.others:
                 self._detected_multi = True
+            else:
+                pred_self: dict[int, int] = {}
+                for pos, arr in self.road_stays.items():
+                    load = (arr[day - 1] if day - 1 < len(arr) else 0) + (
+                        arr[day - 2] if day >= 2 and day - 2 < len(arr) else 0
+                    )
+                    if load >= board.jammed_threshold:
+                        pred_self[pos] = 2
+                    elif load >= board.busy_threshold:
+                        pred_self[pos] = 1
+                obs = {int(p): int(st) for p, st in day_state.traffics.items() if int(st) > 0}
+                if obs != pred_self:
+                    self._detected_multi = True
         return self._detected_multi
 
     def select_agent_types(self, board: BoardConfig, initial_agents: list[int]) -> list[int]:
@@ -238,6 +242,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             if win_lim < 2.5:
                 return central_types
             eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
+            is_multi_sel = (self.traffic_mode == "multi") or (
+                self.traffic_mode == "auto" and not board.is_practice and board.players > 1
+            )
             req = self._serialize_request(
                 board=board,
                 day=0,
@@ -248,7 +255,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 prev_stays=[],
                 seen_brands=set(),
                 time_budget=eff_kind_time,
-                is_multi=(self.traffic_mode == "multi"),
+                is_multi=is_multi_sel,
             )
             out_buf = ctypes.create_string_buffer(4096)
             rc = self._lib.select_types_c(req, out_buf, len(out_buf))

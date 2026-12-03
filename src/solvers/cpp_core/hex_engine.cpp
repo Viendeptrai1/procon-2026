@@ -4196,18 +4196,6 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                 }
             }
         }
-        // Also ensure up to 2 decongested low-jam candidates get evaluated in 2-day rollout!
-        if (!P.multi_team && (int)rank_idx.size() > top_k) {
-            int dec_in = 0;
-            for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_decongested) dec_in++;
-            for (size_t ri = top_k; ri < rank_idx.size() && dec_in < 2; ++ri) {
-                if (uniq[eval_ids[rank_idx[ri]]].is_decongested) {
-                    std::swap(rank_idx[top_k], rank_idx[ri]);
-                    top_k++;
-                    dec_in++;
-                }
-            }
-        }
         std::vector<RolloutScore> r_scores(top_k);
         {
             std::atomic<int> next_t{0};

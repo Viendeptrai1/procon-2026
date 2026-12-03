@@ -8,7 +8,9 @@ docs/evidence/2026-10-31_live_match_flow.md.
 Each day is played "safe first, then improve":
 1. As soon as the day opens, a fast safe solver's plan is checked in the simulator and submitted.
 2. The main solver runs in the time left (minus a margin); its plan is checked and submitted over the
-   safe one only if it is valid, scores at least as well today, and there is still time.
+   safe one if it is valid, in time, and does not regress today's (new_types, types_today) on non-final
+   days (so strategic multi-day plans like spread_mode are never vetoed by a myopic 1-day safe solver),
+   or scores at least as well on all three criteria on the final day.
 A crashing, slow or invalid main solver therefore costs that day's improvement, never the day.
 """
 
@@ -257,7 +259,12 @@ class LiveMatch:
         main_score, check_err = score_plan(board, day_state, main, seen) if main else (None, err)
         record["main"] = {"score": main_score, "secs": round(self.clock() - t0, 2), "error": check_err}
         in_time = self.clock() < deadline - 0.5
-        if main_score is not None and in_time and main != best and (best_score is None or main_score >= best_score):
+        is_last_day = (d + 1 >= len(board.day_steps))
+        main_acceptable = main_score is not None and (
+            best_score is None
+            or (main_score >= best_score if is_last_day else main_score[:2] >= best_score[:2])
+        )
+        if main_acceptable and in_time and main != best:
             if self._submit(d, main, "main"):
                 best, best_score, best_label = main, main_score, "main"
         elif main_score is None:

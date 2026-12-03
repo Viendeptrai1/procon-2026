@@ -84,3 +84,37 @@ def test_cpp_planner_live_match_fake_server():
     assert detail["cumulative_daily_types"] == 112
     assert detail["total_servings"] > 0
     assert all(d["final"] == "main" for d in summary["days"].values())
+
+
+def test_cpp_planner_detects_multi_team_on_rejoin_and_selection():
+    from src.core.models import AgentKind, AgentState, DayState
+
+    _, board, team = next(x for x in load_set("mock")[0] if x[0] == "Q18")
+    solver = make_solver("cpp_planner", threads=2, pick_mode="rollout", traffic_mode="auto", seed=0)
+
+    # 1. Rejoining mid-match (day > 0) with empty road_stays and smooth roads must still detect others!
+    ds = DayState(
+        day=3,
+        ends_at=0.0,
+        agents=[AgentState(id=i, kind=AgentKind.PATROL, pos=p, fuel=board.fuel_limits)
+                for i, p in enumerate(team.agents)],
+        traffics={},
+        others=[{"team_id": 99, "agents": []}],
+    )
+    assert solver._resolve_multi_team(3, ds, board) is True
+
+    # 2. select_agent_types on a non-practice multi-player board passes is_multi=1 in auto mode
+    captured = {}
+    orig_ser = solver._serialize_request
+
+    def spy_ser(*args, **kwargs):
+        captured["is_multi"] = kwargs.get("is_multi")
+        return orig_ser(*args, **kwargs)
+
+    solver._serialize_request = spy_ser
+    solver.kind_time = 0.2
+    board.is_practice = False
+    board.players = 46
+    types = solver.select_agent_types(board, team.agents)
+    assert len(types) == len(team.agents)
+    assert captured.get("is_multi") is True

@@ -183,3 +183,51 @@ def test_client_signs_in_again_when_the_token_expires_mid_match():
     client.signin = signin
     assert client.game_state("g") == (200, {"code": 200})
     assert seen == ["Bearer old", "Bearer new"]
+
+
+def test_non_final_day_trusts_strategic_main_plan_even_with_fewer_servings(monkeypatch):
+    """A valid main plan that matches (new_b, today_b) on a non-final day (e.g. spread_mode)
+    must not be vetoed by a myopic safe solver with more servings today; on the final day,
+    full (new_b, today_b, servings) comparison still applies."""
+    import src.lab.live as live_mod
+
+    board, team = _instance()
+    clock = FakeClock()
+    server = FakeServer(board, team, clock=clock)
+    n_days = len(board.day_steps)
+
+    class DummySolver(BaseSolver):
+        def __init__(self, tag):
+            super().__init__(tag)
+            self.tag = tag
+
+        def select_agent_types(self, b, agents):
+            return [0] * len(agents)
+
+        def solve_day(self, day, ds, b, tc):
+            # Distinct valid wait plans so main != best
+            steps = b.day_steps[day]
+            if self.tag == "safe":
+                return [[-steps] for _ in ds.agents]
+            return [[-1, -(steps - 1)] if steps > 1 else [-steps] for _ in ds.agents]
+
+    def fake_score(b, ds, actions, seen):
+        is_main = any(len(a) > 1 for a in actions)
+        if ds.day == 0:
+            # Non-final day: same C1/C2, main strategically takes fewer servings (like spread_mode=1)
+            return ((16, 16, 32) if is_main else (16, 16, 37)), None
+        if ds.day == 1:
+            # Non-final day: degraded main drops C2 -> must still keep safe!
+            return ((0, 14, 40) if is_main else (0, 16, 35)), None
+        if ds.day == n_days - 1:
+            # Final day: no tomorrow, so safe wins on servings
+            return ((0, 16, 32) if is_main else (0, 16, 37)), None
+        return ((0, 16, 40) if is_main else (0, 16, 35)), None
+
+    monkeypatch.setattr(live_mod, "score_plan", fake_score)
+    lm = LiveMatch(server, "g", 58, DummySolver("main"), DummySolver("safe"),
+                   clock=clock, sleep=clock.sleep, out=lambda _: None)
+    summary = lm.play()
+    assert summary["days"][0]["final"] == "main"
+    assert summary["days"][1]["final"] == "safe"
+    assert summary["days"][n_days - 1]["final"] == "safe"
