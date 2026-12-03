@@ -530,7 +530,7 @@ function renderState() {
     const href = g.run ? "#run=" + encodeURIComponent(g.run) : "#game=" + encodeURIComponent(g.id);
     const canArm = !working && !localError && real && realMatch() && !state.auto && !g.armed && !g.playing && g.status !== "finished";
     const canDisarm = !working && !localError && real && g.armed && !g.playing;
-    const stale = Number.isFinite(g.updated) && (nowSec - g.updated) > 5 && g.status !== "finished";
+    const stale = Number.isFinite(g.updated) && (nowSec - g.updated) > 12 && g.status !== "finished";
     const metaParts = [];
     if (g.map_size) metaParts.push(g.map_size);
     if (g.agent_count) metaParts.push(g.agent_count + " xe");

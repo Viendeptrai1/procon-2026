@@ -320,6 +320,7 @@ class Contest:
         self.cpu_count = os.cpu_count() or 4
         self.margin = 3.0
         self.max_threads = self.cpu_count
+        self.observe_stagger = 0.4
         self.engine = "unchecked"
         self.engine_info = None
         self.error = None
@@ -555,14 +556,17 @@ class Contest:
             if generation.is_set():
                 return
             self.error = None
+            added = 0
             for q in qs:
                 gid = str(q["id"])
                 if gid in self.games:
                     continue
                 game = self.games[gid] = row(gid, q.get("name", gid))
+                delay = added * self.observe_stagger
+                added += 1
                 threading.Thread(
                     target=self._observe,
-                    args=(self._client_copy(), game, generation),
+                    args=(self._client_copy(), game, generation, delay),
                     daemon=True,
                 ).start()
 
@@ -574,7 +578,7 @@ class Contest:
                 with self.lock:
                     if not generation.is_set():
                         self.error = failure(exc)
-            generation.wait(8)
+            generation.wait(15)
 
     def arm(self, match_id, gid=None):
         with self.lock:
@@ -649,15 +653,23 @@ class Contest:
             with self.lock:
                 g.update(updates)
 
-    def _observe(self, c, g, generation):
+    def _observe(self, c, g, generation, initial_delay=0.0):
         gid = g["id"]
         observed_day = None
         finished_recorded = False
         team_key = str(c.team_id) if getattr(c, "team_id", None) is not None else None
+        if initial_delay > 0 and generation.wait(initial_delay):
+            return
         while not generation.is_set():
-            poll_wait = 1.5
+            poll_wait = 4.0
             try:
                 code, state = c.game_state(gid)
+                if code == 429:
+                    poll_wait = 6.0
+                    with self.lock:
+                        g.update(error="BTC giới hạn tần suất (HTTP 429), đang giãn nhịp hỏi.")
+                    generation.wait(poll_wait)
+                    continue
                 if code != 200 or not isinstance(state, dict):
                     raise ValueError(f"HTTP {code}")
                 with self.lock:
@@ -701,7 +713,7 @@ class Contest:
                             self.running.discard(gid)
                     if g.get("result") is not None:
                         finished_recorded = True
-                        poll_wait = 3.0
+                        poll_wait = 8.0
                 if not start and state.get("status") in (
                     "selecting_agents",
                     "in_progress",
@@ -738,8 +750,9 @@ class Contest:
                                     0, (g["deadline"] or time.time()) - time.time()
                                 ),
                             )
-                if state.get("status") == "finished":
-                    poll_wait = 3.0
+                st_now = state.get("status")
+                if st_now == "finished":
+                    poll_wait = 8.0
                     if not finished_recorded:
                         code, result = c.game_result(gid)
                         if code == 200 and isinstance(result, dict):
@@ -748,9 +761,15 @@ class Contest:
                             with self.lock:
                                 g.update(result=result, stage="finished", armed=False, deadline=None)
                             finished_recorded = True
+                elif st_now == "pending":
+                    rem = state.get("selection_opens_in")
+                    poll_wait = min(10.0, max(2.0, float(rem) - 4.0)) if isinstance(rem, (int, float)) else 6.0
+                elif st_now in ("selecting_agents", "in_progress"):
+                    poll_wait = 4.0
             except Exception as exc:
                 with self.lock:
                     g.update(error=failure(exc))
+                poll_wait = 5.0
             generation.wait(poll_wait)
 
     def _record(self, game, kind, **data):
@@ -833,6 +852,7 @@ class Contest:
             main,
             make_solver(SAFE[0], **SAFE[1]),
             margin=margin,
+            poll=0.75 if mode == "live" else 0.25,
             publish=publish,
             worker_count=worker_count,
             max_threads=max_threads,

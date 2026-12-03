@@ -20,6 +20,7 @@ from src.solvers import make_solver
 
 def test_two_overlapping_games_stop_and_refresh(tmp_path, monkeypatch):
     app = contest.Contest(tmp_path)
+    app.observe_stagger = 0.0
     app.client = SimpleNamespace(team_id=58)
     app.matches = [{"id": 14, "is_practice": False}]
     entered = threading.Barrier(3)

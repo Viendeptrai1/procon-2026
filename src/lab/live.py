@@ -110,7 +110,8 @@ class LiveMatch:
                 last_status, last_body = None, f"{type(exc).__name__}: {exc}"
                 self._log("network_error", fn=getattr(fn, "__name__", "?"), error=last_body, attempt=attempt)
             if attempt + 1 < tries:
-                self.sleep(0.35 * (attempt + 1))
+                step = 0.6 if last_status == 429 else 0.35
+                self.sleep(step * (attempt + 1))
         return last_status, last_body
 
     def _state(self) -> dict[str, Any]:
@@ -128,7 +129,15 @@ class LiveMatch:
             if state.get("status") == "finished":
                 break
             if state.get("status") != "in_progress":
-                self.sleep(self.poll)
+                rem = (
+                    state.get("selection_deadline_in")
+                    if state.get("status") == "selecting_agents"
+                    else state.get("selection_opens_in")
+                )
+                wait = self.poll
+                if isinstance(rem, (int, float)) and rem > self.poll + 0.5:
+                    wait = min(5.0, max(self.poll, float(rem) - 0.5))
+                self.sleep(wait)
                 continue
             status, body = self._call(self.client.game_day, self.game_id)
             if status != 200 or not isinstance(body, dict):
@@ -219,7 +228,7 @@ class LiveMatch:
             return None, traceback.format_exc(limit=3)
 
     def _submit(self, day: int, actions: list[list[int]], label: str) -> bool:
-        status, body = self._call(self.client.game_submit, self.game_id, day, actions)
+        status, body = self._call(self.client.game_submit, self.game_id, day, actions, tries=5)
         ok = accepted(status, body)
         self._log("submit", day=day, label=label, status=status, body=body, ok=ok, actions=actions)
         if not ok:
