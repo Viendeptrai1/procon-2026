@@ -652,8 +652,10 @@ class Contest:
     def _observe(self, c, g, generation):
         gid = g["id"]
         observed_day = None
+        finished_recorded = False
         team_key = str(c.team_id) if getattr(c, "team_id", None) is not None else None
         while not generation.is_set():
+            poll_wait = 1.5
             try:
                 code, state = c.game_state(gid)
                 if code != 200 or not isinstance(state, dict):
@@ -661,9 +663,28 @@ class Contest:
                 with self.lock:
                     if generation.is_set():
                         return
+                    prev_status = g["status"]
                     prev_day = g["day"]
                     obs = observation(state, team_key)
-                    if obs.get("day") != prev_day:
+                    # BTC can restart/reset a finished game under the same game_id (e.g. Mock loops
+                    # or a restarted contest round): reset per-round state so the new round is tracked
+                    # and auto-joined cleanly from its selection window.
+                    if prev_status == "finished" and obs.get("status") != "finished":
+                        g.update(
+                            run=None,
+                            result=None,
+                            stage="observing",
+                            ack=None,
+                            ack_at=None,
+                            last_note=None,
+                            last_score=None,
+                            types_selected=False,
+                            missed_selection=False,
+                            types=None,
+                        )
+                        observed_day = None
+                        finished_recorded = False
+                    elif obs.get("day") != prev_day:
                         g.update(ack=None, ack_at=None, last_note=None)
                     g.update(obs)
                     start = (self.auto or g["armed"]) and g["status"] in (
@@ -679,13 +700,14 @@ class Contest:
                         with self.lock:
                             self.running.discard(gid)
                     if g.get("result") is not None:
-                        return
+                        finished_recorded = True
+                        poll_wait = 3.0
                 if not start and state.get("status") in (
                     "selecting_agents",
                     "in_progress",
                     "finished",
                 ):
-                    if not g["run"]:
+                    if not g["run"] and (state.get("status") != "finished" or not finished_recorded):
                         folder = self._observe_config(c, g)
                         with self.lock:
                             g["run"] = folder.name
@@ -717,17 +739,19 @@ class Contest:
                                 ),
                             )
                 if state.get("status") == "finished":
-                    code, result = c.game_result(gid)
-                    if code == 200 and isinstance(result, dict):
-                        if g["run"]:
-                            self._record(g, "finished", result=result)
-                        with self.lock:
-                            g.update(result=result, stage="finished", armed=False, deadline=None)
-                        return
+                    poll_wait = 3.0
+                    if not finished_recorded:
+                        code, result = c.game_result(gid)
+                        if code == 200 and isinstance(result, dict):
+                            if g["run"]:
+                                self._record(g, "finished", result=result)
+                            with self.lock:
+                                g.update(result=result, stage="finished", armed=False, deadline=None)
+                            finished_recorded = True
             except Exception as exc:
                 with self.lock:
                     g.update(error=failure(exc))
-            generation.wait(1.5)
+            generation.wait(poll_wait)
 
     def _record(self, game, kind, **data):
         path = self.root / "runs" / game["run"] / "events.jsonl"

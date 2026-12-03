@@ -94,6 +94,64 @@ def test_arm_and_disarm_single_game_after_observe_creates_run(tmp_path, monkeypa
     assert g["armed"] is False
 
 
+def test_observer_detects_restarted_game_after_finished(tmp_path, monkeypatch):
+    """If BTC restarts a finished game under the same game_id (Mock loops or contest reset),
+    the observer must stay alive, clear stale finished state, and auto-join the new round."""
+    app = contest.Contest(tmp_path)
+    app.client = SimpleNamespace(team_id=58)
+    app.matches = [{"id": 14, "is_practice": False}]
+    phase = {"status": "finished", "startsAt": 1000.0}
+    saw_finished = threading.Event()
+    joined_restarted = threading.Event()
+
+    class Client:
+        team_id = 58
+
+        def get_questions(self, _):
+            return [{"id": "q1", "name": "Q01", "order": 1}]
+
+        def game_state(self, _gid):
+            if phase["status"] == "finished":
+                return 200, {"status": "finished", "day": 7}
+            return 200, {"status": "selecting_agents", "day": -1, "selection_deadline_in": 45.0}
+
+        def game_config(self, _gid):
+            return 200, {
+                "startsAt": phase["startsAt"],
+                "map": {"width": 3, "height": 1, "cells": [[0, 1, 0]]},
+                "daySteps": [2],
+                "agents": [0],
+            }
+
+        def game_result(self, _gid):
+            saw_finished.set()
+            return 200, {"ranking": ["58"], "detail": {"58": {"distinct_types": 0}}}
+
+    def fake_play(_c, g, _mode):
+        joined_restarted.set()
+        phase["status"] = "finished"
+        g.update(result={"ranking": ["58"], "detail": {"58": {"distinct_types": 16}}}, status="finished")
+
+    monkeypatch.setattr(app, "_client_copy", Client)
+    monkeypatch.setattr(app, "_play", fake_play)
+    orig_wait = threading.Event.wait
+    monkeypatch.setattr(threading.Event, "wait", lambda self, timeout=None: orig_wait(self, min(timeout or 0.02, 0.02)))
+    try:
+        app.select(14)
+        app.arm(14)
+        assert saw_finished.wait(3)
+        # Wait briefly for finished state to publish
+        time.sleep(0.05)
+        assert app.state()["games"][0]["status"] == "finished"
+
+        # Now BTC restarts the same game_id into selecting_agents!
+        phase["startsAt"] = 2000.0
+        phase["status"] = "selecting_agents"
+        assert joined_restarted.wait(3)
+    finally:
+        app.generation.set()
+
+
 def test_rejoin_preserves_confirmed_plan(tmp_path, monkeypatch):
     data = json.loads(
         next((Path(__file__).parents[1] / "data/mock").glob("Q18_*")).read_text()
