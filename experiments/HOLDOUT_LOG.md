@@ -46,3 +46,6 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-11-27T06:34:16 | 848ac70 | cpp_v44_rollout | {"pick_mode": "rollout", "kind_time": 8.0} | [LOWHO] [LOWHO] E039: xác nhận pick_mode=rollout_v3 vs central trên lowho |
 | 2026-12-01T04:19:22 | c1d2278 | cpp_v50 | {} | E040: xác nhận cpp_v5 (khử tắc đường nội ngày + tiếp xăng nhận biết tải đường) trên holdout |
 | 2026-12-01T04:22:30 | c1d2278 | cpp_v50 | {} | [LOWHO] E040: xác nhận cpp_v5 trên lowho |
+| 2026-12-03T20:16:21 | 9e79244 | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | [FINAL] E045: kiem chung cuoi truoc ngay thi (SAFE baseline) |
+| 2026-12-03T20:17:59 | 9e79244 | planner_e019_mstart | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true, "beam": 200, "starts": "0:0,0.5:0,0:1,0:0m", "rollout": 40, "admit": 1.25, "mobile_gate": 1.3, "complete": 8} | [FINAL] E045: kiem chung cuoi truoc ngay thi (champion Python E019) |
+| 2026-12-03T20:20:15 | 9e79244 | cpp_v50 | {} | [FINAL] E045: kiem chung cuoi truoc ngay thi (champion cpp_planner v5.0) |
