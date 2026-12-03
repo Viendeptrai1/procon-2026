@@ -4,6 +4,19 @@ Nền tảng kiểm thử, mô phỏng ngoại tuyến (Offline Simulator), ch�
 
 ---
 
+## Bảng điều khiển ngày thi
+
+Từ thư mục repo, chạy lệnh sau rồi mở **http://127.0.0.1:8765** trên máy thi (toàn bộ giao diện, bản đồ và âm báo chạy 100% offline trên localhost).
+
+```bash
+python3 scripts/contest_server.py
+```
+
+- **Thiết lập trước trận**: Kiểm tra & nạp sẵn engine C++17 (`cpp_planner v5.0`, `traffic_mode="auto"`), kết nối BTC bằng `.env` hoặc nhập máy chủ LAN + tài khoản (hỗ trợ tùy chọn `NO_PROXY` và bỏ qua kiểm tra SSL tự ký), chọn trận cần theo dõi, và chỉnh `margin` / giới hạn luồng C++ khi cần.
+- **Điều hành trận đấu**: Bảng tổng quan hiển thị rõ 4 câu hỏi (*BTC đang ở đâu? Đội mình đang làm gì? Bài nào BTC đã nhận? Cần can thiệp không?*) với cảnh báo màu và âm báo tùy chọn. **Bật tự động cho cả trận** hoặc **Chơi câu** dùng đúng `LiveMatch` (dự phòng `greedy_sf` + nâng cấp `cpp_planner`). **Dừng nhận câu mới** để các câu đang chạy hoàn tất an toàn. Giữ tiến trình Python chạy khi F5 hoặc đóng tab; chỉ dùng một runner cho mỗi câu.
+- **Diễn tập & Thử tải**: Chạy thử 1 câu hoặc tải song song 2–3 câu trên `FakeServer` (chọn bản đồ Mock/Practice, tốc độ ngày, và tùy chọn mô phỏng lỗi mạng 429/503) để kiểm chứng chia luồng CPU ngay trên laptop thi.
+- **Chi tiết & Lịch sử chạy**: Mở lại mọi phiên đã lưu khi rời LAN, xem bản đồ lục giác, quán udon theo loại mới/đã thu, tuyến đường từng xe, xăng theo từng bước mô phỏng, bảng so sánh Dự phòng vs Bài chính, bảng xếp hạng BTC và tải replay BTC.
+
 ## 📌 Mục lục tài liệu
 
 | Tài liệu | Mô tả |

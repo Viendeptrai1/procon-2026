@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#132925">
+  <title>HEXUDON · Phòng thi</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#overview" aria-label="HEXUDON, tổng quan">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>HEXUDON
+    </a>
+    <span class="product">Phòng thi PROCON 2026</span>
+    <div class="mast-pills">
+      <a class="mast-pill" id="mastEngine" href="#setup" title="Trạng thái engine C++17">C++: Chưa kiểm</a>
+      <a class="mast-pill" id="mastBtc" href="#setup" title="Kết nối máy chủ BTC">BTC: Chưa kết nối</a>
+      <button type="button" class="mast-pill mast-btn" id="soundToggle" aria-pressed="false" title="Bật/tắt âm báo khi mở chọn xe, sắp hết giờ chưa xác nhận hoặc lỗi mạng">Âm báo: Tắt</button>
+    </div>
+    <span class="mast-end">
+      <span class="local" id="mastSync">localhost</span>
+      <span id="clock">––:––:––</span>
+    </span>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Điều hướng">
+      <a class="nav-item" href="#overview"><i class="nav-icon overview-icon" aria-hidden="true"></i>Tổng quan</a>
+      <a class="nav-item" href="#history"><i class="nav-icon history-icon" aria-hidden="true"></i>Lịch sử chạy</a>
+      <a class="nav-item" href="#setup"><i class="nav-icon setup-icon" aria-hidden="true"></i>Thiết lập</a>
+      <div class="rail-foot">
+        <span>Trình giải chính</span>
+        <strong>cpp_planner v5.0</strong>
+        <span class="rail-sub">Dự phòng: greedy_sf</span>
+        <span class="rail-sub" id="railParams">Margin 3.0s · — luồng</span>
+      </div>
+    </nav>
+
+    <main>
+      <div id="triageBanner" role="alert" class="triage-banner" hidden></div>
+      <div id="notice" role="status" class="notice" hidden></div>
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="view">
+        <div class="page-heading">
+          <div>
+            <h1>Tổng quan trận đấu</h1>
+            <p class="subtitle" id="overviewSubtitle">Một màn hình theo dõi toàn bộ câu thi, hạn nộp và xác nhận từ BTC.</p>
+          </div>
+          <span id="connection" class="status">Đang tải</span>
+        </div>
+
+        <div id="preflightBar" class="preflight-bar" hidden></div>
+
+        <div class="metrics metrics-4">
+          <div><span>Đội thi</span><strong id="team">—</strong><small id="teamSub"></small></div>
+          <div><span>Trận đang theo dõi</span><strong id="matchLabel">—</strong><small id="matchSub"></small></div>
+          <div><span>Chế độ nộp bài</span><strong id="autoLabel">—</strong><small id="autoSub"></small></div>
+          <div><span>Đang chạy &amp; CPU</span><strong id="cpuLabel">—</strong><small id="cpuSub"></small></div>
+        </div>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Bảng điều khiển câu thi</h2>
+              <p id="gameCount">Đang tải danh sách câu.</p>
+            </div>
+            <div class="heading-actions">
+              <button type="button" id="refreshQuestions" class="secondary" hidden>Làm mới câu</button>
+              <a class="button secondary" href="#setup">Chọn trận</a>
+            </div>
+          </div>
+          <div id="practiceHint" class="inline-hint" hidden>
+            Match này là chế độ <strong>Practice</strong> (không chạy theo đồng hồ BTC). Hãy chọn match thi đấu thật để bật nộp tự động, hoặc dùng khu vực Diễn tập bên dưới.
+          </div>
+          <div id="games"></div>
+          <div class="panel-actions">
+            <button type="button" id="startAuto" class="primary">Bật tự động cho cả trận</button>
+            <button type="button" id="stopNew" class="secondary">Dừng nhận câu mới</button>
+            <button type="button" id="clearDemos" class="secondary" hidden>Dọn diễn tập đã xong</button>
+            <span class="actions-note" id="actionsNote"></span>
+          </div>
+        </section>
+
+        <section class="panel demo-panel">
+          <div class="demo-header">
+            <div>
+              <h2>Diễn tập trước giờ thi (FakeServer)</h2>
+              <p>Chạy ngoại tuyến qua cùng luồng chọn xe, nộp dự phòng, nâng cấp bài chính và đối chiếu điểm trên laptop thi.</p>
+            </div>
+            <div class="demo-stress">
+              <button type="button" id="demoLoad2" class="secondary">Thử tải 2 câu song song</button>
+              <button type="button" id="demoLoad3" class="secondary">Thử tải 3 câu song song</button>
+            </div>
+          </div>
+          <form id="demoForm" class="demo-controls">
+            <div class="field-group">
+              <label for="demoSelect">Bản đồ diễn tập</label>
+              <select id="demoSelect" required></select>
+            </div>
+            <div class="field-group">
+              <label for="demoSpeed">Thời gian mỗi ngày</label>
+              <select id="demoSpeed">
+                <option value="10" selected>Nhanh (10 giây/ngày)</option>
+                <option value="18">Vừa (18 giây/ngày)</option>
+                <option value="0">Thực tế (theo đề gốc)</option>
+              </select>
+            </div>
+            <label class="check-label" for="demoFlaky">
+              <input type="checkbox" id="demoFlaky">
+              <span>Mô phỏng lỗi mạng thoáng qua (429/503)</span>
+            </label>
+            <button type="submit" class="primary">Chạy diễn tập</button>
+          </form>
+        </section>
+
+        <div class="section-heading">
+          <h2>Lượt chạy gần đây</h2>
+          <a class="text-link" href="#history">Xem toàn bộ lịch sử</a>
+        </div>
+        <div class="panel" id="recent"></div>
+      </section>
+
+      <!-- SETUP -->
+      <section id="setup" class="view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Thiết lập &amp; Kiểm tra trước trận</h1>
+            <p class="subtitle">Kiểm tra thư viện C++, cấu hình kết nối mạng LAN BTC và tinh chỉnh ngân sách thời gian.</p>
+          </div>
+        </div>
+
+        <section class="panel checklist-panel" id="setupChecklist"></section>
+
+        <div class="form-grid">
+          <section class="panel form-panel">
+            <h2>1. Kết nối máy chủ BTC</h2>
+            <p id="envSummary">Đọc cấu hình mặc định từ file <code>.env</code> trên máy. Mật khẩu và token chỉ do backend xử lý.</p>
+            <div class="quick-connect-row">
+              <button type="button" id="connectEnv" class="primary">Kết nối nhanh theo .env</button>
+              <button type="button" id="disconnectBtn" class="secondary" hidden>Ngắt kết nối</button>
+            </div>
+            <form id="connectForm">
+              <label for="baseUrl">Địa chỉ máy chủ (LAN / Internet)</label>
+              <input id="baseUrl" type="url" placeholder="http://192.168.x.x hoặc https://..." autocomplete="url">
+              <label for="account">Tài khoản đội</label>
+              <input id="account" type="text" autocomplete="username" placeholder="Để trống nếu dùng mặc định .env">
+              <label for="password">Mật khẩu</label>
+              <input id="password" type="password" autocomplete="current-password" placeholder="Nhập khi đổi server hoặc tài khoản">
+              <div class="check-row">
+                <label class="check-label" for="noProxy">
+                  <input type="checkbox" id="noProxy">
+                  <span>Bỏ qua proxy hệ thống (NO_PROXY cho mạng LAN)</span>
+                </label>
+                <label class="check-label" for="skipSsl">
+                  <input type="checkbox" id="skipSsl">
+                  <span>Bỏ qua kiểm tra chứng chỉ SSL (HTTPS tự ký)</span>
+                </label>
+              </div>
+              <div class="form-btn-row">
+                <button class="secondary" type="submit">Kết nối bằng thông tin trên</button>
+                <span id="setupConnection" class="muted"></span>
+              </div>
+            </form>
+          </section>
+
+          <div class="stack">
+            <section class="panel form-panel">
+              <h2>2. Chọn trận để theo dõi</h2>
+              <p>Mở trận ở chế độ chỉ đọc trước; solver chỉ chọn xe và nộp bài sau khi bạn bấm bật tự động hoặc chơi câu.</p>
+              <form id="matchForm">
+                <label for="matchSelect">Danh sách trận của BTC</label>
+                <select id="matchSelect" required></select>
+                <div class="form-btn-row">
+                  <button class="primary" type="submit">Mở theo dõi trận</button>
+                  <button type="button" id="refreshMatches" class="secondary">Làm mới danh sách</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel form-panel">
+              <h2>3. Kiểm tra engine C++17</h2>
+              <p id="engine">Chưa kiểm tra trên máy này.</p>
+              <div class="form-btn-row">
+                <button type="button" id="check" class="secondary">Kiểm tra &amp; nạp C++17</button>
+                <span id="engineMeta" class="muted"></span>
+              </div>
+            </section>
+
+            <section class="panel form-panel">
+              <h2>4. Ngân sách thời gian &amp; Luồng CPU</h2>
+              <p>Khi nhiều câu chạy trùng giờ, luồng C++ tự động chia đều theo công thức <code>max(1, tổng_luồng / số_câu_đang_chạy)</code>.</p>
+              <form id="settingsForm" class="settings-grid">
+                <div class="field-group">
+                  <label for="marginInput">Margin an toàn (giây)</label>
+                  <input id="marginInput" type="number" min="0.5" max="15" step="0.5" value="3.0">
+                </div>
+                <div class="field-group">
+                  <label for="threadsInput">Tổng luồng C++ tối đa</label>
+                  <input id="threadsInput" type="number" min="1" max="32" step="1" value="8">
+                </div>
+                <button class="secondary" type="submit">Áp dụng cấu hình</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Lịch sử chạy</h1>
+            <p class="subtitle">Toàn bộ log cục bộ và replay mô phỏng vẫn mở được đầy đủ khi rời mạng LAN thi.</p>
+          </div>
+          <span id="historyCount" class="muted"></span>
+        </div>
+        <div class="history-toolbar">
+          <input type="search" id="historySearch" placeholder="Tìm theo tên câu hoặc mã phiên..." aria-label="Tìm kiếm lịch sử chạy">
+          <div class="filter-pills" id="historyFilter" role="group" aria-label="Lọc chế độ">
+            <button type="button" class="pill active" data-filter="all">Tất cả</button>
+            <button type="button" class="pill" data-filter="live">Thi đấu</button>
+            <button type="button" class="pill" data-filter="fake">Diễn tập</button>
+          </div>
+        </div>
+        <div id="historyList" class="panel"></div>
+      </section>
+
+      <!-- DETAIL -->
+      <section id="detail" class="view" hidden>
+        <div class="detail-topbar">
+          <a href="#overview" id="detailBack" class="text-link back">‹ Tổng quan</a>
+          <div class="detail-live-controls" id="detailLiveControls" hidden>
+            <span id="detailCountdown" class="countdown-pill">—</span>
+            <span id="detailAckBadge" class="badge">—</span>
+            <button type="button" id="detailArmBtn" class="primary" hidden>Chơi câu này</button>
+            <button type="button" id="detailDisarmBtn" class="secondary" hidden>Hủy chờ</button>
+          </div>
+        </div>
+
+        <div class="page-heading">
+          <div>
+            <h1 id="runTitle">Chi tiết lượt chạy</h1>
+            <p id="runName" class="run-name"></p>
+          </div>
+          <span id="runMode" class="status"></span>
+        </div>
+
+        <p id="runError" class="notice" hidden></p>
+
+        <div id="runBody" hidden>
+          <div class="metrics metrics-4 detail-metrics">
+            <div><span>Ngày đã xử lý</span><strong id="daysDone">—</strong><small id="daysMeta"></small></div>
+            <div><span>Bài BTC nhận gần nhất</span><strong id="lastPlan">—</strong><small id="lastPlanTime"></small></div>
+            <div><span>Điểm tích lũy / Kết quả</span><strong id="detailScore">—</strong><small id="detailScoreSub"></small></div>
+            <div><span>Đội hình &amp; Pha solver</span><strong id="solverPhase">—</strong><small id="formationMeta"></small></div>
+          </div>
+
+          <div class="map-layout">
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Bản đồ câu thi</h2>
+                  <p id="mapMeta"></p>
+                </div>
+                <div class="heading-actions">
+                  <label class="sr-only" for="daySelect">Ngày trên bản đồ</label>
+                  <select id="daySelect"></select>
+                </div>
+              </div>
+              <div class="map-stage">
+                <canvas id="board" role="img" aria-label="Bản đồ lục giác, quán udon, giao thông và tuyến xe"></canvas>
+                <div id="mapTooltip" class="map-tooltip" hidden></div>
+                <p id="mapEmpty">Đang chờ cấu hình bản đồ.</p>
+              </div>
+              <div class="map-legend">
+                <span class="plain">Đồng bằng</span>
+                <span class="road">Đường</span>
+                <span class="busy">Đông</span>
+                <span class="jam">Tắc</span>
+                <span class="mountain">Núi</span>
+                <span class="pond">Ao</span>
+                <span class="spot-new">Quán mới</span>
+                <span class="spot-seen">Quán đã thu</span>
+                <span class="vehicle">Tuần tra</span>
+                <span class="refuel-dot">Tiếp xăng</span>
+              </div>
+              <div class="replay">
+                <button type="button" class="secondary" id="openReplay">Xem mô phỏng</button>
+                <button type="button" class="secondary icon-btn" id="playReplay" disabled title="Phát / Tạm dừng (Space)">▶ Phát</button>
+                <button type="button" class="secondary icon-btn" id="prevStep" disabled title="Bước trước (←)">◀</button>
+                <button type="button" class="secondary icon-btn" id="nextStep" disabled title="Bước sau (→)">▶</button>
+                <select id="replaySpeed" class="speed-select" aria-label="Tốc độ mô phỏng" disabled>
+                  <option value="220">0.5x</option>
+                  <option value="110" selected>1x</option>
+                  <option value="55">2x</option>
+                  <option value="25">4x</option>
+                </select>
+                <label class="check-label compact" for="showTrails">
+                  <input type="checkbox" id="showTrails" checked>
+                  <span>Tuyến đi</span>
+                </label>
+                <label for="step" id="stepLabel">Vị trí đầu ngày</label>
+                <input type="range" id="step" min="0" max="0" value="0" disabled>
+              </div>
+              <div class="replay-stats" id="replayStats" hidden></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Đội xe</h2>
+                  <p id="agentCaption">Vị trí và xăng đầu ngày</p>
+                </div>
+              </div>
+              <div id="agents"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Phương án theo ngày</h2>
+                <p>Bấm vào từng ngày để xem bản đồ ngày đó. So sánh bài dự phòng và bài chính theo đúng 3 tiêu chí trong ngày.</p>
+              </div>
+            </div>
+            <div id="daily"></div>
+          </section>
+
+          <section id="officialPanel" class="panel">
+            <div class="section-heading">
+              <div>
+                <h2 id="resultTitle">Kết quả BTC</h2>
+                <p id="resultSub"></p>
+              </div>
+              <a id="officialReplay" class="button secondary" download="hexudon-replay.json" hidden>Tải replay BTC</a>
+            </div>
+            <div id="ranking"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Nhật ký sự kiện</h2>
+                <p>Thời điểm xác nhận lấy trực tiếp từ sự kiện nộp bài lên BTC.</p>
+              </div>
+              <div class="filter-pills" id="eventFilter" role="group" aria-label="Lọc sự kiện">
+                <button type="button" class="pill active" data-efilter="all">Tất cả</button>
+                <button type="button" class="pill" data-efilter="key">Nộp bài &amp; Cảnh báo</button>
+              </div>
+            </div>
+            <div id="events"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="armDialog">
+    <h2 id="armTitle"></h2>
+    <p id="armText"></p>
+    <p class="dialog-warn">Lưu ý: đảm bảo không chạy song song lệnh <code>run_lab.py play</code> cho cùng trận này để tránh gửi trùng bài.</p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelArm" class="secondary">Quay lại</button>
+      <button type="button" id="confirmArm" class="primary">Bật nộp tự động</button>
+    </div>
+  </dialog>
+</body>
+</html>

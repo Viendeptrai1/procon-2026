@@ -22,6 +22,8 @@ class ProconClient:
         password: Optional[str] = None,
         token: Optional[str] = None,
         team_id: Optional[int] = None,
+        no_proxy: Optional[bool] = None,
+        verify_ssl: Optional[bool] = None,
     ):
         load_dotenv()
         self.base_url = (base_url or os.getenv("PROCON_BASE_URL", "https://hexudon.hairbui76.id.vn")).rstrip("/")
@@ -29,11 +31,21 @@ class ProconClient:
         self.password = password or os.getenv("PROCON_PASSWORD")
         self.token: Optional[str] = token or os.getenv("PROCON_TOKEN")
         self.team_id: Optional[int] = team_id or (int(os.getenv("PROCON_TEAM_ID")) if os.getenv("PROCON_TEAM_ID") else None)
+        self.no_proxy: bool = (
+            bool(no_proxy)
+            if no_proxy is not None
+            else os.getenv("PROCON_NO_PROXY", "").strip().lower() in ("1", "true", "yes")
+        )
+        self.verify_ssl: bool = (
+            bool(verify_ssl)
+            if verify_ssl is not None
+            else os.getenv("PROCON_VERIFY_SSL", "1").strip().lower() not in ("0", "false", "no")
+        )
 
         self.session = requests.Session()
-        if os.getenv("PROCON_NO_PROXY", "").strip().lower() in ("1", "true", "yes"):
+        if self.no_proxy:
             self.session.trust_env = False
-        if os.getenv("PROCON_VERIFY_SSL", "1").strip().lower() in ("0", "false", "no"):
+        if not self.verify_ssl:
             self.session.verify = False
             import urllib3
             urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -81,29 +93,26 @@ class ProconClient:
         token = self.ensure_authenticated()
         return {"Authorization": f"Bearer {token}"}
 
-    def get_matches(self) -> list[dict[str, Any]]:
-        """Fetch list of all active matches."""
-        url = f"{self.base_url}/manager/api/match"
-        resp = self.session.get(url, headers=self._get_manager_headers())
+    def _manager_get(self, endpoint: str, params: Optional[dict[str, Any]] = None) -> Any:
+        """Manager API GET with one automatic re-signin retry on HTTP 401 when credentials exist."""
+        url = f"{self.base_url}/manager/api/{endpoint}"
+        resp = self.session.get(url, params=params, headers=self._get_manager_headers())
+        if resp.status_code == 401 and self.account and self.password:
+            self.signin()
+            resp = self.session.get(url, params=params, headers=self._get_manager_headers())
         resp.raise_for_status()
         res_json = resp.json()
         if isinstance(res_json, dict) and "data" in res_json:
             return res_json["data"]
         return res_json
 
+    def get_matches(self) -> list[dict[str, Any]]:
+        """Fetch list of all active matches."""
+        return self._manager_get("match")
+
     def get_questions(self, match_id: int) -> list[dict[str, Any]]:
         """Fetch all questions for a given match."""
-        url = f"{self.base_url}/manager/api/question"
-        resp = self.session.get(
-            url,
-            params={"match[eq_id]": match_id},
-            headers=self._get_manager_headers(),
-        )
-        resp.raise_for_status()
-        res_json = resp.json()
-        if isinstance(res_json, dict) and "data" in res_json:
-            return res_json["data"]
-        return res_json
+        return self._manager_get("question", params={"match[eq_id]": match_id})
 
     def format_game_id(self, question_id: str) -> str:
         """Format game_id with team_id suffix (e.g., '{question_id}:{team_id}')."""
@@ -239,6 +248,23 @@ class ProconClient:
     def game_day(self, game_id: str) -> tuple[int, Any]:
         """Current day: agents, traffic, endsAt. 409 before the first day opens."""
         return self._game_get("day", game_id)
+
+    def download_replay(self, game_id, destination):
+        """Stream a finished game's optional replay without retaining all frames in RAM."""
+        url = f"{self.base_url}/api/game/replay"
+        for attempt in range(2):
+            with self.session.get(url, params={"game_id": game_id}, headers=self._get_game_headers(),
+                                  stream=True) as response:
+                if response.status_code == 401 and attempt == 0 and self.account and self.password:
+                    self.signin()
+                    continue
+                response.raise_for_status()
+                if "json" not in response.headers.get("Content-Type", ""):
+                    raise ValueError("BTC chưa trả replay JSON.")
+                with destination.open("wb") as stream:
+                    for block in response.iter_content(128 * 1024):
+                        stream.write(block)
+                return
 
     def game_result(self, game_id: str) -> tuple[int, Any]:
         return self._game_get("result", game_id)
