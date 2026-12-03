@@ -20,7 +20,9 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+_HERE = Path(__file__).resolve()
+# Locally the repo root is two levels up; in the Modal container the script sits alone in /root.
+ROOT = _HERE.parents[2] if len(_HERE.parents) > 2 else _HERE.parent
 sys.path.insert(0, str(ROOT))
 
 import modal  # noqa: E402
@@ -88,9 +90,12 @@ def main() -> None:
     from src.lab.benchmark import git_fingerprint
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=sorted(STAGES), required=True)
+    ap.add_argument("--limit", type=int, default=0, help="smoke test: run only the first N matches, write nothing")
     args = ap.parse_args()
     inst, fp = _instances(args.stage)
     tasks = [(label, board, team, sc, mode) for label, board, team in inst for sc in SCENARIOS for mode in MODES]
+    if args.limit:
+        tasks = tasks[:args.limit]
     print(f"E044 stage {args.stage}: {len(inst)} maps x {len(SCENARIOS)} scenarios x {len(MODES)} modes = {len(tasks)} matches")
     rows = []
     t0 = time.time()
@@ -100,6 +105,9 @@ def main() -> None:
             print(f"  {i}/{len(tasks)} {row['instance']} {row['scenario']} {row['mode']}: ours "
                   f"{row['teams'][0]['distinct']}/{row['teams'][0]['cumulative']}/{row['teams'][0]['servings']} "
                   f"({row['wall']}s)", flush=True)
+    if args.limit:
+        print(f"smoke test done in {time.time() - t0:.0f}s wall; nothing written")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     git = git_fingerprint()
     (OUT / f"{args.stage}_raw.json").write_text(json.dumps({"git": git, "field": FIELD, "rows": rows}, indent=1))
