@@ -59,6 +59,7 @@ FIELD_N2 = [
 ]
 
 SCENARIOS: dict[str, tuple[list[tuple[str, dict[str, Any]]], int]] = {
+    "SOLO": ([], 1),
     "N4": (FIELD_N4, 4),
     "N8": (FIELD_N4, 8),
     "N2": (FIELD_N2, 2),
@@ -83,7 +84,15 @@ def _play_one(task: tuple) -> dict[str, Any]:
         if k == "cpp_planner" and rival_lib and Path(rival_lib).exists():
             rp["lib_path"] = rival_lib
         solvers.append(make_solver(k, **rp))
-    results = run_match(board, team, solvers, n_teams=n_teams, pass_others=True, live_board=True)
+    is_solo = (scenario == "SOLO")
+    results = run_match(
+        board,
+        team,
+        solvers,
+        n_teams=n_teams,
+        pass_others=not is_solo,
+        live_board=not is_solo,
+    )
 
     bnds = tight_bounds(board, team)
     teams_out = []
@@ -220,7 +229,7 @@ def main() -> None:
     ap.add_argument("--reason", help="Required for holdout/final/lowho/ood_sealed")
     args = ap.parse_args()
 
-    if args.set in ("holdout", "final", "lowho", "ood_sealed") and not args.reason:
+    if args.set in ("holdout", "final", "lowho", "ood_sealed", "tight_ho") and not args.reason:
         print(f"Error: --set {args.set} requires --reason (logged to experiments/HOLDOUT_LOG.md)")
         sys.exit(1)
 
@@ -311,7 +320,7 @@ def main() -> None:
         bench_path.write_text(json.dumps(doc, indent=1), encoding="utf-8")
         print(f"Saved {bench_path} and {raw_path}")
 
-        if args.set in ("holdout", "final", "lowho", "ood_sealed"):
+        if args.set in ("holdout", "final", "lowho", "ood_sealed", "tight_ho"):
             log = ROOT / "experiments" / "HOLDOUT_LOG.md"
             with log.open("a", encoding="utf-8") as f:
                 f.write(
