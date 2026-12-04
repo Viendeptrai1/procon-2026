@@ -26,11 +26,30 @@ _SRC_PATH = _CPP_DIR / "hex_engine.cpp"
 _LIB_EXT = ".dylib" if platform.system() == "Darwin" else ".so"
 _LIB_PATH = _CPP_DIR / f"libhex_engine{_LIB_EXT}"
 _LOADED_LIB: Optional[ctypes.CDLL] = None
+_LIB_CACHE: dict[str, ctypes.CDLL] = {}
 _BUILD_LOCK = threading.Lock()
 
 
-def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
+def _configure_lib(lib: ctypes.CDLL) -> ctypes.CDLL:
+    lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+    lib.solve_day_c.restype = ctypes.c_int
+    lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+    lib.select_types_c.restype = ctypes.c_int
+    return lib
+
+
+def build_and_load_lib(force: bool = False, lib_path: Optional[str] = None) -> ctypes.CDLL:
     global _LOADED_LIB
+    if lib_path:
+        key = str(Path(lib_path).resolve())
+        if key in _LIB_CACHE and not force:
+            return _LIB_CACHE[key]
+        with _BUILD_LOCK:
+            if key in _LIB_CACHE and not force:
+                return _LIB_CACHE[key]
+            lib = _configure_lib(ctypes.CDLL(key))
+            _LIB_CACHE[key] = lib
+            return lib
     if _LOADED_LIB is not None and not force:
         return _LOADED_LIB
     with _BUILD_LOCK:
@@ -38,7 +57,7 @@ def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
             return _LOADED_LIB
         # A library prebuilt elsewhere (the Modal image, src/lab/modal_bench.py) is loaded as is, never rebuilt.
         prebuilt = os.environ.get("HEX_ENGINE_LIB")
-        lib_path = Path(prebuilt) if prebuilt else _LIB_PATH
+        target_path = Path(prebuilt) if prebuilt else _LIB_PATH
         need_build = not prebuilt and (
             force or (not _LIB_PATH.exists()) or (_SRC_PATH.stat().st_mtime > _LIB_PATH.stat().st_mtime))
         if need_build:
@@ -58,11 +77,7 @@ def build_and_load_lib(force: bool = False) -> ctypes.CDLL:
             ]
             subprocess.run(cmd, check=True)
             os.replace(tmp_path, _LIB_PATH)
-        lib = ctypes.CDLL(str(lib_path))
-        lib.solve_day_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
-        lib.solve_day_c.restype = ctypes.c_int
-        lib.select_types_c.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
-        lib.select_types_c.restype = ctypes.c_int
+        lib = _configure_lib(ctypes.CDLL(str(target_path)))
         _LOADED_LIB = lib
         return lib
 
@@ -86,6 +101,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         pick_mode: str = "rollout",
         kind_time: float = 8.0,
         traffic_mode: str = "auto",
+        lib_path: Optional[str] = None,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -118,7 +134,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.capped_days = 0
         self.start_picks: list[int] = []
         self.day_telemetry: list[dict] = []
-        self._lib = build_and_load_lib()
+        self._lib = build_and_load_lib(lib_path=lib_path)
 
     def _serialize_request(
         self,

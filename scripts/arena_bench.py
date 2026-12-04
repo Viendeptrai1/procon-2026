@@ -23,7 +23,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -31,6 +34,9 @@ from typing import Any
 _HERE = Path(__file__).resolve()
 ROOT = _HERE.parents[1] if (_HERE.parent.name == "scripts") else _HERE.parent
 sys.path.insert(0, str(ROOT))
+
+FROZEN_RIVAL_COMMIT = "edd5b72"
+_REMOTE_V50_LIB = "/opt/hex_engine/libhex_engine_v50.so"
 
 try:
     import modal
@@ -71,7 +77,12 @@ def _play_one(task: tuple) -> dict[str, Any]:
     if solver_key == "cpp_planner":
         ours_params.setdefault("threads", 8)
     solvers = [make_solver(solver_key, **ours_params)]
-    solvers += [make_solver(k, **p) for k, p in field]
+    rival_lib = os.environ.get("HEX_ENGINE_RIVAL_LIB")
+    for k, p in field:
+        rp = dict(p)
+        if k == "cpp_planner" and rival_lib and Path(rival_lib).exists():
+            rp["lib_path"] = rival_lib
+        solvers.append(make_solver(k, **rp))
     results = run_match(board, team, solvers, n_teams=n_teams, pass_others=True, live_board=True)
 
     bnds = tight_bounds(board, team)
@@ -112,8 +123,25 @@ def _play_one(task: tuple) -> dict[str, Any]:
 
 if modal is not None and cpp_image is not None:
     app = modal.App("hexudon-arena")
+    arena_image = cpp_image
+    if (ROOT / ".git").exists():
+        _v50_tmp = Path(tempfile.gettempdir()) / f"hex_engine_{FROZEN_RIVAL_COMMIT}.cpp"
+        if not _v50_tmp.exists():
+            src_v50 = subprocess.check_output(
+                ["git", "-C", str(ROOT), "show", f"{FROZEN_RIVAL_COMMIT}:src/solvers/cpp_core/hex_engine.cpp"]
+            )
+            _v50_tmp.write_bytes(src_v50)
+        arena_image = (
+            cpp_image
+            .add_local_file(str(_v50_tmp), "/opt/hex_engine/hex_engine_v50.cpp", copy=True)
+            .run_commands(
+                f"clang++ -O3 -march=x86-64-v2 -std=c++17 -pthread -shared -fPIC "
+                f"/opt/hex_engine/hex_engine_v50.cpp -o {_REMOTE_V50_LIB}"
+            )
+            .env({"HEX_ENGINE_RIVAL_LIB": _REMOTE_V50_LIB})
+        )
 
-    @app.function(image=cpp_image, cpu=(4.0, 4.0), memory=2048, timeout=3600, retries=1)
+    @app.function(image=arena_image, cpu=(4.0, 4.0), memory=2048, timeout=3600, retries=1)
     def play_remote(task: tuple) -> dict[str, Any]:
         return _play_one(task)
 else:
