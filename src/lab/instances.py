@@ -25,6 +25,9 @@ SETS = {
     "dev_tr": ROOT / "data" / "instances" / "dev_tr",
     # technical pilot of the case -> map generator (E022 step 2); not a benchmark set, never used to rank solvers
     "case_pilot": ROOT / "data" / "instances" / "case_pilot",
+    # OOD structured benchmark sets (chokepoint, clustered, extreme, arena): dev open, sealed blind-test only
+    "ood_dev": ROOT / "data" / "instances" / "ood_dev",
+    "ood_sealed": ROOT / "data" / "instances" / "ood_sealed",
 }
 
 Instance = tuple[str, BoardConfig, TeamConfig]

@@ -7,6 +7,8 @@ server's `traffics`, and keeps whatever road history it records itself.
 """
 
 from __future__ import annotations
+import copy
+import time
 from typing import Optional, Sequence
 
 from ..core.models import BoardConfig, TeamConfig, TrafficStatus
@@ -36,30 +38,63 @@ def shared_traffic(board: BoardConfig, sims: Sequence[HexudonSimulator], next_da
     return out
 
 
-def run_match(board: BoardConfig, team: TeamConfig, solvers: Sequence[BaseSolver],
-              n_teams: Optional[int] = None) -> list[SimulationMatchResult]:
+def run_match(
+    board: BoardConfig,
+    team: TeamConfig,
+    solvers: Sequence[BaseSolver],
+    n_teams: Optional[int] = None,
+    *,
+    pass_others: bool = False,
+    live_board: bool = False,
+) -> list[SimulationMatchResult]:
     """Play one match with one team per solver, all from the same start cells; results in solver order.
     n_teams > len(solvers) adds that many minus len(solvers) idle teams to the traffic divisor.
+    pass_others: populate DayState.others with opponent agents (live server format) before each solve_day.
+    live_board: present a shallow-copied BoardConfig with is_practice=False and players=n_teams or len(solvers).
     A team whose plan is invalid on a day waits that day (as the server plays a day without a valid plan)."""
+    eff_board = board
+    if live_board:
+        eff_board = copy.copy(board)
+        eff_board.is_practice = False
+        eff_board.players = int(n_teams or len(solvers))
     sims = []
     for s in solvers:
-        sim = HexudonSimulator(board, team)
-        sim.initialize_match(s.select_agent_types(board, team.agents))
+        sim = HexudonSimulator(eff_board, team)
+        sim.initialize_match(s.select_agent_types(eff_board, team.agents))
         sims.append(sim)
-    for day in range(len(board.day_steps)):
-        for s, sim in zip(solvers, sims):
-            state = sim.get_day_state()
+    for day in range(len(eff_board.day_steps)):
+        # Snapshot morning states before any team steps so every team sees simultaneous start-of-day positions.
+        morning_states = []
+        for idx, sim in enumerate(sims):
+            st = sim.get_day_state()
+            if pass_others:
+                st.others = [
+                    {
+                        "team_id": j + 1,
+                        "agents": [
+                            {"kind": int(a.kind), "pos": a.pos, "fuel": a.fuel}
+                            for a in other_sim.agents
+                        ],
+                    }
+                    for j, other_sim in enumerate(sims)
+                    if j != idx
+                ]
+            morning_states.append(st)
+        for s, sim, state in zip(solvers, sims, morning_states):
+            t_solve = time.perf_counter()
             try:
-                actions = s.solve_day(day, state, board, team)
+                actions = s.solve_day(day, state, eff_board, team)
             except Exception:
                 actions = None
+            elapsed = time.perf_counter() - t_solve
             res = sim.simulate_day(actions) if actions is not None else None
             if res is None or not res.valid:
                 if res is not None:  # an invalid plan leaves the day open; drop its record, then wait
                     sim.day_results.pop()
-                sim.simulate_day([[-board.day_steps[day]] for _ in state.agents])
-        if day + 1 < len(board.day_steps):
-            traffic = shared_traffic(board, sims, day + 1, n_teams)
+                res = sim.simulate_day([[-eff_board.day_steps[day]] for _ in state.agents])
+            res.day_duration_sec = elapsed
+        if day + 1 < len(eff_board.day_steps):
+            traffic = shared_traffic(eff_board, sims, day + 1, n_teams)
             for sim in sims:
                 sim.traffics = dict(traffic)
     return [sim.get_match_result() for sim in sims]
