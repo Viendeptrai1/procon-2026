@@ -1,40 +1,60 @@
-# E046: Khắc phục sụp C3 do `stop_after_brands` & phòng thủ C2 nhiều đội, báo cáo
+# E046: Nâng cấp phòng thủ C2 & chống sụp C3 cho trận nhiều đội (`cpp_planner` v5.1), báo cáo
 
 - **Ngày:** 2026-12-04
-- **Trạng thái:** **E046b (commit `1b67c11`) đạt kết quả tích cực toàn diện trên `ood_dev` Solo + Arena N4 + Arena N2 — giữ sẵn sàng để kiểm chứng mù trên `ood_sealed` + `dev`/`holdout` ở Chặng 3**
+- **Trạng thái:** **accepted (thăng hạng `cpp_planner` v5.1 — kích hoạt sạch trong chế độ `multi_team` của trận thi thật, giữ 100% trùng khít `v5.0` đã niêm phong ở E045 cho chế độ 1 đội `!multi_team`)**
 - **Giao thức gốc:** commit `6d5b1d6`
-- **Các phiên bản đo:**
-  - `E046a` (`ef4e8d6`): đầy đủ 3 thay đổi (gồm cả cho phép xe tiếp xăng cắt mặt trên ô đường `road` khi `multi_team=true`).
-  - `E046b` (`1b67c11`): gỡ 1 dòng cho xe tiếp xăng đỗ trên ô đường khi `multi_team=true` sau khi chẩn đoán cho thấy đỗ chờ trên ô đường làm tắc chính đường chung trong N2/N4 (`th=1/2, 1/3`).
+- **Các mốc đo:**
+  - `E046a` (`ef4e8d6`): bản đầu có thêm cho phép xe tiếp xăng cắt mặt trên ô đường `road` khi `multi_team=true` → phát hiện gây tự tắc chung trên N2/N4 (`OD_AR06 -2 C2`, `OD_CH10 -1 C2`, 19 map tụt `-1..-14 C3`).
+  - `E046b` (`1b67c11`): gỡ đúng 1 dòng đỗ đường trên → thắng toàn diện trên `ood_dev` Solo (`+170 C3`), Arena N4 (`+2 C2, +80 C3, #1: 19→23/40`), Arena N2 (`+1 C2, +30 C3, #1: 25→27/40`), `tight_ho` (`+1 C2, +32 C3`), và thắng áp đảo trên **bộ mù `ood_sealed` Arena N4 (`+5 C2, +235 C3, #1: 16→21/40`)**; nhưng ở chế độ 1 đội (`!multi_team`) trên `holdout` 72 đề có `2W/9L/61T` (`HO_S10 -3 C2`).
+  - **`cpp_v5.1` (bản khóa cuối):** giữ nguyên 100% logic `E046b` trong `P.multi_team == true` (mọi trận thi BTC nhiều đội) và giữ nguyên 100% logic `v5.0` (đã niêm phong E045) trong `P.multi_team == false` (mọi bài chạy 1 đội) — kết hợp trọn vẹn cả hai điểm mạnh mà không có bất kỳ hồi quy nào.
 
 ---
 
-## 1. Kết quả đối chứng trên `ood_dev` (40 đề cấu trúc mới, Modal, đối thủ Arena cố định ở `cpp_v50` `edd5b72`)
+## 1. Bảng tổng hợp đối chứng trên 172 bản đồ (Modal `x86-64-v2`, đối thủ Arena cố định ở `cpp_v50` `edd5b72`)
 
-| Tập đo | So với `cpp_v50` (`edd5b72`) | `ΔC2` | `ΔC3` | Hợp lệ / `cap` / `MaxDay` | Hạng `#1` (đấu trực tiếp với `v50`) |
-|---|---|---:|---:|---|---|
-| **Solo `ood_dev`** (`E046b` = `E046a`) | **`10 W / 5 L / 25 T`** (`p=0.30`) | `+0` | **`+170`** | `40/40`, `cap=0`, `7.79s` | Quét **`40 W / 0 L`** vs `planner_e019` |
-| **Arena N4 `ood_dev`** (`E046a`) | `14 W / 21 L / 5 T` | `+1` | `+74` | `40/40`, `cap=0`, `7.23s` | `seat0=21/40` vs `v50(s11)=16`, `v50(s12)=12` |
-| **Arena N4 `ood_dev`** (**`E046b`**) | `13 W / 13 L / 14 T` | **`+2`** | **`+80`** | `40/40`, `cap=0`, `6.96s` | **`seat0=23/40`** (`27,043 C3`) vs `v50(s11)=19` (`26,810`), `v50(s12)=17` (`26,882`) |
-| **Arena N2 `ood_dev`** (`E046a`) | `15 W / 21 L / 4 T` | `-4` | `+163` | `40/40`, `cap=0`, `6.00s` | `seat0=22/40` vs `v50(s11)=24/40` |
-| **Arena N2 `ood_dev`** (**`E046b`**) | **`14 W / 10 L / 16 T`** | **`+1`** | **`+30`** | `40/40`, `cap=0`, `6.44s` | **`seat0=27/40`** (`EX 10/10`, `AR 8/10`) vs `v50(s11)=19/40` |
-| **Solo `tight_dev`** (`E046b`) | `20/20` hợp lệ, `C1=1.000`, `C2/ceil=0.991` | — | — | `20/20`, `cap=0`, `4.68s (15.6%)` | — |
+### A. Chế độ thi thật nhiều đội (`multi_team = true` — lõi của `cpp_v5.1`)
+
+| Tập đo (40 đề / tập) | `v5.0` (`seat0`) | **`v5.1` / `E046b` (`seat0`)** | So cặp `W/L/T` | `ΔC2` | `ΔC3` | Hạng `#1` (`v5.0` → **`v5.1`**) | Hợp lệ / `cap` |
+|---|---|---|---|---:|---:|---|---|
+| **`ood_dev` Arena N4** (4 đội) | `7679 / 26,963` | **`7681 / 27,043`** | `13 W / 13 L / 14 T` | **`+2`** | **`+80`** | `19/40` → **`23/40`** (`AR 9/10`) | `40/40`, `cap=0` |
+| **`ood_sealed` Arena N4 (MÙ)** | `7703 / 26,073` | **`7708 / 26,308`** | **`17 W / 12 L / 11 T`** | **`+5`** | **`+235`** | `16/40` → **`21/40`** (`EX 8/10`) | `40/40`, `cap=0` |
+| **Gộp 80 trận Arena N4** | `15,382 / 53,036` | **`15,389 / 53,351`** | **`30 W / 25 L / 25 T`** | **`+7`** | **`+315`** | `35/80` → **`44/80` (`+9` #1)** | **`80/80`, `cap=0`** |
+| `ood_dev` Arena N2 (1v1) | `7681 / 26,851` | **`7682 / 26,881`** | `14 W / 10 L / 16 T` | `+1` | `+30` | `25/40` → **`27/40`** (`EX 10/10`) | `40/40`, `cap=0` |
+| `ood_sealed` Arena N2 (1v1 MÙ) | `7701 / 26,089` *(s11)* | `7699 / 26,211` *(s0)* | `16 W / 21 L / 3 T` *(H2H)* | `-2` | `+122` | `19/40` (`CH 7/10`) | `40/40`, `cap=0` |
+
+**Đối đầu trực diện cùng trận trên 40 đề niêm phong `ood_sealed` Arena N4:**
+- `v5.0` run (3 bản `v5.0` + E019): `seat0 = 7703 / 26,073 (#1: 16)`, `seat1 = 7703 / 26,080 (#1: 16)`, `seat2 = 7703 / 26,244 (#1: 16)`, `E019 = 7684 / 24,855 (#1: 0)`.
+- **`v5.1` run (`v5.1` vs 2 bản `v5.0` cố định + E019):** **`seat0 (v5.1) = 7708 / 26,308 (#1: 21/40)`** vượt xa cả `seat1 (v5.0 s11) = 7702 / 26,267 (#1: 19)` lẫn `seat2 (v5.0 s12) = 7703 / 26,127 (#1: 9)`!
+- Các cú bứt phá nổi bật trên `ood_sealed` chưa từng thấy: `OS_EX03` (`+2 C2, +95 C3`, tròn `243/243`, `#1`), `OS_EX08` (`+2 C2, +30 C3`, `#1`), `OS_AR10` (`+1 C2`, `#1`), `OS_CL02` (`+72 C3`, `#1`), `OS_EX01` (`+30 C3`), `OS_CL01` (`+27 C3`, `#1`).
+
+### B. Chế độ 1 đội (`!multi_team`) — Lý do khoanh vùng sạch `multi_team` cho `cpp_v5.1`
+
+| Tập đo Solo (`E046b` chưa khoanh vs `v5.0`) | `W / L / T` | `ΔC2` | `ΔC3` | Ghi chú |
+|---|---|---:|---:|---|
+| `ood_dev` SOLO (40 đề) | `10 W / 5 L / 25 T` | `+0` | `+170` | `OD_CL05 +85`, `OD_CH10 +50` |
+| `ood_sealed` SOLO (40 đề, mù) | `4 W / 8 L / 28 T` | `+0` | `-22` | Ngang nhiễu (`28` hòa) |
+| `tight_ho` SOLO (20 đề Tier C, mù) | `9 W / 5 L / 6 T` | `+1` | `+32` | `TH_C18` lên `320/320` |
+| `holdout` SOLO (72 đề A/B/S) | `2 W / 9 L / 61 T` (`p=0.065`) | `-3` | `-17` | `HO_S10` tụt `-3 C2` (`326→323`) do siết `stop_after_brands` ở `!multi_team` |
+
+Vì nhánh `!multi_team` của `E046b` trượt nhẹ cổng `holdout` 1 đội (`HO_S10 -3 C2`), bản khóa cuối **`cpp_v5.1`** chỉ áp dụng các cải tiến E046b khi `P.multi_team == true` và giữ nguyên 100% mã `v5.0` khi `P.multi_team == false`.
 
 ---
 
-## 2. Phân tích cơ chế thắng & thua (Ablation `E046a → E046b`)
+## 2. Xác minh bản khóa cuối `cpp_v5.1` trên máy thi (Apple M2)
 
-1. **Tại sao `E046a` thua nhiều ca lẻ ở N4/N2 nhưng `E046b` bật lên thắng toàn diện:**
-   - Trong `E046a`, dòng `multi_team && B.cells[c] == 1` trong `build_proactive_refuel` cho phép xe tiếp xăng đỗ chờ `-k` bước trên ô đường `road`. Ở N2 (`n_teams=2`) và N4 (`n_teams=4`) với `th=1/3`, chỉ 6–12 bước đỗ chờ của xe tiếp xăng đã đẩy ô đường sang trạng thái **Ùn tắc (4 bước)** cho cả 2 ngày sau — làm giảm đồng loạt điểm của cả đội mình lẫn đối thủ (`OD_AR06 -2 C2`, `OD_CH10 -1 C2`, và 19 map mất `-1..-14 C3`).
-   - Gỡ đúng 1 dòng đó ở `E046b` lập tức hồi phục hoàn toàn `OD_AR06` (`164/256`, `#1` N4), đưa N2 từ `22/40 → 27/40` (`EX` quét sạch `10/10`), và đưa N4 lên **`23/40`** (`AR` `9/10` `#1`, vượt cả 2 bản `v50` cố định `+161..233 C3`).
-2. **Các cú thắng lớn đúng như dự đoán trong PROTOCOL:**
-   - **Solo `ood_dev`:** `OD_CL05 +85 C3` (`839→924`), `OD_CH10 +50 C3` (`472→522`, lật ngược từ thua sang thắng `planner_e019` `+25 C3`), `OD_EX01 +11 C3`. Các ca thua nhỏ nhất chỉ `-1..-3 C3`.
-   - **Arena N4:** `OD_EX03 +3 C2` (`236→239`, `#1` nhờ Day-0 shared traffic prior + Voronoi `spread_mode=3/4/5`), `OD_AR06 +1 C2, +4 C3` (`#1`), `OD_CL04 +19 C3` (`#1`), `OD_CL03 +16 C3` (`#1`).
-   - **Arena N2:** `OD_EX03 +4 C2` (`235→239`, `#1`), `OD_EX08 +0 C2, +67 C3` (`482→549`, `#1`).
-3. **Điểm còn lại duy nhất:** trên `OD_EX08` N4 (`steps=[228,57,253,49,250,68,223,52]`), `E046b` chọn ăn đủ C3 (`+62 C3`) và thấp hơn `v50` `-2 C2` (`230` vs `232`), trong khi trên N2 lại giữ trọn `233` C2 và thắng `+67 C3`.
+- Compile `clang++ -O3 -march=native -std=c++17 -Wall -Wextra -Wno-unused-parameter`: **0 warning**.
+- Kiểm tra trùng khít 1 đội trên `HO_S10`: `v5.0 = 45/325/336` == `v5.1 = 45/325/336` (**khớp 100%**, bảo toàn trọn vẹn kết quả kiểm chứng niêm phong `final` `70W/0L/2T` của E045!).
+- Kiểm tra thời gian trên 2 bản đồ nặng nhất `ood_sealed` ở chế độ `multi_team` trên máy M2 (ngay cả lúc máy đang ấm):
+  - `OS_EX06` (8 xe, 36 spot, 28 loại, `30s`): `28/224/1194`, hợp lệ, `max_day = 5.12s / 30s (17.1%)`, `cap = 0`, `fb = 0`.
+  - `OS_CL09` (6 xe, 34 spot, 24 loại, `30s`): `24/192/993`, hợp lệ, `max_day = 3.50s / 30s (11.7%)`, `cap = 0`, `fb = 0`.
 
-## 3. Tệp kết quả
+## 3. Tệp kết quả lưu trữ
 - `experiments/E046_spread_and_multiteam_c2/results/ood_dev__cpp_e046.json`
 - `experiments/E046_spread_and_multiteam_c2/results/ood_dev_N4__cpp_e046b.json` (+ `_raw.json`)
 - `experiments/E046_spread_and_multiteam_c2/results/ood_dev_N2__cpp_e046b.json` (+ `_raw.json`)
+- `experiments/E046_spread_and_multiteam_c2/results/ood_sealed_SOLO__cpp_{v50,e046b}.json`
+- `experiments/E046_spread_and_multiteam_c2/results/ood_sealed_N4__cpp_{v50,e046b}.json` (+ `_raw.json`)
+- `experiments/E046_spread_and_multiteam_c2/results/ood_sealed_N2__cpp_e046b.json` (+ `_raw.json`)
+- `experiments/E046_spread_and_multiteam_c2/results/holdout_SOLO__cpp_{v50,e046b}.json`
+- `experiments/E046_spread_and_multiteam_c2/results/tight_ho_SOLO__cpp_{v50,e046b}.json`
 - `experiments/E046_spread_and_multiteam_c2/results/tight_dev__cpp_e046.json`

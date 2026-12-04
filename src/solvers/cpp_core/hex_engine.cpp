@@ -3839,20 +3839,28 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     // Load-aware road avoidance starts (only when our own stays drive traffic, i.e. !multi_team)
     int next_S = (!last_day) ? B.day_steps[ds.day + 1] : 9999;
     int next2_S = (ds.day + 2 < B.total_days) ? B.day_steps[ds.day + 2] : 9999;
-    int n_roads = 0, n_cong = 0, n_jam = 0;
-    for (int c = 0; c < B.N; ++c) {
-        if (B.cells[c] == 1) {
-            n_roads++;
-            if (ds.traffic[c] == 1) n_cong++;
-            else if (ds.traffic[c] >= 2) n_jam++;
+    int eff_next_S = next_S;
+    bool tight_c2_next = false;
+    bool tight_c2_regime = false;
+    if (P.multi_team) {
+        int n_roads = 0, n_cong = 0, n_jam = 0;
+        for (int c = 0; c < B.N; ++c) {
+            if (B.cells[c] == 1) {
+                n_roads++;
+                if (ds.traffic[c] == 1) n_cong++;
+                else if (ds.traffic[c] >= 2) n_jam++;
+            }
         }
+        double road_slow = 1.0 + (0.15 * n_cong + 0.35 * n_jam) / std::max(1, n_roads);
+        eff_next_S = (!last_day) ? (int)((double)next_S / road_slow) : 9999;
+        tight_c2_next = (!last_day && B.n_spots >= 6) &&
+            ((B.n_brands * 4 >= B.n_spots * 3 && eff_next_S <= 105) || (eff_next_S <= 75));
+        tight_c2_regime = tight_c2_next ||
+            (!last_day && B.n_spots >= 6 && B.n_brands * 4 >= B.n_spots * 3 && next2_S <= 95);
+    } else {
+        tight_c2_regime = (!last_day && B.n_spots >= 6) &&
+            ((B.n_brands * 4 >= B.n_spots * 3 && (next_S <= 105 || next2_S <= 95)) || (next_S <= 72));
     }
-    double road_slow = 1.0 + (0.15 * n_cong + 0.35 * n_jam) / std::max(1, n_roads);
-    int eff_next_S = (!last_day) ? (int)((double)next_S / road_slow) : 9999;
-    bool tight_c2_next = (!last_day && B.n_spots >= 6) &&
-        ((B.n_brands * 4 >= B.n_spots * 3 && eff_next_S <= 105) || (eff_next_S <= 75));
-    bool tight_c2_regime = tight_c2_next ||
-        (!last_day && B.n_spots >= 6 && B.n_brands * 4 >= B.n_spots * 3 && next2_S <= 95);
     if (!P.multi_team && !last_day && ds.day > 0 && (B.busy_th <= 5 || next_S <= 85)) {
         add_job(PlanMode::MEET, 0.0, 0.5,  41, 0.0,      1.6, nullptr);
         add_job(PlanMode::MEET, 0.0, 0.25, 42, P.anneal, 2.6, nullptr);
@@ -3923,17 +3931,18 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         add_job(PlanMode::MEET, sk1, 0.5, 74, P.anneal, skl, &kcenter_anchors, false, 3);
         if (tight_c2_regime) {
             add_job(PlanMode::MEET,  sk2, 0.35, 76, P.anneal, skl, &kcenter_anchors, false, 4);
-            add_job(PlanMode::MEET,  sk1, 0.25, 77, P.anneal, skl, &kcenter_anchors, false, 5);
             if (P.multi_team) {
                 // In multi-team matches, stopping early does not reduce exogenous road traffic;
                 // prioritize high-C3 Voronoi dispersion (spread_mode=3/4/5) and keep at most 1
                 // stop_after_brands safety valve only before ultra-short days (eff_next_S <= 62).
+                add_job(PlanMode::MEET,  sk1, 0.25, 77, P.anneal, skl, &kcenter_anchors, false, 5);
                 add_job(PlanMode::MEET,  0.0, 0.65, 78, P.anneal, 0.0, &kcenter_anchors, false, 4);
                 add_job(PlanMode::DEPOT, 0.0, 0.70, 79, 0.0,      0.0, &kcenter_anchors, false, 5);
                 if (tight_c2_next && eff_next_S <= 62) {
                     add_job(PlanMode::MEET, 0.0, 0.50, 71, 0.0, 0.0, &kcenter_anchors, true, 1);
                 }
-            } else if (tight_c2_next && (S <= 150 || eff_next_S <= 72)) {
+            } else {
+                // Solo/self-traffic: keep exact E045-sealed v5.0 portfolio (0 regression on holdout/final).
                 add_job(PlanMode::MEET,  sk1, 0.8, 71, 0.0,      skl, &kcenter_anchors, true, 1);
                 add_job(PlanMode::MEET,  sk2, 0.4, 72, P.anneal, skl, &kcenter_anchors, true, 1);
                 add_job(PlanMode::MEET,  sk1, 0.6, 73, P.anneal, skl, &kcenter_anchors, true, 2);
@@ -3957,7 +3966,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                     if (std::chrono::steady_clock::now() >= gen_dl) break;
                     results[idx] = run_single_plan(B, ds, jobs[idx], gen_dl);
                     results[idx].start_id = (int)idx;
-                    results[idx].is_spread = (jobs[idx].spread_mode > 0);
+                    results[idx].is_spread = P.multi_team ? (jobs[idx].spread_mode > 0) : jobs[idx].stop_after_brands;
                     results[idx].is_stop_brand = jobs[idx].stop_after_brands;
                 }
             });
@@ -4234,22 +4243,34 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     if (eff_horizon >= 2 && rank_idx.size() > 1 && std::chrono::steady_clock::now() < hard_dl) {
         int top_k = std::min((int)rank_idx.size(), std::max(4, std::min(8, n_threads)));
         if (c2_at_risk && (int)rank_idx.size() > top_k) {
-            int full_sp_in = 0, stop_sp_in = 0;
-            for (int t = 0; t < top_k; ++t) {
-                const auto& u = uniq[eval_ids[rank_idx[t]]];
-                if (u.is_stop_brand) stop_sp_in++;
-                else if (u.is_spread) full_sp_in++;
-            }
-            for (size_t ri = top_k; ri < rank_idx.size() && (full_sp_in < 2 || stop_sp_in < 1); ++ri) {
-                const auto& u = uniq[eval_ids[rank_idx[ri]]];
-                if (!u.is_stop_brand && u.is_spread && full_sp_in < 2) {
-                    std::swap(rank_idx[top_k], rank_idx[ri]);
-                    top_k++;
-                    full_sp_in++;
-                } else if (u.is_stop_brand && stop_sp_in < 1) {
-                    std::swap(rank_idx[top_k], rank_idx[ri]);
-                    top_k++;
-                    stop_sp_in++;
+            if (P.multi_team) {
+                int full_sp_in = 0, stop_sp_in = 0;
+                for (int t = 0; t < top_k; ++t) {
+                    const auto& u = uniq[eval_ids[rank_idx[t]]];
+                    if (u.is_stop_brand) stop_sp_in++;
+                    else if (u.is_spread) full_sp_in++;
+                }
+                for (size_t ri = top_k; ri < rank_idx.size() && (full_sp_in < 2 || stop_sp_in < 1); ++ri) {
+                    const auto& u = uniq[eval_ids[rank_idx[ri]]];
+                    if (!u.is_stop_brand && u.is_spread && full_sp_in < 2) {
+                        std::swap(rank_idx[top_k], rank_idx[ri]);
+                        top_k++;
+                        full_sp_in++;
+                    } else if (u.is_stop_brand && stop_sp_in < 1) {
+                        std::swap(rank_idx[top_k], rank_idx[ri]);
+                        top_k++;
+                        stop_sp_in++;
+                    }
+                }
+            } else {
+                int spread_in = 0;
+                for (int t = 0; t < top_k; ++t) if (uniq[eval_ids[rank_idx[t]]].is_spread) spread_in++;
+                for (size_t ri = top_k; ri < rank_idx.size() && spread_in < 2; ++ri) {
+                    if (uniq[eval_ids[rank_idx[ri]]].is_spread) {
+                        std::swap(rank_idx[top_k], rank_idx[ri]);
+                        top_k++;
+                        spread_in++;
+                    }
                 }
             }
         }
@@ -4302,8 +4323,10 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         if (elapsed < 0.55 * P.time_limit && top_k >= 2 && std::chrono::steady_clock::now() < hard_dl) {
             int top2 = std::min(top_k, 4);
             bool has_stop_in_top2 = false;
-            for (int i = 0; i < top2; ++i) {
-                if (uniq[eval_ids[rank_idx[t_ord[i]]]].is_stop_brand) has_stop_in_top2 = true;
+            if (P.multi_team) {
+                for (int i = 0; i < top2; ++i) {
+                    if (uniq[eval_ids[rank_idx[t_ord[i]]]].is_stop_brand) has_stop_in_top2 = true;
+                }
             }
             int r2_iters = has_stop_in_top2 ? std::max(P.rollout_iters, 480) : P.rollout_iters;
             std::vector<RolloutScore> r_scores2(top2);

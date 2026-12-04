@@ -49,3 +49,12 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-12-03T20:16:21 | 9e79244 | greedy_sf | {"refuel_policy": "need", "path_metric": "steps_fuel"} | [FINAL] E045: kiem chung cuoi truoc ngay thi (SAFE baseline) |
 | 2026-12-03T20:17:59 | 9e79244 | planner_e019_mstart | {"iterations": 200, "depot": true, "rescue": true, "guard": true, "depot_lam": true, "beam": 200, "starts": "0:0,0.5:0,0:1,0:0m", "rollout": 40, "admit": 1.25, "mobile_gate": 1.3, "complete": 8} | [FINAL] E045: kiem chung cuoi truoc ngay thi (champion Python E019) |
 | 2026-12-03T20:20:15 | 9e79244 | cpp_v50 | {} | [FINAL] E045: kiem chung cuoi truoc ngay thi (champion cpp_planner v5.0) |
+| 2026-12-04T10:05:01 | d542eb5 | cpp_v50 | {"lib_path": "/opt/hex_engine/libhex_engine_v50.so", "seed": 0} | [OOD_SEALED:SOLO] E046b blind verification vs v50 on ood_sealed SOLO |
+| 2026-12-04T10:05:38 | d542eb5 | cpp_e046b | {"seed": 0} | [OOD_SEALED:N2] E046b blind verification vs v50 on ood_sealed N2 1v1 |
+| 2026-12-04T10:06:16 | d542eb5 | cpp_e046b | {"seed": 0} | [OOD_SEALED:SOLO] E046b blind verification vs v50 on ood_sealed SOLO |
+| 2026-12-04T10:07:05 | d542eb5 | cpp_e046b | {"seed": 0} | [OOD_SEALED:N4] E046b blind verification vs v50 on ood_sealed N4 |
+| 2026-12-04T10:07:20 | d542eb5 | cpp_v50 | {"lib_path": "/opt/hex_engine/libhex_engine_v50.so", "seed": 0} | [OOD_SEALED:N4] E046b blind verification vs v50 on ood_sealed N4 |
+| 2026-12-04T10:08:43 | d542eb5 | cpp_v50 | {"lib_path": "/opt/hex_engine/libhex_engine_v50.so", "seed": 0} | [TIGHT_HO:SOLO] E046b promotion check vs v50 on tight_ho SOLO |
+| 2026-12-04T10:08:59 | d542eb5 | cpp_v50 | {"lib_path": "/opt/hex_engine/libhex_engine_v50.so", "seed": 0} | [HOLDOUT:SOLO] E046b promotion check vs v50 on holdout SOLO |
+| 2026-12-04T10:09:33 | d542eb5 | cpp_e046b | {"seed": 0} | [TIGHT_HO:SOLO] E046b promotion check vs v50 on tight_ho SOLO |
+| 2026-12-04T10:10:15 | d542eb5 | cpp_e046b | {"seed": 0} | [HOLDOUT:SOLO] E046b promotion check vs v50 on holdout SOLO |

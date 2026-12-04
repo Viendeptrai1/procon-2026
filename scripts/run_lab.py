@@ -35,7 +35,7 @@ from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
-CHAMPION = ("cpp_planner", {})  # E040 (C++17 multi-threaded v5.0: load-aware refueler + zero-loss intra-day decongestion + expanded kappa_load + rollout_v3)
+CHAMPION = ("cpp_planner", {})  # E046 (C++17 v5.1: E040 v5.0 solo core + E046b multi-team C2 defense, Day-0 traffic prior & full-C3 Voronoi spread)
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 
