@@ -122,6 +122,8 @@ def _play_one(task: tuple) -> dict[str, Any]:
 
 
 if modal is not None and cpp_image is not None:
+    from src.lab.modal_bench import _CPP_SRC, _PIP, _REMOTE_CPP_DIR
+
     app = modal.App("hexudon-arena")
     arena_image = cpp_image
     if (ROOT / ".git").exists():
@@ -132,13 +134,22 @@ if modal is not None and cpp_image is not None:
             )
             _v50_tmp.write_bytes(src_v50)
         arena_image = (
-            cpp_image
-            .add_local_file(str(_v50_tmp), "/opt/hex_engine/hex_engine_v50.cpp", copy=True)
+            modal.Image.debian_slim(python_version="3.11")
+            .apt_install("clang")
+            .pip_install(*_PIP)
+            .add_local_file(str(_CPP_SRC), f"{_REMOTE_CPP_DIR}/hex_engine.cpp", copy=True)
+            .add_local_file(str(_v50_tmp), f"{_REMOTE_CPP_DIR}/hex_engine_v50.cpp", copy=True)
             .run_commands(
                 f"clang++ -O3 -march=x86-64-v2 -std=c++17 -pthread -shared -fPIC "
-                f"/opt/hex_engine/hex_engine_v50.cpp -o {_REMOTE_V50_LIB}"
+                f"{_REMOTE_CPP_DIR}/hex_engine.cpp -o {_REMOTE_CPP_DIR}/libhex_engine.so && "
+                f"clang++ -O3 -march=x86-64-v2 -std=c++17 -pthread -shared -fPIC "
+                f"{_REMOTE_CPP_DIR}/hex_engine_v50.cpp -o {_REMOTE_V50_LIB}"
             )
-            .env({"HEX_ENGINE_RIVAL_LIB": _REMOTE_V50_LIB})
+            .env({
+                "HEX_ENGINE_LIB": f"{_REMOTE_CPP_DIR}/libhex_engine.so",
+                "HEX_ENGINE_RIVAL_LIB": _REMOTE_V50_LIB,
+            })
+            .add_local_python_source("src")
         )
 
     @app.function(image=arena_image, cpu=(4.0, 4.0), memory=2048, timeout=3600, retries=1)
