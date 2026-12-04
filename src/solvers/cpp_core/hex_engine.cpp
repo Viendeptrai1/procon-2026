@@ -2421,11 +2421,11 @@ static bool build_proactive_refuel(
     };
     RefuelLegsCache& use_legs = use_load_ref ? load_rlegs : rlegs;
 
-    // Allow refuel interception on ANY non-road passable cell in solo mode (zero extra self-traffic),
-    // and on ALL passable cells including roads in multi_team (1 refueler adds ~1/players negligible load).
+    // Allow refuel interception on ANY non-road passable cell (spots + plain + mountain + end_pos):
+    // zero extra road traffic while multiplying mid-route refuel opportunities!
     std::vector<bool> allowed(B.N, false);
     for (int c = 0; c < B.N; ++c) {
-        if (B.cells[c] == 0 || B.cells[c] == 2 || (multi_team && B.cells[c] == 1)) allowed[c] = true;
+        if (B.cells[c] == 0 || B.cells[c] == 2) allowed[c] = true;
     }
     for (int i = 0; i < B.n_spots; ++i) allowed[B.spot_pos[i]] = true;
     for (int c : end_pos) allowed[c] = true;
