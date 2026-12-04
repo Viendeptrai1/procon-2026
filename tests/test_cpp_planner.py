@@ -118,3 +118,50 @@ def test_cpp_planner_detects_multi_team_on_rejoin_and_selection():
     types = solver.select_agent_types(board, team.agents)
     assert len(types) == len(team.agents)
     assert captured.get("is_multi") is True
+
+
+def test_refuel_tail_sabotage_zero_cost_and_valid():
+    """E047: sabotage_mode='refuel_tail' preserves exact day-0 patrol score/fuel/pos and stays 100% valid."""
+    from src.core.models import AgentKind, AgentState, DayState
+    from src.core.simulator import HexudonSimulator
+
+    _, board, team = next(x for x in load_set("ood_dev")[0] if x[0] == "OD_CH01")
+    board.is_practice = False
+    board.players = 2
+
+    kinds = [1, 0, 0, 0, 0] if len(team.agents) == 5 else [1] + [0] * (len(team.agents) - 1)
+    ds = DayState(
+        day=0,
+        ends_at=0.0,
+        agents=[
+            AgentState(id=i, kind=AgentKind(k), pos=p, fuel=board.fuel_limits if k == 0 else 0)
+            for i, (k, p) in enumerate(zip(kinds, team.agents))
+        ],
+        traffics={},
+        others=[{"team_id": 2, "agents": [{"kind": k, "pos": p, "fuel": board.fuel_limits if k == 0 else 0}
+                                          for k, p in zip(kinds, team.agents)]}],
+    )
+    s_off = make_solver("cpp_planner", threads=2, iterations=400, beam_width=100, rollout_days=1,
+                        rollout_iters=60, rollout_beam=40, seed=0, traffic_mode="multi", sabotage_mode="off")
+    s_sab = make_solver("cpp_planner", threads=2, iterations=400, beam_width=100, rollout_days=1,
+                        rollout_iters=60, rollout_beam=40, seed=0, traffic_mode="multi", sabotage_mode="refuel_tail")
+
+    acts_off = s_off.solve_day(0, ds, board, team)
+    acts_sab = s_sab.solve_day(0, ds, board, team)
+
+    sim_off = HexudonSimulator.from_day_state(board, ds)
+    res_off = sim_off.simulate_day(acts_off)
+    sim_sab = HexudonSimulator.from_day_state(board, ds)
+    res_sab = sim_sab.simulate_day(acts_sab)
+
+    assert res_off.valid and res_sab.valid
+    assert res_sab.brands_collected_today == res_off.brands_collected_today
+    assert res_sab.servings_collected_today == res_off.servings_collected_today
+    for i, k in enumerate(kinds):
+        if k == 0:
+            assert sim_sab.agents[i].pos == sim_off.agents[i].pos
+            assert sim_sab.agents[i].fuel >= sim_off.agents[i].fuel
+    tot_off = sum(v[0] for v in sim_off.road_stays.values())
+    tot_sab = sum(v[0] for v in sim_sab.road_stays.values())
+    assert tot_sab > tot_off
+

@@ -9,6 +9,8 @@ every returned day plan with `HexudonSimulator` before submission.
 from __future__ import annotations
 
 import ctypes
+import heapq
+import math
 import os
 import platform
 import subprocess
@@ -102,6 +104,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         kind_time: float = 8.0,
         traffic_mode: str = "auto",
         lib_path: Optional[str] = None,
+        sabotage_mode: str = "off",
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -128,6 +131,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.pick_mode = pick_mode
         self.kind_time = kind_time
         self.traffic_mode = traffic_mode
+        self.sabotage_mode = sabotage_mode
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
         self.fallback_days = 0
@@ -339,6 +343,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                     sim.road_stays = {p: list(v) for p, v in self.road_stays.items()}
                     res = sim.simulate_day(parsed)
                     if res.valid:
+                        if self.sabotage_mode == "refuel_tail" and is_multi and day + 1 < len(board.day_steps):
+                            sab = self._apply_refuel_tail_sabotage(day, day_state, board, parsed, sim, res)
+                            if sab is not None:
+                                parsed, sim, res = sab
                         plan = parsed
                         self.collected_brands_all_match |= res.brands_collected_today
                         self.road_stays = sim.road_stays
@@ -363,3 +371,414 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 self.collected_brands_all_match |= res.brands_collected_today
                 self.road_stays = sim.road_stays
         return plan
+
+    def _apply_refuel_tail_sabotage(
+        self,
+        day: int,
+        day_state: DayState,
+        board: BoardConfig,
+        parsed: list[list[int]],
+        base_sim: HexudonSimulator,
+        base_res,
+    ):
+        """E047: Zero-cost offensive road-jamming using idle refueler windows (mid-day round-trip + tail).
+
+        Replaces patrol-free stationary wait intervals of the refuel agent with round-trip (or tail)
+        sorties to high-value opponent-side road chokepoints / spot-adjacent junctions far from our
+        own patrols' end-of-day positions, strictly verified via HexudonSimulator to keep today's
+        (valid, C1, C2, C3) and every patrol's (end_pos, end_fuel) 100% identical.
+        """
+        ref_ids = [i for i, a in enumerate(day_state.agents) if int(a.kind) == 1]
+        if len(ref_ids) != 1:
+            return None
+        ref_idx = ref_ids[0]
+        patrol_ids = [i for i, a in enumerate(day_state.agents) if int(a.kind) == 0]
+        if not patrol_ids:
+            return None
+
+        n_teams = int(board.players) if int(board.players) >= 2 else (1 + len(day_state.others))
+        if n_teams < 2 or n_teams > 8:
+            return None
+
+        S = board.day_steps[day]
+        ref_acts = parsed[ref_idx]
+        if not ref_acts:
+            return None
+
+        grid = HexGrid(board.width, board.height, board.cells)
+        w = board.width
+        N = w * board.height
+        flat = [c for row in board.cells for c in row]
+        tr_map = {int(p): int(st) for p, st in day_state.traffics.items()}
+
+        def step_dur(cell: int) -> int:
+            t = flat[cell]
+            if t == 1:
+                st = tr_map.get(cell, 0)
+                return 1 if st == 0 else (2 if st == 1 else 4)
+            return 3 if t == 2 else 2
+
+        # Trace exact step-by-step positions for all agents
+        pos_t: list[list[int]] = []
+        for idx, acts in enumerate(parsed):
+            arr = [day_state.agents[idx].pos] * (S + 1)
+            curr = day_state.agents[idx].pos
+            t = 0
+            for act in acts:
+                if act < 0:
+                    ww = -act
+                    for _ in range(ww):
+                        t += 1
+                        if t <= S:
+                            arr[t] = curr
+                else:
+                    d = step_dur(curr)
+                    nxt = grid.get_neighbor_pos(curr, act)
+                    if nxt is None:
+                        return None
+                    for _ in range(d - 1):
+                        t += 1
+                        if t <= S:
+                            arr[t] = curr
+                    t += 1
+                    if t <= S:
+                        arr[t] = nxt
+                    curr = nxt
+            pos_t.append(arr)
+
+        need_busy = int(math.ceil(board.busy_threshold * n_teams))
+        need_jam = int(math.ceil(board.jammed_threshold * n_teams))
+        min_gap = max(8, need_busy + 4)
+
+        # Decompose refueler actions into atomic tokens with exact [t_start, t_end, cell]
+        # Merge consecutive waits into single wait segments first
+        merged_ref: list[int] = []
+        for act in ref_acts:
+            if act < 0 and merged_ref and merged_ref[-1] < 0:
+                merged_ref[-1] += act
+            else:
+                merged_ref.append(act)
+
+        our_ends = [base_sim.agents[p].pos for p in patrol_ids]
+        opp_patrols = [
+            int(a["pos"])
+            for tm in day_state.others
+            for a in tm.get("agents", [])
+            if int(a.get("kind", 0)) == 0 and "pos" in a
+        ]
+
+        brand_freq: dict[int, int] = {}
+        for sp in board.spots:
+            brand_freq[sp.brand] = brand_freq.get(sp.brand, 0) + 1
+        spot_by_pos = {sp.pos: sp for sp in board.spots}
+        nbrs: list[list[tuple[int, int]]] = [grid.get_all_neighbors(c, check_passable=True) for c in range(N)]
+
+        def our_avg_d(cell: int) -> float:
+            return sum(grid.hex_distance(cell, ep) for ep in our_ends) / len(our_ends)
+
+        # Static offensive value per candidate ROAD cell (asymmetric: avoid our patrols' tomorrow starts)
+        road_val: dict[int, float] = {}
+        for c in range(N):
+            if flat[c] != 1:
+                continue
+            if tr_map.get(c, 0) >= 2:
+                continue
+            min_our = min(grid.hex_distance(c, ep) for ep in our_ends)
+            if min_our <= 3:
+                continue
+
+            val = 0.0
+            road_deg = 0
+            pass_deg = len(nbrs[c])
+            for _, nb in nbrs[c]:
+                if flat[nb] == 1:
+                    road_deg += 1
+                sp = spot_by_pos.get(nb)
+                if sp is not None:
+                    val += 5.0 if brand_freq.get(sp.brand, 2) == 1 else 2.5
+            if pass_deg <= 3 and road_deg >= 1:
+                val += 6.0
+            elif road_deg >= 3:
+                val += 2.0
+            if tr_map.get(c, 0) == 1:
+                val += 3.5
+            if opp_patrols and day >= 1:
+                for op in opp_patrols:
+                    d_op = grid.hex_distance(c, op)
+                    if d_op <= 6:
+                        val += 6.5 / (1.0 + d_op)
+            if min_our >= 5:
+                val += 2.0
+            if val > 0.0:
+                road_val[c] = val
+
+        if not road_val:
+            return None
+
+        def dijkstra_ref(src: int, max_d: int):
+            dist = [10**9] * N
+            parent = [-1] * N
+            pdir = [-1] * N
+            dist[src] = 0
+            pq = [(0, src)]
+            while pq:
+                d, u = heapq.heappop(pq)
+                if d > dist[u] or d >= max_d:
+                    continue
+                nd = d + step_dur(u)
+                if nd > max_d:
+                    continue
+                for dr, v in nbrs[u]:
+                    if nd < dist[v]:
+                        dist[v] = nd
+                        parent[v] = u
+                        pdir[v] = dr
+                        heapq.heappush(pq, (nd, v))
+            return dist, parent, pdir
+
+        def dijkstra_rev(dst: int, max_d: int):
+            """Shortest step cost from every cell u -> dst (using departure-cell cost step_dur(u))."""
+            dist = [10**9] * N
+            nxt_u = [-1] * N
+            nxt_dir = [-1] * N
+            dist[dst] = 0
+            pq = [(0, dst)]
+            while pq:
+                d, v = heapq.heappop(pq)
+                if d > dist[v] or d >= max_d:
+                    continue
+                for dr_v, u in nbrs[v]:
+                    nd = d + step_dur(u)
+                    if nd < dist[u] and nd <= max_d:
+                        # find exact direction from u to v
+                        dir_uv = -1
+                        for dr_u, vv in nbrs[u]:
+                            if vv == v:
+                                dir_uv = dr_u
+                                break
+                        if dir_uv >= 0:
+                            dist[u] = nd
+                            nxt_u[u] = v
+                            nxt_dir[u] = dir_uv
+                            heapq.heappush(pq, (nd, u))
+            return dist, nxt_u, nxt_dir
+
+        def path_fwd(src: int, dst: int, parent: list[int], pdir: list[int]) -> list[int]:
+            out: list[int] = []
+            cur = dst
+            while cur != src:
+                out.append(pdir[cur])
+                cur = parent[cur]
+            out.reverse()
+            return out
+
+        def path_rev(src: int, dst: int, nxt_u: list[int], nxt_dir: list[int]) -> list[int]:
+            out: list[int] = []
+            cur = src
+            while cur != dst:
+                out.append(nxt_dir[cur])
+                cur = nxt_u[cur]
+            return out
+
+        # Rebuild refueler actions, replacing patrol-free sub-intervals inside wait blocks with sorties
+        new_ref: list[int] = []
+        jammed_cells: set[int] = set()
+        did_sabotage = False
+        cur_pos = day_state.agents[ref_idx].pos
+        cur_t = 0
+        total_targets = 0
+        max_total_targets = 4
+
+        for tok_i, act in enumerate(merged_ref):
+            if act >= 0:
+                new_ref.append(act)
+                cur_t += step_dur(cur_pos)
+                nxt = grid.get_neighbor_pos(cur_pos, act)
+                if nxt is None:
+                    return None
+                cur_pos = nxt
+                continue
+
+            w_steps = -act
+            t_a = cur_t
+            t_b = cur_t + w_steps
+            is_final_tok = (tok_i == len(merged_ref) - 1)
+
+            if total_targets >= max_total_targets or w_steps < min_gap:
+                new_ref.append(act)
+                cur_t = t_b
+                continue
+
+            # Find every step inside (t_a .. t_b) where ANY patrol shares cell cur_pos
+            meet_steps = [
+                t for t in range(t_a + 1, t_b + 1)
+                if any(pos_t[p][t] == cur_pos for p in patrol_ids)
+            ]
+            # Split [t_a, t_b] into sub-segments bounded by mandatory meet steps
+            # Refueler must be AT cur_pos on every t in meet_steps.
+            cuts = [t_a] + meet_steps + ([t_b] if (not meet_steps or meet_steps[-1] < t_b) else [])
+            # Deduplicate ordered cuts
+            uniq_cuts: list[int] = []
+            for x in cuts:
+                if not uniq_cuts or x > uniq_cuts[-1]:
+                    uniq_cuts.append(x)
+
+            seg_pos = cur_pos
+            for s_idx in range(len(uniq_cuts) - 1):
+                sa = uniq_cuts[s_idx]
+                sb = uniq_cuts[s_idx + 1]
+                # Leave 1-step arrival buffer before a mandatory meet step at sb if sb is in meet_steps
+                must_return = not (is_final_tok and sb == S and (sb not in meet_steps))
+                gap = sb - sa
+                if total_targets >= max_total_targets or gap < min_gap or (must_return and gap < need_busy + 6):
+                    new_ref.append(-gap)
+                    continue
+
+                if must_return:
+                    # Round-trip sortie from seg_pos -> c1 (camp) [-> c2 (camp)] -> seg_pos within `gap` steps
+                    dist_back, nxt_u, nxt_dir = dijkstra_rev(seg_pos, gap - 2)
+                    rem = gap
+                    at = seg_pos
+                    sub_acts: list[int] = []
+                    sub_hit = False
+                    while total_targets < max_total_targets and rem >= need_busy + 4:
+                        dist_f, par_f, pdir_f = dijkstra_ref(at, rem - 2)
+                        best_c = -1
+                        best_sc = -1e18
+                        best_camp = 0
+                        for c, base_v in road_val.items():
+                            if c in jammed_cells:
+                                continue
+                            df = dist_f[c]
+                            db = dist_back[c]
+                            if df >= 10**9 or db >= 10**9:
+                                continue
+                            left_after = rem - df - db
+                            if left_after < 2:
+                                continue
+                            if tr_map.get(c, 0) == 1:
+                                want = max(2, need_jam - need_busy + n_teams)
+                            else:
+                                want = need_jam if left_after >= need_jam else need_busy
+                            if left_after < want:
+                                continue
+                            sc = base_v - 0.35 * (df + db) + (2.5 if want >= need_jam or tr_map.get(c, 0) == 1 else 0.0)
+                            if sc > best_sc:
+                                best_sc = sc
+                                best_c = c
+                                best_camp = want
+                        if best_c < 0:
+                            break
+                        if best_c != at:
+                            sub_acts.extend(path_fwd(at, best_c, par_f, pdir_f))
+                            rem -= dist_f[best_c]
+                            at = best_c
+                        sub_acts.append(-best_camp)
+                        rem -= best_camp
+                        jammed_cells.add(at)
+                        total_targets += 1
+                        sub_hit = True
+                    if sub_hit:
+                        if at != seg_pos:
+                            sub_acts.extend(path_rev(at, seg_pos, nxt_u, nxt_dir))
+                            rem -= dist_back[at]
+                        if rem > 0:
+                            sub_acts.append(-rem)
+                        new_ref.extend(sub_acts)
+                        did_sabotage = True
+                    else:
+                        new_ref.append(-gap)
+                else:
+                    # Tail sortie (no patrol meets after sa, stay within reasonable distance of our patrols)
+                    base_avg_d = our_avg_d(seg_pos)
+                    max_avg_d = base_avg_d + 5.5
+                    rem = gap
+                    at = seg_pos
+                    sub_acts = []
+                    sub_hit = False
+                    while total_targets < max_total_targets and rem >= need_busy + 2:
+                        dist_f, par_f, pdir_f = dijkstra_ref(at, rem - 2)
+                        best_c = -1
+                        best_sc = -1e18
+                        best_camp = 0
+                        for c, base_v in road_val.items():
+                            if c in jammed_cells or our_avg_d(c) > max_avg_d:
+                                continue
+                            df = dist_f[c]
+                            if df >= 10**9 or df >= rem - 1:
+                                continue
+                            left_after = rem - df
+                            if tr_map.get(c, 0) == 1:
+                                want = max(2, need_jam - need_busy + n_teams)
+                            else:
+                                want = need_jam if left_after >= need_jam + 2 else need_busy
+                            if left_after < want:
+                                continue
+                            sc = base_v - 0.35 * df - 0.3 * max(0.0, our_avg_d(c) - base_avg_d)
+                            if sc > best_sc:
+                                best_sc = sc
+                                best_c = c
+                                best_camp = want
+                        if best_c < 0:
+                            break
+                        if best_c != at:
+                            sub_acts.extend(path_fwd(at, best_c, par_f, pdir_f))
+                            rem -= dist_f[best_c]
+                            at = best_c
+                        camp_s = min(rem, best_camp)
+                        sub_acts.append(-camp_s)
+                        rem -= camp_s
+                        jammed_cells.add(at)
+                        total_targets += 1
+                        sub_hit = True
+                    if sub_hit:
+                        if rem > 0:
+                            du = step_dur(at)
+                            if rem >= du:
+                                plain_nbs = [(our_avg_d(v), dr, v) for dr, v in nbrs[at] if flat[v] == 0]
+                                if plain_nbs:
+                                    plain_nbs.sort()
+                                    _, dr, nv = plain_nbs[0]
+                                    sub_acts.append(dr)
+                                    rem -= du
+                                    at = nv
+                            if rem > 0:
+                                sub_acts.append(-rem)
+                        new_ref.extend(sub_acts)
+                        seg_pos = at
+                        did_sabotage = True
+                    else:
+                        new_ref.append(-gap)
+            cur_pos = seg_pos
+            cur_t = t_b
+
+        if not did_sabotage:
+            return None
+
+        compact_ref: list[int] = []
+        for act in new_ref:
+            if act < 0 and compact_ref and compact_ref[-1] < 0:
+                compact_ref[-1] += act
+            else:
+                compact_ref.append(act)
+
+        cand_plan = [list(a) for a in parsed]
+        cand_plan[ref_idx] = compact_ref
+
+        sim_sab = HexudonSimulator.from_day_state(board, day_state)
+        sim_sab.road_stays = {p: list(v) for p, v in self.road_stays.items()}
+        res_sab = sim_sab.simulate_day(cand_plan)
+        if not res_sab.valid:
+            return None
+        if (
+            res_sab.brands_collected_today != base_res.brands_collected_today
+            or res_sab.servings_collected_today != base_res.servings_collected_today
+        ):
+            return None
+        for p in patrol_ids:
+            if (
+                sim_sab.agents[p].pos != base_sim.agents[p].pos
+                or sim_sab.agents[p].fuel < base_sim.agents[p].fuel
+            ):
+                return None
+        return cand_plan, sim_sab, res_sab
