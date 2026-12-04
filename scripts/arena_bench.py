@@ -60,7 +60,7 @@ SCENARIOS: dict[str, tuple[list[tuple[str, dict[str, Any]]], int]] = {
 
 
 def _play_one(task: tuple) -> dict[str, Any]:
-    from src.lab.bounds import tight_bounds
+    from src.lab.bounds import bounds as tight_bounds
     from src.lab.multi import run_match
     from src.solvers import make_solver
 
@@ -74,7 +74,7 @@ def _play_one(task: tuple) -> dict[str, Any]:
     solvers += [make_solver(k, **p) for k, p in field]
     results = run_match(board, team, solvers, n_teams=n_teams, pass_others=True, live_board=True)
 
-    bounds = tight_bounds(board)
+    bnds = tight_bounds(board, team)
     teams_out = []
     for s, r in zip(solvers, results):
         teams_out.append({
@@ -104,8 +104,8 @@ def _play_one(task: tuple) -> dict[str, Any]:
         "ours_rank": rank,
         "brands_total": len({sp.brand for sp in board.spots}),
         "days": len(board.day_steps),
-        "cum_bound": bounds["cumulative"],
-        "serv_bound": bounds["servings"],
+        "cum_bound": bnds["cumulative_bound"],
+        "serv_bound": bnds["servings_bound"],
         "wall": round(time.time() - t0, 1),
     }
 
