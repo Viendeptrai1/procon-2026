@@ -61,3 +61,5 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-12-07T10:18:47 | 36bedd6+dirty | e048g | {"seed": 0} | [HOLDOUT:SOLO] E048g blind verification on holdout (72 maps) |
 | 2026-12-07T10:19:33 | 36bedd6+dirty | e048g | {"seed": 0} | [TIGHT_HO:SOLO] E048g blind verification on tight_ho (20 maps) |
 | 2026-12-07T10:20:36 | 36bedd6+dirty | e048g | {"seed": 0} | [OOD_SEALED:SOLO] E048g blind verification on ood_sealed SOLO (40 maps) |
+| 2026-12-07T18:59:42 | e3ede4e | v52_m2 | {"threads": 4, "adaptive_depth": true, "val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "seed": 0} | [OOD_SEALED:N4] E051 v5.2 full 40-match sealed blind N4 verification on Apple M2 |
+| 2026-12-07T20:05:20 | e3ede4e+dirty | e052_m2_8t | {"threads": 8, "adaptive_depth": true, "val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "seed": 0} | [OOD_SEALED:N4] E052 3-seed Better Judge sealed blind N4 verification on M2 (8t symmetric) |

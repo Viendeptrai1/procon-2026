@@ -35,7 +35,7 @@ from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
-CHAMPION = ("cpp_planner", {"adaptive_depth": True, "val_mode": 4, "val_alpha": 1.5, "val_root": 0.15})  # E051 (C++17 v5.2: v5.1 core + Adaptive Clock-Aware Depth for 30s/45s/60s + SOLO-gated E050 Stockfish-NNUE Clean10 Value Head)
+CHAMPION = ("cpp_planner", {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15})  # E050+E046b (C++17 v5.2-clean: blind-verified v5.1 Multi-Team core + blind-verified E050 SOLO Stockfish-NNUE Clean10 Value Head + live safety fixes)
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 

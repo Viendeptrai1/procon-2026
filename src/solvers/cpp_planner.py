@@ -330,12 +330,13 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
 
         eff_iters = eff_beam = eff_r_iters = eff_r_beam = None
         if self.adaptive_depth and self.iterations == 4000 and day_sec >= 20.0:
+            # E052: keep Phase 1 at proven 4000/400 on 30s (zero winner's curse!) and gentle on 45s/60s,
+            # investing extra budget into stronger 3-seed Phase 2 rollout judge!
             sc = min(2.0, max(1.0, day_sec / 30.0))
-            ag_scale = 0.80 if (len(day_state.agents) >= 6 and day_sec <= 35.0) else 1.0
-            eff_iters = int(round(8000 * sc * ag_scale))
-            eff_beam = int(round(500 + 100 * (sc - 1.0)))
-            eff_r_iters = int(round(500 * (1.0 + 0.5 * (sc - 1.0))))
-            eff_r_beam = int(round(160 + 40 * (sc - 1.0)))
+            eff_iters = int(round(4000 * (1.0 + 0.4 * (sc - 1.0))))       # 4000 @ 30s, 4800 @ 45s, 5600 @ 60s
+            eff_beam = int(round(400 + 80 * (sc - 1.0)))                   # 400 @ 30s,  440 @ 45s,  480 @ 60s
+            eff_r_iters = int(round(480 * (1.0 + 0.5 * (sc - 1.0))))       # 480 @ 30s,  600 @ 45s,  720 @ 60s
+            eff_r_beam = int(round(150 + 50 * (sc - 1.0)))                 # 150 @ 30s,  175 @ 45s,  200 @ 60s
 
         prev_stays: list[tuple[int, int]] = []
         if day > 0:
