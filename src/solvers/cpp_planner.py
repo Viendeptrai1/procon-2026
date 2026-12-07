@@ -105,6 +105,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         traffic_mode: str = "auto",
         lib_path: Optional[str] = None,
         sabotage_mode: str = "off",
+        val_mode: int = 0,
+        val_alpha: float = 0.0,
+        val_root: float = 0.0,
+        adaptive_depth: bool = False,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -132,6 +136,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.kind_time = kind_time
         self.traffic_mode = traffic_mode
         self.sabotage_mode = sabotage_mode
+        self.val_mode = int(val_mode)
+        self.val_alpha = float(val_alpha)
+        self.val_root = float(val_root)
+        self.adaptive_depth = bool(adaptive_depth)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
         self.fallback_days = 0
@@ -152,6 +160,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         seen_brands: set[int],
         time_budget: float,
         is_multi: bool = False,
+        eff_iters: Optional[int] = None,
+        eff_beam: Optional[int] = None,
+        eff_r_iters: Optional[int] = None,
+        eff_r_beam: Optional[int] = None,
     ) -> bytes:
         brand_vals = sorted({s.brand for s in board.spots})
         b2idx = {b: i for i, b in enumerate(brand_vals)}
@@ -171,11 +183,15 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         parts.append(f"{len(prev_stays)} " + " ".join(f"{p} {st}" for p, st in prev_stays))
         seen_idx = [b2idx[b] for b in seen_brands if b in b2idx]
         parts.append(f"{len(seen_idx)} " + " ".join(str(i) for i in seen_idx))
+        it = self.iterations if eff_iters is None else eff_iters
+        bw = self.beam_width if eff_beam is None else eff_beam
+        rit = self.rollout_iters if eff_r_iters is None else eff_r_iters
+        rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
         parts.append(
-            f"{self.iterations} {self.beam_width} {self.rollout_iters} {self.rollout_beam} "
+            f"{it} {bw} {rit} {rbw} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
-            f"{1 if is_multi else 0}"
+            f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}"
         )
         return ("\n".join(parts) + "\n").encode("ascii")
 
@@ -188,9 +204,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         # (including after a mid-match restart / late join when road_stays is empty); otherwise compare
         # exact 1-team predicted traffic vs observed `day_state.traffics`.
         if day == 0:
-            self._detected_multi = bool(day_state.others)
+            self._detected_multi = bool(day_state.others) or (not board.is_practice and board.players > 1)
         elif not self._detected_multi:
-            if day_state.others:
+            if day_state.others or (not board.is_practice and board.players > 1):
                 self._detected_multi = True
             else:
                 pred_self: dict[int, int] = {}
@@ -258,10 +274,14 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 spots = [s.pos for s in board.spots]
                 best_k = min(range(n), key=lambda k: (sum(grid.hex_distance(initial_agents[k], s) for s in spots), -k))
                 central_types = [int(i == best_k) for i in range(n)]
-            win_lim = float(getattr(board, "agent_selection_time_limit", 60.0) or 60.0)
+            raw_lim = getattr(board, "agent_selection_time_limit", None)
+            win_lim = 60.0 if raw_lim is None else float(raw_lim)
             if win_lim < 2.5:
                 return central_types
-            eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
+            if self.adaptive_depth and self.kind_time >= 5.0 and win_lim >= 25.0:
+                eff_kind_time = min(24.0, max(float(self.kind_time), 0.30 * win_lim))
+            else:
+                eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
             is_multi_sel = (self.traffic_mode == "multi") or (
                 self.traffic_mode == "auto" and not board.is_practice and board.players > 1
             )
@@ -305,7 +325,17 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         is_multi = self._resolve_multi_team(day, day_state, board)
 
         day_sec = float(board.day_seconds[day]) if board.day_seconds else 30.0
-        time_budget = self.time_limit if self.time_limit is not None else self.budget * day_sec
+        eff_budget = max(self.budget, 0.42) if self.adaptive_depth else self.budget
+        time_budget = self.time_limit if self.time_limit is not None else eff_budget * day_sec
+
+        eff_iters = eff_beam = eff_r_iters = eff_r_beam = None
+        if self.adaptive_depth and self.iterations == 4000 and day_sec >= 20.0:
+            sc = min(2.0, max(1.0, day_sec / 30.0))
+            ag_scale = 0.80 if (len(day_state.agents) >= 6 and day_sec <= 35.0) else 1.0
+            eff_iters = int(round(8000 * sc * ag_scale))
+            eff_beam = int(round(500 + 100 * (sc - 1.0)))
+            eff_r_iters = int(round(500 * (1.0 + 0.5 * (sc - 1.0))))
+            eff_r_beam = int(round(160 + 40 * (sc - 1.0)))
 
         prev_stays: list[tuple[int, int]] = []
         if day > 0:
@@ -324,6 +354,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             seen_brands=set(self.collected_brands_all_match),
             time_budget=time_budget,
             is_multi=is_multi,
+            eff_iters=eff_iters,
+            eff_beam=eff_beam,
+            eff_r_iters=eff_r_iters,
+            eff_r_beam=eff_r_beam,
         )
         out_buf = ctypes.create_string_buffer(262144)
         rc = self._lib.solve_day_c(req, out_buf, len(out_buf))

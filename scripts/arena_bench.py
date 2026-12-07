@@ -225,6 +225,7 @@ def main() -> None:
     ap.add_argument("--prefix", action="append", help="Filter instance names by prefix (e.g. OD_CH)")
     ap.add_argument("--limit", type=int, default=0, help="Run only first N instances (smoke test)")
     ap.add_argument("--modal", action="store_true", help="Run each match in parallel on Modal")
+    ap.add_argument("--jobs", type=int, default=1, help="Parallel worker processes for local runs")
     ap.add_argument("--out", help="Directory to save bench-format JSON + raw JSON")
     ap.add_argument("--reason", help="Required for holdout/final/lowho/ood_sealed")
     args = ap.parse_args()
@@ -261,16 +262,29 @@ def main() -> None:
                     flush=True,
                 )
     else:
-        for i, task in enumerate(tasks, 1):
-            row = _play_one(task)
-            rows.append(row)
-            o = row["teams"][0]
-            print(
-                f"  {i:2d}/{len(tasks)} {row['instance']:9s} #{row['ours_rank']} "
-                f"ours={o['distinct']}/{o['cumulative']}/{o['servings']} "
-                f"(c2_bnd={row['cum_bound']}, cap={o['capped_days']}, max={o['runtime_max_day']:.2f}s, wall={row['wall']}s)",
-                flush=True,
-            )
+        if args.jobs > 1:
+            from concurrent.futures import ProcessPoolExecutor
+            with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+                for i, row in enumerate(ex.map(_play_one, tasks), 1):
+                    rows.append(row)
+                    o = row["teams"][0]
+                    print(
+                        f"  {i:2d}/{len(tasks)} {row['instance']:9s} #{row['ours_rank']} "
+                        f"ours={o['distinct']}/{o['cumulative']}/{o['servings']} "
+                        f"(c2_bnd={row['cum_bound']}, cap={o['capped_days']}, max={o['runtime_max_day']:.2f}s, wall={row['wall']}s)",
+                        flush=True,
+                    )
+        else:
+            for i, task in enumerate(tasks, 1):
+                row = _play_one(task)
+                rows.append(row)
+                o = row["teams"][0]
+                print(
+                    f"  {i:2d}/{len(tasks)} {row['instance']:9s} #{row['ours_rank']} "
+                    f"ours={o['distinct']}/{o['cumulative']}/{o['servings']} "
+                    f"(c2_bnd={row['cum_bound']}, cap={o['capped_days']}, max={o['runtime_max_day']:.2f}s, wall={row['wall']}s)",
+                    flush=True,
+                )
 
     _print_summary(rows, label, args.scenario)
     wall = time.time() - t0

@@ -100,21 +100,25 @@ class BoardConfig:
         height = int(map_data.get("height", len(map_data.get("cells", []))))
         cells = map_data.get("cells", [])
 
-        spots = [Spot.from_dict(s) for s in data.get("spots", [])]
+        spots = [Spot.from_dict(s) for s in (data.get("spots") or [])]
+        raw_sel = data.get("agent_selection_time_limit")
+        if raw_sel is None:
+            raw_sel = data.get("agentSelectionTimeLimit")
+        sel_limit = 60.0 if raw_sel is None else float(raw_sel)
 
         return cls(
             game_id=str(data.get("game_id", "")),
             width=width,
             height=height,
             cells=cells,
-            players=int(data.get("players", 1)),
-            day_steps=[int(x) for x in data.get("daySteps", [])],
-            day_seconds=[float(x) for x in data.get("daySeconds", [])],
-            fuel_limits=int(data.get("fuelLimits", 100)),
+            players=int(data.get("players") or 1),
+            day_steps=[int(x) for x in (data.get("daySteps") or [])],
+            day_seconds=[float(x) for x in (data.get("daySeconds") or [])],
+            fuel_limits=int(data.get("fuelLimits") or 100),
             spots=spots,
-            busy_threshold=int(data.get("busyThreshold", 2)),
-            jammed_threshold=int(data.get("jammedThreshold", 4)),
-            agent_selection_time_limit=float(data.get("agent_selection_time_limit", 60.0)),
+            busy_threshold=int(data.get("busyThreshold") if data.get("busyThreshold") is not None else 2),
+            jammed_threshold=int(data.get("jammedThreshold") if data.get("jammedThreshold") is not None else 4),
+            agent_selection_time_limit=sel_limit,
             starts_at=float(data["startsAt"]) if "startsAt" in data and data["startsAt"] is not None else None,
             is_practice=bool(data.get("is_practice", True)),
         )
@@ -222,18 +226,18 @@ class DayState:
     def from_dict(cls, data: dict[str, Any]) -> DayState:
         agents = [
             AgentState.from_dict(i, a)
-            for i, a in enumerate(data.get("agents", []))
+            for i, a in enumerate(data.get("agents") or [])
         ]
         traffics = {
             int(t["pos"]): TrafficStatus(int(t.get("status", 0)))
-            for t in data.get("traffics", [])
+            for t in (data.get("traffics") or [])
         }
         return cls(
-            day=int(data.get("day", 0)),
-            ends_at=float(data.get("endsAt", 0.0)),
+            day=int(data.get("day") or 0),
+            ends_at=float(data.get("endsAt") or 0.0),
             agents=agents,
             traffics=traffics,
-            others=data.get("others", []),
+            others=list(data.get("others") or []),
         )
 
 

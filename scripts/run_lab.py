@@ -35,7 +35,7 @@ from src.lab.live import LiveMatch
 from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
-CHAMPION = ("cpp_planner", {})  # E046 (C++17 v5.1: E040 v5.0 solo core + E046b multi-team C2 defense, Day-0 traffic prior & full-C3 Voronoi spread)
+CHAMPION = ("cpp_planner", {"adaptive_depth": True, "val_mode": 4, "val_alpha": 1.5, "val_root": 0.15})  # E051 (C++17 v5.2: v5.1 core + Adaptive Clock-Aware Depth for 30s/45s/60s + SOLO-gated E050 Stockfish-NNUE Clean10 Value Head)
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 
@@ -293,7 +293,7 @@ def cmd_games(args):
     for name, gid in _match_games(client, args.match):
         status, st = client.game_state(gid)
         st = st if status == 200 and isinstance(st, dict) else {}
-        ours = st.get("teams", {}).get(str(client.team_id), {})
+        ours = (st.get("teams") or {}).get(str(client.team_id)) or {}
         print(f"  {name:6} {gid}  {st.get('status', status)!s:17} day {st.get('day')}  "
               f"deadline_in {st.get('day_deadline_in') or st.get('selection_deadline_in')}  "
               f"ours: selected={ours.get('types_selected')} missed={ours.get('missed_selection')} days={ours.get('days_submitted')}")
@@ -301,19 +301,35 @@ def cmd_games(args):
 
 def _autopilot(args, solver_name, params):
     """Join every game of the match as soon as it opens (games can overlap), one thread per game."""
-    import threading, time
+    import os, threading, time
+    if solver_name == "cpp_planner":
+        from src.solvers.cpp_planner import build_and_load_lib
+        build_and_load_lib()
     client = ProconClient()
     client.ensure_authenticated()
-    games = _match_games(client, args.match)
+    games: list[tuple[str, str]] = []
+    for _ in range(5):
+        try:
+            games = _match_games(client, args.match)
+            break
+        except Exception as exc:
+            print(f"[autopilot] initial fetch failed ({type(exc).__name__}: {exc}), retrying...", flush=True)
+            time.sleep(2.0)
     started: dict[str, threading.Thread] = {}
+    finished: set[str] = set()
     print(f"=== AUTOPILOT match #{args.match}: {len(games)} games; Ctrl-C to stop ===")
 
     def run(name, gid):
         c = ProconClient(token=client.token, team_id=client.team_id)
         log_dir = Path(__file__).resolve().parent.parent / "runs" / f"{time.strftime('%Y%m%d_%H%M%S')}_{name}_{gid[:8]}"
+        p_run = dict(params)
+        if solver_name == "cpp_planner" and "threads" not in p_run:
+            active = max(1, sum(1 for t in started.values() if t.is_alive()))
+            p_run["threads"] = max(2, (os.cpu_count() or 8) // active)
         try:
-            LiveMatch(c, gid, client.team_id, make_solver(solver_name, **params), make_solver(SAFE[0], **SAFE[1]),
+            LiveMatch(c, gid, client.team_id, make_solver(solver_name, **p_run), make_solver(SAFE[0], **SAFE[1]),
                       margin=args.margin, log_dir=log_dir, out=lambda m: print(f"[{name}] {m}", flush=True)).play()
+            finished.add(gid)
         except Exception:
             print(f"[{name}] CRASHED, will rejoin while the game is open:\n{__import__('traceback').format_exc()}", flush=True)
 
@@ -323,6 +339,8 @@ def _autopilot(args, solver_name, params):
         except Exception as exc:
             print(f"[autopilot] refresh questions failed ({type(exc).__name__}: {exc}), keeping {len(games)} cached", flush=True)
         for name, gid in games:
+            if gid in finished:
+                continue
             if gid in started and started[gid].is_alive():
                 continue
             try:
@@ -330,15 +348,21 @@ def _autopilot(args, solver_name, params):
             except Exception as exc:
                 print(f"[{name}] poll error ({type(exc).__name__}: {exc}), will retry", flush=True)
                 continue
-            if status == 200 and isinstance(st, dict) and st.get("status") in ("selecting_agents", "in_progress"):
-                print(f"[{name}] {st['status']} -> joining", flush=True)
-                started[gid] = threading.Thread(target=run, args=(name, gid), daemon=True)
-                started[gid].start()
+            if status == 200 and isinstance(st, dict):
+                if st.get("status") == "finished":
+                    finished.add(gid)
+                elif st.get("status") in ("selecting_agents", "in_progress"):
+                    print(f"[{name}] {st['status']} -> joining", flush=True)
+                    started[gid] = threading.Thread(target=run, args=(name, gid), daemon=True)
+                    started[gid].start()
         time.sleep(2.0)
 
 
 def cmd_play(args):
-    solver_name, params = (args.solver, _parse_params(args.param)) if args.solver else CHAMPION
+    if args.solver:
+        solver_name, params = args.solver, _parse_params(args.param)
+    else:
+        solver_name, params = CHAMPION[0], {**CHAMPION[1], **_parse_params(args.param)}
     if args.match is not None:
         return _autopilot(args, solver_name, params)
     solver = make_solver(solver_name, **params)
@@ -359,7 +383,7 @@ def cmd_play(args):
         if args.day_seconds:
             board.day_seconds = [args.day_seconds] * len(board.day_steps)
         team = TeamConfig(game_id=game_id, agents=data["teams"][0]["agents"])
-        client, team_id = FakeServer(board, team, selection_seconds=3.0), 58
+        client, team_id = FakeServer(board, team, selection_seconds=8.0), 58
     else:
         client = ProconClient()
         client.ensure_authenticated()

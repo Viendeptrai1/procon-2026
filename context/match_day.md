@@ -5,11 +5,13 @@ Trang này chỉ nói cần làm gì.
 
 ## Trước trận (ít nhất 30 phút)
 
-1. `git status` sạch, trên đúng commit của champion. Chạy `pytest -q`; mọi test phải qua.
-2. Tắt các ứng dụng nặng: champion cần khoảng 1 giây CPU mỗi ngày, nhưng máy quá tải đã từng làm chậm 3 lần (E008).
-3. `python scripts/run_lab.py test-conn`: kiểm tra đăng nhập, xem id của trận thi trong danh sách.
-4. Tập dượt offline với đồng hồ thật: `python scripts/run_lab.py play -q Q06 --set mock --fake --day-seconds 10`. Mỗi ngày phải in `final=main` và còn nhiều giây trước hạn.
-5. `python scripts/run_lab.py games --match <id>`: xem các câu của trận và trạng thái của chúng (chỉ đọc).
+1. `git status` sạch, trên đúng commit của champion. Chạy `pytest -q tests/test_cpp_planner.py tests/test_live.py tests/test_live_faults.py`; mọi test phải qua.
+2. Biên dịch sẵn thư viện C++ (`python -c "from src.solvers.cpp_planner import build_and_load_lib; build_and_load_lib(force=True)"`) để không bao giờ biên dịch giữa cửa sổ chọn xe.
+3. Kiểm tra đồng bộ đồng hồ hệ thống (NTP) và file `.env` có đủ `PROCON_ACCOUNT` + `PROCON_PASSWORD` (bắt buộc để tự đăng nhập lại khi token hết hạn 401 giữa trận).
+4. Tắt các ứng dụng nặng (Docker, trình duyệt nhiều tab, build nặng): champion `cpp_planner` dùng đa luồng C++ (~4–15 giây/ngày tùy đồng hồ `30s / 45s / 60s` của BTC, xem [contest_2026_config.md](contest_2026_config.md)).
+5. `python scripts/run_lab.py test-conn`: kiểm tra đăng nhập, xem id của trận thi trong danh sách.
+6. Tập dượt offline với đồng hồ thật: `python scripts/run_lab.py play -q Q06 --set mock --fake --day-seconds 15`. Mỗi ngày phải in `final=main` và còn nhiều giây trước hạn.
+7. `python scripts/run_lab.py games --match <id>`: xem các câu của trận và trạng thái của chúng (chỉ đọc).
 
 ## Trong trận
 

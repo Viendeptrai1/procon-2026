@@ -147,8 +147,11 @@ class LiveMatch:
             if day_state.day in self.days or not 0 <= day_state.day < n_days:
                 self.sleep(self.poll)
                 continue
-            deadline = self._deadline(state, body, day_state.day)
-            seen = set(state.get("teams", {}).get(self.team_key, {}).get("distinct_types") or [])
+            if state.get("day") != day_state.day:
+                state = self._state()
+            day_sec = float(board.day_seconds[day_state.day]) if day_state.day < len(board.day_seconds) else 30.0
+            deadline = self._deadline(state, body, day_state.day, default_sec=day_sec)
+            seen = set(((state.get("teams") or {}).get(self.team_key) or {}).get("distinct_types") or [])
             self.days[day_state.day] = self._play_day(board, team, day_state, deadline, seen)
             # Nothing to do until this day closes; the next one opens right after.
             self.sleep(max(0.0, deadline - self.clock()))
@@ -179,6 +182,9 @@ class LiveMatch:
             self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
             self._log("selection_missed", state_status=state.get("status"))
             return
+        if ((state.get("teams") or {}).get(self.team_key) or {}).get("types_selected"):
+            self.out("[live] agent types already selected on server; keeping server's types")
+            return
         orig_lim = getattr(board, "agent_selection_time_limit", 60.0)
         rem = state.get("selection_deadline_in")
         if rem is not None:
@@ -188,6 +194,9 @@ class LiveMatch:
                 pass
         try:
             types = self.solver.select_agent_types(board, team.agents)
+        except Exception:
+            self._log("select_types_fallback", error=traceback.format_exc(limit=3))
+            types = self.safe.select_agent_types(board, team.agents)
         finally:
             board.agent_selection_time_limit = orig_lim
         self.safe.select_agent_types(board, team.agents)
@@ -196,6 +205,9 @@ class LiveMatch:
                 self.out(f"[live] agent-kind window closed (status {state.get('status')}); keeping server's types")
                 self._log("selection_missed", state_status=state.get("status"))
                 return
+            if ((state.get("teams") or {}).get(self.team_key) or {}).get("types_selected"):
+                self.out("[live] agent types confirmed on server")
+                return
             if state.get("status") == "selecting_agents":
                 status, body = self._call(self.client.game_select_types, self.game_id, types)
                 self._log("select_types", types=types, status=status, body=body)
@@ -203,10 +215,16 @@ class LiveMatch:
                     self.out(f"[live] agent types {types} accepted")
                     return
                 self.out(f"[live] agent types rejected: {status} {body}")
-            self.sleep(self.poll)
+                self.sleep(self.poll)
+            else:
+                opens_in = state.get("selection_opens_in")
+                wait = self.poll
+                if isinstance(opens_in, (int, float)) and opens_in > self.poll + 0.5:
+                    wait = min(3.0, max(self.poll, float(opens_in) - 0.5))
+                self.sleep(wait)
             state = self._state()
 
-    def _deadline(self, state: dict[str, Any], day_body: dict[str, Any], day: int) -> float:
+    def _deadline(self, state: dict[str, Any], day_body: dict[str, Any], day: int, default_sec: float = 30.0) -> float:
         """Local-clock deadline of the open day: the earlier of endsAt and now + day_deadline_in (the
         latter does not depend on our clock agreeing with the server's)."""
         now = self.clock()
@@ -215,7 +233,7 @@ class LiveMatch:
             candidates.append(float(day_body["endsAt"]))
         if state.get("day") == day and state.get("day_deadline_in") is not None:
             candidates.append(now + float(state["day_deadline_in"]))
-        return min(candidates) if candidates else now + 30.0
+        return min(candidates) if candidates else now + default_sec
 
     def _solve(self, solver: BaseSolver, board: BoardConfig, team: TeamConfig, day_state: DayState,
                seen: set[int]) -> tuple[Optional[list[list[int]]], Optional[str]]:
@@ -260,9 +278,20 @@ class LiveMatch:
                 best, best_score, best_label = waiting, score_plan(board, day_state, waiting, seen)[0], "wait"
         record["safe"] = {"score": safe_score, "at": round(self.clock() - opened, 2)}
 
-        # 2. Main plan within the time left.
+        # 2. Main plan within the time left (skip only if effectively no budget left and safe plan submitted).
+        rem_budget = max(0.0, deadline - self.clock() - self.margin - 1.0)
+        if best is not None and rem_budget < 0.05:
+            record["main"] = {"score": None, "secs": 0.0, "error": "skipped_low_budget"}
+            self._log("main_skipped_low_budget", day=d, rem_budget=round(rem_budget, 2))
+            record.update(final=best_label, score=best_score, submitted_at=round(self.clock() - opened, 2))
+            self.out(f"[live] day {d + 1}/{len(board.day_steps)}: final={best_label} score={best_score} "
+                     f"(main skipped: {rem_budget:.1f}s left)")
+            self._log("day_done", day=d, **record)
+            return record
         if hasattr(self.solver, "time_limit"):
-            self.solver.time_limit = max(0.0, deadline - self.clock() - self.margin - 1.0)
+            day_sec = float(board.day_seconds[d]) if d < len(board.day_seconds) else 30.0
+            eff_b = max(getattr(self.solver, "budget", 0.35), 0.42) if getattr(self.solver, "adaptive_depth", False) else getattr(self.solver, "budget", 0.35)
+            self.solver.time_limit = min(rem_budget, max(2.0, eff_b * day_sec))
         t0 = self.clock()
         main, err = self._solve(self.solver, board, team, day_state, seen)
         main_score, check_err = score_plan(board, day_state, main, seen) if main else (None, err)
