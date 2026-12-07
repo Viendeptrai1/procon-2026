@@ -58,3 +58,6 @@ Mỗi lần chạy `bench --set holdout` tự thêm một dòng. Không sửa ha
 | 2026-12-04T10:08:59 | d542eb5 | cpp_v50 | {"lib_path": "/opt/hex_engine/libhex_engine_v50.so", "seed": 0} | [HOLDOUT:SOLO] E046b promotion check vs v50 on holdout SOLO |
 | 2026-12-04T10:09:33 | d542eb5 | cpp_e046b | {"seed": 0} | [TIGHT_HO:SOLO] E046b promotion check vs v50 on tight_ho SOLO |
 | 2026-12-04T10:10:15 | d542eb5 | cpp_e046b | {"seed": 0} | [HOLDOUT:SOLO] E046b promotion check vs v50 on holdout SOLO |
+| 2026-12-07T10:18:47 | 36bedd6+dirty | e048g | {"seed": 0} | [HOLDOUT:SOLO] E048g blind verification on holdout (72 maps) |
+| 2026-12-07T10:19:33 | 36bedd6+dirty | e048g | {"seed": 0} | [TIGHT_HO:SOLO] E048g blind verification on tight_ho (20 maps) |
+| 2026-12-07T10:20:36 | 36bedd6+dirty | e048g | {"seed": 0} | [OOD_SEALED:SOLO] E048g blind verification on ood_sealed SOLO (40 maps) |
