@@ -1,0 +1,89 @@
+== 00:26 waiting for the main gate runs
+instance                   v521           deep  dC2  dC3 rank b->c  maxD(c)
+FA_V1_easy_01        20/120/599     20/120/599   +0   +0  #1->#1  7.1s T
+FA_V1_easy_02        20/120/796     20/120/798   +0   +2  #2->#1  7.2s W
+FA_V1_easy_03        20/120/716     20/120/720   +0   +4  #1->#1  5.8s W
+FA_V1_easy_04        20/120/799     20/120/801   +0   +2  #1->#1  8.4s W
+FA_V1_easy_05        20/120/827     20/120/827   +0   +0  #1->#1  6.4s T
+FA_V1_easy_06        20/120/621     20/120/615   +0   -6  #1->#1  6.4s L
+FA_V1_easy_07        20/120/625     20/120/625   +0   +0  #2->#1  6.4s T
+FA_V1_easy_08        20/120/815     20/120/818   +0   +3  #1->#1  7.2s W
+FA_V1_easy_09        20/120/538     20/120/540   +0   +2  #2->#1  6.7s W
+FA_V1_easy_10        20/120/636     20/120/638   +0   +2  #2->#1  6.7s W
+FA_V1_easy_11        20/120/673     20/120/666   +0   -7  #1->#1  5.2s L
+FA_V1_easy_12        20/120/699     20/120/698   +0   -1  #2->#2  7.1s L
+FA_V1_easy_13        20/120/651     20/120/653   +0   +2  #1->#1  4.5s W
+FA_V1_easy_14        20/120/618     20/120/617   +0   -1  #1->#1  5.7s L
+FA_V1_easy_15        20/120/674     20/120/672   +0   -2  #1->#1  6.0s L
+FA_V1_easy_16        20/120/548     20/120/553   +0   +5  #1->#1  5.9s W
+FA_V1_vhard_01       32/320/753     32/320/747   +0   -6  #1->#2  5.1s L
+FA_V1_vhard_02       32/318/681     32/318/681   +0   +0  #2->#1  6.0s T
+FA_V1_vhard_03       32/318/673     32/319/686   +1  +13  #4->#1  5.3s W
+FA_V1_vhard_04       32/320/797     32/320/796   +0   -1  #1->#1  4.1s L
+FA_V1_vhard_05       32/316/774     32/316/777   +0   +3  #3->#4  3.6s W
+FA_V1_vhard_06       32/320/762     32/320/763   +0   +1  #1->#1  4.8s W
+FA_V1_vhard_07       32/320/722     32/320/718   +0   -4  #1->#3  7.3s L
+FA_V1_vhard_08       32/320/920     32/320/915   +0   -5  #1->#2  4.9s L
+FA_V1_vhard_09       32/320/645     32/320/650   +0   +5  #1->#1  4.1s W
+FA_V1_vhard_10       32/318/835     32/318/836   +0   +1  #2->#1  5.4s W
+FA_V1_vhard_11       32/320/877     32/320/884   +0   +7  #2->#1  4.6s W
+FA_V1_vhard_12       32/320/793     32/320/789   +0   -4  #2->#2  4.7s L
+FA_V1_vhard_13       32/319/836     32/319/843   +0   +7  #5->#5  3.7s W
+FA_V1_vhard_14       32/320/688     32/320/693   +0   +5  #1->#1  4.5s W
+FA_V1_vhard_15       32/320/736     32/320/749   +0  +13  #3->#1  4.8s W
+FA_V1_vhard_16       32/320/768     32/320/769   +0   +1  #3->#3  4.2s W
+FA_V3_hard_13        26/208/929     26/208/933   +0   +4  #4->#3  12.3s W
+FA_V3_hard_14       26/208/1102    26/208/1095   +0   -7  #2->#3  11.7s L
+FA_V3_hard_15       26/208/1068    26/208/1071   +0   +3  #1->#1  8.3s W
+FA_V3_hard_16        26/208/757     26/208/764   +0   +7  #1->#3  8.2s W
+FA_V3_hard_17        26/208/902     26/208/907   +0   +5  #2->#5  8.8s W
+FA_V3_hard_18        26/208/896     26/208/894   +0   -2  #1->#1  6.4s L
+FA_V3_hard_19        26/208/797     26/208/798   +0   +1  #1->#1  6.7s W
+FA_V3_hard_20        26/208/956     26/208/953   +0   -3  #2->#4  6.5s L
+FA_V3_hard_21        26/208/881     26/208/876   +0   -5  #2->#4  5.8s L
+FA_V3_hard_22        26/208/823     26/208/814   +0   -9  #1->#1  8.5s L
+FA_V3_hard_23        26/208/917     26/208/909   +0   -8  #1->#1  5.5s L
+FA_V3_hard_24       26/208/1174    26/208/1174   +0   +0  #2->#1  8.6s T
+FA_V3_hard_25        26/208/928     26/208/926   +0   -2  #1->#1  7.2s L
+FA_V3_hard_26        26/208/900     26/208/897   +0   -3  #1->#1  5.9s L
+FA_V3_hard_27       26/208/1027    26/208/1016   +0  -11  #1->#1  5.8s L
+FA_V3_hard_28       26/208/1022    26/208/1027   +0   +5  #2->#1  5.5s W
+FA_V3_hard_29       26/208/1023    26/208/1028   +0   +5  #4->#2  3.9s W
+FA_V3_hard_30        26/208/780     26/208/782   +0   +2  #3->#1  4.2s W
+FA_V3_hard_31        26/208/968     26/208/970   +0   +2  #1->#1  3.8s W
+FA_V3_hard_32        26/208/979     26/208/985   +0   +6  #4->#1  3.3s W
+FA_V3_hard_33        26/208/997     26/208/998   +0   +1  #2->#1  3.9s W
+FA_V3_hard_34       26/208/1131    26/208/1135   +0   +4  #2->#1  4.4s W
+FA_V3_hard_35        26/208/944     26/208/949   +0   +5  #1->#1  2.5s W
+FA_V3_hard_36        26/208/811     26/208/815   +0   +4  #1->#3  2.3s W
+
+per profile:
+  V1_easy   n=16 W/L/T=8/5/3 dC3=+5 #1 11->15 avg_rank 1.31->1.06
+  V1_vhard  n=16 W/L/T=10/5/1 dC3=+36 #1 7->9 avg_rank 2.06->1.88
+  V3_hard   n=24 W/L/T=14/9/1 dC3=+4 #1 12->16 avg_rank 1.79->1.79
+
+pairs=56 W/L/T=32/19/5 sign p=0.0460 sum dC2=+1 sum dC3=+45 #1 30->40 worst day 28% of daySeconds
+  [PASS] 1 valid, no fallback/capped days
+  [PASS] 2 no C1 loss and sum dC2 >= 0
+  [PASS] 3 W > L and sign p <= 0.05
+  [PASS] 4 #1 count deep >= v521
+  [PASS] 5 max day <= 50% daySeconds
+
+VERDICT: ACCEPT
+== 00:46 no-harm blocks (4 runs in parallel)
+
+nhweak: pairs=24 W/L/T=8/12/4 dC1=+0 dC2=+0 dC3=-19 #1 24->24; v521 below the C2 ceiling on 0/24 maps
+  [PASS] NH-1 valid, no fallback/capped
+  [PASS] NH-2 sum dC1 >= 0 and sum dC2 >= 0
+  [FAIL] NH-3 W >= L
+
+nhfuel: pairs=24 W/L/T=11/10/3 dC1=+0 dC2=+0 dC3=+3 #1 16->15; v521 below the C2 ceiling on 0/24 maps
+  [PASS] NH-1 valid, no fallback/capped
+  [PASS] NH-2 sum dC1 >= 0 and sum dC2 >= 0
+  [PASS] NH-3 W >= L
+
+NO-HARM VERDICT: FAIL
+== 01:23 measurement: champion on V1_med and V1_hard (round 1, not 32x32)
+=== v521_v1rest: matches=24 valid=24/24 #1=11 top2=20 top5=24 avg_rank=1.71 decided_by={'C3': 17, 'C2': 1, 'tie': 6} fallback_days=0 ===
+9e62d11 E061: main gate, no-harm blocks and V1_med/V1_hard measurement from the M5 (overnight)
+== 01:31 done
