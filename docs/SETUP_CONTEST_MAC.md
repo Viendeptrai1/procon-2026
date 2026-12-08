@@ -138,7 +138,7 @@ Phải hiện `Successfully connected!`, `Team ID`, và danh sách các trận �
 
 ## Bước 8 — Lệnh chạy thi thật
 
-Có **2 cách** (đều tự dùng `CHAMPION` = **`cpp_planner` v5.2** và tự nộp phương án `safe` dự phòng ngay đầu ngày trước khi chạy `main`):
+Có **2 cách** (đều tự dùng `CHAMPION` = **`cpp_planner` v5.2.1** và tự nộp phương án `safe` dự phòng ngay đầu ngày trước khi chạy `main`):
 
 ### Cách 1 (Khuyên dùng — Có giao diện Web theo dõi trực quan & tự chia thread khi nhiều câu chạy song song)
 ```bash
