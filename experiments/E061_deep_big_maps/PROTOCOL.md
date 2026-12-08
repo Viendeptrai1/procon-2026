@@ -69,4 +69,36 @@ python3 experiments/E061_deep_big_maps/analyze.py $E
 
 ## Sửa đổi
 
-<Để trống nếu không có.>
+### 2026-12-09 00:30: thêm cổng "không gây hại" (viết trước khi có kết quả cổng chính)
+
+Lúc viết mục này, cả bốn lượt chạy chưa xong và chưa ghi file JSON nào; cổng chính ở mục 4 chưa được tính. Người viết đã xem một phần dòng log từng trận (V1_easy và vài trận V3_hard), nhưng không xem gì của hai khối dưới đây, vì chúng chưa chạy.
+
+**Lý do.** Trong mục 5, mọi đối thủ đều là bản cũ của chính champion (v5.0, E019, greedy_sf), và bình xăng rộng (1–3 lần số bước ngày 1), nên C1 và C2 luôn chạm trần. Có hai rủi ro mà cổng chính không thấy:
+1. đối thủ khác kiểu hơn mình;
+2. bản đồ thiếu xăng, nơi C2 không còn chạm trần.
+
+**Cổng thêm.** Chỉ áp dụng khi cổng chính **chấp nhận**. Cổng này chỉ có thể chặn việc thăng hạng, không thể tự thăng hạng.
+
+| Khối | Bản đồ (mới, chưa ai xem) | Đối thủ | Số cặp |
+|---|---|---|---|
+| `nhweak` | `V1_easy` rep 101–112, `V3_hard` rep 101–112 | `--field weak`: E019 khoảng 25%, còn lại greedy_sf, không có v5.0 | 24 |
+| `nhfuel` | `V1_easy` rep 201–212, `V3_hard` rep 201–212, `--fuel-range 1.0 1.3` | mặc định (v5.0 + E019 + greedy) | 24 |
+
+`deep` qua cổng khi **mỗi khối** đạt đủ ba điều:
+- **NH-1:** hợp lệ 100%; `fallback_days = 0`; `capped_days = 0`.
+- **NH-2:** tổng ΔC1 ≥ 0 và tổng ΔC2 ≥ 0, với Δ = `deep` − `v521`.
+- **NH-3:** theo cặp (C1, C2, C3): số thắng ≥ số thua.
+
+Trượt bất kỳ điều nào ở bất kỳ khối nào thì giữ v5.2.1. Không chạy thêm map để "gỡ".
+
+```bash
+N=experiments/E061_deep_big_maps/noharm; mkdir -p $N
+CH="--param val_mode=4 --param val_alpha=1.5 --param val_root=0.15 --param last_day_turbo=true"
+for L in v521 deep; do X=""; [ $L = deep ] && X="--param adaptive_depth=true"
+  python3 scripts/final_arena.py --profile V1_easy --profile V3_hard --rep-start 101 --reps 12 --field weak --label ${L}_nhweak --out $N $CH $X
+  python3 scripts/final_arena.py --profile V1_easy --profile V3_hard --rep-start 201 --reps 12 --fuel-range 1.0 1.3 --label ${L}_nhfuel --out $N $CH $X
+done
+python3 experiments/E061_deep_big_maps/noharm_check.py $N
+```
+
+`scripts/final_arena.py` có thêm `--field` và `--fuel-range`. Với giá trị mặc định, bản đồ và đội đối thủ trùng khít như trước (đã kiểm map `FA_V3_hard_13`).

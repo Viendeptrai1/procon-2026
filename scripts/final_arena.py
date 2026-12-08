@@ -80,16 +80,21 @@ def strong(seed: int) -> tuple[str, dict[str, Any]]:
     return ("cpp_planner", {"seed": seed, "traffic_mode": "auto", "threads": 4, "rival": True})
 
 
-def rival_field(n_teams: int) -> list[tuple[str, dict[str, Any]]]:
-    """n_teams - 1 rivals, about 45% strong (frozen v5.0), 25% medium (E019), 30% weak (greedy_sf)."""
+def rival_field(n_teams: int, field: str = "default") -> list[tuple[str, dict[str, Any]]]:
+    """n_teams - 1 rivals, about 45% strong (frozen v5.0), 25% medium (E019), 30% weak (greedy_sf).
+    field="weak" (E061 no-harm check): no v5.0 engine, about 25% E019 and the rest greedy_sf."""
     k = n_teams - 1
+    if field == "weak":
+        n_med = max(1, round(k * 0.25))
+        return [E019] * n_med + [GREEDY] * (k - n_med)
     n_strong = max(1, round(k * 0.45))
     n_med = max(1, round(k * 0.25)) if k >= 2 else 0
     n_weak = k - n_strong - n_med
     return [strong(11 + i) for i in range(n_strong)] + [E019] * n_med + [GREEDY] * n_weak
 
 
-def make_board(tag: str, rep: int, seed_base: int = 60000) -> tuple[str, BoardConfig, TeamConfig, int]:
+def make_board(tag: str, rep: int, seed_base: int = 60000,
+               fuel_range: tuple[float, float] = (1.0, 3.0)) -> tuple[str, BoardConfig, TeamConfig, int]:
     w, h, days, sec, n_spots, n_brands, cap, n_agents, n_teams, sel_sec, rf, mf, pf = PROFILES[tag]
     rng = random.Random(seed_base + sorted(PROFILES).index(tag) * 1000 + rep)
     fracs = {ROAD: rf, MOUNTAIN: mf, POND: pf}
@@ -109,7 +114,7 @@ def make_board(tag: str, rep: int, seed_base: int = 60000) -> tuple[str, BoardCo
         raise RuntimeError(f"cannot generate {tag}_{rep}")
 
     day_steps = [rng.randint(w + h, 4 * (w + h)) for _ in range(days)]
-    fuel = max(2, int(round(day_steps[0] * rng.uniform(1.0, 3.0))))
+    fuel = max(2, int(round(day_steps[0] * rng.uniform(*fuel_range))))
     busy = rng.randint(1, 5)
     jam = rng.randint(max(2, busy), 10)
     brands = list(range(1, n_brands + 1)) + [rng.randint(1, n_brands) for _ in range(n_spots - n_brands)]
@@ -155,14 +160,15 @@ def _key(t: dict[str, Any]) -> tuple:
 
 
 def _play_one(task: tuple) -> dict[str, Any]:
-    name, board, team, n_teams, solver_key, ours_params, rival_budget = task
+    name, board, team, n_teams, solver_key, ours_params, rival_budget, *rest = task
+    field = rest[0] if rest else "default"
     from src.lab.multi import run_match
     from src.solvers import make_solver
 
     t0 = time.time()
     rival_lib = os.environ.get("HEX_ENGINE_RIVAL_LIB", "")
     solvers, labels = [make_solver(solver_key, **ours_params)], ["ours"]
-    for key, p in rival_field(n_teams):
+    for key, p in rival_field(n_teams, field):
         p = dict(p)
         if p.pop("rival", False) and rival_lib and Path(rival_lib).exists():
             p["lib_path"] = rival_lib
@@ -280,6 +286,10 @@ def main() -> None:
     ap.add_argument("--modal", action="store_true")
     ap.add_argument("--rival-budget", choices=sorted(RIVAL_BUDGET), default="moderate")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--field", choices=["default", "weak"], default="default",
+                    help="Rival field: default (v5.0 + E019 + greedy) or weak (E019 + greedy only)")
+    ap.add_argument("--fuel-range", type=float, nargs=2, default=[1.0, 3.0], metavar=("LO", "HI"),
+                    help="Fuel tank as a multiple of day-1 steps, drawn uniformly (default 1.0 3.0)")
     ap.add_argument("--out", help="Directory for <label>.json")
     args = ap.parse_args()
 
@@ -291,8 +301,8 @@ def main() -> None:
     tasks = []
     for tag in profiles:
         for rep in range(args.rep_start, args.rep_start + args.reps):
-            name, board, team, n_teams = make_board(tag, rep)
-            tasks.append((name, board, team, n_teams, args.solver, params, args.rival_budget))
+            name, board, team, n_teams = make_board(tag, rep, fuel_range=tuple(args.fuel_range))
+            tasks.append((name, board, team, n_teams, args.solver, params, args.rival_budget, args.field))
     if args.limit:
         tasks = tasks[: args.limit]
     print(f"Final arena: {len(tasks)} matches {profiles}, seat0={args.label} {params}, rivals={args.rival_budget}, "
@@ -335,6 +345,7 @@ def main() -> None:
         path = out / f"{args.label}.json"
         path.write_text(json.dumps({"label": args.label, "solver": args.solver, "params": params,
                                     "git": git + ("+dirty" if dirty else ""), "profiles": profiles,
+                                    "field": args.field, "fuel_range": list(args.fuel_range),
                                     "rows": rows}, indent=1))
         print(f"saved {path}")
 
