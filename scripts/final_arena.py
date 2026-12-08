@@ -131,6 +131,25 @@ def make_board(tag: str, rep: int, seed_base: int = 60000) -> tuple[str, BoardCo
     return f"FA_{tag}_{rep:02d}", BoardConfig.from_dict(data), TeamConfig.from_dict(data["teams"][0]), n_teams
 
 
+def ensure_local_rival_lib() -> str:
+    """Build the frozen v5.0 engine next to the champion library (gitignored) unless HEX_ENGINE_RIVAL_LIB is set."""
+    env = os.environ.get("HEX_ENGINE_RIVAL_LIB")
+    if env:
+        return env
+    ext = ".dylib" if sys.platform == "darwin" else ".so"
+    cpp_dir = ROOT / "src" / "solvers" / "cpp_core"
+    lib = cpp_dir / f"libhex_engine_v50{ext}"
+    if not lib.exists():
+        src = Path(tempfile.gettempdir()) / f"hex_engine_{FROZEN_RIVAL_COMMIT}.cpp"
+        src.write_bytes(subprocess.check_output(
+            ["git", "-C", str(ROOT), "show", f"{FROZEN_RIVAL_COMMIT}:src/solvers/cpp_core/hex_engine.cpp"]))
+        print(f"building rival engine v5.0 ({FROZEN_RIVAL_COMMIT}) -> {lib}", flush=True)
+        subprocess.run([os.environ.get("CXX", "clang++"), "-O3", "-march=native", "-std=c++17", "-pthread",
+                        "-shared", "-fPIC", str(src), "-o", str(lib)], check=True)
+    os.environ["HEX_ENGINE_RIVAL_LIB"] = str(lib)
+    return str(lib)
+
+
 def _key(t: dict[str, Any]) -> tuple:
     return (t["distinct"], t["cumulative"], t["servings"])
 
@@ -298,6 +317,7 @@ def main() -> None:
                 rows.append(row)
                 show(row)
     else:
+        print(f"rival engine: {ensure_local_rival_lib()}", flush=True)
         for t in tasks:
             row = _play_one(t)
             rows.append(row)
