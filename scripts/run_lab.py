@@ -36,6 +36,7 @@ from src.lab.fake_server import FakeServer
 from src.core.models import BoardConfig, TeamConfig
 
 CHAMPION = ("cpp_planner", {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True})  # E057+E050+E046b (C++17 v5.2.1: blind-verified v5.1 Multi-Team core + blind-verified E050 SOLO Value Head + monotonic E057 Final-Day Turbo + live safety fixes)
+CHAMPION_LABEL = "cpp_planner v5.2.1"  # shown by the contest dashboard; update together with CHAMPION
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 

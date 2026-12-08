@@ -13,7 +13,9 @@ from urllib.parse import urlsplit
 
 from requests import HTTPError, RequestException
 
-from scripts.run_lab import CHAMPION, SAFE
+import subprocess
+
+from scripts.run_lab import CHAMPION, CHAMPION_LABEL, SAFE
 from src.core.models import BoardConfig, TeamConfig
 from src.infra.client import ProconClient
 from src.lab.contest_history import ContestHistory
@@ -235,6 +237,21 @@ def observation(state, team_key=None):
     return out
 
 
+def champion_info(root: Path) -> dict:
+    """What the runner will play with: solver, parameters, commit, and whether the code it builds from is
+    uncommitted (match_day.md requires a clean tree so the C++ library is built from committed code)."""
+    info = dict(label=CHAMPION_LABEL, solver=CHAMPION[0], params=CHAMPION[1], safe=SAFE[0], commit=None, dirty=None)
+    try:
+        info["commit"] = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+                                        capture_output=True, text=True, timeout=5).stdout.strip() or None
+        status = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", "src", "scripts"],
+                                capture_output=True, text=True, timeout=5)
+        info["dirty"] = bool(status.stdout.strip()) if status.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return info
+
+
 def row(gid, name):
     return dict(
         id=gid,
@@ -329,6 +346,7 @@ class Contest:
         self.control = threading.Lock()
         self.generation = threading.Event()
         self.running = set()
+        self._champion = None
 
     def _env_preview(self):
         env = ProconClient()
@@ -384,6 +402,10 @@ class Contest:
                 games=games_out,
             )
         data["history"] = self.history.list_summaries()
+        now = time.time()
+        if self._champion is None or now - self._champion[0] > 15.0:
+            self._champion = (now, champion_info(self.root))
+        data["champion"] = self._champion[1]
         return data
 
     def check(self):
@@ -474,6 +496,12 @@ class Contest:
                     verify_ssl=verify_ssl,
                 )
                 client.ensure_authenticated()
+            if client.team_id is None:
+                # Without our team id the runner cannot read our collected brands from the BTC state
+                # (state.teams[team_id]) and would plan as if no brand had been collected.
+                raise ValueError(
+                    "Đăng nhập được nhưng BTC không trả mã đội (id). Đặt PROCON_TEAM_ID trong .env rồi kết nối lại."
+                )
             matches = [
                 {k: m.get(k) for k in ("id", "name", "is_practice", "is_active")}
                 for m in client.get_matches()

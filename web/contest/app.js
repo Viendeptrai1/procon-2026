@@ -356,6 +356,14 @@ function renderMasthead() {
   }
 
   $("railParams").textContent = "Margin " + display(state.margin) + "s · " + display(state.max_threads) + " luồng";
+  const champ = state.champion || {};
+  $("railSolver").textContent = championName();
+  $("railCommit").textContent = "commit " + display(champ.commit) + (champ.dirty ? " · ⚠️ chưa commit" : "");
+  $("railCommit").style.color = champ.dirty ? "#d9480f" : "";
+}
+
+function championName() {
+  return (state && state.champion && state.champion.label) || "cpp_planner";
 }
 
 function renderTriage() {
@@ -466,11 +474,13 @@ function renderPreflightAndSetup() {
   $("connectEnv").disabled = working;
   $("refreshMatches").disabled = working || !state.connected;
   $("setupConnection").textContent = state.connected ? "Đã kết nối · Đội #" + display(state.team_id) : "Chưa kết nối";
-  $("engine").textContent = {
+  const champ = state.champion || {};
+  $("engine").textContent = ({
     unchecked: "Chưa kiểm tra trên máy này. Bấm nút bên dưới để biên dịch/nạp sẵn thư viện trước giờ thi.",
-    ready: "Đã nạp và kiểm tra thành công engine C++17 (cpp_planner v5.0, traffic_mode=auto).",
+    ready: "Đã nạp và kiểm tra thành công engine C++17 (" + championName() + ").",
     error: "Không nạp được engine C++. Kiểm tra clang++/g++ và thử lại."
-  }[state.engine] || "Chưa kiểm tra trên máy này.";
+  }[state.engine] || "Chưa kiểm tra trên máy này.") +
+    (champ.dirty ? " ⚠️ Code trong src/ hoặc scripts/ chưa commit: commit trước giờ thi." : "");
   $("engineMeta").textContent = state.engine_info
     ? "Nạp trong " + state.engine_info.load_ms + " ms · " + state.engine_info.cpu_count + " nhân"
     : "";
@@ -694,8 +704,9 @@ function askArm(gameId) {
   armed = { match_id: match.id, team_id: state.team_id, game_id: gameId || null };
   $("armTitle").textContent = game ? "Bật nộp bài cho " + game.name + "?" : "Bật tự động nộp bài cho cả trận?";
   $("armText").textContent = "Đội #" + display(armed.team_id) + " · Trận #" + match.id + " · " + match.name +
-    ". Runner sẽ dùng cpp_planner v5.0 + dự phòng greedy_sf để chọn xe và nộp bài lên BTC cho " +
-    (game ? "câu " + game.name : "mọi câu khi cửa sổ mở") + ".";
+    ". Runner sẽ dùng " + championName() + " + dự phòng greedy_sf để chọn xe và nộp bài lên BTC cho " +
+    (game ? "câu " + game.name : "mọi câu khi cửa sổ mở") +
+    ". Chỉ một máy được điều hành tài khoản này: hai máy cùng nộp sẽ ghi đè bài của nhau.";
   $("armDialog").showModal();
 }
 

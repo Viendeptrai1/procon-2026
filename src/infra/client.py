@@ -82,7 +82,8 @@ class ProconClient:
 
         data = resp.json()
         self.token = data.get("token")
-        self.team_id = data.get("id")
+        # Keep a team id given by PROCON_TEAM_ID when the sign-in response does not carry one.
+        self.team_id = data.get("id") or self.team_id
         return data
 
     def _get_manager_headers(self) -> dict[str, str]:

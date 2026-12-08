@@ -387,3 +387,43 @@ def test_static_assets_and_real_saved_runs_http():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_state_reports_champion_label_commit_and_dirty_flag(tmp_path):
+    from scripts.run_lab import CHAMPION, CHAMPION_LABEL
+
+    root = Path(__file__).resolve().parents[1]
+    app = contest.Contest(root)
+    champ = app.state()["champion"]
+    assert champ["label"] == CHAMPION_LABEL
+    assert champ["solver"] == CHAMPION[0] and champ["params"] == CHAMPION[1]
+    assert champ["commit"]  # the repo is a git checkout
+    assert champ["dirty"] in (True, False)
+    # Outside a git checkout the dashboard still serves state, without commit information.
+    outside = contest.champion_info(tmp_path)
+    assert outside["label"] == CHAMPION_LABEL and outside["commit"] is None
+
+
+def test_connect_rejects_sign_in_without_team_id(tmp_path, monkeypatch):
+    app = contest.Contest(tmp_path)
+
+    def signin(self, account=None, password=None):
+        self.token, self.team_id = "jwt", None
+        return {"token": "jwt"}
+
+    monkeypatch.delenv("PROCON_TEAM_ID", raising=False)
+    monkeypatch.setattr(ProconClient, "signin", signin)
+    monkeypatch.setattr(ProconClient, "get_matches", lambda self: [])
+    with pytest.raises(ValueError, match="mã đội"):
+        app.connect({"base_url": "https://btc.example.vn", "account": "team", "password": "pw"})
+    assert app.client is None
+
+
+def test_signin_keeps_env_team_id_when_response_has_none(monkeypatch):
+    monkeypatch.setenv("PROCON_TEAM_ID", "77")
+    client = ProconClient(base_url="https://btc.example.vn", account="team", password="pw")
+    response = MagicMock(status_code=200)
+    response.json.return_value = {"token": "jwt"}
+    monkeypatch.setattr(client.session, "post", lambda *a, **k: response)
+    client.signin()
+    assert client.token == "jwt" and client.team_id == 77
