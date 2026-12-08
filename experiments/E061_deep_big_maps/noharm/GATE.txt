@@ -1,0 +1,12 @@
+
+nhweak: pairs=24 W/L/T=8/12/4 dC1=+0 dC2=+0 dC3=-19 #1 24->24; v521 below the C2 ceiling on 0/24 maps
+  [PASS] NH-1 valid, no fallback/capped
+  [PASS] NH-2 sum dC1 >= 0 and sum dC2 >= 0
+  [FAIL] NH-3 W >= L
+
+nhfuel: pairs=24 W/L/T=11/10/3 dC1=+0 dC2=+0 dC3=+3 #1 16->15; v521 below the C2 ceiling on 0/24 maps
+  [PASS] NH-1 valid, no fallback/capped
+  [PASS] NH-2 sum dC1 >= 0 and sum dC2 >= 0
+  [PASS] NH-3 W >= L
+
+NO-HARM VERDICT: FAIL

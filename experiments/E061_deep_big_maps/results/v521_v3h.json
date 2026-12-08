@@ -1,0 +1,7794 @@
+{
+ "label": "v521_v3h",
+ "solver": "cpp_planner",
+ "params": {
+  "val_mode": 4,
+  "val_alpha": 1.5,
+  "val_root": 0.15,
+  "last_day_turbo": true,
+  "threads": 8,
+  "seed": 0
+ },
+ "git": "5a001e5",
+ "profiles": [
+  "V3_hard"
+ ],
+ "rows": [
+  {
+   "instance": "FA_V3_hard_13",
+   "n_teams": 10,
+   "rank": 4,
+   "decided_by": "C3",
+   "fuel": 452,
+   "day_steps": [
+    190,
+    108,
+    191,
+    209,
+    211,
+    69,
+    230,
+    65
+   ],
+   "busy": 4,
+   "jam": 5,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 929,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      152,
+      92,
+      131,
+      153,
+      141,
+      51,
+      159,
+      50
+     ],
+     "max_day_sec": 10.75,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 826,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      151,
+      92,
+      131,
+      154,
+      36,
+      51,
+      160,
+      51
+     ],
+     "max_day_sec": 5.95,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 931,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      151,
+      92,
+      131,
+      153,
+      140,
+      53,
+      160,
+      51
+     ],
+     "max_day_sec": 5.94,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 930,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      152,
+      92,
+      131,
+      153,
+      140,
+      53,
+      159,
+      50
+     ],
+     "max_day_sec": 5.45,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 930,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      151,
+      92,
+      131,
+      153,
+      141,
+      51,
+      160,
+      51
+     ],
+     "max_day_sec": 8.35,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 895,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      90,
+      129,
+      145,
+      132,
+      46,
+      158,
+      47
+     ],
+     "max_day_sec": 10.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 895,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      90,
+      129,
+      145,
+      132,
+      46,
+      158,
+      47
+     ],
+     "max_day_sec": 9.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 206,
+     "servings": 640,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      25
+     ],
+     "daily_servings": [
+      116,
+      59,
+      101,
+      102,
+      108,
+      28,
+      100,
+      26
+     ],
+     "max_day_sec": 0.16,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 206,
+     "servings": 640,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      25
+     ],
+     "daily_servings": [
+      116,
+      59,
+      101,
+      102,
+      108,
+      28,
+      100,
+      26
+     ],
+     "max_day_sec": 0.23,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 206,
+     "servings": 640,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      25
+     ],
+     "daily_servings": [
+      116,
+      59,
+      101,
+      102,
+      108,
+      28,
+      100,
+      26
+     ],
+     "max_day_sec": 0.09,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 313.7
+  },
+  {
+   "instance": "FA_V3_hard_14",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 203,
+   "day_steps": [
+    151,
+    232,
+    118,
+    252,
+    74,
+    188,
+    203,
+    206
+   ],
+   "busy": 4,
+   "jam": 8,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1102,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      140,
+      179,
+      98,
+      170,
+      66,
+      144,
+      152,
+      153
+     ],
+     "max_day_sec": 8.17,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1103,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      141,
+      180,
+      97,
+      169,
+      66,
+      144,
+      153,
+      153
+     ],
+     "max_day_sec": 7.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1097,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      142,
+      180,
+      98,
+      168,
+      65,
+      142,
+      151,
+      151
+     ],
+     "max_day_sec": 4.78,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1097,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      142,
+      178,
+      97,
+      168,
+      65,
+      143,
+      152,
+      152
+     ],
+     "max_day_sec": 4.61,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1097,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      141,
+      179,
+      96,
+      171,
+      64,
+      142,
+      152,
+      152
+     ],
+     "max_day_sec": 6.1,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1040,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      173,
+      90,
+      159,
+      61,
+      138,
+      138,
+      145
+     ],
+     "max_day_sec": 8.22,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1040,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      173,
+      90,
+      159,
+      61,
+      138,
+      138,
+      145
+     ],
+     "max_day_sec": 7.81,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      22,
+      26,
+      19,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      76,
+      24,
+      48,
+      20,
+      48,
+      39,
+      32
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      22,
+      26,
+      19,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      76,
+      24,
+      48,
+      20,
+      48,
+      39,
+      32
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      22,
+      26,
+      19,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      76,
+      24,
+      48,
+      20,
+      48,
+      39,
+      32
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 288.5
+  },
+  {
+   "instance": "FA_V3_hard_15",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 120,
+   "day_steps": [
+    104,
+    65,
+    251,
+    224,
+    165,
+    185,
+    145,
+    226
+   ],
+   "busy": 3,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1068,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      100,
+      63,
+      186,
+      173,
+      120,
+      148,
+      115,
+      163
+     ],
+     "max_day_sec": 5.74,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1059,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      99,
+      58,
+      186,
+      173,
+      120,
+      146,
+      114,
+      163
+     ],
+     "max_day_sec": 4.17,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1058,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      98,
+      63,
+      186,
+      167,
+      119,
+      147,
+      113,
+      165
+     ],
+     "max_day_sec": 4.78,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1056,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      100,
+      65,
+      185,
+      168,
+      122,
+      141,
+      111,
+      164
+     ],
+     "max_day_sec": 4.11,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1058,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      101,
+      65,
+      180,
+      171,
+      122,
+      144,
+      113,
+      162
+     ],
+     "max_day_sec": 4.43,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 896,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      92,
+      47,
+      143,
+      137,
+      102,
+      128,
+      102,
+      145
+     ],
+     "max_day_sec": 4.98,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 896,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      92,
+      47,
+      143,
+      137,
+      102,
+      128,
+      102,
+      145
+     ],
+     "max_day_sec": 7.83,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 161,
+     "servings": 224,
+     "daily_types": [
+      26,
+      26,
+      26,
+      16,
+      13,
+      19,
+      16,
+      19
+     ],
+     "daily_servings": [
+      73,
+      34,
+      30,
+      17,
+      15,
+      19,
+      16,
+      20
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 161,
+     "servings": 224,
+     "daily_types": [
+      26,
+      26,
+      26,
+      16,
+      13,
+      19,
+      16,
+      19
+     ],
+     "daily_servings": [
+      73,
+      34,
+      30,
+      17,
+      15,
+      19,
+      16,
+      20
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 161,
+     "servings": 224,
+     "daily_types": [
+      26,
+      26,
+      26,
+      16,
+      13,
+      19,
+      16,
+      19
+     ],
+     "daily_servings": [
+      73,
+      34,
+      30,
+      17,
+      15,
+      19,
+      16,
+      20
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 232.9
+  },
+  {
+   "instance": "FA_V3_hard_16",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "tie",
+   "fuel": 352,
+   "day_steps": [
+    197,
+    125,
+    103,
+    72,
+    87,
+    179,
+    128,
+    70
+   ],
+   "busy": 4,
+   "jam": 7,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 757,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      165,
+      102,
+      76,
+      58,
+      71,
+      135,
+      95,
+      55
+     ],
+     "max_day_sec": 4.2,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 755,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      104,
+      77,
+      58,
+      70,
+      132,
+      97,
+      54
+     ],
+     "max_day_sec": 4.93,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 754,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      165,
+      103,
+      78,
+      56,
+      69,
+      133,
+      96,
+      54
+     ],
+     "max_day_sec": 5.31,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 754,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      165,
+      104,
+      77,
+      56,
+      70,
+      135,
+      93,
+      54
+     ],
+     "max_day_sec": 5.09,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 757,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      164,
+      103,
+      77,
+      57,
+      71,
+      136,
+      95,
+      54
+     ],
+     "max_day_sec": 3.67,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 722,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      158,
+      99,
+      72,
+      55,
+      66,
+      131,
+      91,
+      50
+     ],
+     "max_day_sec": 5.89,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 722,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      158,
+      99,
+      72,
+      55,
+      66,
+      131,
+      91,
+      50
+     ],
+     "max_day_sec": 5.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 526,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      72,
+      50,
+      29,
+      43,
+      89,
+      67,
+      40
+     ],
+     "max_day_sec": 0.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 526,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      72,
+      50,
+      29,
+      43,
+      89,
+      67,
+      40
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 526,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      72,
+      50,
+      29,
+      43,
+      89,
+      67,
+      40
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 197.0
+  },
+  {
+   "instance": "FA_V3_hard_17",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 525,
+   "day_steps": [
+    227,
+    90,
+    94,
+    98,
+    216,
+    128,
+    91,
+    189
+   ],
+   "busy": 4,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 902,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      81,
+      75,
+      84,
+      163,
+      97,
+      73,
+      144
+     ],
+     "max_day_sec": 4.85,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 899,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      82,
+      74,
+      84,
+      162,
+      97,
+      72,
+      143
+     ],
+     "max_day_sec": 4.62,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 902,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      81,
+      76,
+      84,
+      163,
+      98,
+      70,
+      145
+     ],
+     "max_day_sec": 3.74,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 903,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      186,
+      81,
+      74,
+      86,
+      165,
+      96,
+      70,
+      145
+     ],
+     "max_day_sec": 4.71,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 897,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      82,
+      74,
+      84,
+      163,
+      95,
+      71,
+      143
+     ],
+     "max_day_sec": 3.67,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 881,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      77,
+      72,
+      81,
+      162,
+      92,
+      71,
+      141
+     ],
+     "max_day_sec": 6.97,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 881,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      185,
+      77,
+      72,
+      81,
+      162,
+      92,
+      71,
+      141
+     ],
+     "max_day_sec": 6.12,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 706,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      162,
+      54,
+      52,
+      62,
+      140,
+      68,
+      51,
+      117
+     ],
+     "max_day_sec": 0.09,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 706,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      162,
+      54,
+      52,
+      62,
+      140,
+      68,
+      51,
+      117
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 706,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      162,
+      54,
+      52,
+      62,
+      140,
+      68,
+      51,
+      117
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 205.3
+  },
+  {
+   "instance": "FA_V3_hard_18",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 606,
+   "day_steps": [
+    233,
+    160,
+    229,
+    163,
+    237,
+    74,
+    163,
+    198
+   ],
+   "busy": 1,
+   "jam": 9,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 896,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      107,
+      129,
+      97,
+      131,
+      42,
+      102,
+      125
+     ],
+     "max_day_sec": 5.23,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 892,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      106,
+      128,
+      97,
+      132,
+      41,
+      101,
+      124
+     ],
+     "max_day_sec": 3.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 893,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      162,
+      107,
+      126,
+      99,
+      131,
+      42,
+      102,
+      124
+     ],
+     "max_day_sec": 5.37,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 890,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      107,
+      127,
+      97,
+      131,
+      40,
+      100,
+      125
+     ],
+     "max_day_sec": 3.29,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 893,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      107,
+      128,
+      98,
+      131,
+      41,
+      101,
+      124
+     ],
+     "max_day_sec": 3.92,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 878,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      158,
+      107,
+      126,
+      95,
+      127,
+      43,
+      98,
+      124
+     ],
+     "max_day_sec": 5.25,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 878,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      158,
+      107,
+      126,
+      95,
+      127,
+      43,
+      98,
+      124
+     ],
+     "max_day_sec": 9.42,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 673,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      130,
+      79,
+      93,
+      67,
+      106,
+      31,
+      71,
+      96
+     ],
+     "max_day_sec": 0.16,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 673,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      130,
+      79,
+      93,
+      67,
+      106,
+      31,
+      71,
+      96
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 673,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      130,
+      79,
+      93,
+      67,
+      106,
+      31,
+      71,
+      96
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 209.2
+  },
+  {
+   "instance": "FA_V3_hard_19",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 432,
+   "day_steps": [
+    183,
+    131,
+    233,
+    82,
+    110,
+    170,
+    233,
+    65
+   ],
+   "busy": 1,
+   "jam": 9,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 797,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      147,
+      94,
+      137,
+      53,
+      70,
+      116,
+      141,
+      39
+     ],
+     "max_day_sec": 4.97,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 791,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      146,
+      92,
+      137,
+      54,
+      68,
+      114,
+      141,
+      39
+     ],
+     "max_day_sec": 3.74,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 793,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      147,
+      93,
+      137,
+      52,
+      69,
+      114,
+      142,
+      39
+     ],
+     "max_day_sec": 3.81,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 791,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      146,
+      93,
+      137,
+      52,
+      69,
+      113,
+      142,
+      39
+     ],
+     "max_day_sec": 4.29,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 794,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      147,
+      93,
+      138,
+      52,
+      69,
+      115,
+      141,
+      39
+     ],
+     "max_day_sec": 4.11,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 206,
+     "servings": 782,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      24
+     ],
+     "daily_servings": [
+      144,
+      91,
+      135,
+      52,
+      68,
+      112,
+      141,
+      39
+     ],
+     "max_day_sec": 5.14,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 206,
+     "servings": 782,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      24
+     ],
+     "daily_servings": [
+      144,
+      91,
+      135,
+      52,
+      68,
+      112,
+      141,
+      39
+     ],
+     "max_day_sec": 6.66,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 632,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      124,
+      76,
+      117,
+      35,
+      54,
+      88,
+      110,
+      28
+     ],
+     "max_day_sec": 0.17,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 632,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      124,
+      76,
+      117,
+      35,
+      54,
+      88,
+      110,
+      28
+     ],
+     "max_day_sec": 0.08,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 632,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      124,
+      76,
+      117,
+      35,
+      54,
+      88,
+      110,
+      28
+     ],
+     "max_day_sec": 0.13,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 205.6
+  },
+  {
+   "instance": "FA_V3_hard_20",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 301,
+   "day_steps": [
+    231,
+    203,
+    133,
+    75,
+    181,
+    106,
+    175,
+    106
+   ],
+   "busy": 5,
+   "jam": 5,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 956,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      150,
+      101,
+      71,
+      143,
+      91,
+      131,
+      95
+     ],
+     "max_day_sec": 6.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 955,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      172,
+      149,
+      101,
+      71,
+      143,
+      90,
+      134,
+      95
+     ],
+     "max_day_sec": 2.9,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 952,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      149,
+      99,
+      70,
+      144,
+      89,
+      133,
+      94
+     ],
+     "max_day_sec": 3.38,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 958,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      173,
+      150,
+      103,
+      70,
+      144,
+      90,
+      134,
+      94
+     ],
+     "max_day_sec": 3.92,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 951,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      149,
+      100,
+      71,
+      142,
+      91,
+      130,
+      94
+     ],
+     "max_day_sec": 3.81,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 924,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      171,
+      142,
+      95,
+      69,
+      139,
+      87,
+      127,
+      94
+     ],
+     "max_day_sec": 5.54,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 924,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      171,
+      142,
+      95,
+      69,
+      139,
+      87,
+      127,
+      94
+     ],
+     "max_day_sec": 4.69,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 497,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      146,
+      105,
+      36,
+      26,
+      67,
+      27,
+      47,
+      43
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 497,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      146,
+      105,
+      36,
+      26,
+      67,
+      27,
+      47,
+      43
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 497,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      146,
+      105,
+      36,
+      26,
+      67,
+      27,
+      47,
+      43
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 185.0
+  },
+  {
+   "instance": "FA_V3_hard_21",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 239,
+   "day_steps": [
+    123,
+    117,
+    67,
+    123,
+    206,
+    173,
+    228,
+    103
+   ],
+   "busy": 4,
+   "jam": 6,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 881,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      106,
+      103,
+      54,
+      100,
+      162,
+      124,
+      155,
+      77
+     ],
+     "max_day_sec": 4.4,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 881,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      107,
+      103,
+      54,
+      97,
+      162,
+      125,
+      155,
+      78
+     ],
+     "max_day_sec": 2.38,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 879,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      107,
+      103,
+      55,
+      98,
+      161,
+      124,
+      155,
+      76
+     ],
+     "max_day_sec": 2.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 882,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      106,
+      103,
+      55,
+      98,
+      162,
+      125,
+      155,
+      78
+     ],
+     "max_day_sec": 3.4,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 879,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      106,
+      103,
+      55,
+      98,
+      161,
+      124,
+      155,
+      77
+     ],
+     "max_day_sec": 3.13,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 842,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      105,
+      100,
+      53,
+      93,
+      153,
+      119,
+      148,
+      71
+     ],
+     "max_day_sec": 5.14,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 842,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      105,
+      100,
+      53,
+      93,
+      153,
+      119,
+      148,
+      71
+     ],
+     "max_day_sec": 3.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      18
+     ],
+     "daily_servings": [
+      82,
+      72,
+      38,
+      51,
+      62,
+      39,
+      35,
+      18
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      18
+     ],
+     "daily_servings": [
+      82,
+      72,
+      38,
+      51,
+      62,
+      39,
+      35,
+      18
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 397,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      18
+     ],
+     "daily_servings": [
+      82,
+      72,
+      38,
+      51,
+      62,
+      39,
+      35,
+      18
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 167.9
+  },
+  {
+   "instance": "FA_V3_hard_22",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 166,
+   "day_steps": [
+    66,
+    233,
+    190,
+    187,
+    71,
+    214,
+    162,
+    78
+   ],
+   "busy": 4,
+   "jam": 6,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 823,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      168,
+      124,
+      118,
+      50,
+      139,
+      116,
+      57
+     ],
+     "max_day_sec": 4.83,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 817,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      167,
+      124,
+      116,
+      51,
+      137,
+      114,
+      57
+     ],
+     "max_day_sec": 4.47,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 818,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      168,
+      123,
+      117,
+      49,
+      137,
+      116,
+      57
+     ],
+     "max_day_sec": 4.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 820,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      52,
+      168,
+      124,
+      117,
+      50,
+      138,
+      115,
+      56
+     ],
+     "max_day_sec": 4.72,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 812,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      164,
+      123,
+      117,
+      49,
+      137,
+      114,
+      57
+     ],
+     "max_day_sec": 3.93,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 734,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      151,
+      107,
+      104,
+      46,
+      124,
+      99,
+      52
+     ],
+     "max_day_sec": 3.29,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 734,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      51,
+      151,
+      107,
+      104,
+      46,
+      124,
+      99,
+      52
+     ],
+     "max_day_sec": 3.44,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 179,
+     "servings": 267,
+     "daily_types": [
+      26,
+      26,
+      23,
+      26,
+      18,
+      26,
+      24,
+      10
+     ],
+     "daily_servings": [
+      42,
+      81,
+      23,
+      36,
+      19,
+      29,
+      27,
+      10
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 179,
+     "servings": 267,
+     "daily_types": [
+      26,
+      26,
+      23,
+      26,
+      18,
+      26,
+      24,
+      10
+     ],
+     "daily_servings": [
+      42,
+      81,
+      23,
+      36,
+      19,
+      29,
+      27,
+      10
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 179,
+     "servings": 267,
+     "daily_types": [
+      26,
+      26,
+      23,
+      26,
+      18,
+      26,
+      24,
+      10
+     ],
+     "daily_servings": [
+      42,
+      81,
+      23,
+      36,
+      19,
+      29,
+      27,
+      10
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 166.0
+  },
+  {
+   "instance": "FA_V3_hard_23",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "tie",
+   "fuel": 319,
+   "day_steps": [
+    166,
+    216,
+    249,
+    250,
+    89,
+    79,
+    104,
+    96
+   ],
+   "busy": 1,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 917,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      153,
+      162,
+      161,
+      161,
+      64,
+      59,
+      82,
+      75
+     ],
+     "max_day_sec": 6.77,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 914,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      152,
+      162,
+      161,
+      160,
+      63,
+      58,
+      82,
+      76
+     ],
+     "max_day_sec": 4.94,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 916,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      153,
+      162,
+      161,
+      160,
+      63,
+      59,
+      83,
+      75
+     ],
+     "max_day_sec": 3.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 917,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      153,
+      162,
+      161,
+      161,
+      64,
+      58,
+      82,
+      76
+     ],
+     "max_day_sec": 3.82,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 915,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      153,
+      162,
+      161,
+      160,
+      62,
+      59,
+      82,
+      76
+     ],
+     "max_day_sec": 4.86,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 900,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      151,
+      161,
+      158,
+      156,
+      60,
+      57,
+      82,
+      75
+     ],
+     "max_day_sec": 6.35,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 900,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      151,
+      161,
+      158,
+      156,
+      60,
+      57,
+      82,
+      75
+     ],
+     "max_day_sec": 5.61,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 495,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      21,
+      20,
+      26,
+      26
+     ],
+     "daily_servings": [
+      117,
+      128,
+      75,
+      44,
+      24,
+      23,
+      38,
+      46
+     ],
+     "max_day_sec": 0.09,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 495,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      21,
+      20,
+      26,
+      26
+     ],
+     "daily_servings": [
+      117,
+      128,
+      75,
+      44,
+      24,
+      23,
+      38,
+      46
+     ],
+     "max_day_sec": 0.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 197,
+     "servings": 495,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      21,
+      20,
+      26,
+      26
+     ],
+     "daily_servings": [
+      117,
+      128,
+      75,
+      44,
+      24,
+      23,
+      38,
+      46
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 193.4
+  },
+  {
+   "instance": "FA_V3_hard_24",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 605,
+   "day_steps": [
+    226,
+    239,
+    187,
+    208,
+    148,
+    188,
+    254,
+    216
+   ],
+   "busy": 3,
+   "jam": 9,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1174,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      169,
+      130,
+      145,
+      111,
+      133,
+      168,
+      144
+     ],
+     "max_day_sec": 4.79,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1173,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      169,
+      129,
+      146,
+      111,
+      132,
+      168,
+      144
+     ],
+     "max_day_sec": 3.55,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1176,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      169,
+      129,
+      148,
+      112,
+      132,
+      168,
+      144
+     ],
+     "max_day_sec": 3.28,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1172,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      168,
+      129,
+      147,
+      110,
+      132,
+      168,
+      144
+     ],
+     "max_day_sec": 2.69,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1170,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      168,
+      129,
+      145,
+      110,
+      132,
+      168,
+      144
+     ],
+     "max_day_sec": 3.54,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1148,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      169,
+      166,
+      125,
+      142,
+      110,
+      132,
+      167,
+      137
+     ],
+     "max_day_sec": 5.43,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1148,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      169,
+      166,
+      125,
+      142,
+      110,
+      132,
+      167,
+      137
+     ],
+     "max_day_sec": 5.93,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 927,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      144,
+      140,
+      95,
+      109,
+      81,
+      108,
+      137,
+      113
+     ],
+     "max_day_sec": 0.11,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 927,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      144,
+      140,
+      95,
+      109,
+      81,
+      108,
+      137,
+      113
+     ],
+     "max_day_sec": 0.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 927,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      144,
+      140,
+      95,
+      109,
+      81,
+      108,
+      137,
+      113
+     ],
+     "max_day_sec": 0.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 208.3
+  },
+  {
+   "instance": "FA_V3_hard_25",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 366,
+   "day_steps": [
+    211,
+    172,
+    74,
+    231,
+    134,
+    136,
+    248,
+    71
+   ],
+   "busy": 5,
+   "jam": 8,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 928,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      135,
+      53,
+      157,
+      96,
+      94,
+      171,
+      54
+     ],
+     "max_day_sec": 6.55,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 927,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      134,
+      53,
+      157,
+      96,
+      94,
+      171,
+      54
+     ],
+     "max_day_sec": 3.89,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 922,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      134,
+      52,
+      157,
+      96,
+      93,
+      171,
+      51
+     ],
+     "max_day_sec": 3.77,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 925,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      167,
+      135,
+      53,
+      156,
+      98,
+      93,
+      169,
+      54
+     ],
+     "max_day_sec": 4.2,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 922,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      134,
+      53,
+      156,
+      97,
+      92,
+      170,
+      52
+     ],
+     "max_day_sec": 4.18,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 904,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      167,
+      124,
+      51,
+      155,
+      92,
+      93,
+      170,
+      52
+     ],
+     "max_day_sec": 5.66,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 904,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      167,
+      124,
+      51,
+      155,
+      92,
+      93,
+      170,
+      52
+     ],
+     "max_day_sec": 4.82,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 578,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      25
+     ],
+     "daily_servings": [
+      127,
+      99,
+      34,
+      103,
+      55,
+      48,
+      84,
+      28
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 578,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      25
+     ],
+     "daily_servings": [
+      127,
+      99,
+      34,
+      103,
+      55,
+      48,
+      84,
+      28
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 578,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      25
+     ],
+     "daily_servings": [
+      127,
+      99,
+      34,
+      103,
+      55,
+      48,
+      84,
+      28
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 193.1
+  },
+  {
+   "instance": "FA_V3_hard_26",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 704,
+   "day_steps": [
+    247,
+    83,
+    240,
+    182,
+    80,
+    130,
+    152,
+    213
+   ],
+   "busy": 2,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 900,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      176,
+      65,
+      150,
+      119,
+      54,
+      90,
+      110,
+      136
+     ],
+     "max_day_sec": 4.71,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 892,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      175,
+      64,
+      150,
+      118,
+      55,
+      87,
+      108,
+      135
+     ],
+     "max_day_sec": 2.97,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 894,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      176,
+      65,
+      149,
+      118,
+      54,
+      89,
+      107,
+      136
+     ],
+     "max_day_sec": 3.41,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 895,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      176,
+      63,
+      149,
+      119,
+      56,
+      89,
+      109,
+      134
+     ],
+     "max_day_sec": 3.11,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 897,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      176,
+      65,
+      149,
+      119,
+      55,
+      89,
+      108,
+      136
+     ],
+     "max_day_sec": 2.62,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 879,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      60,
+      146,
+      117,
+      50,
+      88,
+      108,
+      136
+     ],
+     "max_day_sec": 4.08,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 879,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      60,
+      146,
+      117,
+      50,
+      88,
+      108,
+      136
+     ],
+     "max_day_sec": 4.77,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 709,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      154,
+      45,
+      124,
+      97,
+      36,
+      70,
+      74,
+      109
+     ],
+     "max_day_sec": 0.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 709,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      154,
+      45,
+      124,
+      97,
+      36,
+      70,
+      74,
+      109
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 709,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      154,
+      45,
+      124,
+      97,
+      36,
+      70,
+      74,
+      109
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 176.9
+  },
+  {
+   "instance": "FA_V3_hard_27",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 203,
+   "day_steps": [
+    135,
+    161,
+    149,
+    161,
+    193,
+    154,
+    151,
+    238
+   ],
+   "busy": 3,
+   "jam": 9,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1027,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      121,
+      134,
+      113,
+      122,
+      143,
+      115,
+      113,
+      166
+     ],
+     "max_day_sec": 4.5,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1019,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      121,
+      132,
+      112,
+      120,
+      140,
+      116,
+      113,
+      165
+     ],
+     "max_day_sec": 3.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1017,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      120,
+      134,
+      113,
+      121,
+      140,
+      113,
+      112,
+      164
+     ],
+     "max_day_sec": 2.89,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1018,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      119,
+      133,
+      112,
+      122,
+      140,
+      114,
+      113,
+      165
+     ],
+     "max_day_sec": 3.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1017,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      120,
+      134,
+      112,
+      120,
+      139,
+      114,
+      113,
+      165
+     ],
+     "max_day_sec": 2.9,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 980,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      119,
+      129,
+      108,
+      117,
+      135,
+      105,
+      109,
+      158
+     ],
+     "max_day_sec": 3.87,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 980,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      119,
+      129,
+      108,
+      117,
+      135,
+      105,
+      109,
+      158
+     ],
+     "max_day_sec": 4.97,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 194,
+     "servings": 331,
+     "daily_types": [
+      26,
+      26,
+      23,
+      22,
+      26,
+      20,
+      25,
+      26
+     ],
+     "daily_servings": [
+      96,
+      77,
+      25,
+      26,
+      28,
+      21,
+      27,
+      31
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 194,
+     "servings": 331,
+     "daily_types": [
+      26,
+      26,
+      23,
+      22,
+      26,
+      20,
+      25,
+      26
+     ],
+     "daily_servings": [
+      96,
+      77,
+      25,
+      26,
+      28,
+      21,
+      27,
+      31
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 194,
+     "servings": 331,
+     "daily_types": [
+      26,
+      26,
+      23,
+      22,
+      26,
+      20,
+      25,
+      26
+     ],
+     "daily_servings": [
+      96,
+      77,
+      25,
+      26,
+      28,
+      21,
+      27,
+      31
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 183.3
+  },
+  {
+   "instance": "FA_V3_hard_28",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 259,
+   "day_steps": [
+    165,
+    142,
+    126,
+    146,
+    150,
+    180,
+    203,
+    252
+   ],
+   "busy": 4,
+   "jam": 8,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1022,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      143,
+      119,
+      94,
+      110,
+      118,
+      130,
+      143,
+      165
+     ],
+     "max_day_sec": 3.98,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1022,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      144,
+      119,
+      94,
+      110,
+      120,
+      130,
+      140,
+      165
+     ],
+     "max_day_sec": 3.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1021,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      143,
+      119,
+      94,
+      112,
+      118,
+      128,
+      143,
+      164
+     ],
+     "max_day_sec": 3.45,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1028,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      143,
+      119,
+      94,
+      112,
+      121,
+      132,
+      143,
+      164
+     ],
+     "max_day_sec": 3.6,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1019,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      143,
+      119,
+      94,
+      110,
+      119,
+      128,
+      141,
+      165
+     ],
+     "max_day_sec": 2.49,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 981,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      139,
+      113,
+      92,
+      106,
+      110,
+      126,
+      135,
+      160
+     ],
+     "max_day_sec": 5.4,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 981,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      139,
+      113,
+      92,
+      106,
+      110,
+      126,
+      135,
+      160
+     ],
+     "max_day_sec": 5.29,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 563,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      109,
+      79,
+      56,
+      76,
+      72,
+      61,
+      54,
+      56
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 563,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      109,
+      79,
+      56,
+      76,
+      72,
+      61,
+      54,
+      56
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 563,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      109,
+      79,
+      56,
+      76,
+      72,
+      61,
+      54,
+      56
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 194.9
+  },
+  {
+   "instance": "FA_V3_hard_29",
+   "n_teams": 10,
+   "rank": 4,
+   "decided_by": "C3",
+   "fuel": 400,
+   "day_steps": [
+    232,
+    192,
+    230,
+    229,
+    193,
+    245,
+    237,
+    82
+   ],
+   "busy": 1,
+   "jam": 8,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1023,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      173,
+      136,
+      137,
+      135,
+      108,
+      149,
+      140,
+      45
+     ],
+     "max_day_sec": 4.63,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1022,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      173,
+      134,
+      136,
+      135,
+      108,
+      150,
+      139,
+      47
+     ],
+     "max_day_sec": 3.65,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1027,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      174,
+      135,
+      137,
+      134,
+      110,
+      149,
+      140,
+      48
+     ],
+     "max_day_sec": 3.41,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1024,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      173,
+      136,
+      137,
+      135,
+      109,
+      149,
+      139,
+      46
+     ],
+     "max_day_sec": 3.98,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1024,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      173,
+      134,
+      136,
+      135,
+      109,
+      149,
+      140,
+      48
+     ],
+     "max_day_sec": 4.13,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 994,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      128,
+      135,
+      127,
+      109,
+      146,
+      137,
+      44
+     ],
+     "max_day_sec": 4.88,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 994,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      168,
+      128,
+      135,
+      127,
+      109,
+      146,
+      137,
+      44
+     ],
+     "max_day_sec": 5.4,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 203,
+     "servings": 666,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      21
+     ],
+     "daily_servings": [
+      130,
+      107,
+      96,
+      82,
+      84,
+      78,
+      66,
+      23
+     ],
+     "max_day_sec": 0.05,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 203,
+     "servings": 666,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      21
+     ],
+     "daily_servings": [
+      130,
+      107,
+      96,
+      82,
+      84,
+      78,
+      66,
+      23
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 203,
+     "servings": 666,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      21
+     ],
+     "daily_servings": [
+      130,
+      107,
+      96,
+      82,
+      84,
+      78,
+      66,
+      23
+     ],
+     "max_day_sec": 0.19,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 193.0
+  },
+  {
+   "instance": "FA_V3_hard_30",
+   "n_teams": 10,
+   "rank": 3,
+   "decided_by": "C3",
+   "fuel": 313,
+   "day_steps": [
+    133,
+    238,
+    75,
+    211,
+    91,
+    73,
+    118,
+    97
+   ],
+   "busy": 4,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 780,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      111,
+      178,
+      53,
+      143,
+      67,
+      56,
+      93,
+      79
+     ],
+     "max_day_sec": 3.74,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 779,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      178,
+      54,
+      142,
+      69,
+      56,
+      93,
+      77
+     ],
+     "max_day_sec": 2.51,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 782,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      177,
+      54,
+      143,
+      70,
+      55,
+      94,
+      79
+     ],
+     "max_day_sec": 3.24,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 786,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      178,
+      55,
+      142,
+      72,
+      57,
+      92,
+      80
+     ],
+     "max_day_sec": 3.23,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 780,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      110,
+      178,
+      53,
+      142,
+      69,
+      56,
+      94,
+      78
+     ],
+     "max_day_sec": 2.93,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 767,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      111,
+      176,
+      53,
+      141,
+      64,
+      51,
+      93,
+      78
+     ],
+     "max_day_sec": 2.89,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 767,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      111,
+      176,
+      53,
+      141,
+      64,
+      51,
+      93,
+      78
+     ],
+     "max_day_sec": 3.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 205,
+     "servings": 494,
+     "daily_types": [
+      26,
+      26,
+      25,
+      26,
+      24,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      81,
+      140,
+      28,
+      81,
+      29,
+      32,
+      60,
+      43
+     ],
+     "max_day_sec": 0.04,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 205,
+     "servings": 494,
+     "daily_types": [
+      26,
+      26,
+      25,
+      26,
+      24,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      81,
+      140,
+      28,
+      81,
+      29,
+      32,
+      60,
+      43
+     ],
+     "max_day_sec": 0.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 205,
+     "servings": 494,
+     "daily_types": [
+      26,
+      26,
+      25,
+      26,
+      24,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      81,
+      140,
+      28,
+      81,
+      29,
+      32,
+      60,
+      43
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 133.5
+  },
+  {
+   "instance": "FA_V3_hard_31",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 164,
+   "day_steps": [
+    151,
+    164,
+    231,
+    195,
+    94,
+    187,
+    85,
+    214
+   ],
+   "busy": 5,
+   "jam": 8,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 968,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      122,
+      135,
+      155,
+      131,
+      72,
+      136,
+      68,
+      149
+     ],
+     "max_day_sec": 2.93,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 966,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      121,
+      136,
+      153,
+      132,
+      73,
+      134,
+      68,
+      149
+     ],
+     "max_day_sec": 1.82,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 964,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      121,
+      136,
+      155,
+      130,
+      70,
+      136,
+      67,
+      149
+     ],
+     "max_day_sec": 1.8,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 962,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      120,
+      134,
+      155,
+      130,
+      71,
+      136,
+      67,
+      149
+     ],
+     "max_day_sec": 1.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 959,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      121,
+      135,
+      153,
+      129,
+      70,
+      135,
+      68,
+      148
+     ],
+     "max_day_sec": 1.53,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 858,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      116,
+      116,
+      132,
+      118,
+      64,
+      119,
+      62,
+      131
+     ],
+     "max_day_sec": 1.81,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 858,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      116,
+      116,
+      132,
+      118,
+      64,
+      119,
+      62,
+      131
+     ],
+     "max_day_sec": 1.72,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 163,
+     "servings": 247,
+     "daily_types": [
+      26,
+      26,
+      19,
+      16,
+      14,
+      26,
+      11,
+      25
+     ],
+     "daily_servings": [
+      94,
+      32,
+      21,
+      18,
+      15,
+      28,
+      11,
+      28
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 163,
+     "servings": 247,
+     "daily_types": [
+      26,
+      26,
+      19,
+      16,
+      14,
+      26,
+      11,
+      25
+     ],
+     "daily_servings": [
+      94,
+      32,
+      21,
+      18,
+      15,
+      28,
+      11,
+      28
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 163,
+     "servings": 247,
+     "daily_types": [
+      26,
+      26,
+      19,
+      16,
+      14,
+      26,
+      11,
+      25
+     ],
+     "daily_servings": [
+      94,
+      32,
+      21,
+      18,
+      15,
+      28,
+      11,
+      28
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 110.7
+  },
+  {
+   "instance": "FA_V3_hard_32",
+   "n_teams": 10,
+   "rank": 4,
+   "decided_by": "C3",
+   "fuel": 217,
+   "day_steps": [
+    202,
+    98,
+    149,
+    160,
+    128,
+    168,
+    236,
+    228
+   ],
+   "busy": 1,
+   "jam": 10,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 979,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      78,
+      105,
+      115,
+      94,
+      115,
+      159,
+      150
+     ],
+     "max_day_sec": 2.06,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 980,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      164,
+      78,
+      105,
+      115,
+      92,
+      118,
+      159,
+      149
+     ],
+     "max_day_sec": 1.54,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 981,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      78,
+      104,
+      116,
+      94,
+      118,
+      158,
+      150
+     ],
+     "max_day_sec": 1.6,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 981,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      162,
+      79,
+      105,
+      116,
+      94,
+      116,
+      159,
+      150
+     ],
+     "max_day_sec": 1.64,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 978,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      163,
+      78,
+      105,
+      116,
+      93,
+      117,
+      157,
+      149
+     ],
+     "max_day_sec": 1.6,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 944,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      157,
+      73,
+      101,
+      114,
+      88,
+      115,
+      149,
+      147
+     ],
+     "max_day_sec": 2.03,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 944,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      157,
+      73,
+      101,
+      114,
+      88,
+      115,
+      149,
+      147
+     ],
+     "max_day_sec": 1.95,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 391,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      50,
+      40,
+      38,
+      28,
+      29,
+      32,
+      38
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 391,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      50,
+      40,
+      38,
+      28,
+      29,
+      32,
+      38
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 207,
+     "servings": 391,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      136,
+      50,
+      40,
+      38,
+      28,
+      29,
+      32,
+      38
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 114.8
+  },
+  {
+   "instance": "FA_V3_hard_33",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 150,
+   "day_steps": [
+    108,
+    165,
+    86,
+    72,
+    169,
+    111,
+    186,
+    225
+   ],
+   "busy": 2,
+   "jam": 6,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 997,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      117,
+      153,
+      82,
+      75,
+      148,
+      103,
+      150,
+      169
+     ],
+     "max_day_sec": 3.38,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 997,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      114,
+      154,
+      84,
+      75,
+      148,
+      103,
+      150,
+      169
+     ],
+     "max_day_sec": 2.12,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 993,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      113,
+      153,
+      81,
+      75,
+      148,
+      102,
+      150,
+      171
+     ],
+     "max_day_sec": 2.0,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 998,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      114,
+      154,
+      83,
+      74,
+      150,
+      102,
+      150,
+      171
+     ],
+     "max_day_sec": 2.27,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 995,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      113,
+      152,
+      84,
+      75,
+      149,
+      103,
+      150,
+      169
+     ],
+     "max_day_sec": 2.45,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 951,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      112,
+      150,
+      79,
+      68,
+      141,
+      96,
+      141,
+      164
+     ],
+     "max_day_sec": 2.12,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 951,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      112,
+      150,
+      79,
+      68,
+      141,
+      96,
+      141,
+      164
+     ],
+     "max_day_sec": 2.33,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 419,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      21,
+      26,
+      23
+     ],
+     "daily_servings": [
+      81,
+      80,
+      51,
+      41,
+      68,
+      21,
+      52,
+      25
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 419,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      21,
+      26,
+      23
+     ],
+     "daily_servings": [
+      81,
+      80,
+      51,
+      41,
+      68,
+      21,
+      52,
+      25
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 200,
+     "servings": 419,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      21,
+      26,
+      23
+     ],
+     "daily_servings": [
+      81,
+      80,
+      51,
+      41,
+      68,
+      21,
+      52,
+      25
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 120.8
+  },
+  {
+   "instance": "FA_V3_hard_34",
+   "n_teams": 10,
+   "rank": 2,
+   "decided_by": "C3",
+   "fuel": 426,
+   "day_steps": [
+    153,
+    239,
+    186,
+    241,
+    209,
+    219,
+    124,
+    210
+   ],
+   "busy": 5,
+   "jam": 7,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1131,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      132,
+      169,
+      131,
+      156,
+      148,
+      148,
+      98,
+      149
+     ],
+     "max_day_sec": 3.11,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1134,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      132,
+      169,
+      132,
+      155,
+      149,
+      149,
+      100,
+      148
+     ],
+     "max_day_sec": 1.84,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1131,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      132,
+      169,
+      131,
+      156,
+      148,
+      147,
+      99,
+      149
+     ],
+     "max_day_sec": 1.88,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1130,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      132,
+      169,
+      131,
+      156,
+      148,
+      148,
+      98,
+      148
+     ],
+     "max_day_sec": 1.85,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1130,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      131,
+      169,
+      131,
+      156,
+      148,
+      147,
+      100,
+      148
+     ],
+     "max_day_sec": 1.8,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1112,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      129,
+      168,
+      131,
+      154,
+      142,
+      143,
+      99,
+      146
+     ],
+     "max_day_sec": 2.38,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 1112,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      129,
+      168,
+      131,
+      154,
+      142,
+      143,
+      99,
+      146
+     ],
+     "max_day_sec": 2.3,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 884,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      98,
+      141,
+      108,
+      120,
+      113,
+      126,
+      65,
+      113
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 884,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      98,
+      141,
+      108,
+      120,
+      113,
+      126,
+      65,
+      113
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 884,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      98,
+      141,
+      108,
+      120,
+      113,
+      126,
+      65,
+      113
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 133.2
+  },
+  {
+   "instance": "FA_V3_hard_35",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 184,
+   "day_steps": [
+    106,
+    83,
+    165,
+    250,
+    241,
+    151,
+    225,
+    69
+   ],
+   "busy": 4,
+   "jam": 9,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 944,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      94,
+      79,
+      133,
+      171,
+      156,
+      106,
+      150,
+      55
+     ],
+     "max_day_sec": 2.07,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 940,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      94,
+      78,
+      129,
+      170,
+      155,
+      109,
+      150,
+      55
+     ],
+     "max_day_sec": 1.39,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 941,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      94,
+      77,
+      131,
+      171,
+      156,
+      107,
+      150,
+      55
+     ],
+     "max_day_sec": 1.46,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 936,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      93,
+      78,
+      128,
+      170,
+      156,
+      107,
+      150,
+      54
+     ],
+     "max_day_sec": 1.75,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 939,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      94,
+      78,
+      130,
+      169,
+      156,
+      107,
+      150,
+      55
+     ],
+     "max_day_sec": 1.65,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 871,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      90,
+      73,
+      116,
+      153,
+      148,
+      101,
+      142,
+      48
+     ],
+     "max_day_sec": 1.95,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 871,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      90,
+      73,
+      116,
+      153,
+      148,
+      101,
+      142,
+      48
+     ],
+     "max_day_sec": 1.95,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 184,
+     "servings": 292,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      16,
+      24,
+      15
+     ],
+     "daily_servings": [
+      65,
+      46,
+      61,
+      36,
+      27,
+      16,
+      26,
+      15
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 184,
+     "servings": 292,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      16,
+      24,
+      15
+     ],
+     "daily_servings": [
+      65,
+      46,
+      61,
+      36,
+      27,
+      16,
+      26,
+      15
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 184,
+     "servings": 292,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      25,
+      16,
+      24,
+      15
+     ],
+     "daily_servings": [
+      65,
+      46,
+      61,
+      36,
+      27,
+      16,
+      26,
+      15
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 97.0
+  },
+  {
+   "instance": "FA_V3_hard_36",
+   "n_teams": 10,
+   "rank": 1,
+   "decided_by": "C3",
+   "fuel": 401,
+   "day_steps": [
+    164,
+    183,
+    119,
+    152,
+    77,
+    160,
+    78,
+    120
+   ],
+   "busy": 2,
+   "jam": 2,
+   "agents": 7,
+   "brands": 26,
+   "teams": [
+    {
+     "solver": "ours",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 811,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      140,
+      81,
+      113,
+      60,
+      115,
+      62,
+      92
+     ],
+     "max_day_sec": 2.1,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:11",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 810,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      140,
+      82,
+      112,
+      59,
+      114,
+      62,
+      93
+     ],
+     "max_day_sec": 1.39,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:12",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 805,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      140,
+      82,
+      113,
+      57,
+      114,
+      60,
+      91
+     ],
+     "max_day_sec": 1.49,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:13",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 805,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      140,
+      81,
+      110,
+      60,
+      114,
+      62,
+      90
+     ],
+     "max_day_sec": 1.58,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "cpp_planner:14",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 808,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      148,
+      140,
+      82,
+      111,
+      60,
+      114,
+      62,
+      91
+     ],
+     "max_day_sec": 1.64,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 786,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      147,
+      138,
+      79,
+      107,
+      56,
+      110,
+      60,
+      89
+     ],
+     "max_day_sec": 2.32,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "planner",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 786,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      147,
+      138,
+      79,
+      107,
+      56,
+      110,
+      60,
+      89
+     ],
+     "max_day_sec": 2.26,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 603,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      115,
+      107,
+      57,
+      92,
+      35,
+      88,
+      44,
+      65
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 603,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      115,
+      107,
+      57,
+      92,
+      35,
+      88,
+      44,
+      65
+     ],
+     "max_day_sec": 0.02,
+     "fallback_days": 0,
+     "capped_days": 0
+    },
+    {
+     "solver": "greedy",
+     "valid": true,
+     "distinct": 26,
+     "cumulative": 208,
+     "servings": 603,
+     "daily_types": [
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ],
+     "daily_servings": [
+      115,
+      107,
+      57,
+      92,
+      35,
+      88,
+      44,
+      65
+     ],
+     "max_day_sec": 0.01,
+     "fallback_days": 0,
+     "capped_days": 0
+    }
+   ],
+   "wall": 99.6
+  }
+ ]
+}

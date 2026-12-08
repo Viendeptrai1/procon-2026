@@ -1,0 +1,32 @@
+Final arena: 24 matches ['V1_med', 'V1_hard'], seat0=v521_v1rest {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, rivals=moderate, runner=local
+rival engine: /Users/tnhatnguyendev2805/Documents/procon-2026/src/solvers/cpp_core/libhex_engine_v50.dylib
+  FA_V1_med_01   N4  F=237 th=2/4 #1  by=tie ours=16/112/357 best_rival=cpp_planner:11 16/112/357 maxD=0.54s wall=8.2s
+  FA_V1_med_02   N4  F=240 th=2/7 #1  by=tie ours=16/112/319 best_rival=cpp_planner:11 16/112/319 maxD=0.51s wall=7.4s
+  FA_V1_med_03   N4  F=243 th=2/8 #1  by=C3  ours=16/112/259 best_rival=planner 16/112/257 maxD=0.57s wall=6.8s
+  FA_V1_med_04   N4  F= 92 th=3/8 #1  by=C3  ours=16/112/274 best_rival=cpp_planner:11 16/112/273 maxD=0.59s wall=6.6s
+  FA_V1_med_05   N4  F=131 th=2/4 #1  by=tie ours=16/112/318 best_rival=cpp_planner:11 16/112/318 maxD=0.61s wall=7.7s
+  FA_V1_med_06   N4  F=343 th=2/10 #1  by=tie ours=16/112/323 best_rival=cpp_planner:11 16/112/323 maxD=0.51s wall=7.0s
+  FA_V1_med_07   N4  F=163 th=1/4 #2  by=C3  ours=16/112/255 best_rival=cpp_planner:11 16/112/278 maxD=0.44s wall=6.7s
+  FA_V1_med_08   N4  F=218 th=4/9 #2  by=C3  ours=16/112/314 best_rival=cpp_planner:11 16/112/316 maxD=0.52s wall=8.0s
+  FA_V1_med_09   N4  F=101 th=2/4 #2  by=C3  ours=16/112/274 best_rival=cpp_planner:11 16/112/275 maxD=0.49s wall=6.7s
+  FA_V1_med_10   N4  F=207 th=2/4 #1  by=tie ours=16/112/240 best_rival=cpp_planner:11 16/112/240 maxD=0.45s wall=6.5s
+  FA_V1_med_11   N4  F=226 th=2/8 #1  by=tie ours=16/112/364 best_rival=cpp_planner:11 16/112/364 maxD=0.45s wall=8.2s
+  FA_V1_med_12   N4  F=129 th=5/8 #1  by=C3  ours=16/112/289 best_rival=cpp_planner:11 16/112/288 maxD=0.39s wall=6.3s
+  FA_V1_hard_01  N8  F=308 th=4/4 #1  by=C3  ours=24/192/489 best_rival=cpp_planner:13 24/192/488 maxD=1.04s wall=34.3s
+  FA_V1_hard_02  N8  F=146 th=5/10 #2  by=C3  ours=24/192/471 best_rival=cpp_planner:13 24/192/472 maxD=0.75s wall=27.5s
+  FA_V1_hard_03  N8  F=304 th=1/2 #3  by=C2  ours=24/190/465 best_rival=cpp_planner:13 24/191/463 maxD=0.76s wall=31.2s
+  FA_V1_hard_04  N8  F=208 th=3/7 #3  by=C3  ours=24/192/585 best_rival=cpp_planner:11 24/192/586 maxD=0.78s wall=31.6s
+  FA_V1_hard_05  N8  F=170 th=1/5 #2  by=C3  ours=24/192/531 best_rival=cpp_planner:13 24/192/532 maxD=0.89s wall=33.9s
+  FA_V1_hard_06  N8  F=549 th=3/6 #3  by=C3  ours=24/192/578 best_rival=cpp_planner:12 24/192/579 maxD=1.15s wall=36.2s
+  FA_V1_hard_07  N8  F=209 th=3/8 #2  by=C3  ours=24/192/582 best_rival=cpp_planner:11 24/192/584 maxD=1.14s wall=33.9s
+  FA_V1_hard_08  N8  F=265 th=2/7 #2  by=C3  ours=24/192/504 best_rival=cpp_planner:13 24/192/505 maxD=0.94s wall=31.6s
+  FA_V1_hard_09  N8  F=173 th=1/9 #2  by=C3  ours=24/192/471 best_rival=cpp_planner:13 24/192/472 maxD=1.34s wall=33.8s
+  FA_V1_hard_10  N8  F=192 th=5/6 #1  by=C3  ours=24/192/518 best_rival=cpp_planner:13 24/192/517 maxD=0.85s wall=31.1s
+  FA_V1_hard_11  N8  F=237 th=1/5 #2  by=C3  ours=24/192/539 best_rival=cpp_planner:12 24/192/541 maxD=0.74s wall=32.1s
+  FA_V1_hard_12  N8  F=384 th=4/5 #3  by=C3  ours=24/192/619 best_rival=cpp_planner:11 24/192/621 maxD=0.88s wall=35.8s
+
+=== v521_v1rest: matches=24 valid=24/24 #1=11 top2=20 top5=24 avg_rank=1.71 decided_by={'C3': 17, 'C2': 1, 'tie': 6} fallback_days=0 ===
+  FA_V1_hard: #1=2/12 avg_rank=2.17
+  FA_V1_med: #1=9/12 avg_rank=1.25
+elapsed 479s
+saved experiments/E061_deep_big_maps/v1rest/v521_v1rest.json
