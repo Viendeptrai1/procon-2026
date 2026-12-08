@@ -110,6 +110,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         val_root: float = 0.0,
         adaptive_depth: bool = False,
         last_day_turbo: bool = False,
+        adaptive_depth_min_cells: int = 0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -141,6 +142,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.val_alpha = float(val_alpha)
         self.val_root = float(val_root)
         self.adaptive_depth = bool(adaptive_depth)
+        # E061: deeper search pays off only on large maps; 1024 = 32x32. 0 keeps adaptive_depth on every map.
+        self.adaptive_depth_min_cells = int(adaptive_depth_min_cells)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -149,6 +152,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.start_picks: list[int] = []
         self.day_telemetry: list[dict] = []
         self._lib = build_and_load_lib(lib_path=lib_path)
+
+    def _deep(self, board: BoardConfig) -> bool:
+        """adaptive_depth on this board: on every map, or only when width x height >= adaptive_depth_min_cells."""
+        return self.adaptive_depth and board.width * board.height >= self.adaptive_depth_min_cells
 
     def _serialize_request(
         self,
@@ -281,7 +288,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             win_lim = 60.0 if raw_lim is None else float(raw_lim)
             if win_lim < 2.5:
                 return central_types
-            if self.adaptive_depth and self.kind_time >= 5.0 and win_lim >= 25.0:
+            if self._deep(board) and self.kind_time >= 5.0 and win_lim >= 25.0:
                 eff_kind_time = min(24.0, max(float(self.kind_time), 0.30 * win_lim))
             else:
                 eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
@@ -328,11 +335,12 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         is_multi = self._resolve_multi_team(day, day_state, board)
 
         day_sec = float(board.day_seconds[day]) if board.day_seconds else 30.0
-        eff_budget = max(self.budget, 0.42) if self.adaptive_depth else self.budget
+        deep = self._deep(board)
+        eff_budget = max(self.budget, 0.42) if deep else self.budget
         time_budget = self.time_limit if self.time_limit is not None else eff_budget * day_sec
 
         eff_iters = eff_beam = eff_r_iters = eff_r_beam = None
-        if self.adaptive_depth and self.iterations == 4000 and day_sec >= 20.0:
+        if deep and self.iterations == 4000 and day_sec >= 20.0:
             # E052: keep Phase 1 at proven 4000/400 on 30s (zero winner's curse!) and gentle on 45s/60s,
             # investing extra budget into stronger 3-seed Phase 2 rollout judge!
             sc = min(2.0, max(1.0, day_sec / 30.0))

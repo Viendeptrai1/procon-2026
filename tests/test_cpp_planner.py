@@ -234,3 +234,45 @@ def test_contest_2026_v3_hard_live_fake_server():
     assert all(d["final"] == "main" for d in summary["days"].values())
 
 
+
+
+def test_adaptive_depth_min_cells_gate_matches_plain_or_deep():
+    """E061: with adaptive_depth_min_cells=1024 the C++ requests equal plain v5.2.1 on a 24x24 map and
+    adaptive_depth=true on a 32x32 map, for agent-type selection and for day planning."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.core.simulator import HexudonSimulator
+
+    champ = {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True, "threads": 4, "seed": 0}
+
+    def requests_for(board, team, **extra):
+        solver = make_solver("cpp_planner", **champ, **extra)
+        seen = []
+
+        class Spy:
+            def select_types_c(self, req, buf, n):
+                seen.append(("select", bytes(req)))
+                return 0
+
+            def solve_day_c(self, req, buf, n):
+                seen.append(("day", bytes(req)))
+                return 0
+
+        solver._lib = Spy()
+        types = solver.select_agent_types(board, team.agents)
+        sim = HexudonSimulator(board, team)
+        sim.initialize_match(types)
+        solver.solve_day(0, sim.get_day_state(), board, team)
+        return seen
+
+    for tag, expect_deep in (("V3_med", False), ("V3_hard", True)):
+        _, board, team, _ = make_board(tag, 1)
+        gated = requests_for(board, team, adaptive_depth=True, adaptive_depth_min_cells=1024)
+        plain = requests_for(board, team)
+        deep = requests_for(board, team, adaptive_depth=True)
+        assert len(gated) == 2
+        assert gated == (deep if expect_deep else plain)
+        assert gated != (plain if expect_deep else deep)
