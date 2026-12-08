@@ -18,6 +18,7 @@ Trang này chỉ nói cần làm gì.
 - ⚠️ **Mỗi tài khoản chỉ được có đúng một máy, một tiến trình `play` tại một thời điểm.** Nếu hai client cùng tài khoản (ví dụ M2 và M5) cùng nộp bài, server lấy bài nộp sau cùng, nên hai bên ghi đè bài của nhau. Đội DAU đã gặp lỗi này ([repo](https://github.com/HoangLong08/Dau_procon_2)). Máy dự phòng chỉ được mở `play` khi máy chính đã tắt hẳn tiến trình của nó. Có thể đối chiếu số lần nộp thật qua `submit_count` trong `GET /actions`.
 - Chạy **tự lái** trước khi cửa sổ chọn xe mở: `python scripts/run_lab.py play --match <id>`. Lệnh này tự tham gia mọi câu vừa chuyển sang `selecting_agents` hoặc `in_progress`. Các câu có thể chạy chồng lên nhau; mỗi câu có một luồng riêng.
 - Chỉ chơi một câu: `python scripts/run_lab.py play -g <game_id>`.
+- Nếu chạy nền hoặc ghi ra file (`nohup`, `> file`), đặt `PYTHONUNBUFFERED=1` (hoặc `python3 -u`). Không có nó, các dòng `[live]` nằm trong bộ đệm tới cuối trận và ta không theo dõi được (diễn tập trên máy M5 ngày 08/12). Nhật ký `runs/<…>/events.jsonl` vẫn ghi ngay từng sự kiện.
 - Mỗi ngày, mỗi câu có một dòng `[live] day d/N: final=... score=(mới, loại, phần) safe=... main=... left Xs`.
   - `final=safe` ở nhiều ngày liên tiếp nghĩa là solver chính gặp lỗi. Xem `main_failed` hoặc `main_late` trong `runs/<thời điểm>_<câu>/events.jsonl`. Ngày đó vẫn có kế hoạch hợp lệ.
   - Có dòng `REJECTED` nghĩa là server từ chối kế hoạch. Ghi lại nguyên văn để làm bằng chứng.
