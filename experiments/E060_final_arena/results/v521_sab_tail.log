@@ -1,0 +1,9 @@
+Final arena: 2 matches ['V3_hard'], seat0=v521_sab_tail {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'sabotage_mode': 'refuel_tail', 'threads': 8, 'seed': 0}, rivals=moderate, runner=local
+rival engine: /Users/tnhatnguyendev2805/Documents/procon-2026/src/solvers/cpp_core/libhex_engine_v50.dylib
+  FA_V3_hard_11  N10 F=384 th=3/5 #3  by=C3  ours=26/208/868 best_rival=cpp_planner:14 26/208/870 maxD=4.52s wall=206.2s
+  FA_V3_hard_12  N10 F=628 th=2/8 #2  by=C3  ours=26/208/849 best_rival=cpp_planner:14 26/208/851 maxD=5.4s wall=189.6s
+
+=== v521_sab_tail: matches=2 valid=2/2 #1=0 top2=1 top5=2 avg_rank=2.50 decided_by={'C3': 2} fallback_days=0 ===
+  FA_V3_hard: #1=0/2 avg_rank=2.50
+elapsed 396s
+saved experiments/E060_final_arena/results/v521_sab_tail.json

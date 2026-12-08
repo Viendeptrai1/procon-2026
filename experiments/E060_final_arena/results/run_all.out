@@ -1,0 +1,42 @@
+== smoke test (1 small match, tiny rival budgets) ==
+Final arena: 1 matches ['V3_med'], seat0=smoke {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, rivals=fast, runner=local
+building rival engine v5.0 (edd5b72) -> /Users/tnhatnguyendev2805/Documents/procon-2026/src/solvers/cpp_core/libhex_engine_v50.dylib
+rival engine: /Users/tnhatnguyendev2805/Documents/procon-2026/src/solvers/cpp_core/libhex_engine_v50.dylib
+  FA_V3_med_01   N10 F=190 th=4/8 #2  by=C3  ours=18/126/477 best_rival=cpp_planner:12 18/126/478 maxD=1.01s wall=23.2s
+
+=== smoke: matches=1 valid=1/1 #1=0 top2=1 top5=1 avg_rank=2.00 decided_by={'C3': 1} fallback_days=0 ===
+  FA_V3_med: #1=0/1 avg_rank=2.00
+elapsed 28s
+== v521 (22:57) ==
+Final arena: 24 matches ['V3_med', 'V3_hard'], seat0=v521 {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, rivals=moderate, runner=local
+rival engine: /Users/tnhatnguyendev2805/Documents/procon-2026/src/solvers/cpp_core/libhex_engine_v50.dylib
+  FA_V3_med_01   N10 F=190 th=4/8 #4  by=C3  ours=18/126/479 best_rival=cpp_planner:11 18/126/480 maxD=0.9s wall=32.5s
+  FA_V3_med_02   N10 F=130 th=1/8 #2  by=C3  ours=18/126/432 best_rival=cpp_planner:13 18/126/433 maxD=0.83s wall=31.3s
+  FA_V3_med_03   N10 F=190 th=3/8 #2  by=C3  ours=18/126/399 best_rival=cpp_planner:13 18/126/400 maxD=0.82s wall=28.3s
+  FA_V3_med_04   N10 F=107 th=2/2 #3  by=C3  ours=18/126/406 best_rival=cpp_planner:12 18/126/407 maxD=1.25s wall=30.3s
+  FA_V3_med_05   N10 F=478 th=5/8 #2  by=C3  ours=18/126/521 best_rival=cpp_planner:12 18/126/522 maxD=0.99s wall=36.1s
+  FA_V3_med_06   N10 F=182 th=2/2 #1  by=tie ours=18/126/496 best_rival=cpp_planner:11 18/126/496 maxD=1.0s wall=39.4s
+  FA_V3_med_07   N10 F= 80 th=3/9 #3  by=C3  ours=18/126/529 best_rival=cpp_planner:13 18/126/530 maxD=1.33s wall=33.8s
+  FA_V3_med_08   N10 F=166 th=3/6 #1  by=tie ours=18/126/490 best_rival=cpp_planner:14 18/126/490 maxD=1.49s wall=39.1s
+  FA_V3_med_09   N10 F=213 th=5/9 #2  by=C3  ours=18/126/434 best_rival=cpp_planner:12 18/126/435 maxD=1.37s wall=54.9s
+  FA_V3_med_10   N10 F=328 th=1/6 #3  by=C3  ours=18/126/507 best_rival=cpp_planner:11 18/126/508 maxD=1.43s wall=53.3s
+  FA_V3_med_11   N10 F=179 th=1/10 #1  by=C3  ours=18/126/550 best_rival=cpp_planner:12 18/126/549 maxD=1.75s wall=60.0s
+  FA_V3_med_12   N10 F=242 th=5/10 #2  by=C3  ours=18/126/573 best_rival=cpp_planner:13 18/126/575 maxD=1.87s wall=64.5s
+  FA_V3_hard_01  N10 F=273 th=2/8 #1  by=C3  ours=26/208/829 best_rival=cpp_planner:13 26/208/825 maxD=3.08s wall=140.1s
+  FA_V3_hard_02  N10 F=504 th=2/2 #3  by=C3  ours=26/208/886 best_rival=cpp_planner:11 26/208/887 maxD=4.24s wall=153.4s
+  FA_V3_hard_03  N10 F=180 th=2/8 #4  by=C3  ours=26/208/770 best_rival=cpp_planner:12 26/208/774 maxD=2.76s wall=120.3s
+  FA_V3_hard_04  N10 F=456 th=4/10 #1  by=C3  ours=26/208/915 best_rival=cpp_planner:14 26/208/913 maxD=3.22s wall=145.6s
+  FA_V3_hard_05  N10 F=273 th=2/5 #1  by=C3  ours=26/208/944 best_rival=cpp_planner:13 26/208/943 maxD=3.29s wall=146.8s
+  FA_V3_hard_06  N10 F=554 th=5/8 #4  by=C3  ours=26/208/983 best_rival=cpp_planner:12 26/208/986 maxD=4.1s wall=149.2s
+  FA_V3_hard_07  N10 F=223 th=2/9 #2  by=C3  ours=26/208/773 best_rival=cpp_planner:14 26/208/775 maxD=2.55s wall=120.6s
+  FA_V3_hard_08  N10 F=290 th=1/8 #2  by=C3  ours=26/208/777 best_rival=cpp_planner:11 26/208/779 maxD=3.26s wall=138.7s
+  FA_V3_hard_09  N10 F=426 th=2/4 #1  by=C3  ours=26/208/931 best_rival=cpp_planner:12 26/208/927 maxD=3.95s wall=151.9s
+  FA_V3_hard_10  N10 F=256 th=1/9 #1  by=C3  ours=26/208/1055 best_rival=cpp_planner:14 26/208/1052 maxD=3.62s wall=157.1s
+  FA_V3_hard_11  N10 F=384 th=3/5 #3  by=C3  ours=26/208/868 best_rival=cpp_planner:14 26/208/870 maxD=5.55s wall=234.1s
+  FA_V3_hard_12  N10 F=628 th=2/8 #2  by=C3  ours=26/208/849 best_rival=cpp_planner:14 26/208/851 maxD=6.8s wall=253.6s
+
+=== v521: matches=24 valid=24/24 #1=8 top2=16 top5=24 avg_rank=2.12 decided_by={'C3': 22, 'tie': 2} fallback_days=0 ===
+  FA_V3_hard: #1=5/12 avg_rank=2.08
+  FA_V3_med: #1=3/12 avg_rank=2.17
+elapsed 2415s
+saved experiments/E060_final_arena/results/v521.json
