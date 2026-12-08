@@ -1,0 +1,8242 @@
+{
+ "git": {
+  "sha": "e224e41",
+  "dirty": true
+ },
+ "set": "ood_sealed",
+ "scenario": "N4",
+ "label": "ctrl_m2",
+ "params": {
+  "threads": 8,
+  "val_mode": 4,
+  "val_alpha": 1.5,
+  "val_root": 0.15,
+  "seed": 0
+ },
+ "rows": [
+  {
+   "instance": "OS_AR01",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 751,
+     "runtime_total": 11.2989,
+     "runtime_max_day": 1.4136,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       103
+      ],
+      [
+       20,
+       43
+      ],
+      [
+       20,
+       94
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 752,
+     "runtime_total": 11.9727,
+     "runtime_max_day": 1.6501,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       74
+      ],
+      [
+       20,
+       70
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       104
+      ],
+      [
+       20,
+       43
+      ],
+      [
+       20,
+       94
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 753,
+     "runtime_total": 11.9999,
+     "runtime_max_day": 1.4737,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       57
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       73
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       104
+      ],
+      [
+       20,
+       43
+      ],
+      [
+       20,
+       94
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 725,
+     "runtime_total": 19.3742,
+     "runtime_max_day": 2.4603,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       58
+      ],
+      [
+       20,
+       77
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       40
+      ],
+      [
+       20,
+       91
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 20,
+   "days": 10,
+   "cum_bound": 200,
+   "serv_bound": 962,
+   "wall": 67.4
+  },
+  {
+   "instance": "OS_AR02",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 290,
+     "servings": 553,
+     "runtime_total": 11.922,
+     "runtime_max_day": 2.225,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       94
+      ],
+      [
+       29,
+       54
+      ],
+      [
+       29,
+       36
+      ],
+      [
+       29,
+       42
+      ],
+      [
+       29,
+       61
+      ],
+      [
+       29,
+       34
+      ],
+      [
+       29,
+       38
+      ],
+      [
+       29,
+       76
+      ],
+      [
+       29,
+       64
+      ],
+      [
+       29,
+       54
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 290,
+     "servings": 555,
+     "runtime_total": 12.1893,
+     "runtime_max_day": 2.4403,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       94
+      ],
+      [
+       29,
+       53
+      ],
+      [
+       29,
+       30
+      ],
+      [
+       29,
+       44
+      ],
+      [
+       29,
+       61
+      ],
+      [
+       29,
+       36
+      ],
+      [
+       29,
+       41
+      ],
+      [
+       29,
+       76
+      ],
+      [
+       29,
+       65
+      ],
+      [
+       29,
+       55
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 290,
+     "servings": 557,
+     "runtime_total": 12.351,
+     "runtime_max_day": 2.4856,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       94
+      ],
+      [
+       29,
+       52
+      ],
+      [
+       29,
+       35
+      ],
+      [
+       29,
+       43
+      ],
+      [
+       29,
+       60
+      ],
+      [
+       29,
+       37
+      ],
+      [
+       29,
+       40
+      ],
+      [
+       29,
+       76
+      ],
+      [
+       29,
+       65
+      ],
+      [
+       29,
+       55
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 290,
+     "servings": 534,
+     "runtime_total": 18.0177,
+     "runtime_max_day": 3.0482,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       90
+      ],
+      [
+       29,
+       51
+      ],
+      [
+       29,
+       35
+      ],
+      [
+       29,
+       40
+      ],
+      [
+       29,
+       54
+      ],
+      [
+       29,
+       37
+      ],
+      [
+       29,
+       39
+      ],
+      [
+       29,
+       71
+      ],
+      [
+       29,
+       62
+      ],
+      [
+       29,
+       55
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 29,
+   "days": 10,
+   "cum_bound": 290,
+   "serv_bound": 860,
+   "wall": 66.1
+  },
+  {
+   "instance": "OS_AR03",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 813,
+     "runtime_total": 12.2125,
+     "runtime_max_day": 2.1141,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       105
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       95
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       99
+      ],
+      [
+       18,
+       94
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 812,
+     "runtime_total": 11.7718,
+     "runtime_max_day": 2.1676,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       105
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       99
+      ],
+      [
+       18,
+       92
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 813,
+     "runtime_total": 12.445,
+     "runtime_max_day": 2.1723,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       105
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       96
+      ],
+      [
+       18,
+       104
+      ],
+      [
+       18,
+       100
+      ],
+      [
+       18,
+       92
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 774,
+     "runtime_total": 19.6189,
+     "runtime_max_day": 2.8785,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       102
+      ],
+      [
+       18,
+       100
+      ],
+      [
+       18,
+       92
+      ],
+      [
+       18,
+       54
+      ],
+      [
+       18,
+       56
+      ],
+      [
+       18,
+       91
+      ],
+      [
+       18,
+       94
+      ],
+      [
+       18,
+       95
+      ],
+      [
+       18,
+       90
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 18,
+   "days": 9,
+   "cum_bound": 162,
+   "serv_bound": 920,
+   "wall": 64.0
+  },
+  {
+   "instance": "OS_AR04",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 175,
+     "servings": 411,
+     "runtime_total": 7.367,
+     "runtime_max_day": 1.7009,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       91
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       48
+      ],
+      [
+       25,
+       71
+      ],
+      [
+       25,
+       58
+      ],
+      [
+       25,
+       44
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 175,
+     "servings": 411,
+     "runtime_total": 7.8201,
+     "runtime_max_day": 1.8702,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       91
+      ],
+      [
+       25,
+       46
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       48
+      ],
+      [
+       25,
+       70
+      ],
+      [
+       25,
+       59
+      ],
+      [
+       25,
+       45
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 175,
+     "servings": 412,
+     "runtime_total": 7.7743,
+     "runtime_max_day": 1.8713,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       91
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       48
+      ],
+      [
+       25,
+       71
+      ],
+      [
+       25,
+       59
+      ],
+      [
+       25,
+       44
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 175,
+     "servings": 403,
+     "runtime_total": 9.3816,
+     "runtime_max_day": 1.9903,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       90
+      ],
+      [
+       25,
+       46
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       46
+      ],
+      [
+       25,
+       70
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       42
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 25,
+   "days": 7,
+   "cum_bound": 175,
+   "serv_bound": 549,
+   "wall": 38.7
+  },
+  {
+   "instance": "OS_AR05",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 735,
+     "runtime_total": 15.0961,
+     "runtime_max_day": 2.2675,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       76
+      ],
+      [
+       20,
+       55
+      ],
+      [
+       20,
+       76
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       73
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 732,
+     "runtime_total": 15.6395,
+     "runtime_max_day": 2.2939,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       55
+      ],
+      [
+       20,
+       76
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       91
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       72
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 733,
+     "runtime_total": 15.7649,
+     "runtime_max_day": 2.2765,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       48
+      ],
+      [
+       20,
+       75
+      ],
+      [
+       20,
+       55
+      ],
+      [
+       20,
+       76
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       87
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       73
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 200,
+     "servings": 691,
+     "runtime_total": 20.1608,
+     "runtime_max_day": 2.769,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       44
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       72
+      ],
+      [
+       20,
+       81
+      ],
+      [
+       20,
+       80
+      ],
+      [
+       20,
+       83
+      ],
+      [
+       20,
+       62
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       72
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 20,
+   "days": 10,
+   "cum_bound": 200,
+   "serv_bound": 956,
+   "wall": 78.3
+  },
+  {
+   "instance": "OS_AR06",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 452,
+     "runtime_total": 9.6364,
+     "runtime_max_day": 1.8131,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       64
+      ],
+      [
+       24,
+       62
+      ],
+      [
+       24,
+       52
+      ],
+      [
+       24,
+       43
+      ],
+      [
+       24,
+       71
+      ],
+      [
+       24,
+       45
+      ],
+      [
+       24,
+       58
+      ],
+      [
+       24,
+       57
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 456,
+     "runtime_total": 10.5513,
+     "runtime_max_day": 1.8189,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       66
+      ],
+      [
+       24,
+       62
+      ],
+      [
+       24,
+       52
+      ],
+      [
+       24,
+       42
+      ],
+      [
+       24,
+       71
+      ],
+      [
+       24,
+       45
+      ],
+      [
+       24,
+       58
+      ],
+      [
+       24,
+       60
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 452,
+     "runtime_total": 10.131,
+     "runtime_max_day": 1.8223,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       65
+      ],
+      [
+       24,
+       62
+      ],
+      [
+       24,
+       51
+      ],
+      [
+       24,
+       43
+      ],
+      [
+       24,
+       69
+      ],
+      [
+       24,
+       45
+      ],
+      [
+       24,
+       58
+      ],
+      [
+       24,
+       59
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 425,
+     "runtime_total": 8.9174,
+     "runtime_max_day": 1.4706,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       61
+      ],
+      [
+       24,
+       56
+      ],
+      [
+       24,
+       50
+      ],
+      [
+       24,
+       41
+      ],
+      [
+       24,
+       67
+      ],
+      [
+       24,
+       43
+      ],
+      [
+       24,
+       55
+      ],
+      [
+       24,
+       52
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 24,
+   "days": 8,
+   "cum_bound": 192,
+   "serv_bound": 635,
+   "wall": 45.0
+  },
+  {
+   "instance": "OS_AR07",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 230,
+     "servings": 828,
+     "runtime_total": 16.0109,
+     "runtime_max_day": 2.2273,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       65
+      ],
+      [
+       23,
+       87
+      ],
+      [
+       23,
+       108
+      ],
+      [
+       23,
+       59
+      ],
+      [
+       23,
+       99
+      ],
+      [
+       23,
+       107
+      ],
+      [
+       23,
+       47
+      ],
+      [
+       23,
+       98
+      ],
+      [
+       23,
+       75
+      ],
+      [
+       23,
+       83
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 230,
+     "servings": 831,
+     "runtime_total": 16.1757,
+     "runtime_max_day": 2.0604,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       65
+      ],
+      [
+       23,
+       87
+      ],
+      [
+       23,
+       108
+      ],
+      [
+       23,
+       59
+      ],
+      [
+       23,
+       100
+      ],
+      [
+       23,
+       105
+      ],
+      [
+       23,
+       48
+      ],
+      [
+       23,
+       100
+      ],
+      [
+       23,
+       75
+      ],
+      [
+       23,
+       84
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 230,
+     "servings": 827,
+     "runtime_total": 15.8587,
+     "runtime_max_day": 2.0532,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       65
+      ],
+      [
+       23,
+       87
+      ],
+      [
+       23,
+       108
+      ],
+      [
+       23,
+       60
+      ],
+      [
+       23,
+       99
+      ],
+      [
+       23,
+       107
+      ],
+      [
+       23,
+       47
+      ],
+      [
+       23,
+       97
+      ],
+      [
+       23,
+       75
+      ],
+      [
+       23,
+       82
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 230,
+     "servings": 802,
+     "runtime_total": 22.8897,
+     "runtime_max_day": 2.7272,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       65
+      ],
+      [
+       23,
+       82
+      ],
+      [
+       23,
+       103
+      ],
+      [
+       23,
+       55
+      ],
+      [
+       23,
+       98
+      ],
+      [
+       23,
+       99
+      ],
+      [
+       23,
+       45
+      ],
+      [
+       23,
+       98
+      ],
+      [
+       23,
+       74
+      ],
+      [
+       23,
+       83
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 23,
+   "days": 10,
+   "cum_bound": 230,
+   "serv_bound": 1024,
+   "wall": 85.2
+  },
+  {
+   "instance": "OS_AR08",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 199,
+     "servings": 364,
+     "runtime_total": 6.4439,
+     "runtime_max_day": 1.0977,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       45
+      ],
+      [
+       25,
+       64
+      ],
+      [
+       25,
+       38
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       25,
+       50
+      ],
+      [
+       25,
+       60
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 199,
+     "servings": 357,
+     "runtime_total": 6.9868,
+     "runtime_max_day": 1.1305,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       46
+      ],
+      [
+       25,
+       63
+      ],
+      [
+       25,
+       26
+      ],
+      [
+       25,
+       56
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       29
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       60
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 199,
+     "servings": 359,
+     "runtime_total": 6.8786,
+     "runtime_max_day": 1.1458,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       45
+      ],
+      [
+       25,
+       63
+      ],
+      [
+       25,
+       27
+      ],
+      [
+       25,
+       56
+      ],
+      [
+       24,
+       26
+      ],
+      [
+       25,
+       29
+      ],
+      [
+       25,
+       52
+      ],
+      [
+       25,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 197,
+     "servings": 361,
+     "runtime_total": 12.9024,
+     "runtime_max_day": 2.847,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       60
+      ],
+      [
+       25,
+       39
+      ],
+      [
+       25,
+       54
+      ],
+      [
+       23,
+       24
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       25,
+       50
+      ],
+      [
+       25,
+       60
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 25,
+   "days": 8,
+   "cum_bound": 200,
+   "serv_bound": 534,
+   "wall": 37.7
+  },
+  {
+   "instance": "OS_AR09",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 546,
+     "runtime_total": 7.3933,
+     "runtime_max_day": 1.7264,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       100
+      ],
+      [
+       16,
+       39
+      ],
+      [
+       16,
+       45
+      ],
+      [
+       16,
+       99
+      ],
+      [
+       16,
+       94
+      ],
+      [
+       16,
+       90
+      ],
+      [
+       16,
+       79
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 553,
+     "runtime_total": 7.5033,
+     "runtime_max_day": 2.0411,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       100
+      ],
+      [
+       16,
+       39
+      ],
+      [
+       16,
+       45
+      ],
+      [
+       16,
+       105
+      ],
+      [
+       16,
+       94
+      ],
+      [
+       16,
+       90
+      ],
+      [
+       16,
+       80
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 552,
+     "runtime_total": 7.6449,
+     "runtime_max_day": 2.0401,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       100
+      ],
+      [
+       16,
+       40
+      ],
+      [
+       16,
+       46
+      ],
+      [
+       16,
+       102
+      ],
+      [
+       16,
+       94
+      ],
+      [
+       16,
+       90
+      ],
+      [
+       16,
+       80
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 112,
+     "servings": 433,
+     "runtime_total": 8.4962,
+     "runtime_max_day": 1.663,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       85
+      ],
+      [
+       16,
+       36
+      ],
+      [
+       16,
+       31
+      ],
+      [
+       16,
+       66
+      ],
+      [
+       16,
+       72
+      ],
+      [
+       16,
+       68
+      ],
+      [
+       16,
+       75
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 16,
+   "days": 7,
+   "cum_bound": 112,
+   "serv_bound": 745,
+   "wall": 36.7
+  },
+  {
+   "instance": "OS_AR10",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 159,
+     "servings": 266,
+     "runtime_total": 4.1503,
+     "runtime_max_day": 0.9474,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       54
+      ],
+      [
+       22,
+       25
+      ],
+      [
+       22,
+       25
+      ],
+      [
+       23,
+       30
+      ],
+      [
+       23,
+       54
+      ],
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       50
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 159,
+     "servings": 266,
+     "runtime_total": 4.7137,
+     "runtime_max_day": 1.0539,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       54
+      ],
+      [
+       22,
+       25
+      ],
+      [
+       22,
+       25
+      ],
+      [
+       23,
+       30
+      ],
+      [
+       23,
+       54
+      ],
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       50
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 159,
+     "servings": 260,
+     "runtime_total": 4.642,
+     "runtime_max_day": 1.0543,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       53
+      ],
+      [
+       22,
+       23
+      ],
+      [
+       22,
+       23
+      ],
+      [
+       23,
+       31
+      ],
+      [
+       23,
+       53
+      ],
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       49
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 23,
+     "cumulative": 158,
+     "servings": 252,
+     "runtime_total": 8.4009,
+     "runtime_max_day": 1.8187,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       23,
+       50
+      ],
+      [
+       22,
+       24
+      ],
+      [
+       21,
+       24
+      ],
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       51
+      ],
+      [
+       23,
+       29
+      ],
+      [
+       23,
+       46
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 23,
+   "days": 7,
+   "cum_bound": 161,
+   "serv_bound": 368,
+   "wall": 25.5
+  },
+  {
+   "instance": "OS_CH01",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 744,
+     "runtime_total": 14.6754,
+     "runtime_max_day": 2.8023,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       105
+      ],
+      [
+       24,
+       103
+      ],
+      [
+       24,
+       79
+      ],
+      [
+       24,
+       59
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       99
+      ],
+      [
+       24,
+       74
+      ],
+      [
+       24,
+       99
+      ],
+      [
+       24,
+       49
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 744,
+     "runtime_total": 15.0253,
+     "runtime_max_day": 2.8461,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       105
+      ],
+      [
+       24,
+       103
+      ],
+      [
+       24,
+       79
+      ],
+      [
+       24,
+       59
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       99
+      ],
+      [
+       24,
+       73
+      ],
+      [
+       24,
+       98
+      ],
+      [
+       24,
+       51
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 743,
+     "runtime_total": 15.18,
+     "runtime_max_day": 2.8669,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       105
+      ],
+      [
+       24,
+       103
+      ],
+      [
+       24,
+       79
+      ],
+      [
+       24,
+       59
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       97
+      ],
+      [
+       24,
+       74
+      ],
+      [
+       24,
+       98
+      ],
+      [
+       24,
+       51
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 720,
+     "runtime_total": 16.0629,
+     "runtime_max_day": 2.3263,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       102
+      ],
+      [
+       24,
+       101
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       59
+      ],
+      [
+       24,
+       74
+      ],
+      [
+       24,
+       94
+      ],
+      [
+       24,
+       69
+      ],
+      [
+       24,
+       95
+      ],
+      [
+       24,
+       49
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 24,
+   "days": 9,
+   "cum_bound": 216,
+   "serv_bound": 884,
+   "wall": 73.2
+  },
+  {
+   "instance": "OS_CH02",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 234,
+     "servings": 633,
+     "runtime_total": 8.7273,
+     "runtime_max_day": 1.4144,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       46
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       68
+      ],
+      [
+       26,
+       83
+      ],
+      [
+       26,
+       45
+      ],
+      [
+       26,
+       76
+      ],
+      [
+       26,
+       83
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       64
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 234,
+     "servings": 634,
+     "runtime_total": 9.1039,
+     "runtime_max_day": 1.51,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       46
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       67
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       45
+      ],
+      [
+       26,
+       76
+      ],
+      [
+       26,
+       83
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 234,
+     "servings": 634,
+     "runtime_total": 9.1593,
+     "runtime_max_day": 1.5741,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       46
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       67
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       45
+      ],
+      [
+       26,
+       76
+      ],
+      [
+       26,
+       83
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 234,
+     "servings": 603,
+     "runtime_total": 15.022,
+     "runtime_max_day": 2.3525,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       40
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       61
+      ],
+      [
+       26,
+       80
+      ],
+      [
+       26,
+       43
+      ],
+      [
+       26,
+       72
+      ],
+      [
+       26,
+       78
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       26,
+       61
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 26,
+   "days": 9,
+   "cum_bound": 234,
+   "serv_bound": 703,
+   "wall": 46.7
+  },
+  {
+   "instance": "OS_CH03",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 190,
+     "servings": 681,
+     "runtime_total": 9.4897,
+     "runtime_max_day": 1.1785,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       42
+      ],
+      [
+       19,
+       61
+      ],
+      [
+       19,
+       57
+      ],
+      [
+       19,
+       87
+      ],
+      [
+       19,
+       63
+      ],
+      [
+       19,
+       75
+      ],
+      [
+       19,
+       82
+      ],
+      [
+       19,
+       66
+      ],
+      [
+       19,
+       78
+      ],
+      [
+       19,
+       70
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 190,
+     "servings": 684,
+     "runtime_total": 10.371,
+     "runtime_max_day": 1.2613,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       43
+      ],
+      [
+       19,
+       62
+      ],
+      [
+       19,
+       57
+      ],
+      [
+       19,
+       86
+      ],
+      [
+       19,
+       65
+      ],
+      [
+       19,
+       75
+      ],
+      [
+       19,
+       82
+      ],
+      [
+       19,
+       66
+      ],
+      [
+       19,
+       79
+      ],
+      [
+       19,
+       69
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 190,
+     "servings": 680,
+     "runtime_total": 10.4095,
+     "runtime_max_day": 1.2895,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       43
+      ],
+      [
+       19,
+       62
+      ],
+      [
+       19,
+       57
+      ],
+      [
+       19,
+       87
+      ],
+      [
+       19,
+       63
+      ],
+      [
+       19,
+       75
+      ],
+      [
+       19,
+       81
+      ],
+      [
+       19,
+       65
+      ],
+      [
+       19,
+       78
+      ],
+      [
+       19,
+       69
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 190,
+     "servings": 663,
+     "runtime_total": 14.2485,
+     "runtime_max_day": 1.7438,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       41
+      ],
+      [
+       19,
+       61
+      ],
+      [
+       19,
+       53
+      ],
+      [
+       19,
+       86
+      ],
+      [
+       19,
+       61
+      ],
+      [
+       19,
+       75
+      ],
+      [
+       19,
+       80
+      ],
+      [
+       19,
+       63
+      ],
+      [
+       19,
+       76
+      ],
+      [
+       19,
+       67
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 19,
+   "days": 10,
+   "cum_bound": 190,
+   "serv_bound": 891,
+   "wall": 54.5
+  },
+  {
+   "instance": "OS_CH04",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 220,
+     "servings": 931,
+     "runtime_total": 16.126,
+     "runtime_max_day": 2.9245,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       80
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       91
+      ],
+      [
+       22,
+       108
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       62
+      ],
+      [
+       22,
+       70
+      ],
+      [
+       22,
+       82
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 220,
+     "servings": 932,
+     "runtime_total": 16.9156,
+     "runtime_max_day": 3.024,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       80
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       94
+      ],
+      [
+       22,
+       108
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       59
+      ],
+      [
+       22,
+       70
+      ],
+      [
+       22,
+       83
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 220,
+     "servings": 931,
+     "runtime_total": 16.1195,
+     "runtime_max_day": 2.9372,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       80
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       91
+      ],
+      [
+       22,
+       108
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       103
+      ],
+      [
+       22,
+       116
+      ],
+      [
+       22,
+       60
+      ],
+      [
+       22,
+       70
+      ],
+      [
+       22,
+       84
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 220,
+     "servings": 887,
+     "runtime_total": 21.7069,
+     "runtime_max_day": 2.949,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       82
+      ],
+      [
+       22,
+       114
+      ],
+      [
+       22,
+       89
+      ],
+      [
+       22,
+       105
+      ],
+      [
+       22,
+       95
+      ],
+      [
+       22,
+       97
+      ],
+      [
+       22,
+       112
+      ],
+      [
+       22,
+       47
+      ],
+      [
+       22,
+       68
+      ],
+      [
+       22,
+       78
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 22,
+   "days": 10,
+   "cum_bound": 220,
+   "serv_bound": 1061,
+   "wall": 84.3
+  },
+  {
+   "instance": "OS_CH05",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 547,
+     "runtime_total": 7.5231,
+     "runtime_max_day": 1.0962,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       50
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       47
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 547,
+     "runtime_total": 8.0919,
+     "runtime_max_day": 1.1942,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       50
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       47
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 548,
+     "runtime_total": 8.0193,
+     "runtime_max_day": 1.189,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       50
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       48
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 543,
+     "runtime_total": 11.1851,
+     "runtime_max_day": 1.4254,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       61
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       51
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       61
+      ],
+      [
+       18,
+       47
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       65
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 18,
+   "days": 9,
+   "cum_bound": 162,
+   "serv_bound": 585,
+   "wall": 39.2
+  },
+  {
+   "instance": "OS_CH06",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 144,
+     "servings": 455,
+     "runtime_total": 5.9588,
+     "runtime_max_day": 1.1085,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       38
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       51
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       38
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 144,
+     "servings": 454,
+     "runtime_total": 6.1881,
+     "runtime_max_day": 1.1494,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       38
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       51
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       36
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 144,
+     "servings": 453,
+     "runtime_total": 6.2167,
+     "runtime_max_day": 1.1492,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       37
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       51
+      ],
+      [
+       18,
+       72
+      ],
+      [
+       18,
+       36
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 144,
+     "servings": 425,
+     "runtime_total": 8.8999,
+     "runtime_max_day": 1.4406,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       58
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       39
+      ],
+      [
+       18,
+       65
+      ],
+      [
+       18,
+       53
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       64
+      ],
+      [
+       18,
+       38
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 18,
+   "days": 8,
+   "cum_bound": 144,
+   "serv_bound": 543,
+   "wall": 30.5
+  },
+  {
+   "instance": "OS_CH07",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 198,
+     "servings": 609,
+     "runtime_total": 8.2486,
+     "runtime_max_day": 1.2049,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       69
+      ],
+      [
+       22,
+       66
+      ],
+      [
+       22,
+       69
+      ],
+      [
+       22,
+       83
+      ],
+      [
+       22,
+       71
+      ],
+      [
+       22,
+       70
+      ],
+      [
+       22,
+       80
+      ],
+      [
+       22,
+       60
+      ],
+      [
+       22,
+       41
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 198,
+     "servings": 615,
+     "runtime_total": 9.0926,
+     "runtime_max_day": 1.4243,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       73
+      ],
+      [
+       22,
+       66
+      ],
+      [
+       22,
+       69
+      ],
+      [
+       22,
+       83
+      ],
+      [
+       22,
+       71
+      ],
+      [
+       22,
+       71
+      ],
+      [
+       22,
+       81
+      ],
+      [
+       22,
+       59
+      ],
+      [
+       22,
+       42
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 198,
+     "servings": 617,
+     "runtime_total": 9.3884,
+     "runtime_max_day": 1.4695,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       73
+      ],
+      [
+       22,
+       66
+      ],
+      [
+       22,
+       69
+      ],
+      [
+       22,
+       83
+      ],
+      [
+       22,
+       72
+      ],
+      [
+       22,
+       70
+      ],
+      [
+       22,
+       82
+      ],
+      [
+       22,
+       59
+      ],
+      [
+       22,
+       43
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 22,
+     "cumulative": 198,
+     "servings": 590,
+     "runtime_total": 14.929,
+     "runtime_max_day": 1.9993,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       22,
+       67
+      ],
+      [
+       22,
+       64
+      ],
+      [
+       22,
+       65
+      ],
+      [
+       22,
+       79
+      ],
+      [
+       22,
+       68
+      ],
+      [
+       22,
+       71
+      ],
+      [
+       22,
+       80
+      ],
+      [
+       22,
+       57
+      ],
+      [
+       22,
+       39
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 22,
+   "days": 9,
+   "cum_bound": 198,
+   "serv_bound": 835,
+   "wall": 51.2
+  },
+  {
+   "instance": "OS_CH08",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 171,
+     "servings": 716,
+     "runtime_total": 11.099,
+     "runtime_max_day": 1.6678,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       95
+      ],
+      [
+       19,
+       83
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       64
+      ],
+      [
+       19,
+       63
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       84
+      ],
+      [
+       19,
+       80
+      ],
+      [
+       19,
+       71
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 171,
+     "servings": 714,
+     "runtime_total": 10.832,
+     "runtime_max_day": 1.5242,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       95
+      ],
+      [
+       19,
+       84
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       62
+      ],
+      [
+       19,
+       62
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       84
+      ],
+      [
+       19,
+       80
+      ],
+      [
+       19,
+       71
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 171,
+     "servings": 715,
+     "runtime_total": 11.1831,
+     "runtime_max_day": 1.5495,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       94
+      ],
+      [
+       19,
+       83
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       64
+      ],
+      [
+       19,
+       63
+      ],
+      [
+       19,
+       88
+      ],
+      [
+       19,
+       84
+      ],
+      [
+       19,
+       80
+      ],
+      [
+       19,
+       71
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 171,
+     "servings": 649,
+     "runtime_total": 12.7122,
+     "runtime_max_day": 1.8044,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       83
+      ],
+      [
+       19,
+       78
+      ],
+      [
+       19,
+       81
+      ],
+      [
+       19,
+       60
+      ],
+      [
+       19,
+       56
+      ],
+      [
+       19,
+       77
+      ],
+      [
+       19,
+       77
+      ],
+      [
+       19,
+       73
+      ],
+      [
+       19,
+       64
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 19,
+   "days": 9,
+   "cum_bound": 171,
+   "serv_bound": 836,
+   "wall": 51.8
+  },
+  {
+   "instance": "OS_CH09",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 549,
+     "runtime_total": 7.9506,
+     "runtime_max_day": 1.3723,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       92
+      ],
+      [
+       18,
+       51
+      ],
+      [
+       18,
+       55
+      ],
+      [
+       18,
+       48
+      ],
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       93
+      ],
+      [
+       18,
+       42
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 546,
+     "runtime_total": 8.4969,
+     "runtime_max_day": 1.3701,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       92
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       55
+      ],
+      [
+       18,
+       47
+      ],
+      [
+       18,
+       63
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       93
+      ],
+      [
+       18,
+       41
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 548,
+     "runtime_total": 8.4955,
+     "runtime_max_day": 1.3899,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       92
+      ],
+      [
+       18,
+       50
+      ],
+      [
+       18,
+       55
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       62
+      ],
+      [
+       18,
+       57
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       93
+      ],
+      [
+       18,
+       41
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 18,
+     "cumulative": 162,
+     "servings": 532,
+     "runtime_total": 11.9526,
+     "runtime_max_day": 1.9253,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       18,
+       91
+      ],
+      [
+       18,
+       49
+      ],
+      [
+       18,
+       53
+      ],
+      [
+       18,
+       46
+      ],
+      [
+       18,
+       59
+      ],
+      [
+       18,
+       56
+      ],
+      [
+       18,
+       46
+      ],
+      [
+       18,
+       91
+      ],
+      [
+       18,
+       41
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 18,
+   "days": 9,
+   "cum_bound": 162,
+   "serv_bound": 708,
+   "wall": 44.1
+  },
+  {
+   "instance": "OS_CH10",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 168,
+     "servings": 647,
+     "runtime_total": 11.4533,
+     "runtime_max_day": 2.2843,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       120
+      ],
+      [
+       24,
+       111
+      ],
+      [
+       24,
+       54
+      ],
+      [
+       24,
+       91
+      ],
+      [
+       24,
+       107
+      ],
+      [
+       24,
+       97
+      ],
+      [
+       24,
+       67
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 168,
+     "servings": 645,
+     "runtime_total": 10.8254,
+     "runtime_max_day": 2.1237,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       121
+      ],
+      [
+       24,
+       110
+      ],
+      [
+       24,
+       54
+      ],
+      [
+       24,
+       91
+      ],
+      [
+       24,
+       107
+      ],
+      [
+       24,
+       95
+      ],
+      [
+       24,
+       67
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 168,
+     "servings": 646,
+     "runtime_total": 11.229,
+     "runtime_max_day": 2.1548,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       121
+      ],
+      [
+       24,
+       111
+      ],
+      [
+       24,
+       54
+      ],
+      [
+       24,
+       91
+      ],
+      [
+       24,
+       106
+      ],
+      [
+       24,
+       96
+      ],
+      [
+       24,
+       67
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 168,
+     "servings": 607,
+     "runtime_total": 12.6686,
+     "runtime_max_day": 2.9649,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       118
+      ],
+      [
+       24,
+       107
+      ],
+      [
+       24,
+       49
+      ],
+      [
+       24,
+       82
+      ],
+      [
+       24,
+       95
+      ],
+      [
+       24,
+       91
+      ],
+      [
+       24,
+       65
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 24,
+   "days": 7,
+   "cum_bound": 168,
+   "serv_bound": 795,
+   "wall": 55.0
+  },
+  {
+   "instance": "OS_CL01",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 259,
+     "servings": 566,
+     "runtime_total": 9.1888,
+     "runtime_max_day": 1.791,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       90
+      ],
+      [
+       26,
+       30
+      ],
+      [
+       26,
+       78
+      ],
+      [
+       26,
+       42
+      ],
+      [
+       26,
+       78
+      ],
+      [
+       26,
+       33
+      ],
+      [
+       26,
+       75
+      ],
+      [
+       26,
+       30
+      ],
+      [
+       26,
+       81
+      ],
+      [
+       25,
+       29
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 259,
+     "servings": 585,
+     "runtime_total": 9.7098,
+     "runtime_max_day": 1.815,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       90
+      ],
+      [
+       26,
+       30
+      ],
+      [
+       26,
+       77
+      ],
+      [
+       26,
+       44
+      ],
+      [
+       26,
+       80
+      ],
+      [
+       26,
+       35
+      ],
+      [
+       26,
+       77
+      ],
+      [
+       26,
+       45
+      ],
+      [
+       26,
+       78
+      ],
+      [
+       25,
+       29
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 259,
+     "servings": 588,
+     "runtime_total": 10.1328,
+     "runtime_max_day": 1.8311,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       90
+      ],
+      [
+       26,
+       30
+      ],
+      [
+       26,
+       77
+      ],
+      [
+       26,
+       41
+      ],
+      [
+       26,
+       80
+      ],
+      [
+       26,
+       35
+      ],
+      [
+       26,
+       77
+      ],
+      [
+       26,
+       45
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       25,
+       29
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 26,
+     "cumulative": 248,
+     "servings": 550,
+     "runtime_total": 19.2491,
+     "runtime_max_day": 4.0271,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       26,
+       88
+      ],
+      [
+       25,
+       35
+      ],
+      [
+       26,
+       75
+      ],
+      [
+       26,
+       38
+      ],
+      [
+       26,
+       77
+      ],
+      [
+       25,
+       29
+      ],
+      [
+       26,
+       70
+      ],
+      [
+       26,
+       36
+      ],
+      [
+       26,
+       82
+      ],
+      [
+       16,
+       20
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 26,
+   "days": 10,
+   "cum_bound": 260,
+   "serv_bound": 819,
+   "wall": 54.1
+  },
+  {
+   "instance": "OS_CL02",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 658,
+     "runtime_total": 11.5198,
+     "runtime_max_day": 2.3585,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       112
+      ],
+      [
+       24,
+       64
+      ],
+      [
+       24,
+       102
+      ],
+      [
+       24,
+       57
+      ],
+      [
+       24,
+       111
+      ],
+      [
+       24,
+       42
+      ],
+      [
+       24,
+       109
+      ],
+      [
+       24,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 652,
+     "runtime_total": 12.1468,
+     "runtime_max_day": 2.6912,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       112
+      ],
+      [
+       24,
+       61
+      ],
+      [
+       24,
+       102
+      ],
+      [
+       24,
+       57
+      ],
+      [
+       24,
+       111
+      ],
+      [
+       24,
+       39
+      ],
+      [
+       24,
+       109
+      ],
+      [
+       24,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 653,
+     "runtime_total": 12.2305,
+     "runtime_max_day": 2.5834,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       112
+      ],
+      [
+       24,
+       62
+      ],
+      [
+       24,
+       102
+      ],
+      [
+       24,
+       57
+      ],
+      [
+       24,
+       110
+      ],
+      [
+       24,
+       41
+      ],
+      [
+       24,
+       108
+      ],
+      [
+       24,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 614,
+     "runtime_total": 14.7951,
+     "runtime_max_day": 2.5839,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       106
+      ],
+      [
+       24,
+       60
+      ],
+      [
+       24,
+       99
+      ],
+      [
+       24,
+       49
+      ],
+      [
+       24,
+       105
+      ],
+      [
+       24,
+       37
+      ],
+      [
+       24,
+       105
+      ],
+      [
+       24,
+       53
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 24,
+   "days": 8,
+   "cum_bound": 192,
+   "serv_bound": 832,
+   "wall": 59.1
+  },
+  {
+   "instance": "OS_CL03",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 570,
+     "runtime_total": 7.2186,
+     "runtime_max_day": 1.5863,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       82
+      ],
+      [
+       21,
+       33
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       31
+      ],
+      [
+       21,
+       80
+      ],
+      [
+       21,
+       51
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       36
+      ],
+      [
+       21,
+       77
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 567,
+     "runtime_total": 7.592,
+     "runtime_max_day": 1.4589,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       82
+      ],
+      [
+       21,
+       35
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       30
+      ],
+      [
+       21,
+       81
+      ],
+      [
+       21,
+       49
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       34
+      ],
+      [
+       21,
+       76
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 573,
+     "runtime_total": 7.5449,
+     "runtime_max_day": 1.4655,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       83
+      ],
+      [
+       21,
+       35
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       30
+      ],
+      [
+       21,
+       80
+      ],
+      [
+       21,
+       51
+      ],
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       36
+      ],
+      [
+       21,
+       78
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 188,
+     "servings": 559,
+     "runtime_total": 17.3755,
+     "runtime_max_day": 3.0792,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       81
+      ],
+      [
+       21,
+       35
+      ],
+      [
+       21,
+       88
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       21,
+       78
+      ],
+      [
+       21,
+       50
+      ],
+      [
+       21,
+       87
+      ],
+      [
+       21,
+       30
+      ],
+      [
+       21,
+       76
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 21,
+   "days": 9,
+   "cum_bound": 189,
+   "serv_bound": 733,
+   "wall": 44.4
+  },
+  {
+   "instance": "OS_CL04",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 160,
+     "servings": 648,
+     "runtime_total": 8.7782,
+     "runtime_max_day": 1.7043,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       111
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       93
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       112
+      ],
+      [
+       20,
+       33
+      ],
+      [
+       20,
+       97
+      ],
+      [
+       20,
+       63
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 160,
+     "servings": 652,
+     "runtime_total": 9.3061,
+     "runtime_max_day": 1.867,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       112
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       20,
+       93
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       111
+      ],
+      [
+       20,
+       34
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       64
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 160,
+     "servings": 646,
+     "runtime_total": 9.315,
+     "runtime_max_day": 1.8384,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       112
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       71
+      ],
+      [
+       20,
+       107
+      ],
+      [
+       20,
+       43
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       59
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 158,
+     "servings": 620,
+     "runtime_total": 17.3563,
+     "runtime_max_day": 4.4561,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       106
+      ],
+      [
+       20,
+       66
+      ],
+      [
+       20,
+       92
+      ],
+      [
+       20,
+       69
+      ],
+      [
+       20,
+       97
+      ],
+      [
+       18,
+       38
+      ],
+      [
+       20,
+       96
+      ],
+      [
+       20,
+       56
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 20,
+   "days": 8,
+   "cum_bound": 160,
+   "serv_bound": 836,
+   "wall": 50.2
+  },
+  {
+   "instance": "OS_CL05",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 210,
+     "servings": 821,
+     "runtime_total": 11.1016,
+     "runtime_max_day": 1.7572,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       106
+      ],
+      [
+       21,
+       63
+      ],
+      [
+       21,
+       112
+      ],
+      [
+       21,
+       46
+      ],
+      [
+       21,
+       104
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       107
+      ],
+      [
+       21,
+       60
+      ],
+      [
+       21,
+       106
+      ],
+      [
+       21,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 210,
+     "servings": 817,
+     "runtime_total": 11.647,
+     "runtime_max_day": 1.6955,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       105
+      ],
+      [
+       21,
+       68
+      ],
+      [
+       21,
+       109
+      ],
+      [
+       21,
+       47
+      ],
+      [
+       21,
+       102
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       112
+      ],
+      [
+       21,
+       51
+      ],
+      [
+       21,
+       107
+      ],
+      [
+       21,
+       60
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 210,
+     "servings": 833,
+     "runtime_total": 11.8247,
+     "runtime_max_day": 1.6899,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       106
+      ],
+      [
+       21,
+       63
+      ],
+      [
+       21,
+       109
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       107
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       109
+      ],
+      [
+       21,
+       62
+      ],
+      [
+       21,
+       104
+      ],
+      [
+       21,
+       61
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 210,
+     "servings": 798,
+     "runtime_total": 20.1533,
+     "runtime_max_day": 2.8993,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       105
+      ],
+      [
+       21,
+       61
+      ],
+      [
+       21,
+       110
+      ],
+      [
+       21,
+       47
+      ],
+      [
+       21,
+       104
+      ],
+      [
+       21,
+       53
+      ],
+      [
+       21,
+       111
+      ],
+      [
+       21,
+       44
+      ],
+      [
+       21,
+       107
+      ],
+      [
+       21,
+       56
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 21,
+   "days": 10,
+   "cum_bound": 210,
+   "serv_bound": 1076,
+   "wall": 65.2
+  },
+  {
+   "instance": "OS_CL06",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 152,
+     "servings": 661,
+     "runtime_total": 8.3562,
+     "runtime_max_day": 1.6975,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       102
+      ],
+      [
+       19,
+       54
+      ],
+      [
+       19,
+       103
+      ],
+      [
+       19,
+       76
+      ],
+      [
+       19,
+       98
+      ],
+      [
+       19,
+       60
+      ],
+      [
+       19,
+       94
+      ],
+      [
+       19,
+       74
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 152,
+     "servings": 652,
+     "runtime_total": 8.8994,
+     "runtime_max_day": 1.6328,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       102
+      ],
+      [
+       19,
+       52
+      ],
+      [
+       19,
+       103
+      ],
+      [
+       19,
+       76
+      ],
+      [
+       19,
+       96
+      ],
+      [
+       19,
+       58
+      ],
+      [
+       19,
+       99
+      ],
+      [
+       19,
+       66
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 152,
+     "servings": 657,
+     "runtime_total": 8.9103,
+     "runtime_max_day": 1.6197,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       104
+      ],
+      [
+       19,
+       54
+      ],
+      [
+       19,
+       104
+      ],
+      [
+       19,
+       76
+      ],
+      [
+       19,
+       96
+      ],
+      [
+       19,
+       58
+      ],
+      [
+       19,
+       99
+      ],
+      [
+       19,
+       66
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 19,
+     "cumulative": 151,
+     "servings": 621,
+     "runtime_total": 15.8848,
+     "runtime_max_day": 2.891,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       19,
+       102
+      ],
+      [
+       19,
+       46
+      ],
+      [
+       19,
+       104
+      ],
+      [
+       19,
+       69
+      ],
+      [
+       19,
+       99
+      ],
+      [
+       18,
+       36
+      ],
+      [
+       19,
+       96
+      ],
+      [
+       19,
+       69
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 19,
+   "days": 8,
+   "cum_bound": 152,
+   "serv_bound": 798,
+   "wall": 48.7
+  },
+  {
+   "instance": "OS_CL07",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 600,
+     "runtime_total": 8.5733,
+     "runtime_max_day": 1.816,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       42
+      ],
+      [
+       21,
+       85
+      ],
+      [
+       21,
+       42
+      ],
+      [
+       21,
+       79
+      ],
+      [
+       21,
+       45
+      ],
+      [
+       21,
+       84
+      ],
+      [
+       21,
+       46
+      ],
+      [
+       21,
+       87
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 594,
+     "runtime_total": 8.9421,
+     "runtime_max_day": 1.4958,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       40
+      ],
+      [
+       21,
+       86
+      ],
+      [
+       21,
+       41
+      ],
+      [
+       21,
+       81
+      ],
+      [
+       21,
+       41
+      ],
+      [
+       21,
+       84
+      ],
+      [
+       21,
+       44
+      ],
+      [
+       21,
+       87
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 594,
+     "runtime_total": 8.6764,
+     "runtime_max_day": 1.5293,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       90
+      ],
+      [
+       21,
+       40
+      ],
+      [
+       21,
+       86
+      ],
+      [
+       21,
+       42
+      ],
+      [
+       21,
+       80
+      ],
+      [
+       21,
+       43
+      ],
+      [
+       21,
+       84
+      ],
+      [
+       21,
+       43
+      ],
+      [
+       21,
+       86
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 570,
+     "runtime_total": 15.0206,
+     "runtime_max_day": 2.2674,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       88
+      ],
+      [
+       21,
+       38
+      ],
+      [
+       21,
+       86
+      ],
+      [
+       21,
+       40
+      ],
+      [
+       21,
+       74
+      ],
+      [
+       21,
+       41
+      ],
+      [
+       21,
+       81
+      ],
+      [
+       21,
+       39
+      ],
+      [
+       21,
+       83
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 21,
+   "days": 9,
+   "cum_bound": 189,
+   "serv_bound": 753,
+   "wall": 47.2
+  },
+  {
+   "instance": "OS_CL08",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 960,
+     "runtime_total": 14.4807,
+     "runtime_max_day": 2.4681,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       145
+      ],
+      [
+       21,
+       69
+      ],
+      [
+       21,
+       137
+      ],
+      [
+       21,
+       83
+      ],
+      [
+       21,
+       136
+      ],
+      [
+       21,
+       53
+      ],
+      [
+       21,
+       128
+      ],
+      [
+       21,
+       69
+      ],
+      [
+       21,
+       140
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 951,
+     "runtime_total": 14.9605,
+     "runtime_max_day": 2.6571,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       144
+      ],
+      [
+       21,
+       68
+      ],
+      [
+       21,
+       131
+      ],
+      [
+       21,
+       84
+      ],
+      [
+       21,
+       141
+      ],
+      [
+       21,
+       46
+      ],
+      [
+       21,
+       126
+      ],
+      [
+       21,
+       71
+      ],
+      [
+       21,
+       140
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 957,
+     "runtime_total": 14.875,
+     "runtime_max_day": 2.674,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       144
+      ],
+      [
+       21,
+       70
+      ],
+      [
+       21,
+       135
+      ],
+      [
+       21,
+       80
+      ],
+      [
+       21,
+       139
+      ],
+      [
+       21,
+       53
+      ],
+      [
+       21,
+       127
+      ],
+      [
+       21,
+       69
+      ],
+      [
+       21,
+       140
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 189,
+     "servings": 929,
+     "runtime_total": 21.6616,
+     "runtime_max_day": 3.2705,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       145
+      ],
+      [
+       21,
+       61
+      ],
+      [
+       21,
+       134
+      ],
+      [
+       21,
+       81
+      ],
+      [
+       21,
+       139
+      ],
+      [
+       21,
+       44
+      ],
+      [
+       21,
+       125
+      ],
+      [
+       21,
+       60
+      ],
+      [
+       21,
+       140
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 21,
+   "days": 9,
+   "cum_bound": 189,
+   "serv_bound": 1165,
+   "wall": 79.7
+  },
+  {
+   "instance": "OS_CL09",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 987,
+     "runtime_total": 15.3146,
+     "runtime_max_day": 2.921,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       157
+      ],
+      [
+       24,
+       79
+      ],
+      [
+       24,
+       161
+      ],
+      [
+       24,
+       95
+      ],
+      [
+       24,
+       158
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       169
+      ],
+      [
+       24,
+       91
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 992,
+     "runtime_total": 16.3551,
+     "runtime_max_day": 2.9885,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       155
+      ],
+      [
+       24,
+       82
+      ],
+      [
+       24,
+       163
+      ],
+      [
+       24,
+       95
+      ],
+      [
+       24,
+       161
+      ],
+      [
+       24,
+       74
+      ],
+      [
+       24,
+       170
+      ],
+      [
+       24,
+       92
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 995,
+     "runtime_total": 15.977,
+     "runtime_max_day": 2.9862,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       156
+      ],
+      [
+       24,
+       82
+      ],
+      [
+       24,
+       163
+      ],
+      [
+       24,
+       96
+      ],
+      [
+       24,
+       159
+      ],
+      [
+       24,
+       78
+      ],
+      [
+       24,
+       170
+      ],
+      [
+       24,
+       91
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 192,
+     "servings": 955,
+     "runtime_total": 26.1542,
+     "runtime_max_day": 5.3884,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       154
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       157
+      ],
+      [
+       24,
+       88
+      ],
+      [
+       24,
+       156
+      ],
+      [
+       24,
+       65
+      ],
+      [
+       24,
+       167
+      ],
+      [
+       24,
+       91
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 24,
+   "days": 8,
+   "cum_bound": 192,
+   "serv_bound": 1240,
+   "wall": 87.3
+  },
+  {
+   "instance": "OS_CL10",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 979,
+     "runtime_total": 15.4607,
+     "runtime_max_day": 2.4974,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       140
+      ],
+      [
+       24,
+       74
+      ],
+      [
+       24,
+       138
+      ],
+      [
+       24,
+       80
+      ],
+      [
+       24,
+       131
+      ],
+      [
+       24,
+       54
+      ],
+      [
+       24,
+       139
+      ],
+      [
+       24,
+       83
+      ],
+      [
+       24,
+       140
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 990,
+     "runtime_total": 15.8908,
+     "runtime_max_day": 2.5405,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       140
+      ],
+      [
+       24,
+       75
+      ],
+      [
+       24,
+       139
+      ],
+      [
+       24,
+       87
+      ],
+      [
+       24,
+       135
+      ],
+      [
+       24,
+       52
+      ],
+      [
+       24,
+       140
+      ],
+      [
+       24,
+       83
+      ],
+      [
+       24,
+       139
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 988,
+     "runtime_total": 16.1559,
+     "runtime_max_day": 2.539,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       140
+      ],
+      [
+       24,
+       75
+      ],
+      [
+       24,
+       140
+      ],
+      [
+       24,
+       83
+      ],
+      [
+       24,
+       135
+      ],
+      [
+       24,
+       52
+      ],
+      [
+       24,
+       139
+      ],
+      [
+       24,
+       84
+      ],
+      [
+       24,
+       140
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 24,
+     "cumulative": 216,
+     "servings": 938,
+     "runtime_total": 22.9334,
+     "runtime_max_day": 3.3902,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       24,
+       136
+      ],
+      [
+       24,
+       69
+      ],
+      [
+       24,
+       137
+      ],
+      [
+       24,
+       73
+      ],
+      [
+       24,
+       130
+      ],
+      [
+       24,
+       43
+      ],
+      [
+       24,
+       135
+      ],
+      [
+       24,
+       77
+      ],
+      [
+       24,
+       138
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 24,
+   "days": 9,
+   "cum_bound": 216,
+   "serv_bound": 1235,
+   "wall": 80.0
+  },
+  {
+   "instance": "OS_EX01",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 30,
+     "cumulative": 240,
+     "servings": 878,
+     "runtime_total": 14.6187,
+     "runtime_max_day": 2.3559,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       30,
+       140
+      ],
+      [
+       30,
+       122
+      ],
+      [
+       30,
+       144
+      ],
+      [
+       30,
+       96
+      ],
+      [
+       30,
+       113
+      ],
+      [
+       30,
+       88
+      ],
+      [
+       30,
+       84
+      ],
+      [
+       30,
+       91
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 30,
+     "cumulative": 240,
+     "servings": 878,
+     "runtime_total": 15.2017,
+     "runtime_max_day": 2.2309,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       30,
+       126
+      ],
+      [
+       30,
+       141
+      ],
+      [
+       30,
+       151
+      ],
+      [
+       30,
+       103
+      ],
+      [
+       30,
+       109
+      ],
+      [
+       30,
+       91
+      ],
+      [
+       30,
+       60
+      ],
+      [
+       30,
+       97
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 30,
+     "cumulative": 240,
+     "servings": 862,
+     "runtime_total": 15.5583,
+     "runtime_max_day": 2.3977,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       30,
+       135
+      ],
+      [
+       30,
+       112
+      ],
+      [
+       30,
+       141
+      ],
+      [
+       30,
+       91
+      ],
+      [
+       30,
+       105
+      ],
+      [
+       30,
+       89
+      ],
+      [
+       30,
+       76
+      ],
+      [
+       30,
+       113
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 30,
+     "cumulative": 240,
+     "servings": 723,
+     "runtime_total": 21.9649,
+     "runtime_max_day": 3.6986,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       30,
+       110
+      ],
+      [
+       30,
+       88
+      ],
+      [
+       30,
+       112
+      ],
+      [
+       30,
+       82
+      ],
+      [
+       30,
+       82
+      ],
+      [
+       30,
+       66
+      ],
+      [
+       30,
+       73
+      ],
+      [
+       30,
+       110
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 30,
+   "days": 8,
+   "cum_bound": 240,
+   "serv_bound": 1384,
+   "wall": 78.5
+  },
+  {
+   "instance": "OS_EX02",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 232,
+     "servings": 599,
+     "runtime_total": 8.0577,
+     "runtime_max_day": 1.2986,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       78
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       75
+      ],
+      [
+       29,
+       69
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       61
+      ],
+      [
+       29,
+       79
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 232,
+     "servings": 598,
+     "runtime_total": 8.3937,
+     "runtime_max_day": 1.318,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       78
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       75
+      ],
+      [
+       29,
+       68
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       61
+      ],
+      [
+       29,
+       79
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 232,
+     "servings": 598,
+     "runtime_total": 8.253,
+     "runtime_max_day": 1.3308,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       78
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       75
+      ],
+      [
+       29,
+       68
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       61
+      ],
+      [
+       29,
+       79
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 29,
+     "cumulative": 232,
+     "servings": 593,
+     "runtime_total": 11.1172,
+     "runtime_max_day": 1.6406,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       29,
+       77
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       75
+      ],
+      [
+       29,
+       68
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       79
+      ],
+      [
+       29,
+       57
+      ],
+      [
+       29,
+       79
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 29,
+   "days": 8,
+   "cum_bound": 232,
+   "serv_bound": 632,
+   "wall": 43.9
+  },
+  {
+   "instance": "OS_EX03",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 27,
+     "cumulative": 242,
+     "servings": 681,
+     "runtime_total": 14.2049,
+     "runtime_max_day": 2.323,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       27,
+       27
+      ],
+      [
+       27,
+       30
+      ],
+      [
+       27,
+       126
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       27,
+       115
+      ],
+      [
+       26,
+       33
+      ],
+      [
+       27,
+       134
+      ],
+      [
+       27,
+       45
+      ],
+      [
+       27,
+       131
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 27,
+     "cumulative": 239,
+     "servings": 794,
+     "runtime_total": 15.0841,
+     "runtime_max_day": 2.3477,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       27,
+       136
+      ],
+      [
+       23,
+       30
+      ],
+      [
+       27,
+       126
+      ],
+      [
+       27,
+       43
+      ],
+      [
+       27,
+       117
+      ],
+      [
+       27,
+       33
+      ],
+      [
+       27,
+       132
+      ],
+      [
+       27,
+       44
+      ],
+      [
+       27,
+       133
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 27,
+     "cumulative": 240,
+     "servings": 788,
+     "runtime_total": 14.9952,
+     "runtime_max_day": 2.3045,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       27,
+       136
+      ],
+      [
+       24,
+       30
+      ],
+      [
+       27,
+       121
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       27,
+       119
+      ],
+      [
+       27,
+       35
+      ],
+      [
+       27,
+       133
+      ],
+      [
+       27,
+       42
+      ],
+      [
+       27,
+       132
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 27,
+     "cumulative": 242,
+     "servings": 698,
+     "runtime_total": 19.8015,
+     "runtime_max_day": 3.947,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       27,
+       130
+      ],
+      [
+       26,
+       31
+      ],
+      [
+       27,
+       95
+      ],
+      [
+       27,
+       42
+      ],
+      [
+       27,
+       111
+      ],
+      [
+       27,
+       32
+      ],
+      [
+       27,
+       96
+      ],
+      [
+       27,
+       36
+      ],
+      [
+       27,
+       125
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 27,
+   "days": 9,
+   "cum_bound": 243,
+   "serv_bound": 1100,
+   "wall": 72.5
+  },
+  {
+   "instance": "OS_EX04",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 120,
+     "servings": 524,
+     "runtime_total": 6.2234,
+     "runtime_max_day": 1.5768,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       103
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       63
+      ],
+      [
+       20,
+       64
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 120,
+     "servings": 522,
+     "runtime_total": 6.094,
+     "runtime_max_day": 1.4768,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       103
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       94
+      ],
+      [
+       20,
+       62
+      ],
+      [
+       20,
+       65
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 120,
+     "servings": 527,
+     "runtime_total": 6.2413,
+     "runtime_max_day": 1.6966,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       103
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       20,
+       99
+      ],
+      [
+       20,
+       95
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       20,
+       66
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 20,
+     "cumulative": 120,
+     "servings": 501,
+     "runtime_total": 8.3251,
+     "runtime_max_day": 1.8385,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       20,
+       103
+      ],
+      [
+       20,
+       97
+      ],
+      [
+       20,
+       98
+      ],
+      [
+       20,
+       88
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       20,
+       59
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 2,
+   "brands_total": 20,
+   "days": 6,
+   "cum_bound": 120,
+   "serv_bound": 602,
+   "wall": 30.3
+  },
+  {
+   "instance": "OS_EX05",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 168,
+     "servings": 621,
+     "runtime_total": 9.0053,
+     "runtime_max_day": 1.843,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       118
+      ],
+      [
+       21,
+       48
+      ],
+      [
+       21,
+       103
+      ],
+      [
+       21,
+       82
+      ],
+      [
+       21,
+       64
+      ],
+      [
+       21,
+       58
+      ],
+      [
+       21,
+       57
+      ],
+      [
+       21,
+       91
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 168,
+     "servings": 618,
+     "runtime_total": 9.5832,
+     "runtime_max_day": 1.9339,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       117
+      ],
+      [
+       21,
+       48
+      ],
+      [
+       21,
+       102
+      ],
+      [
+       21,
+       82
+      ],
+      [
+       21,
+       62
+      ],
+      [
+       21,
+       57
+      ],
+      [
+       21,
+       57
+      ],
+      [
+       21,
+       93
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 168,
+     "servings": 621,
+     "runtime_total": 10.2648,
+     "runtime_max_day": 1.972,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       117
+      ],
+      [
+       21,
+       49
+      ],
+      [
+       21,
+       102
+      ],
+      [
+       21,
+       83
+      ],
+      [
+       21,
+       64
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       57
+      ],
+      [
+       21,
+       93
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 21,
+     "cumulative": 168,
+     "servings": 579,
+     "runtime_total": 13.0346,
+     "runtime_max_day": 2.841,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       21,
+       109
+      ],
+      [
+       21,
+       47
+      ],
+      [
+       21,
+       88
+      ],
+      [
+       21,
+       78
+      ],
+      [
+       21,
+       58
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       21,
+       55
+      ],
+      [
+       21,
+       88
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 21,
+   "days": 8,
+   "cum_bound": 168,
+   "serv_bound": 830,
+   "wall": 49.3
+  },
+  {
+   "instance": "OS_EX06",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 28,
+     "cumulative": 224,
+     "servings": 1166,
+     "runtime_total": 19.5603,
+     "runtime_max_day": 3.2303,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       28,
+       196
+      ],
+      [
+       28,
+       135
+      ],
+      [
+       28,
+       153
+      ],
+      [
+       28,
+       158
+      ],
+      [
+       28,
+       121
+      ],
+      [
+       28,
+       91
+      ],
+      [
+       28,
+       200
+      ],
+      [
+       28,
+       112
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 28,
+     "cumulative": 224,
+     "servings": 1147,
+     "runtime_total": 19.0378,
+     "runtime_max_day": 3.3596,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       28,
+       196
+      ],
+      [
+       28,
+       134
+      ],
+      [
+       28,
+       144
+      ],
+      [
+       28,
+       151
+      ],
+      [
+       28,
+       121
+      ],
+      [
+       28,
+       90
+      ],
+      [
+       28,
+       197
+      ],
+      [
+       28,
+       114
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 28,
+     "cumulative": 224,
+     "servings": 1161,
+     "runtime_total": 19.8939,
+     "runtime_max_day": 3.9536,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       28,
+       196
+      ],
+      [
+       28,
+       135
+      ],
+      [
+       28,
+       152
+      ],
+      [
+       28,
+       156
+      ],
+      [
+       28,
+       119
+      ],
+      [
+       28,
+       91
+      ],
+      [
+       28,
+       198
+      ],
+      [
+       28,
+       114
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 28,
+     "cumulative": 224,
+     "servings": 1027,
+     "runtime_total": 30.7739,
+     "runtime_max_day": 5.7893,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       28,
+       164
+      ],
+      [
+       28,
+       119
+      ],
+      [
+       28,
+       134
+      ],
+      [
+       28,
+       139
+      ],
+      [
+       28,
+       112
+      ],
+      [
+       28,
+       81
+      ],
+      [
+       28,
+       173
+      ],
+      [
+       28,
+       105
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 28,
+   "days": 8,
+   "cum_bound": 224,
+   "serv_bound": 1550,
+   "wall": 105.6
+  },
+  {
+   "instance": "OS_EX07",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 225,
+     "servings": 480,
+     "runtime_total": 6.9403,
+     "runtime_max_day": 1.0378,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       51
+      ],
+      [
+       25,
+       44
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       48
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       52
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 225,
+     "servings": 481,
+     "runtime_total": 7.5224,
+     "runtime_max_day": 1.0625,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       51
+      ],
+      [
+       25,
+       44
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       49
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       52
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 225,
+     "servings": 481,
+     "runtime_total": 7.5294,
+     "runtime_max_day": 1.0696,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       51
+      ],
+      [
+       25,
+       44
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       49
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       52
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 225,
+     "servings": 476,
+     "runtime_total": 8.6241,
+     "runtime_max_day": 1.1787,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       50
+      ],
+      [
+       25,
+       42
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       48
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       25,
+       51
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 25,
+   "days": 9,
+   "cum_bound": 225,
+   "serv_bound": 522,
+   "wall": 36.8
+  },
+  {
+   "instance": "OS_EX08",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 194,
+     "servings": 385,
+     "runtime_total": 7.9913,
+     "runtime_max_day": 1.4762,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       66
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       25,
+       59
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       62
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       66
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       62
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 193,
+     "servings": 307,
+     "runtime_total": 8.1093,
+     "runtime_max_day": 1.4149,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       25
+      ],
+      [
+       18,
+       18
+      ],
+      [
+       25,
+       61
+      ],
+      [
+       16,
+       16
+      ],
+      [
+       25,
+       25
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       65
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       63
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 193,
+     "servings": 341,
+     "runtime_total": 8.2549,
+     "runtime_max_day": 1.4595,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       25
+      ],
+      [
+       18,
+       18
+      ],
+      [
+       25,
+       57
+      ],
+      [
+       16,
+       16
+      ],
+      [
+       25,
+       65
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       63
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       63
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 189,
+     "servings": 339,
+     "runtime_total": 11.551,
+     "runtime_max_day": 1.8615,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       70
+      ],
+      [
+       14,
+       15
+      ],
+      [
+       25,
+       59
+      ],
+      [
+       17,
+       18
+      ],
+      [
+       25,
+       60
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       25,
+       38
+      ],
+      [
+       17,
+       17
+      ],
+      [
+       25,
+       45
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 25,
+   "days": 9,
+   "cum_bound": 225,
+   "serv_bound": 531,
+   "wall": 39.4
+  },
+  {
+   "instance": "OS_EX09",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 128,
+     "servings": 701,
+     "runtime_total": 9.4933,
+     "runtime_max_day": 1.5498,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       110
+      ],
+      [
+       16,
+       102
+      ],
+      [
+       16,
+       92
+      ],
+      [
+       16,
+       93
+      ],
+      [
+       16,
+       78
+      ],
+      [
+       16,
+       95
+      ],
+      [
+       16,
+       60
+      ],
+      [
+       16,
+       71
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 128,
+     "servings": 703,
+     "runtime_total": 9.5884,
+     "runtime_max_day": 1.5338,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       110
+      ],
+      [
+       16,
+       102
+      ],
+      [
+       16,
+       92
+      ],
+      [
+       16,
+       94
+      ],
+      [
+       16,
+       78
+      ],
+      [
+       16,
+       95
+      ],
+      [
+       16,
+       61
+      ],
+      [
+       16,
+       71
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 128,
+     "servings": 702,
+     "runtime_total": 9.6315,
+     "runtime_max_day": 1.571,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       110
+      ],
+      [
+       16,
+       101
+      ],
+      [
+       16,
+       91
+      ],
+      [
+       16,
+       93
+      ],
+      [
+       16,
+       78
+      ],
+      [
+       16,
+       95
+      ],
+      [
+       16,
+       62
+      ],
+      [
+       16,
+       72
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 16,
+     "cumulative": 128,
+     "servings": 684,
+     "runtime_total": 10.4097,
+     "runtime_max_day": 1.9994,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       16,
+       110
+      ],
+      [
+       16,
+       100
+      ],
+      [
+       16,
+       88
+      ],
+      [
+       16,
+       88
+      ],
+      [
+       16,
+       75
+      ],
+      [
+       16,
+       92
+      ],
+      [
+       16,
+       59
+      ],
+      [
+       16,
+       72
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 3,
+   "brands_total": 16,
+   "days": 8,
+   "cum_bound": 128,
+   "serv_bound": 838,
+   "wall": 48.2
+  },
+  {
+   "instance": "OS_EX10",
+   "scenario": "N4",
+   "teams": [
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 200,
+     "servings": 500,
+     "runtime_total": 7.658,
+     "runtime_max_day": 1.7359,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       84
+      ],
+      [
+       25,
+       98
+      ],
+      [
+       25,
+       76
+      ],
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       42
+      ],
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       25,
+       67
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 200,
+     "servings": 500,
+     "runtime_total": 7.543,
+     "runtime_max_day": 1.5108,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       84
+      ],
+      [
+       25,
+       97
+      ],
+      [
+       25,
+       77
+      ],
+      [
+       25,
+       40
+      ],
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       44
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       25,
+       68
+      ]
+     ]
+    },
+    {
+     "solver": "CppRoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 200,
+     "servings": 500,
+     "runtime_total": 7.2609,
+     "runtime_max_day": 1.5027,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       84
+      ],
+      [
+       25,
+       98
+      ],
+      [
+       25,
+       74
+      ],
+      [
+       25,
+       44
+      ],
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       43
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       25,
+       67
+      ]
+     ]
+    },
+    {
+     "solver": "RoutePlanner",
+     "valid": true,
+     "error": "",
+     "distinct": 25,
+     "cumulative": 200,
+     "servings": 446,
+     "runtime_total": 9.9157,
+     "runtime_max_day": 2.4028,
+     "fallback_days": 0,
+     "capped_days": 0,
+     "daily": [
+      [
+       25,
+       76
+      ],
+      [
+       25,
+       86
+      ],
+      [
+       25,
+       67
+      ],
+      [
+       25,
+       31
+      ],
+      [
+       25,
+       41
+      ],
+      [
+       25,
+       41
+      ],
+      [
+       25,
+       42
+      ],
+      [
+       25,
+       62
+      ]
+     ]
+    }
+   ],
+   "ours_rank": 1,
+   "brands_total": 25,
+   "days": 8,
+   "cum_bound": 200,
+   "serv_bound": 760,
+   "wall": 37.7
+  }
+ ]
+}

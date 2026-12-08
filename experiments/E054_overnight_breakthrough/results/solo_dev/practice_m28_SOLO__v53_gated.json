@@ -1,0 +1,103 @@
+{
+ "created": "2026-12-08T04:05:39",
+ "git": {
+  "sha": "e224e41",
+  "dirty": true
+ },
+ "set": "practice_m28_SOLO",
+ "set_fingerprint": "736fec12bc5c9d4d",
+ "solver": "cpp_planner",
+ "label": "v53_gated",
+ "params": {
+  "threads": 8,
+  "val_mode": 4,
+  "val_alpha": 1.5,
+  "val_root": 0.15,
+  "meet_v2": true,
+  "sel_v2": 3,
+  "last_day_turbo": true,
+  "seed": 0
+ },
+ "seeds": [
+  0
+ ],
+ "records": [
+  {
+   "instance": "Q1",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 32,
+   "cumulative": 315,
+   "servings": 382,
+   "runtime_total": 12.1897,
+   "runtime_max_day": 1.663,
+   "brands_total": 32,
+   "days": 10,
+   "fallback_days": 0,
+   "capped_days": 0
+  },
+  {
+   "instance": "Q2",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 32,
+   "cumulative": 320,
+   "servings": 543,
+   "runtime_total": 11.643,
+   "runtime_max_day": 1.4992,
+   "brands_total": 32,
+   "days": 10,
+   "fallback_days": 0,
+   "capped_days": 0
+  },
+  {
+   "instance": "Q3",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 32,
+   "cumulative": 320,
+   "servings": 482,
+   "runtime_total": 11.0926,
+   "runtime_max_day": 1.5319,
+   "brands_total": 32,
+   "days": 10,
+   "fallback_days": 0,
+   "capped_days": 0
+  },
+  {
+   "instance": "Q4",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 32,
+   "cumulative": 318,
+   "servings": 421,
+   "runtime_total": 11.9566,
+   "runtime_max_day": 1.5973,
+   "brands_total": 32,
+   "days": 10,
+   "fallback_days": 0,
+   "capped_days": 0
+  },
+  {
+   "instance": "Q5",
+   "seed": 0,
+   "valid": true,
+   "error": "",
+   "distinct": 32,
+   "cumulative": 320,
+   "servings": 454,
+   "runtime_total": 10.9173,
+   "runtime_max_day": 1.4993,
+   "brands_total": 32,
+   "days": 10,
+   "fallback_days": 0,
+   "capped_days": 0
+  }
+ ],
+ "partial": false,
+ "runner": "local"
+}
