@@ -109,6 +109,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         val_alpha: float = 0.0,
         val_root: float = 0.0,
         adaptive_depth: bool = False,
+        last_day_turbo: bool = False,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -140,6 +141,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.val_alpha = float(val_alpha)
         self.val_root = float(val_root)
         self.adaptive_depth = bool(adaptive_depth)
+        self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
         self.fallback_days = 0
@@ -187,11 +189,12 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         bw = self.beam_width if eff_beam is None else eff_beam
         rit = self.rollout_iters if eff_r_iters is None else eff_r_iters
         rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
+        tail = " 1" if self.last_day_turbo else ""
         parts.append(
             f"{it} {bw} {rit} {rbw} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
-            f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}"
+            f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}{tail}"
         )
         return ("\n".join(parts) + "\n").encode("ascii")
 

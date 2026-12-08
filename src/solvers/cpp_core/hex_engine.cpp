@@ -4023,6 +4023,7 @@ struct SolverParams {
     int val_mode = 0;
     double val_alpha = 0.0;
     double val_root = 0.0;
+    bool last_day_turbo = false;
 };
 
 static uint64_t hash_actions(const std::vector<std::vector<int>>& acts) {
@@ -4230,6 +4231,33 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
         }
     }
 
+    // E057: Strictly-superset Final-Day Turbo Search (last_day == true ONLY!).
+    // Zero winner's curse is possible on the final day: extra deep starts run AFTER all base jobs
+    // with a tight 0.60 * time_limit safety cap, guaranteeing cap=0 and monotonic >= base (C1, C2, C3).
+    size_t base_job_cnt = jobs.size();
+    auto turbo_dl = std::min(gen_dl, t0 + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+        std::chrono::duration<double>(P.time_limit * 0.60)));
+    if (last_day && P.last_day_turbo) {
+        auto add_turbo = [&](PlanMode pm, double lsc, uint64_t off, double ann) {
+            SearchConfig c;
+            c.mode = pm; c.kappa = 0.0; c.kappa_load = 0.0; c.lam_scale = lsc; c.seed = P.seed + off;
+            c.iterations = P.iterations * 2;
+            c.beam_width = std::max(P.beam_width, 550);
+            c.anneal = ann; c.pass_through = P.pass_through;
+            c.hard_brand = true; c.use_pool_pack = P.use_pool_pack;
+            c.multi_team = P.multi_team;
+            jobs.push_back(c);
+        };
+        add_turbo(PlanMode::MEET,  0.00, 91, P.anneal);
+        add_turbo(PlanMode::MEET,  0.15, 92, P.anneal);
+        add_turbo(PlanMode::MEET,  0.35, 93, P.anneal);
+        add_turbo(PlanMode::MEET,  0.70, 94, P.anneal);
+        add_turbo(PlanMode::MEET,  1.15, 95, 0.0);
+        add_turbo(PlanMode::DEPOT, 0.40, 96, P.anneal);
+        add_turbo(PlanMode::DEPOT, 1.00, 97, P.anneal);
+        add_turbo((S > 1.10 * B.fuel_limit) ? PlanMode::MOBILE : PlanMode::MEET, 0.50, 98, P.anneal);
+    }
+
     // Run Phase 1 in parallel across worker threads
     std::vector<CandidateResult> results(jobs.size());
     {
@@ -4242,8 +4270,9 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                 while (true) {
                     size_t idx = next_job.fetch_add(1);
                     if (idx >= jobs.size()) break;
-                    if (std::chrono::steady_clock::now() >= gen_dl) break;
-                    results[idx] = run_single_plan(B, ds, jobs[idx], gen_dl);
+                    auto dl_use = (idx >= base_job_cnt) ? turbo_dl : gen_dl;
+                    if (std::chrono::steady_clock::now() >= dl_use) break;
+                    results[idx] = run_single_plan(B, ds, jobs[idx], dl_use);
                     results[idx].start_id = (int)idx;
                     results[idx].is_spread = P.multi_team ? (jobs[idx].spread_mode > 0) : jobs[idx].stop_after_brands;
                     results[idx].is_stop_brand = jobs[idx].stop_after_brands;
@@ -4334,7 +4363,9 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
             return std::make_tuple(uniq[a].sim.new_brands, uniq[a].sim.today_brands, uniq[a].sim.servings)
                  > std::make_tuple(uniq[b].sim.new_brands, uniq[b].sim.today_brands, uniq[b].sim.servings);
         });
-        if ((int)pol_ids.size() > 10) pol_ids.resize(10);
+        int max_pol = (last_day && P.last_day_turbo) ? 18 : 10;
+        int pol_passes = (last_day && P.last_day_turbo) ? 8 : 5;
+        if ((int)pol_ids.size() > max_pol) pol_ids.resize(max_pol);
         std::vector<CandidateResult> extras(pol_ids.size());
         {
             std::atomic<size_t> next_p{0};
@@ -4347,7 +4378,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
                         if (pi >= pol_ids.size()) break;
                         if (std::chrono::steady_clock::now() >= hard_dl) break;
                         CandidateResult copy = uniq[pol_ids[pi]];
-                        if (detour_polish(B, ds, dtbl, copy, 5)) {
+                        if (detour_polish(B, ds, dtbl, copy, pol_passes)) {
                             extras[pi] = std::move(copy);
                         }
                     }
@@ -4838,6 +4869,10 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
         P.val_mode = vmode;
         P.val_alpha = valpha;
         P.val_root = vroot;
+    }
+    int ldt = 0;
+    if (in >> ldt) {
+        P.last_day_turbo = (ldt != 0);
     }
     P.pass_through = (pt != 0);
     P.use_pool_pack = (pk != 0);

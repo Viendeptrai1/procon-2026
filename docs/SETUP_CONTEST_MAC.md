@@ -1,6 +1,6 @@
 # Hướng dẫn chuyển sang máy thi mới (MacBook Pro M5 — Procon Vietnam 2026)
 
-Tài liệu này dùng để cài đặt nhanh toàn bộ hệ thống **`cpp_planner` v5.2** (đội **`HCMUTE.AlwaysYou`**) trên một máy Mac mới (ví dụ MacBook Pro M5 32GB/1TB) chỉ cần `git pull` từ GitHub, bảo đảm chạy tối đa tốc độ chip mới và an toàn tuyệt đối ngày thi.
+Tài liệu này dùng để cài đặt nhanh toàn bộ hệ thống **`cpp_planner` v5.2.1** (đội **`HCMUTE.AlwaysYou`**) trên một máy Mac mới (ví dụ MacBook Pro M5 32GB/1TB) chỉ cần `git pull` từ GitHub, bảo đảm chạy tối đa tốc độ chip mới và an toàn tuyệt đối ngày thi.
 
 ---
 
@@ -79,12 +79,12 @@ python -c "from src.solvers.cpp_planner import build_and_load_lib; build_and_loa
 
 ## Bước 6 — Kiểm tra 4 bước bắt buộc trước giờ thi (mất ~2 phút)
 
-### 6.1. Chạy bộ test solver & an toàn live client (phải PASS 24/24)
+### 6.1. Chạy bộ test solver & an toàn live client (phải PASS 26/26)
 ```bash
 pytest -q tests/test_cpp_planner.py tests/test_live.py tests/test_live_faults.py
 ```
 
-### 6.2. Đo tốc độ thực tế `v5.2` trên máy M5 (kiểm tra `fb=0`, `cap=0`)
+### 6.2. Đo tốc độ thực tế `v5.2.1` trên máy M5 (kiểm tra `fb=0`, `cap=0`)
 ```bash
 python - << 'EOF'
 import time

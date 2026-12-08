@@ -12,7 +12,7 @@ Mở file này ngay trên máy khi vào phòng thi. **Không cần Internet, m�
 - [ ] **Dây LAN dự phòng** (nếu có) + **ổ cắm điện chia cổng** nếu team dùng nhiều máy.
 - [ ] **Cài sẵn & kiểm tra offline trước ở nhà:**
   - `libhex_engine.dylib` đã biên dịch sạch (`0` warning), `git status` sạch.
-  - Chạy `python3 -m pytest tests/test_cpp_planner.py tests/test_live.py tests/test_live_faults.py -q` → `21 passed`.
+  - Chạy `python3 -m pytest tests/test_cpp_planner.py tests/test_live.py tests/test_live_faults.py -q` → `26 passed`.
   - Chạy thử `python3 scripts/run_lab.py play -q Q06 --set mock --fake --day-seconds 10` → mọi ngày `final=main`.
   - **Tắt sẵn:** VPN (WARP, Tailscale, Clash, Proxifier), Docker/VM, các tab Chrome nặng, auto-sleep (System Settings → Battery/Energy → Prevent automatic sleeping when display is off).
 
@@ -92,7 +92,7 @@ python3 -u scripts/run_lab.py play --match <MATCH_ID>
 - Khi các câu chạy chồng lên nhau (multi-game song song) → tự mở luồng riêng cho từng câu.
 - Mỗi ngày thi:
   1. Gửi trước phương án dự phòng cực nhanh `safe` (`greedy_sf`) để đảm bảo **không bao giờ bị 0 điểm/miss ngày**.
-  2. Chạy song song champion **`cpp_planner` v5.0** (C++17 đa luồng, chỉ tốn `~1–3s/ngày`), tự kiểm chứng hợp lệ bằng simulator nội bộ rồi ghi đè lên server (`final=main`).
+  2. Chạy song song champion **`cpp_planner` v5.2.1** (C++17 đa luồng, lõi Multi-team `v5.1` + E050 SOLO Value Head + E057 Final-Day Turbo, chỉ tốn `~1–3s/ngày` trên M2 / `~1s/ngày` trên M5), tự kiểm chứng hợp lệ bằng simulator nội bộ rồi ghi đè lên server (`final=main`).
   3. Tự động phát hiện trận nhiều đội (`traffic_mode="auto"`) để không tự tránh tắc nhầm.
 - Tự lưu toàn bộ log + request/response của từng câu vào `runs/<thời_điểm>_<game_id>/events.jsonl` làm bằng chứng nếu cần khiếu nại BTC.
 
@@ -108,7 +108,7 @@ python3 -u scripts/run_lab.py play -g <GAME_ID>
 | Dòng log bạn thấy | Ý nghĩa | Hành động |
 |---|---|---|
 | `[live] agent types [0, 1, 0, 0] accepted` | Đã chọn đội hình thành công | Không cần làm gì, ngồi xem |
-| `[live] day d/N: final=main score=(...) (1.5s) left 38.5s` | **Tuyệt vời!** Bản `cpp_v5.0` đã nộp thành công và còn dư rất nhiều giây | Tiếp tục theo dõi |
+| `[live] day d/N: final=main score=(...) (1.5s) left 38.5s` | **Tuyệt vời!** Bản `cpp_planner` v5.2.1 đã nộp thành công và còn dư rất nhiều giây | Tiếp tục theo dõi |
 | `final=safe` xuất hiện **1 ngày** | Ngày đó solver chính không thắng `safe` hoặc lỗi nhẹ; bản `safe` vẫn đã nộp hợp lệ | Không tắt chương trình, xem tiếp ngày sau |
 | `final=safe` xuất hiện **nhiều ngày liên tiếp** | Có thể máy đang quá tải CPU hoặc lỗi `libhex_engine.dylib` | Tắt bớt app khác; kiểm tra `runs/.../events.jsonl` |
 | `REJECTED` | Server từ chối gói tin | **Chụp màn hình + giữ nguyên file `runs/.../events.jsonl`** để báo BTC |

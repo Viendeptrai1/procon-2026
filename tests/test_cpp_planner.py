@@ -165,3 +165,72 @@ def test_refuel_tail_sabotage_zero_cost_and_valid():
     tot_sab = sum(v[0] for v in sim_sab.road_stays.values())
     assert tot_sab > tot_off
 
+
+def test_last_day_turbo_monotonic_and_valid():
+    """E057: last_day_turbo is strictly non-regressing on the final day and 100% valid."""
+    from src.core.models import AgentKind, AgentState, DayState
+    from src.core.simulator import HexudonSimulator
+
+    _, board, team = next(x for x in load_set("practice_m28")[0] if x[0] == "Q1")
+    last_d = len(board.day_steps) - 1
+    kinds = [0, 1, 0, 0, 0]
+    ds = DayState(
+        day=last_d,
+        ends_at=0.0,
+        agents=[
+            AgentState(id=i, kind=AgentKind(k), pos=p, fuel=board.fuel_limits if k == 0 else 0)
+            for i, (k, p) in enumerate(zip(kinds, team.agents))
+        ],
+        traffics={},
+        others=[],
+    )
+    s_base = make_solver("cpp_planner", threads=4, iterations=400, beam_width=100, rollout_days=1,
+                         rollout_iters=60, rollout_beam=40, seed=0, last_day_turbo=False)
+    s_turbo = make_solver("cpp_planner", threads=4, iterations=400, beam_width=100, rollout_days=1,
+                          rollout_iters=60, rollout_beam=40, seed=0, last_day_turbo=True)
+    a_base = s_base.solve_day(last_d, ds, board, team)
+    a_turbo = s_turbo.solve_day(last_d, ds, board, team)
+    r_base = HexudonSimulator.from_day_state(board, ds).simulate_day(a_base)
+    r_turbo = HexudonSimulator.from_day_state(board, ds).simulate_day(a_turbo)
+    assert r_base.valid and r_turbo.valid
+    assert s_turbo.fallback_days == 0
+    assert (len(r_turbo.brands_collected_today), r_turbo.servings_collected_today) >= (
+        len(r_base.brands_collected_today), r_base.servings_collected_today
+    )
+
+
+def test_contest_2026_v3_hard_live_fake_server():
+    """Official 2026 V3_hard stress E2E (32x32, 7 agents, cap=7, steps<=256, N10) via LiveMatch + FakeServer."""
+    import copy
+    from scripts.bench_contest_2026 import PROFILES, make_contest_board
+    from src.lab.fake_server import FakeServer
+    from src.lab.live import LiveMatch
+
+    _, board, team, _ = make_contest_board(PROFILES[5], 1)  # V3_hard: 32x32, 8d, 7 agents, cap=7, steps<=256, N10
+    b = copy.deepcopy(board)
+    b.day_steps = b.day_steps[:3]  # 3-day stress (incl. short day 0 & long day) for fast unit test
+    b.day_steps[-1] = 256          # force full 256-step final day with last_day_turbo!
+    b.day_seconds = [60.0] * len(b.day_steps)
+
+    t_now = [0.0]
+    def clock() -> float: return t_now[0]
+    def sleep(dt: float) -> None: t_now[0] += max(0.0, dt)
+
+    server = FakeServer(b, team, selection_seconds=10.0, clock=clock)
+    solver = make_solver("cpp_planner", threads=4, iterations=400, beam_width=100,
+                         rollout_iters=60, rollout_beam=40, rollout_days=1,
+                         val_mode=4, val_alpha=1.5, val_root=0.15, last_day_turbo=True,
+                         kind_time=1.0, traffic_mode="auto", seed=0)
+    safe = make_solver("greedy", refuel_policy="need", path_metric="steps_fuel")
+    lm = LiveMatch(server, b.game_id, 58, solver, safe, margin=1.0, poll=0.1,
+                   clock=clock, sleep=sleep, out=lambda _: None)
+    summary = lm.play()
+    detail = summary["result"]["detail"]["58"]
+    assert server.types is not None and len(server.types) == 7
+    assert solver.fallback_days == 0
+    assert detail["distinct_types"] == 26
+    assert detail["cumulative_daily_types"] == 26 * 3
+    assert detail["total_servings"] > 0
+    assert all(d["final"] == "main" for d in summary["days"].values())
+
+
