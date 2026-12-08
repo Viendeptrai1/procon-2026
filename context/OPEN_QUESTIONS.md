@@ -16,7 +16,7 @@ Mọi thử nghiệm đều gửi dữ liệu thật lên server, nên cần ng�
 3. Nộp kế hoạch lên server.
 4. So kết quả với replay ở từng bước.
 
-Đã giải quyết ngày 30/10/2026: Q1 (đậu xe trên spot), Q2 (đếm lưu lượng theo xe) và Q8 (hướng đi). Xem [rules.md](rules.md).
+Đã giải quyết ngày 30/10/2026: Q1 (đậu xe trên spot), Q2 (đếm lưu lượng theo xe) và Q8 (hướng đi). Ngày 08/12/2026, theo bộ hỏi đáp chính thức của bài gốc bên Nhật ([bằng chứng](../docs/evidence/2026-12-08_kosen_source_rules.md)): Q3 (bước 0 không tính lưu lượng), Q5 (thiếu nhiên liệu lúc bắt đầu đi thì cả bài bị từ chối) và Q6 (tổng số bước phải bằng đúng). Xem [rules.md](rules.md).
 
 <a id="q4"></a>
 ## Q4. Trong trận nhiều đội, lưu lượng chia cho bao nhiêu?
@@ -40,26 +40,3 @@ Mọi thử nghiệm đều gửi dữ liệu thật lên server, nên cần ng�
   - Nộp bao nhiêu lần thì bị coi là "quá nhiều". Theo người dùng (2026-10-31, chưa có bằng chứng): không giới hạn số lần nộp, chỉ giới hạn theo tài khoản. `LiveMatch` nộp tối đa 2 lần mỗi ngày.
 - **Ảnh hưởng: thấp.** Simulator kiểm mọi kế hoạch trước khi nộp.
 - **Cách kiểm:** hỏi BTC về giới hạn số lần nộp. Có thể cố ý nộp một kế hoạch sai số bước ở một ngày của trận mock, sau khi đã nộp kế hoạch tốt.
-
-<a id="q5"></a>
-## Q5. Thiếu nhiên liệu lúc bắt đầu, nhưng được tiếp trong lúc rời ô
-
-- **Đã biết:** nhiên liệu bị trừ ở bước tới ô mới. Xe tới ô có xe tiếp nhiên liệu thì được nạp đầy ngay ở bước đó, sau khi đã trừ.
-- **Chưa biết:** đề nói "đưa ra chỉ dẫn di chuyển khi không đủ nhiên liệu là không hợp lệ". Nếu xe tuần tra không đủ nhiên liệu lúc bắt đầu, nhưng xe tiếp nhiên liệu tới ô đó trước khi nó rời đi xong, thì sao? Simulator coi là không hợp lệ.
-- **Ảnh hưởng: thấp.** Solver chỉ cần không lập kế hoạch kiểu này.
-- **Cách kiểm:** cần làm cạn bình của một xe. Q03 có `fuelLimits` = 161, tức khoảng 80 nước đi trên đồng bằng.
-
-<a id="q3"></a>
-## Q3. Có tính thêm bước `t = 0` vào lưu lượng không?
-
-- **Đã biết:** tính các bước `t = 1 … S`, theo từng xe, kể cả xe tiếp nhiên liệu.
-- **Chưa biết:** có tính thêm `t = 0` không. Nếu có, một xe kết thúc ngày trên ô đường sẽ bị đếm hai lần: ở `t = S` của ngày d và ở `t = 0` của ngày d+1.
-- **Ảnh hưởng: thấp.** Chỉ ảnh hưởng khi xe qua đêm trên ô đường.
-- **Cách kiểm:** cho một xe kết thúc ngày 1 trên một ô đường, rồi rời ô đó ngay đầu ngày 2. Chọn số bước sao cho chênh lệch 1 lượt đếm làm đổi tình trạng của ngày 3.
-
-<a id="q6"></a>
-## Q6. Nộp tổng số bước ít hơn `daySteps` có hợp lệ không?
-
-- **Đề:** chỉ cấm nước đi vượt qua cuối ngày.
-- **API_DOCS (đội tự viết):** tổng số bước phải bằng đúng.
-- **Ảnh hưởng: thấp.** Solver luôn bù lệnh chờ ở cuối; simulator yêu cầu bằng đúng. Không cần kiểm.

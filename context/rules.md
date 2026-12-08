@@ -49,7 +49,7 @@ GreedyBFS chạy đủ 10 ngày cho cùng điểm offline lẫn online. Các đi
 ## 3. Ràng buộc một ngày
 
 - Không được ra lệnh đi nếu số bước còn lại trong ngày không đủ, nghĩa là một nước đi không được vắt qua cuối ngày. [Đề §Di chuyển]
-- Tổng số bước của mỗi tác nhân phải **bằng đúng** `daySteps[day]`. Nếu xong sớm thì bù lệnh chờ âm ở cuối. [API] (Đề chỉ cấm vượt quá; xem [Q6](OPEN_QUESTIONS.md#q6))
+- Tổng số bước của mỗi tác nhân phải **bằng đúng** `daySteps[day]`; thiếu hay thừa đều làm cả bài bị từ chối. Nếu xong sớm thì bù lệnh chờ âm ở cuối. [API, [KOSEN Q&A 2026-12-08](../docs/evidence/2026-12-08_kosen_source_rules.md) A6]
 - `day` trong API bắt đầu từ 0, còn đề đếm từ "Ngày 1". [API]
 
 ## 4. Nhiên liệu và tiếp nhiên liệu
@@ -57,7 +57,7 @@ GreedyBFS chạy đủ 10 ngày cho cùng điểm offline lẫn online. Các đi
 - Xe tuần tra có dung lượng tối đa `fuelLimits`, như nhau cho mọi xe của mọi đội. Ngày đầu tiên bình đầy; các ngày sau bắt đầu bằng lượng còn lại cuối ngày hôm trước. [Đề §Di chuyển, §Tham số]
 - Ra lệnh đi khi không đủ nhiên liệu làm **cả câu trả lời không hợp lệ**. [Đề §Di chuyển]
 - Nhiên liệu bị trừ tại **bước tới ô mới**. [Server 2026-10-30](../docs/evidence/2026-10-30_q10_rules_probe.md)
-- Nếu nhiên liệu không đủ lúc bắt đầu nhưng xe được tiếp trong lúc đang rời ô, chưa rõ nước đi có hợp lệ không; simulator coi là không hợp lệ. [Sim, [Q5](OPEN_QUESTIONS.md#q5)]
+- Nếu nhiên liệu không đủ lúc bắt đầu đi thì nước đi không hợp lệ, kể cả khi xe được tiếp trong lúc đang rời ô: hợp lệ được kiểm lúc nhận bài, và nhiên liệu vừa nạp chỉ dùng được từ bước sau. [[KOSEN Q&A 2026-12-08](../docs/evidence/2026-12-08_kosen_source_rules.md) A6, A22]
 - Khi xe tiếp nhiên liệu và xe tuần tra ở cùng ô trong ≥ 1 bước, xe tuần tra được nạp đầy. [Đề §Tiếp nhiên liệu]
 - Xe tuần tra tới ô có xe tiếp nhiên liệu ở bước `t` thì frame bước `t` đã đầy bình (trừ nhiên liệu trước, rồi mới nạp). [Server 2026-10-30](../docs/evidence/2026-10-30_q10_rules_probe.md)
 - Xe tiếp nhiên liệu không có giới hạn nhiên liệu, đi không tốn nhiên liệu và không thu udon. Xe tuần tra không tiếp nhiên liệu cho xe khác. [Đề §Tác nhân]
@@ -79,7 +79,7 @@ GreedyBFS chạy đủ 10 ngày cho cùng điểm offline lẫn online. Các đi
 - Phân loại: lưu lượng `< busyThreshold` là thông thoáng; `< jammedThreshold` là đông đúc; còn lại là ùn tắc. [Đề §Đường bộ]
 - Tình trạng đường do server gửi đầu mỗi ngày, cố định trong ngày và giống nhau cho mọi đội. [Đề §Đường bộ]
 - Cách đếm đã kiểm chứng: với mỗi bước `t = 1 … S` và mỗi xe (**kể cả xe tiếp nhiên liệu**) đang ở trên một ô đường, ô đó được +1. Hai xe đứng chung ô thì được +2. Đi ngang qua ô đường (1 bước) cũng tính +1. Ở chế độ practice tự chơi, mẫu số là 1. [Server 2026-10-30](../docs/evidence/2026-10-30_q10_rules_probe.md)
-- Chưa phân biệt được việc có tính thêm bước `t = 0` hay không ([Q3](OPEN_QUESTIONS.md#q3)). Mẫu số trong trận nhiều đội chưa được kiểm chứng ([Q4](OPEN_QUESTIONS.md#q4)).
+- Bước `t = 0` không được tính; bước cuối có tính. [[KOSEN Q&A 2026-12-08](../docs/evidence/2026-12-08_kosen_source_rules.md) A27] Mẫu số trong trận nhiều đội: xem [Q4](OPEN_QUESTIONS.md#q4).
 
 ## 7. Tiến trình trận và nộp bài
 
@@ -102,7 +102,7 @@ So sánh lần lượt từng tiêu chí, chỉ xét tiêu chí sau khi tiêu ch
 4. `cumulative_response_time`: tổng thời gian phản hồi mỗi ngày, tính theo câu trả lời hợp lệ cuối cùng (càng thấp càng tốt).
 5. Nếu vẫn hòa: tung xúc xắc hoặc xử hòa.
 
-Simulator đo tiêu chí 4 bằng thời gian chạy `solve_day`, không phải thời điểm nộp lên server. [Sim]
+Tiêu chí 4 là tổng theo ngày của thời gian từ lúc ngày mở tới **bài hợp lệ cuối cùng**, đơn vị giây. [[KOSEN Q&A 2026-12-08](../docs/evidence/2026-12-08_kosen_source_rules.md) A32, A56] Simulator đo tiêu chí 4 bằng thời gian chạy `solve_day`, không phải thời điểm nộp lên server. [Sim]
 
 ## 9. Tham số các đề chính thức đã thấy
 
