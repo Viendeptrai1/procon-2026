@@ -361,3 +361,78 @@ def test_penult_iters_only_changes_the_second_to_last_day_rollout():
     p, c = plain[-1].split(), cand[-1].split()
     assert p[:2] == c[:2] and p[4:] == c[4:]               # phase-1 budget and the rest unchanged
     assert (int(c[2]), int(c[3])) == (2000, 300) and (int(p[2]), int(p[3])) == (320, 120)
+
+
+def test_exo_next_line_is_sent_once_and_accepted_by_the_engine():
+    """E065: exo_next adds an EXO line (after an explicit turbo flag) to a multi-team request only, the engine
+    still returns a valid plan, and exo_next is cleared after the day."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.core.simulator import HexudonSimulator
+
+    _, board, team, _ = make_board("V1_med", 1)
+    board.is_practice, board.players = False, 4
+    solver = make_solver("cpp_planner", val_mode=4, val_alpha=1.5, val_root=0.15, threads=4, seed=0,
+                         iterations=300, beam_width=60, rollout_iters=40, rollout_beam=30)
+    req = solver._serialize_request(board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [], set(), 2.0,
+                                    is_multi=True)
+    assert b"EXO" not in req
+    solver.exo_next = (4, {p: 3 for p in range(0, 400, 7)})
+    req = solver._serialize_request(board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [], set(), 2.0,
+                                    is_multi=True)
+    lines = req.decode().splitlines()
+    assert lines[-1].startswith("EXO 4 ") and lines[-2].endswith(" 0")
+    assert b"EXO" not in solver._serialize_request(board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [],
+                                                   set(), 2.0, is_multi=False)
+
+    types = solver.select_agent_types(board, team.agents)
+    sim = HexudonSimulator(board, team)
+    sim.initialize_match(types)
+    state = sim.get_day_state()
+    state.others = [{"team_id": 2, "agents": [{"kind": 0, "pos": p, "fuel": 100} for p in team.agents]}]
+    solver.exo_next = (4, {p: 5 for p in range(board.width * board.height) if board.cells[p // board.width][p % board.width] == 1})
+    plan = solver.solve_day(0, state, board, team)
+    assert solver.exo_next is None and solver.fallback_days == 0
+    assert sim.simulate_day(plan).valid
+
+
+def test_run_match_oracle_gives_rivals_actual_stays():
+    """E065: the oracle seat plans last and receives the other teams' stays of today (+ yesterday)."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.lab.multi import run_match
+    from src.solvers.base import BaseSolver
+
+    _, board, team, _ = make_board("V1_med", 1)
+    seen = []
+
+    class Recorder(BaseSolver):
+        def __init__(self):
+            super().__init__(name="rec")
+            self.exo_next = None
+
+        def select_agent_types(self, board, initial_agents):
+            return [0] * len(initial_agents)
+
+        def solve_day(self, day, day_state, board, team_config):
+            seen.append((day, self.exo_next))
+            return [[-board.day_steps[day]] for _ in day_state.agents]
+
+    rivals = [make_solver("greedy", refuel_policy="need", path_metric="steps_fuel") for _ in range(2)]
+    results = run_match(board, team, [Recorder()] + rivals, n_teams=3, oracle_seats=(0,))
+    assert len(results) == 3 and len(seen) == len(board.day_steps)
+    oracle_seen = list(seen)
+    # rebuild the rivals' stays from a plain replay of the same match without the oracle
+    ref = run_match(board, team, [Recorder()] + [make_solver("greedy", refuel_policy="need",
+                                                             path_metric="steps_fuel") for _ in range(2)], n_teams=3)
+    assert [r.score.total_servings for r in ref[1:]] == [r.score.total_servings for r in results[1:]]
+    for day, exo in oracle_seen:
+        assert exo is not None and exo[0] == 3
+    assert any(exo[1] for _, exo in oracle_seen)
+    assert all(exo is None for _, exo in seen[len(oracle_seen):])

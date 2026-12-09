@@ -165,6 +165,7 @@ def _key(t: dict[str, Any]) -> tuple:
 def _play_one(task: tuple) -> dict[str, Any]:
     name, board, team, n_teams, solver_key, ours_params, rival_budget, *rest = task
     field = rest[0] if rest else "default"
+    oracle = bool(rest[1]) if len(rest) > 1 else False   # E065: seat 0 sees the rivals' actual road stays
     from src.lab.multi import run_match
     from src.solvers import make_solver
 
@@ -181,7 +182,8 @@ def _play_one(task: tuple) -> dict[str, Any]:
             p.update(RIVAL_BUDGET[rival_budget]["planner"])
         solvers.append(make_solver(key, **p))
         labels.append(f"{key}:{p.get('seed', '')}" if key == "cpp_planner" else key)
-    results = run_match(board, team, solvers, n_teams=n_teams, pass_others=True, live_board=True)
+    results = run_match(board, team, solvers, n_teams=n_teams, pass_others=True, live_board=True,
+                        oracle_seats=(0,) if oracle else ())
 
     teams = []
     for lab, s, r in zip(labels, solvers, results):

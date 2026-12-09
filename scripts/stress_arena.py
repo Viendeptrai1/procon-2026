@@ -216,12 +216,13 @@ MAP_SCENARIOS = {"road_poor", "blobs", "spots_cluster", "spots_far", "start_clos
 
 
 def _run(task: tuple) -> dict[str, Any]:
-    tag, scenario, rep, n_teams, solver, params, budget, field = task
+    tag, scenario, rep, n_teams, solver, params, budget, field, *more = task
+    oracle = bool(more[0]) if more else False
     os.nice(10)
     name, board, team, n = make_stress_board(tag, scenario, rep, n_teams)
-    row = fa._play_one((name, board, team, n, solver, params, budget, field))
+    row = fa._play_one((name, board, team, n, solver, params, budget, field, oracle))
     b = bounds(board, team)
-    row.update({"profile": tag, "scenario": scenario, "rep": rep, "field": field,
+    row.update({"profile": tag, "scenario": scenario, "rep": rep, "field": field, "oracle": oracle,
                 "servings_bound": b["servings_bound"], "cumulative_bound": b["cumulative_bound"],
                 "brands_total": len({s.brand for s in board.spots}), "days": len(board.day_steps),
                 "day_seconds": board.day_seconds[0]})
@@ -240,6 +241,8 @@ def main() -> None:
     ap.add_argument("-s", "--solver", default="cpp_planner")
     ap.add_argument("--param", action="append", metavar="KEY=VALUE")
     ap.add_argument("--champion", action="store_true", help="Seat 0 plays CHAMPION from run_lab.py (plus --param)")
+    ap.add_argument("--oracle", action="store_true",
+                    help="E065: seat 0 gets the rivals' actual road stays each day (perfect opponent knowledge)")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--label", default="cand")
     ap.add_argument("--out")
@@ -259,7 +262,7 @@ def main() -> None:
         params.setdefault("threads", max(1, 8 // max(1, args.jobs)))
         params.setdefault("seed", 0)
     fa.ensure_local_rival_lib()
-    tasks = [(tag, s, rep, args.teams or None, solver, params, args.rival_budget, args.field)
+    tasks = [(tag, s, rep, args.teams or None, solver, params, args.rival_budget, args.field, args.oracle)
              for s in scen for tag in args.profile for rep in range(args.rep_start, args.rep_start + args.reps)]
     print(f"Stress arena: {len(tasks)} matches, seat0={args.label} {solver} {params}, field={args.field}, "
           f"teams={args.teams or 'profile'}, jobs={args.jobs}", flush=True)

@@ -46,12 +46,16 @@ def run_match(
     *,
     pass_others: bool = False,
     live_board: bool = False,
+    oracle_seats: Sequence[int] = (),
 ) -> list[SimulationMatchResult]:
     """Play one match with one team per solver, all from the same start cells; results in solver order.
     n_teams > len(solvers) adds that many minus len(solvers) idle teams to the traffic divisor.
     pass_others: populate DayState.others with opponent agents (live server format) before each solve_day.
     live_board: present a shallow-copied BoardConfig with is_practice=False and players=n_teams or len(solvers).
-    A team whose plan is invalid on a day waits that day (as the server plays a day without a valid plan)."""
+    A team whose plan is invalid on a day waits that day (as the server plays a day without a valid plan).
+    oracle_seats (E065): those seats plan last each day and get, as solver.exo_next, the other teams' actual road
+    stays that tomorrow's traffic will count: perfect knowledge of the rivals' plans, an upper bound for any
+    opponent model. Other seats play exactly as without it."""
     eff_board = board
     if live_board:
         eff_board = copy.copy(board)
@@ -80,7 +84,19 @@ def run_match(
                     if j != idx
                 ]
             morning_states.append(st)
-        for s, sim, state in zip(solvers, sims, morning_states):
+        order = [i for i in range(len(sims)) if i not in oracle_seats] + [i for i in oracle_seats]
+        for i in order:
+            s, sim, state = solvers[i], sims[i], morning_states[i]
+            if i in oracle_seats:
+                loads: dict[int, int] = {}
+                for j, other in enumerate(sims):
+                    if j == i:
+                        continue
+                    for pos, stays in other.road_stays.items():
+                        v = stays[day] + (stays[day - 1] if day >= 1 else 0)
+                        if v:
+                            loads[pos] = loads.get(pos, 0) + v
+                s.exo_next = (int(n_teams or len(sims)), loads)
             t_solve = time.perf_counter()
             try:
                 actions = s.solve_day(day, state, eff_board, team)

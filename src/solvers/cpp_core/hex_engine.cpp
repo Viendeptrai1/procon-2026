@@ -85,6 +85,10 @@ struct Board {
     std::vector<int> cell_to_spot;   // cell -> spot index or -1
     std::vector<std::array<int, 6>> nbr;  // cell -> neighbor cell per dir 0..5, -1 if invalid/pond
     std::vector<int> road_cells;
+    // E065/E066: rivals' road stays that tomorrow's traffic counts (their today + yesterday, summed over every
+    // other team) and the team divisor. exo_teams == 0: unknown, keep the persistence / day-0 prior model.
+    int exo_teams = 0;
+    std::vector<int> exo_load;
 
     void build_topology() {
         N = W * H;
@@ -3928,6 +3932,15 @@ static RolloutScore rollout_future(
     cur_ds.traffic = (multi_team && d1_traffic_prior != nullptr)
                          ? *d1_traffic_prior
                          : (multi_team ? ds0.traffic : sim0.next_traffic);
+    if (multi_team && B.exo_teams > 0 && (int)B.exo_load.size() == B.N) {
+        // Exact rule for tomorrow: (rivals' stays + this candidate's stays today + ours yesterday) / teams.
+        cur_ds.traffic.assign(B.N, 0);
+        for (int u : B.road_cells) {
+            long load = (long)B.exo_load[u] + sim0.cur_road_stays[u] + (ds0.day == 0 ? 0 : ds0.prev_road_stays[u]);
+            if (load >= (long)B.jam_th * B.exo_teams) cur_ds.traffic[u] = 2;
+            else if (load >= (long)B.busy_th * B.exo_teams) cur_ds.traffic[u] = 1;
+        }
+    }
     cur_ds.prev_road_stays = sim0.cur_road_stays;
     cur_ds.seen_brands = ds0.seen_brands | sim0.brands_mask;
 
@@ -4873,6 +4886,18 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
     int ldt = 0;
     if (in >> ldt) {
         P.last_day_turbo = (ldt != 0);
+        std::string tag;
+        if (in >> tag && tag == "EXO") {
+            int n_teams = 0, k = 0;
+            in >> n_teams >> k;
+            B.exo_load.assign(B.N, 0);
+            for (int i = 0; i < k; ++i) {
+                int pos = -1, load = 0;
+                in >> pos >> load;
+                if (pos >= 0 && pos < B.N) B.exo_load[pos] = load;
+            }
+            if (in && n_teams >= 1) B.exo_teams = n_teams;
+        }
     }
     P.pass_through = (pt != 0);
     P.use_pool_pack = (pk != 0);

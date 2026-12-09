@@ -157,6 +157,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.capped_days = 0
         self.start_picks: list[int] = []
         self.day_telemetry: list[dict] = []
+        # E065/E066: (teams, {road cell: rivals' stays counted by tomorrow's traffic}) for the next solve_day only;
+        # set by an arena oracle or an opponent model, cleared after use. None keeps the v5.2.1 traffic model.
+        self.exo_next: Optional[tuple[int, dict[int, int]]] = None
         self._lib = build_and_load_lib(lib_path=lib_path)
 
     def _deep(self, board: BoardConfig) -> bool:
@@ -212,12 +215,19 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         rit = self.rollout_iters if eff_r_iters is None else eff_r_iters
         rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
         tail = " 1" if self.last_day_turbo else ""
+        exo = self.exo_next if is_multi else None
+        if exo is not None:
+            tail = " 1" if self.last_day_turbo else " 0"   # positional: the EXO line needs the turbo flag first
         parts.append(
             f"{it} {bw} {rit} {rbw} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
             f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}{tail}"
         )
+        if exo is not None:
+            n_teams, loads = exo
+            items = [(int(p), int(v)) for p, v in loads.items() if int(v) > 0]
+            parts.append(f"EXO {int(n_teams)} {len(items)} " + " ".join(f"{p} {v}" for p, v in items))
         return ("\n".join(parts) + "\n").encode("ascii")
 
     def _resolve_multi_team(self, day: int, day_state: DayState, board: BoardConfig) -> bool:
@@ -392,6 +402,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             eff_r_iters=eff_r_iters,
             eff_r_beam=eff_r_beam,
         )
+        self.exo_next = None
         out_buf = ctypes.create_string_buffer(262144)
         rc = self._lib.solve_day_c(req, out_buf, len(out_buf))
         plan: Optional[list[list[int]]] = None
