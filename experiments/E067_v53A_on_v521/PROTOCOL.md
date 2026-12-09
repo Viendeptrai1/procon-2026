@@ -33,3 +33,5 @@ Map và nhánh champion: G1 và G3 dùng chung với E065, đọc ở `../E063_s
 3. G1 trượt thì dừng, giữ v5.2.1.
 
 `CHAMPION` chỉ đổi khi mọi khối đạt và người dùng đồng ý.
+
+Ghi chú (trước khi chạy): nhánh A chạy với `threads=10`, giống máy thi (champion khi thi dùng `cpu_count` = 10). Nhánh champion của E065 chạy với `threads=8`. Kết quả của engine không phụ thuộc số luồng: hai lượt giải với 8 và 10 luồng cho kế hoạch giống hệt nhau trên V1_med và V1_vhard (chọn loại xe và 2 ngày đầu). Vì vậy cặp so sánh vẫn công bằng.
