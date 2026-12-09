@@ -320,3 +320,44 @@ def test_short_boost_deepens_only_short_days_and_the_day_before():
         assert boost[0] == plain[0]                      # selection untouched
         assert boost[1] == (deep[1] if expect_deep else plain[1])
         assert deep[1] != plain[1]
+
+
+def test_penult_iters_only_changes_the_second_to_last_day_rollout():
+    """E064: penult_iters strengthens only the rollout fields of the second-to-last day's request."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.core.simulator import HexudonSimulator
+
+    champ = {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True, "threads": 4, "seed": 0}
+    _, board, team, _ = make_board("V1_med", 1)
+
+    def day_request(day, **extra):
+        solver = make_solver("cpp_planner", **champ, **extra)
+        seen = []
+
+        class Spy:
+            def select_types_c(self, req, buf, n):
+                return 0
+
+            def solve_day_c(self, req, buf, n):
+                seen.append(bytes(req))
+                return 0
+
+        solver._lib = Spy()
+        types = solver.select_agent_types(board, team.agents)
+        sim = HexudonSimulator(board, team)
+        sim.initialize_match(types)
+        solver.solve_day(day, sim.get_day_state(), board, team)
+        return seen[0].decode().splitlines()
+
+    last = len(board.day_steps) - 1
+    for day in (0, last - 2, last):
+        assert day_request(day, penult_iters=2000) == day_request(day)
+    plain, cand = day_request(last - 1), day_request(last - 1, penult_iters=2000, penult_beam=300)
+    assert plain[:-1] == cand[:-1]
+    p, c = plain[-1].split(), cand[-1].split()
+    assert p[:2] == c[:2] and p[4:] == c[4:]               # phase-1 budget and the rest unchanged
+    assert (int(c[2]), int(c[3])) == (2000, 300) and (int(p[2]), int(p[3])) == (320, 120)

@@ -112,6 +112,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         last_day_turbo: bool = False,
         adaptive_depth_min_cells: int = 0,
         short_boost: float = 0.0,
+        penult_iters: int = 0,
+        penult_beam: int = 300,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -146,6 +148,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         # E061: deeper search pays off only on large maps; 1024 = 32x32. 0 keeps adaptive_depth on every map.
         self.adaptive_depth_min_cells = int(adaptive_depth_min_cells)
         self.short_boost = float(short_boost)
+        self.penult_iters = int(penult_iters)
+        self.penult_beam = int(penult_beam)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -359,6 +363,12 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             eff_beam = int(round(400 + 80 * (sc - 1.0)))                   # 400 @ 30s,  440 @ 45s,  480 @ 60s
             eff_r_iters = int(round(480 * (1.0 + 0.5 * (sc - 1.0))))       # 480 @ 30s,  600 @ 45s,  720 @ 60s
             eff_r_beam = int(round(150 + 50 * (sc - 1.0)))                 # 150 @ 30s,  175 @ 45s,  200 @ 60s
+
+        if self.penult_iters > 0 and day == len(board.day_steps) - 2:
+            # E064: on the second-to-last day the 1-day rollout of each candidate is a plan for the final day,
+            # so the rest of the match is scored exactly; plan that day with a stronger search (Phase 2a).
+            eff_r_iters = max(self.penult_iters, eff_r_iters or self.rollout_iters)
+            eff_r_beam = max(self.penult_beam, eff_r_beam or self.rollout_beam)
 
         prev_stays: list[tuple[int, int]] = []
         if day > 0:
