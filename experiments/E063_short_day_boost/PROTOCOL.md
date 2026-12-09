@@ -47,7 +47,10 @@ Script: [scripts/stress_arena.py](../../scripts/stress_arena.py). Mỗi khối c
 ## Rút lại trước khi chạy cổng (2026-12-09, khoảng 11:05)
 
 Chưa nhánh nào của cổng chạy. Lý do (từ [probe/probe.json](probe/probe.json), 6 map E062 bị thua C2 × 3 nhánh):
-- Đổi seed của champion (seed 1, 2) gỡ được type bị hụt ở 2/6 map.
-- `short_boost` gỡ được ở 0/6 map.
+| Nhánh | Map có C2 tăng so với seed 0 (P1) | ΔC2 trung bình mỗi map |
+|---|---|---|
+| champion seed 1 | 3/6 | +0,67 |
+| champion seed 2 | 3/6 | +0,50 |
+| `short_boost` | 3/6 | +0,50 |
 
-Tìm sâu hơn với cùng seed không trị được cái hụt do phương sai tìm kiếm. Để dành thời gian máy cho E065 theo yêu cầu người dùng ("làm việc thông minh lên"). Nhánh champion của cổng (g1, g3) vẫn chạy, vì E064 và E065 dùng chung, và được lưu ở `results/`. Không có kết luận nào về `short_boost` ngoài "không chạy".
+`short_boost` chỉ tốt bằng việc đổi seed: không có dấu hiệu nào vượt nhiễu. (Bản đầu của mục này ghi "seed gỡ 2/6, `short_boost` 0/6"; con số đó sai và đã được sửa ở đây.) Để dành thời gian máy cho E065 theo yêu cầu người dùng ("làm việc thông minh lên"). Nhánh champion của cổng (g1, g3) vẫn chạy, vì E064 và E065 dùng chung, và được lưu ở `results/`. Không có kết luận nào về `short_boost` ngoài "không chạy".
