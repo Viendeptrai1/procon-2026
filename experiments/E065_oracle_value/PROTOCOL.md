@@ -34,3 +34,7 @@ Oracle chỉ cho biết **ngày mai**; các ngày sau vẫn phải đoán. Vì v
 ## Sửa thứ tự chạy (2026-12-09, khoảng 11:05, trước khi có kết quả)
 
 Cổng E063 đã rút, nên chính hàng đợi E065 chạy các nhánh champion g1 và g3, với lệnh y hệt `../E063_short_day_boost/run_gate.sh`, và lưu vào `../E063_short_day_boost/results/`. Thứ tự: g1_champ, g1_oracle, g3_champ, g3_oracle. Quy tắc quyết định không đổi.
+
+## Hoãn (2026-12-09 11:15, trước khi có nhánh oracle nào)
+
+Người dùng yêu cầu ưu tiên kết quả nhanh: E067 (ứng viên v5.3-A) chạy trước. Nhánh champion g1 vẫn chạy cho xong, vì E067 cần nó. Các nhánh oracle và g3 chạy sau, quy tắc quyết định không đổi.

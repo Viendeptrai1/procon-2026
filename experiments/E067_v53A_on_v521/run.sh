@@ -4,7 +4,7 @@ MAIN=/Users/tnhatnguyendev2805/Documents/procon-2026
 WT=/private/tmp/claude-501/s/558888701925/scratchpad/wt-e067
 R=$MAIN/experiments/E067_v53A_on_v521/results
 mkdir -p $R
-while pgrep -f "E065_oracle_value/run.sh|lean_probe/run.sh" >/dev/null; do sleep 30; done
+while pgrep -f "label g1_champ|lean_probe/run.sh" >/dev/null; do sleep 15; done
 cd $WT || exit 1
 export PYTHONUNBUFFERED=1 HEX_ENGINE_RIVAL_LIB=$MAIN/src/solvers/cpp_core/libhex_engine_v50.dylib
 V1="--profile V1_easy --profile V1_med --profile V1_hard --profile V1_vhard"
