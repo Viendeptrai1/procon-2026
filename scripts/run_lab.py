@@ -40,15 +40,21 @@ CHAMPION_LABEL = "cpp_planner v5.2.1"  # shown by the contest dashboard; update 
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
 # Main solvers the contest dashboard offers (key -> (label, solver, params)). "champion" always follows CHAMPION;
-# the others pin older versions for machine tests. "v50" runs the frozen v5.0 engine (FROZEN_RIVAL_COMMIT in
+# the others pin other versions for machine tests. "v50" runs the frozen v5.0 engine (FROZEN_RIVAL_COMMIT in
 # scripts/final_arena.py) through the current wrapper; "v51" is the v5.1 core on the current engine (value head,
-# final-day turbo and adaptive depth off).
+# final-day turbo and adaptive depth off); "v53a" is the v5.3-A engine (E067 branch, archive on v5.2.1) with the
+# configuration of its author (rejected as champion in E067 and E071, kept for comparison).
 SOLVER_CHOICES = {
     "champion": (f"Champion (bản cuối) · {CHAMPION_LABEL}", CHAMPION[0], CHAMPION[1]),
     "v521": ("v5.2.1", "cpp_planner", {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True}),
     "v51": ("v5.1", "cpp_planner", {}),
+    "v53a": ("v5.3-A (archive + adaptive depth)", "cpp_planner",
+             {"engine": "v53a", "val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True,
+              "adaptive_depth": True, "arch_k": 2, "arch_cap": 6, "arch_slack": 3}),
     "v50": ("v5.0 (engine đóng băng)", "cpp_planner", {"engine": "v50"}),
 }
+# Engines pinned to a commit (built once next to the champion library, gitignored): dashboard choices above.
+FROZEN_ENGINES = {"v53a": "da7a80ef6d482a37dfe51eae3ad87d9f0be2fea1"}
 
 
 def cmd_test_conn(args):

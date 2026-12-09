@@ -474,7 +474,7 @@ def test_full_horizon_adds_fh_tag_and_plays_valid_days():
     base = make_solver("cpp_planner", **kw)
     full = make_solver("cpp_planner", full_horizon=True, **kw)
     args = (board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [], set(), 2.0)
-    assert b"FH" not in base._serialize_request(*args)
+    assert b"FH" not in base._serialize_request(*args) and b"ARCH" not in base._serialize_request(*args)
     lines = full._serialize_request(*args).decode().splitlines()
     assert lines[-1] == "FH" and lines[-2].endswith(" 0")
     full.exo_next = (4, {7: 3})

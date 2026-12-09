@@ -1,0 +1,10 @@
+Stress arena: 8 matches, seat0=R2_C cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 4, 'adaptive_depth': True, 'arch_k': 2, 'arch_cap': 6, 'arch_slack': 3, 'seed': 0}, field=default, teams=8, jobs=2
+  ST_V1_easy_base_322              N8 F=285 th=4/9 #2 by=C3  ours=20/120/667 rival=20/120/668 bound=-/120/868 valid=True maxD=7.76s wall=120.7s
+  ST_V1_easy_base_321              N8 F=188 th=5/7 #4 by=C3  ours=20/120/801 rival=20/120/803 bound=-/120/960 valid=True maxD=6.73s wall=135.2s
+  ST_V1_med_base_321               N8 F=109 th=5/9 #1 by=C3  ours=16/112/277 rival=16/112/276 bound=-/112/327 valid=True maxD=2.22s wall=31.9s
+  ST_V1_med_base_322               N8 F=325 th=1/3 #3 by=C3  ours=16/112/311 rival=16/112/313 bound=-/112/433 valid=True maxD=2.51s wall=38.0s
+  ST_V1_hard_base_321              N8 F=152 th=2/3 #1 by=C3  ours=24/192/564 rival=24/192/562 bound=-/192/727 valid=True maxD=3.53s wall=83.5s
+  ST_V1_hard_base_322              N8 F=302 th=4/9 #3 by=C3  ours=24/192/535 rival=24/192/537 bound=-/192/645 valid=True maxD=4.68s wall=95.6s
+  ST_V1_vhard_base_321             N8 F=468 th=5/9 #2 by=C3  ours=32/320/962 rival=32/320/963 bound=-/320/1179 valid=True maxD=4.71s wall=155.4s
+  ST_V1_vhard_base_322             N8 F=360 th=4/7 #1 by=tie ours=32/320/754 rival=32/320/754 bound=-/320/1019 valid=True maxD=4.51s wall=130.6s
+done 8 matches in 400s

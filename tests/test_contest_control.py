@@ -434,7 +434,7 @@ def test_dashboard_solver_choice_drives_the_main_solver_and_is_recorded(tmp_path
     engine through lib_path, an unknown key is refused, and the state shows which one is selected."""
     from scripts.run_lab import CHAMPION, SOLVER_CHOICES
 
-    assert list(SOLVER_CHOICES) == ["champion", "v521", "v51", "v50"]
+    assert list(SOLVER_CHOICES) == ["champion", "v521", "v51", "v53a", "v50"]
     assert SOLVER_CHOICES["champion"][1:] == CHAMPION
     app = contest.Contest(tmp_path)
     st = app.state()
@@ -444,6 +444,7 @@ def test_dashboard_solver_choice_drives_the_main_solver_and_is_recorded(tmp_path
     made = []
     monkeypatch.setattr(contest, "make_solver", lambda name, **kw: made.append((name, kw)) or make_solver("wait"))
     monkeypatch.setattr("scripts.final_arena.ensure_local_rival_lib", lambda: "/tmp/libhex_engine_v50.dylib")
+    monkeypatch.setattr(contest, "frozen_engine_lib", lambda name, commit: f"/tmp/libhex_engine_{name}.dylib")
     app.configure({"solver": "v51"})
     st = app.state()
     assert st["solver_key"] == "v51" and st["champion"]["is_champion"] is False and st["engine"] == "unchecked"
@@ -451,6 +452,9 @@ def test_dashboard_solver_choice_drives_the_main_solver_and_is_recorded(tmp_path
     contest.make_main("v521")
     assert made[0] == ("cpp_planner", {"lib_path": "/tmp/libhex_engine_v50.dylib"})
     assert made[1] == ("cpp_planner", SOLVER_CHOICES["v521"][2])
+    contest.make_main("v53a")
+    v53a = {k: v for k, v in SOLVER_CHOICES["v53a"][2].items() if k != "engine"}
+    assert made[2] == ("cpp_planner", {**v53a, "lib_path": "/tmp/libhex_engine_v53a.dylib"})
     with pytest.raises(ValueError):
         app.configure({"solver": "v9"})
     assert app.solver_key == "v51"

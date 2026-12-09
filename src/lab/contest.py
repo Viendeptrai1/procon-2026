@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 import threading
 import time
@@ -15,7 +16,7 @@ from requests import HTTPError, RequestException
 
 import subprocess
 
-from scripts.run_lab import CHAMPION, CHAMPION_LABEL, SAFE, SOLVER_CHOICES
+from scripts.run_lab import CHAMPION, CHAMPION_LABEL, FROZEN_ENGINES, SAFE, SOLVER_CHOICES
 from src.core.models import BoardConfig, TeamConfig
 from src.infra.client import ProconClient
 from src.lab.contest_history import ContestHistory
@@ -244,10 +245,30 @@ def solver_spec(key: str) -> tuple[str, str, dict]:
         raise ValueError(f"Solver không hợp lệ: {key}")
     label, name, params = SOLVER_CHOICES[key]
     params = dict(params)
-    if params.pop("engine", None) == "v50":
+    engine = params.pop("engine", None)
+    if engine == "v50":
         from scripts.final_arena import ensure_local_rival_lib
         params["lib_path"] = ensure_local_rival_lib()
+    elif engine is not None:
+        params["lib_path"] = frozen_engine_lib(engine, FROZEN_ENGINES[engine])
     return label, name, params
+
+
+def frozen_engine_lib(name: str, commit: str) -> str:
+    """Build src/solvers/cpp_core/libhex_engine_<name> from hex_engine.cpp at `commit` once (gitignored)."""
+    ext = ".dylib" if sys.platform == "darwin" else ".so"
+    cpp_dir = Path(__file__).resolve().parents[2] / "src" / "solvers" / "cpp_core"
+    lib = cpp_dir / f"libhex_engine_{name}{ext}"
+    if not lib.exists():
+        root = cpp_dir.parents[2]
+        src = Path(tempfile.gettempdir()) / f"hex_engine_{name}_{commit[:8]}.cpp"
+        src.write_bytes(subprocess.check_output(
+            ["git", "-C", str(root), "show", f"{commit}:src/solvers/cpp_core/hex_engine.cpp"]))
+        tmp = cpp_dir / f".libhex_engine.{name}.{os.getpid()}{ext}"
+        subprocess.run([os.environ.get("CXX", "clang++"), "-O3", "-march=native", "-std=c++17", "-pthread",
+                        "-shared", "-fPIC", str(src), "-o", str(tmp)], check=True)
+        os.replace(tmp, lib)
+    return str(lib)
 
 
 def make_main(key: str):

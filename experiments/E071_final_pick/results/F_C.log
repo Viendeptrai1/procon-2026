@@ -1,0 +1,4 @@
+Stress arena: 8 matches, seat0=F_C cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 4, 'adaptive_depth': True, 'arch_k': 2, 'arch_cap': 6, 'arch_slack': 3, 'seed': 0}, field=default, teams=profile, jobs=2
+  ST_V3_med_base_332               N10 F= 67 th=3/4 #1 by=C3  ours=18/126/571 rival=18/126/570 bound=-/126/626 valid=True maxD=3.38s wall=68.1s
+  ST_V3_med_base_331               N10 F=189 th=5/6 #5 by=C3  ours=18/126/437 rival=18/126/440 bound=-/126/525 valid=True maxD=4.6s wall=69.5s
+  ST_V3_med_base_334               N10 F=175 th=4/5 #1 by=C3  ours=18/126/362 rival=18/126/361 bound=-/126/503 valid=True maxD=3.03s wall=58.8s

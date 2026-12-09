@@ -1,0 +1,34 @@
+Stress arena: 32 matches, seat0=R1S_A cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 4, 'seed': 0}, field=strong, teams=4, jobs=2
+  ST_V1_easy_base_302              N4 F=241 th=2/8 #1 by=tie ours=20/120/641 rival=20/120/641 bound=-/120/848 valid=True maxD=5.4s wall=91.0s
+  ST_V1_easy_base_301              N4 F=212 th=5/9 #2 by=C3  ours=20/120/715 rival=20/120/716 bound=-/120/902 valid=True maxD=5.97s wall=96.7s
+  ST_V1_easy_base_303              N4 F=176 th=4/10 #1 by=tie ours=20/120/772 rival=20/120/772 bound=-/120/894 valid=True maxD=6.01s wall=99.0s
+  ST_V1_easy_base_304              N4 F=489 th=5/9 #1 by=C3  ours=20/120/790 rival=20/120/789 bound=-/120/896 valid=True maxD=5.88s wall=95.8s
+  ST_V1_med_base_301               N4 F=102 th=4/8 #1 by=tie ours=16/112/344 rival=16/112/344 bound=-/112/381 valid=True maxD=1.56s wall=22.4s
+  ST_V1_med_base_302               N4 F=108 th=4/7 #1 by=tie ours=16/112/354 rival=16/112/354 bound=-/112/393 valid=True maxD=1.26s wall=19.9s
+  ST_V1_med_base_303               N4 F=191 th=5/9 #2 by=C3  ours=16/112/301 rival=16/112/303 bound=-/112/358 valid=True maxD=1.46s wall=21.7s
+  ST_V1_med_base_304               N4 F=195 th=2/5 #3 by=C3  ours=16/112/299 rival=16/112/301 bound=-/112/354 valid=True maxD=1.53s wall=23.2s
+  ST_V1_hard_base_302              N4 F=199 th=1/7 #1 by=C3  ours=24/192/540 rival=24/192/538 bound=-/192/706 valid=True maxD=2.81s wall=58.8s
+  ST_V1_hard_base_301              N4 F=280 th=4/6 #1 by=tie ours=24/192/702 rival=24/192/702 bound=-/192/791 valid=True maxD=2.69s wall=74.3s
+  ST_V1_hard_base_303              N4 F=397 th=1/7 #1 by=C3  ours=24/192/521 rival=24/192/520 bound=-/192/692 valid=True maxD=2.84s wall=57.6s
+  ST_V1_hard_base_304              N4 F=264 th=1/3 #1 by=tie ours=24/192/549 rival=24/192/549 bound=-/192/732 valid=True maxD=3.06s wall=63.6s
+  ST_V1_vhard_base_301             N4 F=376 th=4/9 #4 by=C3  ours=32/320/683 rival=32/320/689 bound=-/320/924 valid=True maxD=4.31s wall=99.1s
+  ST_V1_vhard_base_302             N4 F=248 th=1/2 #1 by=C3  ours=32/320/750 rival=32/320/749 bound=-/320/1072 valid=True maxD=3.81s wall=91.5s
+  ST_V1_vhard_base_303             N4 F=472 th=4/5 #1 by=C3  ours=32/320/865 rival=32/320/862 bound=-/320/1104 valid=True maxD=4.75s wall=107.5s
+  ST_V1_vhard_base_304             N4 F=439 th=3/4 #1 by=C3  ours=32/319/696 rival=32/319/690 bound=-/320/949 valid=True maxD=3.76s wall=98.7s
+  ST_V1_easy_fuel_low_301          N4 F=127 th=5/9 #1 by=tie ours=20/120/711 rival=20/120/711 bound=-/120/902 valid=True maxD=6.04s wall=85.7s
+  ST_V1_easy_fuel_low_302          N4 F=163 th=2/8 #1 by=tie ours=20/120/640 rival=20/120/640 bound=-/120/848 valid=True maxD=4.97s wall=86.9s
+  ST_V1_easy_fuel_low_303          N4 F= 85 th=4/10 #1 by=C3  ours=20/120/759 rival=20/120/758 bound=-/120/894 valid=True maxD=4.91s wall=82.1s
+  ST_V1_med_fuel_low_301           N4 F= 62 th=4/8 #1 by=tie ours=16/112/342 rival=16/112/342 bound=-/112/381 valid=True maxD=1.67s wall=19.7s
+  ST_V1_easy_fuel_low_304          N4 F=241 th=5/9 #2 by=C3  ours=20/120/788 rival=20/120/789 bound=-/120/896 valid=True maxD=5.9s wall=99.4s
+  ST_V1_med_fuel_low_302           N4 F= 97 th=4/7 #1 by=tie ours=16/112/351 rival=16/112/351 bound=-/112/393 valid=True maxD=1.2s wall=18.6s
+  ST_V1_med_fuel_low_303           N4 F=104 th=5/9 #2 by=C3  ours=16/112/303 rival=16/112/304 bound=-/112/358 valid=True maxD=1.47s wall=20.9s
+  ST_V1_med_fuel_low_304           N4 F= 87 th=2/5 #2 by=C3  ours=16/111/300 rival=16/111/303 bound=-/112/354 valid=True maxD=1.49s wall=19.1s
+  ST_V1_hard_fuel_low_301          N4 F=149 th=4/6 #1 by=C3  ours=24/192/697 rival=24/192/696 bound=-/192/791 valid=True maxD=4.04s wall=73.1s
+  ST_V1_hard_fuel_low_302          N4 F=139 th=1/7 #2 by=C3  ours=24/192/535 rival=24/192/537 bound=-/192/706 valid=True maxD=3.78s wall=63.2s
+  ST_V1_hard_fuel_low_303          N4 F=222 th=1/7 #4 by=C3  ours=24/192/516 rival=24/192/518 bound=-/192/692 valid=True maxD=3.0s wall=56.9s
+  ST_V1_hard_fuel_low_304          N4 F=181 th=1/3 #1 by=C3  ours=24/192/546 rival=24/192/545 bound=-/192/732 valid=True maxD=3.57s wall=64.1s
+  ST_V1_vhard_fuel_low_301         N4 F=184 th=4/9 #3 by=C3  ours=32/320/688 rival=32/320/690 bound=-/320/924 valid=True maxD=5.43s wall=99.9s
+  ST_V1_vhard_fuel_low_302         N4 F=213 th=1/2 #4 by=C3  ours=32/320/733 rival=32/320/739 bound=-/320/1072 valid=True maxD=4.38s wall=94.5s
+  ST_V1_vhard_fuel_low_303         N4 F=231 th=4/5 #1 by=tie ours=32/320/858 rival=32/320/858 bound=-/320/1104 valid=True maxD=4.34s wall=106.3s
+  ST_V1_vhard_fuel_low_304         N4 F=238 th=3/4 #1 by=C3  ours=32/319/687 rival=32/319/684 bound=-/320/949 valid=True maxD=4.12s wall=100.4s
+done 32 matches in 1107s

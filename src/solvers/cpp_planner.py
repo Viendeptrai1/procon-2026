@@ -116,6 +116,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         penult_beam: int = 300,
         jam_self: float = 0.0,
         full_horizon: bool = False,
+        arch_k: int = 0,
+        arch_cap: int = 0,
+        arch_slack: int = 0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -155,6 +158,11 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.jam_self = float(jam_self)
         # E070 diagnostic (value-function ceiling): Phase 2b rollout to the end of the match, equal day weights.
         self.full_horizon = bool(full_horizon)
+        # v5.3-A end-state archive (Hoangha0710, branch e067-arch-on-v521): sent as an ARCH block, understood only by
+        # that branch's engine (dashboard choice "v53a"). 0 = off: the request is unchanged.
+        self.arch_k = int(arch_k)
+        self.arch_cap = int(arch_cap)
+        self.arch_slack = int(arch_slack)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -231,7 +239,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
         tail = " 1" if self.last_day_turbo else ""
         exo = self.exo_next if is_multi else None
-        if exo is not None or self.full_horizon:
+        if exo is not None or self.full_horizon or self.arch_k > 0:
             tail = " 1" if self.last_day_turbo else " 0"   # positional: tagged lines need the turbo flag first
         parts.append(
             f"{it} {bw} {rit} {rbw} "
@@ -241,6 +249,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         )
         if self.full_horizon:
             parts.append("FH")
+        if self.arch_k > 0:
+            parts.append(f"ARCH {self.arch_k} {self.arch_cap} {self.arch_slack}")
         if exo is not None:
             n_teams, loads = exo
             items = [(int(p), int(v)) for p, v in loads.items() if int(v) > 0]
