@@ -26,6 +26,15 @@
 
 ## 2. Cấu trúc bảng đấu & Số đội mỗi trận (`players`)
 
+### Cách thi đấu trong một vòng (người dùng cung cấp 2026-12-09)
+
+- **Vòng 1:** mỗi bảng thi **lần lượt 4 lượt (4 trận)**. Lượt của các bảng diễn ra đồng thời, nên mỗi lúc đội mình chỉ chơi **một trận**, và có quãng nghỉ giữa các lượt.
+- **Vòng vớt:** 2 bảng × 6 đội, top 2 mỗi bảng vào vòng 2. **Vòng 2:** 2 bảng × 8 đội, top 5 mỗi bảng vào chung kết. **Chung kết:** 1 bảng × 10 đội.
+- **Chưa rõ, cần hỏi BTC:**
+  - Thứ hạng bảng gộp 4 lượt theo cách nào: cộng điểm theo hạng từng trận, hay cộng C1/C2/C3?
+  - 4 lượt có ứng với 4 profile V1–V2 (`easy`, `medium`, `hard`, `very_hard`) không?
+  - Vòng vớt, vòng 2 và chung kết có bao nhiêu lượt?
+
 ### Vòng 1 — 6 bảng, **4 đội / bảng** (`players = 4`)
 | Bảng 1.1 | Bảng 1.2 | Bảng 1.3 | Bảng 1.4 | Bảng 1.5 | Bảng 1.6 |
 |---|---|---|---|---|---|
@@ -55,4 +64,4 @@
    - `steps_per_day` tới **`256`** trên map `32×32` (`easy`, `very_hard`, `hard V3`).
    - `agent_per_team = 7` và `spot_capacity = 7` (`tot_stock = 224` ở `hard V3`).
    - `brand_num = spot_num = 32` (`very_hard V1-V2`, 100% tight C2 dưới shared traffic `N4`/`N8`).
-3. **Script mô phỏng & benchmark đúng 6 profile chính thức:** [scripts/bench_contest_2026.py](file:///Users/kotori/Documents/procon/scripts/bench_contest_2026.py).
+3. **Script mô phỏng & benchmark đúng 6 profile chính thức:** [scripts/bench_contest_2026.py](../scripts/bench_contest_2026.py).
