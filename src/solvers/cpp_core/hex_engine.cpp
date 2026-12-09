@@ -88,6 +88,8 @@ struct Board {
     // E065/E066: rivals' road stays that tomorrow's traffic counts (their today + yesterday, summed over every
     // other team) and the team divisor. exo_teams == 0: unknown, keep the persistence / day-0 prior model.
     int exo_teams = 0;
+    // E070 diagnostic: Phase 2b rolls out to the end of the match with equal day weights (default off).
+    bool full_h = false;
     std::vector<int> exo_load;
 
     void build_topology() {
@@ -3964,7 +3966,7 @@ static RolloutScore rollout_future(
     int steps_done = 0;
     for (int step = 0; step < rollout_days && cur_ds.day < B.total_days; ++step) {
         if (std::chrono::steady_clock::now() >= deadline) break;
-        double discount = kStepWeights[std::min(step, 3)];
+        double discount = B.full_h ? 1.0 : kStepWeights[std::min(step, 3)];
         int cur_S = B.day_steps[cur_ds.day];
         CandidateResult best_r;
         auto try_mode = [&](PlanMode pm, double kap, double lsc, bool use_pack) {
@@ -4561,7 +4563,7 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
     // and expand to 3-day horizon whenever C2 is genuinely at risk (short upcoming day or incomplete R1 C2).
     bool c2_at_risk = (r1_scores[rank_idx[0]].c2 < best_c2 + B.n_brands) ||
                       (tight_c2_regime && (eff_next_S <= 75 || next2_S <= 72));
-    int want_horizon = c2_at_risk ? P.rollout_days : std::min(P.rollout_days, 2);
+    int want_horizon = B.full_h ? B.total_days : (c2_at_risk ? P.rollout_days : std::min(P.rollout_days, 2));
     int eff_horizon = std::min(want_horizon, B.total_days - 1 - ds.day);
     size_t best_ei = rank_idx[0];
     if (eff_horizon >= 2 && rank_idx.size() > 1 && std::chrono::steady_clock::now() < hard_dl) {
@@ -4887,7 +4889,10 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
     if (in >> ldt) {
         P.last_day_turbo = (ldt != 0);
         std::string tag;
-        if (in >> tag && tag == "EXO") {
+        while (in >> tag) {
+          if (tag == "FH") { B.full_h = true; continue; }
+          if (tag != "EXO") break;
+          {
             int n_teams = 0, k = 0;
             in >> n_teams >> k;
             B.exo_load.assign(B.N, 0);
@@ -4897,6 +4902,7 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
                 if (pos >= 0 && pos < B.N) B.exo_load[pos] = load;
             }
             if (in && n_teams >= 1) B.exo_teams = n_teams;
+          }
         }
     }
     P.pass_through = (pt != 0);

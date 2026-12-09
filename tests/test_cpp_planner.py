@@ -456,3 +456,36 @@ def test_jam_self_router_switches_only_jammed_short_boards():
     short.busy_threshold, short.jammed_threshold = 2, 3
     assert s._traffic_mode(short) == "auto"
     assert make_solver("cpp_planner")._traffic_mode(lean) == "auto"
+
+
+def test_full_horizon_adds_fh_tag_and_plays_valid_days():
+    """E070: full_horizon sends an FH line (after an explicit turbo flag), composes with EXO, and the engine
+    still returns valid plans; the default request is unchanged."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.core.simulator import HexudonSimulator
+
+    _, board, team, _ = make_board("V1_med", 1)
+    kw = dict(val_mode=4, val_alpha=1.5, val_root=0.15, threads=4, seed=0,
+              iterations=300, beam_width=60, rollout_iters=40, rollout_beam=30)
+    base = make_solver("cpp_planner", **kw)
+    full = make_solver("cpp_planner", full_horizon=True, **kw)
+    args = (board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [], set(), 2.0)
+    assert b"FH" not in base._serialize_request(*args)
+    lines = full._serialize_request(*args).decode().splitlines()
+    assert lines[-1] == "FH" and lines[-2].endswith(" 0")
+    full.exo_next = (4, {7: 3})
+    lines = full._serialize_request(*args, is_multi=True).decode().splitlines()
+    assert lines[-2] == "FH" and lines[-1].startswith("EXO 4 1 ")
+    full.exo_next = None
+
+    types = full.select_agent_types(board, team.agents)
+    sim = HexudonSimulator(board, team)
+    sim.initialize_match(types)
+    for day in range(3):
+        plan = full.solve_day(day, sim.get_day_state(), board, team)
+        assert full.fallback_days == 0
+        assert sim.simulate_day(plan).valid

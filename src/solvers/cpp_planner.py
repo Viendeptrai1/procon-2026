@@ -115,6 +115,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         penult_iters: int = 0,
         penult_beam: int = 300,
         jam_self: float = 0.0,
+        full_horizon: bool = False,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -152,6 +153,8 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.penult_iters = int(penult_iters)
         self.penult_beam = int(penult_beam)
         self.jam_self = float(jam_self)
+        # E070 diagnostic (value-function ceiling): Phase 2b rollout to the end of the match, equal day weights.
+        self.full_horizon = bool(full_horizon)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -228,14 +231,16 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
         tail = " 1" if self.last_day_turbo else ""
         exo = self.exo_next if is_multi else None
-        if exo is not None:
-            tail = " 1" if self.last_day_turbo else " 0"   # positional: the EXO line needs the turbo flag first
+        if exo is not None or self.full_horizon:
+            tail = " 1" if self.last_day_turbo else " 0"   # positional: tagged lines need the turbo flag first
         parts.append(
             f"{it} {bw} {rit} {rbw} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
             f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}{tail}"
         )
+        if self.full_horizon:
+            parts.append("FH")
         if exo is not None:
             n_teams, loads = exo
             items = [(int(p), int(v)) for p, v in loads.items() if int(v) > 0]
