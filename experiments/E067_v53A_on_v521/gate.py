@@ -32,7 +32,7 @@ def main() -> None:
     want = set(sys.argv[1:]) or {b for b, _ in BLOCKS}
     for block, tag in [x for x in BLOCKS if x[0] in want]:
         try:
-            base, cand = load(f"{tag}_champ", CHAMP if tag != "g2" else RES), load(f"{tag}_arch")
+            base, cand = load(f"{tag}_champ_modal"), load(f"{tag}_arch_modal")
         except FileNotFoundError as e:
             print(f"{block}: missing {e.filename}")
             ok_all = False

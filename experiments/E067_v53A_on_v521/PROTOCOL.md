@@ -35,3 +35,7 @@ Map và nhánh champion: G1 và G3 dùng chung với E065, đọc ở `../E063_s
 `CHAMPION` chỉ đổi khi mọi khối đạt và người dùng đồng ý.
 
 Ghi chú (trước khi chạy): nhánh A chạy với `threads=10`, giống máy thi (champion khi thi dùng `cpu_count` = 10). Nhánh champion của E065 chạy với `threads=8`. Kết quả của engine không phụ thuộc số luồng: hai lượt giải với 8 và 10 luồng cho kế hoạch giống hệt nhau trên V1_med và V1_vhard (chọn loại xe và 2 ngày đầu). Vì vậy cặp so sánh vẫn công bằng.
+
+## Chạy trên Modal (2026-12-09 11:35, trước khi có kết quả nhánh A)
+
+Theo yêu cầu "nhanh hơn" và sự đồng ý dùng Modal của người dùng, **cổng E067 được quyết định bằng hai nhánh cùng chạy trên Modal**: `g1_champ_modal` (main) và `g1_arch_modal` (worktree), cùng map, cùng image. Không ghép hàng Modal với hàng local. Nhánh champion local (`../E063_short_day_boost/results/g1_champ.json`) để dành cho E065. Điều kiện cổng không đổi.
