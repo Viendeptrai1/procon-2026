@@ -1,0 +1,18 @@
+Stress arena: 16 matches, seat0=W_champ cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, field=weak, teams=4, jobs=1
+  ST_V1_easy_lean_203              N4 F= 85 th=1/2 #1 by=C3  ours=20/120/317 rival=20/120/283 bound=-/120/557 valid=True maxD=1.53s wall=17.8s
+  ST_V1_easy_lean_202              N4 F= 86 th=1/2 #1 by=C3  ours=20/120/272 rival=20/120/213 bound=-/120/516 valid=True maxD=2.01s wall=18.4s
+  ST_V1_easy_lean_207              N4 F= 93 th=1/2 #1 by=C2  ours=20/120/312 rival=20/117/233 bound=-/120/624 valid=True maxD=1.4s wall=19.6s
+  ST_V1_easy_lean_204              N4 F= 73 th=1/2 #1 by=C2  ours=20/120/271 rival=20/118/208 bound=-/120/635 valid=True maxD=2.29s wall=21.5s
+  ST_V1_easy_lean_205              N4 F= 90 th=1/2 #1 by=C3  ours=20/120/371 rival=20/120/342 bound=-/120/647 valid=True maxD=2.31s wall=21.4s
+  ST_V1_easy_lean_201              N4 F= 93 th=1/2 #1 by=C3  ours=20/120/374 rival=20/120/328 bound=-/120/604 valid=True maxD=1.94s wall=23.0s
+  ST_V1_easy_lean_206              N4 F= 75 th=1/2 #1 by=C3  ours=20/120/420 rival=20/120/357 bound=-/120/700 valid=True maxD=2.09s wall=21.9s
+  ST_V1_easy_lean_208              N4 F= 80 th=1/2 #1 by=C3  ours=20/120/348 rival=20/120/318 bound=-/120/583 valid=True maxD=2.3s wall=23.1s
+  ST_V1_vhard_lean_201             N4 F= 79 th=1/2 #1 by=C2  ours=32/300/328 rival=32/274/308 bound=-/320/685 valid=True maxD=2.32s wall=41.8s
+  ST_V1_vhard_lean_202             N4 F= 69 th=1/2 #1 by=C2  ours=32/275/294 rival=32/230/270 bound=-/320/734 valid=True maxD=1.79s wall=41.3s
+  ST_V1_vhard_lean_208             N4 F=100 th=1/2 #1 by=C2  ours=32/299/325 rival=32/256/273 bound=-/320/668 valid=True maxD=1.82s wall=39.4s
+  ST_V1_vhard_lean_206             N4 F= 97 th=1/2 #1 by=C2  ours=32/311/350 rival=32/260/285 bound=-/320/739 valid=True maxD=1.62s wall=41.1s
+  ST_V1_vhard_lean_207             N4 F=100 th=1/2 #1 by=C2  ours=32/300/312 rival=32/243/249 bound=-/320/633 valid=True maxD=2.05s wall=42.0s
+  ST_V1_vhard_lean_205             N4 F= 91 th=1/2 #1 by=C2  ours=32/312/344 rival=32/299/328 bound=-/320/682 valid=True maxD=1.79s wall=45.6s
+  ST_V1_vhard_lean_204             N4 F= 81 th=1/2 #1 by=C2  ours=32/301/329 rival=32/276/293 bound=-/320/689 valid=True maxD=2.16s wall=46.0s
+  ST_V1_vhard_lean_203             N4 F=116 th=1/2 #1 by=C2  ours=32/308/330 rival=32/287/328 bound=-/320/622 valid=True maxD=1.65s wall=46.2s
+done 16 matches in 60s

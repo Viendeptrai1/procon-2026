@@ -1,0 +1,6 @@
+ST_V1_hard_lean_03         seed1 #3 ours=191/243 rival=192/251 daily=[24, 24, 24, 24, 24, 23, 24, 24]
+ST_V1_hard_lean_03         seed2 #1 ours=191/242 rival=191/226 daily=[24, 24, 24, 24, 24, 24, 23, 24]
+ST_V1_hard_lean_03         self  #4 ours=192/239 rival=192/250 daily=[24, 24, 24, 24, 24, 24, 24, 24]
+ST_V1_vhard_lean_03        seed1 #3 ours=305/336 rival=307/339 daily=[32, 32, 30, 29, 31, 30, 29, 30, 31, 31]
+ST_V1_vhard_lean_03        seed2 #3 ours=303/337 rival=306/320 daily=[32, 32, 29, 28, 31, 31, 26, 32, 31, 31]
+ST_V1_vhard_lean_03        self  #2 ours=307/340 rival=308/330 daily=[32, 32, 31, 29, 32, 31, 27, 31, 31, 31]

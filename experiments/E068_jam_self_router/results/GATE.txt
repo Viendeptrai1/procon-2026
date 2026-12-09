@@ -1,0 +1,5 @@
+T: pairs=48 W/L/T=23/22/3 p=0.500 dC1=+0 dC2=+38 dC3=+105 #1 16->13 unsafe=0 -> FAIL
+B: pairs=32 W/L/T=12/18/2 p=0.900 dC1=+0 dC2=+3 dC3=-109 #1 11->8 unsafe=0 -> FAIL
+W: pairs=16 W/L/T=10/6/0 p=0.227 dC1=+0 dC2=+19 dC3=+30 #1 16->16 unsafe=0 -> PASS
+F: pairs=8 W/L/T=3/5/0 p=0.855 dC1=+0 dC2=+0 dC3=-3 #1 1->2 unsafe=0 -> PASS
+VERDICT: REJECT

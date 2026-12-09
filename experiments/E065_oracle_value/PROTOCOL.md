@@ -38,3 +38,7 @@ Cổng E063 đã rút, nên chính hàng đợi E065 chạy các nhánh champion
 ## Hoãn (2026-12-09 11:15, trước khi có nhánh oracle nào)
 
 Người dùng yêu cầu ưu tiên kết quả nhanh: E067 (ứng viên v5.3-A) chạy trước. Nhánh champion g1 vẫn chạy cho xong, vì E067 cần nó. Các nhánh oracle và g3 chạy sau, quy tắc quyết định không đổi.
+
+## Amendment 2026-12-09: arms on Modal
+
+Every arm runs on Modal so pairs never mix platforms. The champion G1 arm is E067's `g1_champ_modal` (same maps, rivals and parameters). G3 runs both arms on Modal. Maps, gates and the decision rule are unchanged. Script: `run_modal.sh`.

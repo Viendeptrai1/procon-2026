@@ -5,6 +5,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CHAMP = HERE.parent / "E063_short_day_boost" / "results"
+# Modal arms (amendment 2026-12-09): the champion G1 arm is E067's g1_champ_modal (same maps, same config).
+MODAL = {"g1": (HERE.parent / "E067_v53A_on_v521" / "results" / "g1_champ_modal.json",
+                HERE / "results" / "g1_oracle_modal.json"),
+         "g3": (HERE / "results" / "g3_champ_modal.json", HERE / "results" / "g3_oracle_modal.json")}
 
 
 def load(path):
@@ -17,7 +21,10 @@ def key(t):
 
 tot = {"w": 0, "l": 0, "t": 0, "dc1": 0, "dc2": 0, "dc3": 0, "c3": 0}
 for tag in ("g1", "g3"):
-    base, cand = load(CHAMP / f"{tag}_champ.json"), load(HERE / "results" / f"{tag}_oracle.json")
+    if MODAL[tag][1].exists():
+        base, cand = load(MODAL[tag][0]), load(MODAL[tag][1])
+    else:
+        base, cand = load(CHAMP / f"{tag}_champ.json"), load(HERE / "results" / f"{tag}_oracle.json")
     names = sorted(set(base) & set(cand))
     w = l = t = dc1 = dc2 = dc3 = c3 = r1b = r1c = 0
     for n in names:

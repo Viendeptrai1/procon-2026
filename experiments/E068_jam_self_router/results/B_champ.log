@@ -1,0 +1,34 @@
+Stress arena: 32 matches, seat0=B_champ cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, field=strong, teams=4, jobs=1
+  ST_V1_med_jam_short_101          N4 F= 72 th=1/2 #3 by=C3  ours=16/112/168 rival=16/112/171 bound=-/112/265 valid=True maxD=0.61s wall=14.2s
+  ST_V1_med_jam_short_102          N4 F= 64 th=1/2 #3 by=C3  ours=16/112/180 rival=16/112/183 bound=-/112/282 valid=True maxD=0.55s wall=14.1s
+  ST_V1_med_jam_short_103          N4 F=107 th=1/2 #1 by=tie ours=16/112/162 rival=16/112/162 bound=-/112/246 valid=True maxD=0.64s wall=14.1s
+  ST_V1_med_jam_short_104          N4 F=128 th=1/2 #2 by=C3  ours=16/112/164 rival=16/112/165 bound=-/112/257 valid=True maxD=0.6s wall=13.8s
+  ST_V1_med_jam_short_105          N4 F= 57 th=1/2 #3 by=C3  ours=16/112/175 rival=16/112/176 bound=-/112/270 valid=True maxD=0.59s wall=12.9s
+  ST_V1_med_jam_short_106          N4 F=109 th=1/2 #1 by=C3  ours=16/112/170 rival=16/112/167 bound=-/112/282 valid=True maxD=0.57s wall=14.6s
+  ST_V1_med_jam_short_108          N4 F= 69 th=1/2 #2 by=C3  ours=16/112/177 rival=16/112/178 bound=-/112/293 valid=True maxD=0.5s wall=12.2s
+  ST_V1_med_jam_short_107          N4 F=114 th=1/2 #1 by=tie ours=16/112/160 rival=16/112/160 bound=-/112/252 valid=True maxD=0.54s wall=13.3s
+  ST_V1_easy_jam_short_102         N4 F=104 th=1/2 #2 by=C3  ours=20/120/380 rival=20/120/381 bound=-/120/622 valid=True maxD=1.61s wall=39.9s
+  ST_V1_easy_jam_short_103         N4 F=153 th=1/2 #2 by=C3  ours=20/120/377 rival=20/120/379 bound=-/120/615 valid=True maxD=1.92s wall=39.7s
+  ST_V1_easy_jam_short_101         N4 F=181 th=1/2 #4 by=C3  ours=20/120/394 rival=20/120/396 bound=-/120/684 valid=True maxD=1.99s wall=42.2s
+  ST_V1_easy_jam_short_104         N4 F=173 th=1/2 #1 by=tie ours=20/120/312 rival=20/120/312 bound=-/120/569 valid=True maxD=1.61s wall=42.9s
+  ST_V1_easy_jam_short_105         N4 F=159 th=1/2 #2 by=C3  ours=20/120/379 rival=20/120/381 bound=-/120/640 valid=True maxD=2.18s wall=44.5s
+  ST_V1_easy_jam_short_106         N4 F=203 th=1/2 #2 by=C3  ours=20/120/367 rival=20/120/369 bound=-/120/588 valid=True maxD=2.14s wall=44.8s
+  ST_V1_hard_jam_short_104         N4 F= 92 th=1/2 #1 by=C3  ours=24/192/264 rival=24/192/255 bound=-/192/451 valid=True maxD=0.93s wall=27.9s
+  ST_V1_easy_jam_short_107         N4 F=160 th=1/2 #1 by=tie ours=20/120/431 rival=20/120/431 bound=-/120/701 valid=True maxD=2.2s wall=47.7s
+  ST_V1_easy_jam_short_108         N4 F=137 th=1/2 #1 by=C3  ours=20/120/380 rival=20/120/378 bound=-/120/602 valid=True maxD=2.06s wall=48.0s
+  ST_V1_hard_jam_short_101         N4 F= 97 th=1/2 #2 by=C3  ours=24/192/295 rival=24/192/297 bound=-/192/473 valid=True maxD=1.12s wall=33.4s
+  ST_V1_hard_jam_short_102         N4 F= 91 th=1/2 #3 by=C3  ours=24/192/295 rival=24/192/296 bound=-/192/541 valid=True maxD=1.04s wall=31.9s
+  ST_V1_hard_jam_short_107         N4 F= 76 th=1/2 #1 by=C3  ours=24/192/285 rival=24/192/276 bound=-/192/545 valid=True maxD=1.11s wall=30.9s
+  ST_V1_hard_jam_short_103         N4 F= 82 th=1/2 #2 by=C3  ours=24/192/262 rival=24/192/263 bound=-/192/460 valid=True maxD=1.07s wall=32.4s
+  ST_V1_hard_jam_short_105         N4 F=173 th=1/2 #2 by=C3  ours=24/191/243 rival=24/191/252 bound=-/192/450 valid=True maxD=1.26s wall=33.5s
+  ST_V1_hard_jam_short_108         N4 F= 73 th=1/2 #3 by=C2  ours=24/189/237 rival=24/191/246 bound=-/192/499 valid=True maxD=1.16s wall=32.6s
+  ST_V1_hard_jam_short_106         N4 F=144 th=1/2 #1 by=tie ours=24/192/328 rival=24/192/328 bound=-/192/567 valid=True maxD=1.33s wall=36.3s
+  ST_V1_vhard_jam_short_106        N4 F=123 th=1/2 #2 by=C2  ours=32/311/352 rival=32/315/327 bound=-/320/775 valid=True maxD=1.34s wall=47.5s
+  ST_V1_vhard_jam_short_105        N4 F=178 th=1/2 #4 by=C2  ours=32/315/343 rival=32/316/344 bound=-/320/748 valid=True maxD=1.32s wall=48.9s
+  ST_V1_vhard_jam_short_103        N4 F=131 th=1/2 #2 by=C2  ours=32/315/370 rival=32/316/361 bound=-/320/750 valid=True maxD=1.33s wall=50.1s
+  ST_V1_vhard_jam_short_101        N4 F=139 th=1/2 #3 by=C2  ours=32/316/361 rival=32/318/358 bound=-/320/691 valid=True maxD=1.37s wall=53.1s
+  ST_V1_vhard_jam_short_107        N4 F=141 th=1/2 #1 by=C2  ours=32/313/335 rival=32/311/337 bound=-/320/685 valid=True maxD=1.54s wall=52.4s
+  ST_V1_vhard_jam_short_108        N4 F=252 th=1/2 #1 by=C2  ours=32/307/336 rival=32/303/332 bound=-/320/663 valid=True maxD=1.58s wall=59.3s
+  ST_V1_vhard_jam_short_104        N4 F=106 th=1/2 #2 by=C2  ours=32/308/347 rival=32/313/344 bound=-/320/760 valid=True maxD=1.87s wall=63.0s
+  ST_V1_vhard_jam_short_102        N4 F=113 th=1/2 #4 by=C2  ours=32/305/338 rival=32/311/331 bound=-/320/656 valid=True maxD=1.83s wall=65.2s
+done 32 matches in 98s

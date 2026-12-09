@@ -1,0 +1,14 @@
+Stress arena: 12 matches, seat0=lean_self cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'traffic_mode': 'self', 'seed': 0}, field=strong, teams=4, jobs=2
+  ST_V1_hard_lean_05               N4 F= 80 th=1/2 #4 by=C2  ours=24/189/233 rival=24/192/231 bound=-/192/424 valid=True maxD=2.05s wall=47.8s
+  ST_V1_hard_lean_04               N4 F= 60 th=1/2 #1 by=C2  ours=24/192/242 rival=24/190/246 bound=-/192/482 valid=True maxD=2.39s wall=52.6s
+  ST_V1_hard_lean_06               N4 F= 62 th=1/2 #2 by=C3  ours=24/190/212 rival=24/190/221 bound=-/192/421 valid=True maxD=2.37s wall=49.2s
+  ST_V1_hard_lean_07               N4 F= 67 th=1/2 #4 by=C2  ours=24/191/219 rival=24/192/223 bound=-/192/425 valid=True maxD=1.81s wall=52.9s
+  ST_V1_hard_lean_08               N4 F= 91 th=1/2 #1 by=C3  ours=24/192/316 rival=24/192/314 bound=-/192/504 valid=True maxD=1.75s wall=46.7s
+  ST_V1_hard_lean_09               N4 F= 60 th=1/2 #4 by=C2  ours=24/178/206 rival=24/187/209 bound=-/192/480 valid=True maxD=2.67s wall=51.2s
+  ST_V1_vhard_lean_04              N4 F= 90 th=1/2 #2 by=C2  ours=32/303/316 rival=32/304/317 bound=-/320/721 valid=True maxD=3.51s wall=88.6s
+  ST_V1_vhard_lean_05              N4 F= 72 th=1/2 #4 by=C2  ours=32/261/274 rival=32/278/285 bound=-/320/632 valid=True maxD=3.53s wall=94.4s
+  ST_V1_vhard_lean_06              N4 F= 83 th=1/2 #3 by=C2  ours=32/299/332 rival=32/304/335 bound=-/320/704 valid=True maxD=3.83s wall=89.4s
+  ST_V1_vhard_lean_07              N4 F= 75 th=1/2 #1 by=C2  ours=32/282/300 rival=32/273/278 bound=-/320/698 valid=True maxD=3.45s wall=92.4s
+  ST_V1_vhard_lean_08              N4 F= 90 th=1/2 #3 by=C2  ours=32/288/302 rival=32/293/304 bound=-/320/651 valid=True maxD=4.45s wall=109.1s
+  ST_V1_vhard_lean_09              N4 F= 81 th=1/2 #1 by=C2  ours=32/292/298 rival=32/283/288 bound=-/320/616 valid=True maxD=3.4s wall=91.8s
+done 12 matches in 436s
