@@ -1,0 +1,50 @@
+# E069: còn dư địa ở đâu sau E063–E068? (chẩn đoán, không đổi champion)
+
+Ngày: 2026-12-09. Máy: Modal (x86-64-v2, 8 nhân) cho mọi số liệu dưới đây, trừ dòng "laptop" ở mục 2. Không gọi server thi.
+
+## 1. Practice: v5.2.1 đã ngang hoặc hơn đội mạnh nhất đã biết
+
+`bench --set practice`, CHAMPION, seed 0/1/2, `--modal` ([practice__cpp_v521.json](results/practice__cpp_v521.json)). Đối chiếu với điểm cao nhất đọc được ngày 2026-11-10 ([evidence](../../docs/evidence/2026-11-10_competitor_update.md)); mọi lần chạy đủ loại cả trận và đủ loại theo ngày.
+
+| Câu | Đội nhất (2026-11-10) | v5.2.1 (seed 0/1/2) | TB | Chênh |
+|---|---|---|---|---|
+| Q01 | UMT 1: 640 | 639 / 646 / 641 | 642 | +2 |
+| Q03 | UMT 1: 712 | 725 / 730 / 725 | 727 | +15 |
+| Q04 | Phenikaa 1: 674 | 679 / 680 / 675 | 678 | +4 |
+| Q06 | Phenikaa 1: 793 | 785 / 794 / 800 | 793 | 0 |
+| Q07 | Phenikaa 1: 874 | 874 / 872 / 879 | 875 | +1 |
+| Q08 | Phenikaa 1: 724 | 732 / 724 / 730 | 729 | +5 |
+| Q09 | Phenikaa 1: 745 | 754 / 753 / 752 | 753 | +8 |
+| Q10 | UMT 1: 737 | 736 / 736 / 744 | 739 | +2 |
+
+Ngày lâu nhất dùng 0,22 × `daySeconds`. Điểm của đối thủ đã cũ một tháng; họ có thể đã mạnh lên.
+
+## 2. Độ nhiễu của một cổng: thay đổi rỗng cũng cho 36 thắng / 24 thua
+
+Cổng G1 của E065/E067 (64 trận N4, 3 × v5.0), cùng champion, cùng map:
+
+| So sánh | Trận giống hệt | Thắng / thua | ΣΔC2 | ΣΔC3 |
+|---|---|---|---|---|
+| Modal so với Modal (chạy lại, [g1_champ_modal_aa](results/g1_champ_modal_aa.json)) | 64 / 64 | 0 / 0 | 0 | 0 |
+| Modal so với laptop M2 (E063 `g1_champ`) | 2 / 64 | 36 / 24 | +4 | −3 |
+
+- Engine tất định trên cùng một nền tảng. Khác nền tảng (x86 so với ARM) thì phép tính số thực lệch rất nhỏ, đổi một lựa chọn hòa, và trận rẽ sang hướng khác ngay.
+- Vì vậy mọi thay đổi code, dù không có tác dụng thật, đều giống như đổi seed: thắng/thua chênh nhau cỡ ±12 trên 64 trận là bình thường. Hai nhánh của một cổng phải chạy cùng nền tảng (quy tắc đã có), và cổng phải dựa vào phép kiểm dấu, không dựa vào một con số thắng thua thô.
+
+## 3. Đọc lại E063–E068 theo mức nhiễu này
+
+| Thí nghiệm | Thắng / thua / hòa | ΣΔC2 | ΣΔC3 | Đọc |
+|---|---|---|---|---|
+| E067 v5.3-A trên v5.2.1 (G1) | 29 / 26 / 9 | −6 | +42 | trong nhiễu |
+| E068 `jam_self`, khối T | 23 / 22 / 3 | +38 | +105 | trong nhiễu về thắng thua |
+| E065 oracle (biết trước giao thông đối thủ), G1 | 40 / 12 / 12 | +2 | +103 (+0,28%) | thật, nhưng nhỏ |
+| E065 oracle, G3 (N10) | 2 / 6 / 0 | 0 | −27 | trong nhiễu |
+
+Biết chính xác giao thông của đối thủ ngày hôm sau chỉ đem về khoảng +0,2% số phần. Mọi cách đoán hoặc chống chịu giao thông đối thủ (E066, rollout bền vững) đều bị chặn trên bởi con số này.
+
+## Kết luận
+
+- Trên bài một đội (practice), v5.2.1 đã ở mức đội mạnh nhất từng thấy.
+- Trong trận nhiều đội, phần dư địa từ mô hình hóa đối thủ là khoảng 0,2% số phần, cỡ nhiễu của một lần đổi seed.
+- Bốn ứng viên liên tiếp (E063, E064, E067, E068) không vượt nhiễu. Với kiến trúc hiện tại, solver đã chạm giới hạn đo được bằng các bộ đề của mình.
+- Không mở E066 và rollout bền vững. Giữ v5.2.1.
