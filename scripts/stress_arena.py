@@ -218,7 +218,8 @@ MAP_SCENARIOS = {"road_poor", "blobs", "spots_cluster", "spots_far", "start_clos
 def _run(task: tuple) -> dict[str, Any]:
     tag, scenario, rep, n_teams, solver, params, budget, field, *more = task
     oracle = bool(more[0]) if more else False
-    os.nice(10)
+    if os.environ.get("MODAL_TASK_ID") is None:
+        os.nice(10)
     name, board, team, n = make_stress_board(tag, scenario, rep, n_teams)
     row = fa._play_one((name, board, team, n, solver, params, budget, field, oracle))
     b = bounds(board, team)
@@ -227,6 +228,21 @@ def _run(task: tuple) -> dict[str, Any]:
                 "brands_total": len({s.brand for s in board.spots}), "days": len(board.day_steps),
                 "day_seconds": board.day_seconds[0]})
     return row
+
+
+if fa.modal is not None and fa.image is not None:
+    # E067: one Modal container per match, on the final_arena image (champion + frozen v5.0 engines built for x86)
+    # plus this script and final_arena.py. Run both arms of a comparison on Modal; never pair Modal with local rows.
+    modal_app = fa.modal.App("hexudon-stress-arena")
+    _st_image = (fa.image.add_local_file(str(_HERE), "/root/stress_arena.py")
+                 .add_local_file(str(_HERE.parent / "final_arena.py"), "/root/final_arena.py"))
+
+    @modal_app.function(image=_st_image, cpu=(8.0, 8.0), memory=4096, timeout=3600, retries=1)
+    def run_remote(task: tuple) -> dict[str, Any]:
+        return _run(task)
+else:
+    modal_app = None
+    run_remote = None
 
 
 def main() -> None:
@@ -243,6 +259,7 @@ def main() -> None:
     ap.add_argument("--champion", action="store_true", help="Seat 0 plays CHAMPION from run_lab.py (plus --param)")
     ap.add_argument("--oracle", action="store_true",
                     help="E065: seat 0 gets the rivals' actual road stays each day (perfect opponent knowledge)")
+    ap.add_argument("--modal", action="store_true", help="Run every match in its own Modal container")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--label", default="cand")
     ap.add_argument("--out")
@@ -261,7 +278,8 @@ def main() -> None:
     if solver == "cpp_planner":
         params.setdefault("threads", max(1, 8 // max(1, args.jobs)))
         params.setdefault("seed", 0)
-    fa.ensure_local_rival_lib()
+    if not args.modal:
+        fa.ensure_local_rival_lib()
     tasks = [(tag, s, rep, args.teams or None, solver, params, args.rival_budget, args.field, args.oracle)
              for s in scen for tag in args.profile for rep in range(args.rep_start, args.rep_start + args.reps)]
     print(f"Stress arena: {len(tasks)} matches, seat0={args.label} {solver} {params}, field={args.field}, "
@@ -281,6 +299,7 @@ def main() -> None:
                                     capture_output=True, text=True).stdout.strip())
         (out / f"{args.label}.json").write_text(json.dumps(
             {"label": args.label, "solver": solver, "params": params, "git": git + ("+dirty" if dirty else ""),
+             "runner": "modal" if args.modal else "local",
              "field": args.field, "teams": args.teams, "rows": sorted(rows, key=lambda r: r["instance"])}, indent=1))
 
     def show(r: dict[str, Any]) -> None:
@@ -292,13 +311,22 @@ def main() -> None:
               f"bound=-/{r['cumulative_bound']}/{r['servings_bound']} valid={o['valid']} "
               f"maxD={o['max_day_sec']}s wall={r['wall']}s", flush=True)
 
-    with ProcessPoolExecutor(max_workers=args.jobs) as ex:
-        futs = [ex.submit(_run, t) for t in tasks]
-        for f in as_completed(futs):
-            r = f.result()
-            rows.append(r)
-            show(r)
-            save()
+    if args.modal:
+        if modal_app is None:
+            raise SystemExit("modal is not available")
+        with modal_app.run():
+            for r in run_remote.map(tasks, order_outputs=False):
+                rows.append(r)
+                show(r)
+                save()
+    else:
+        with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+            futs = [ex.submit(_run, t) for t in tasks]
+            for f in as_completed(futs):
+                r = f.result()
+                rows.append(r)
+                show(r)
+                save()
     print(f"done {len(rows)} matches in {time.time() - t0:.0f}s")
 
 
