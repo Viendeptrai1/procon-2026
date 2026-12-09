@@ -1,0 +1,45 @@
+  [cpp_v521] 2/24 runs, 60s elapsed, ~655s left
+  [cpp_v521] 4/24 runs, 71s elapsed, ~356s left
+  [cpp_v521] 6/24 runs, 80s elapsed, ~239s left
+  [cpp_v521] 8/24 runs, 80s elapsed, ~159s left
+  [cpp_v521] 10/24 runs, 80s elapsed, ~112s left
+  [cpp_v521] 12/24 runs, 80s elapsed, ~80s left
+  [cpp_v521] 14/24 runs, 80s elapsed, ~57s left
+  [cpp_v521] 16/24 runs, 80s elapsed, ~40s left
+  [cpp_v521] 18/24 runs, 80s elapsed, ~27s left
+  [cpp_v521] 20/24 runs, 80s elapsed, ~16s left
+  [cpp_v521] 22/24 runs, 80s elapsed, ~7s left
+  [cpp_v521] 24/24 runs, 80s elapsed, ~0s left
+Skipped duplicate instances: Q02 (= Q01)
+
+Running benchmark on 8 instance(s) of set 'practice' with 1 solver(s)...
+
+| Instance   |   Seed | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| Q01        |      0 | YES     | 20/20      | 200/200      |        639 |        3.8056 | -       |
+| Q01        |      1 | YES     | 20/20      | 200/200      |        646 |        3.9887 | -       |
+| Q01        |      2 | YES     | 20/20      | 200/200      |        641 |        4.4547 | -       |
+| Q03        |      0 | YES     | 20/20      | 200/200      |        725 |        6.0552 | -       |
+| Q03        |      1 | YES     | 20/20      | 200/200      |        730 |        6.5035 | -       |
+| Q03        |      2 | YES     | 20/20      | 200/200      |        725 |        6.0581 | -       |
+| Q04        |      0 | YES     | 20/20      | 200/200      |        679 |        2.787  | -       |
+| Q04        |      1 | YES     | 20/20      | 200/200      |        680 |        3.8031 | -       |
+| Q04        |      2 | YES     | 20/20      | 200/200      |        675 |        3.5927 | -       |
+| Q06        |      0 | YES     | 15/15      | 150/150      |        785 |        4.5245 | -       |
+| Q06        |      1 | YES     | 15/15      | 150/150      |        794 |        3.754  | -       |
+| Q06        |      2 | YES     | 15/15      | 150/150      |        800 |        3.3816 | -       |
+| Q07        |      0 | YES     | 15/15      | 150/150      |        874 |        3.3037 | -       |
+| Q07        |      1 | YES     | 15/15      | 150/150      |        872 |        3.6814 | -       |
+| Q07        |      2 | YES     | 15/15      | 150/150      |        879 |        3.0579 | -       |
+| Q08        |      0 | YES     | 15/15      | 150/150      |        732 |        4.1444 | -       |
+| Q08        |      1 | YES     | 15/15      | 150/150      |        724 |        4.3872 | -       |
+| Q08        |      2 | YES     | 15/15      | 150/150      |        730 |        3.8324 | -       |
+| Q09        |      0 | YES     | 15/15      | 150/150      |        754 |        4.9642 | -       |
+| Q09        |      1 | YES     | 15/15      | 150/150      |        753 |        4.8339 | -       |
+| Q09        |      2 | YES     | 15/15      | 150/150      |        752 |        5.039  | -       |
+| Q10        |      0 | YES     | 15/15      | 150/150      |        736 |        5.4547 | -       |
+| Q10        |      1 | YES     | 15/15      | 150/150      |        736 |        4.4235 | -       |
+| Q10        |      2 | YES     | 15/15      | 150/150      |        744 |        5.2299 | -       |
+[cpp_v521] set=practice (a8ca2020c80d9330) runs=24 valid=24/24 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.217 git=15b0a58
+
+Saved experiments/E069_practice_gap/results/practice__cpp_v521.json
