@@ -48,3 +48,15 @@ Biết chính xác giao thông của đối thủ ngày hôm sau chỉ đem về
 - Trong trận nhiều đội, phần dư địa từ mô hình hóa đối thủ là khoảng 0,2% số phần, cỡ nhiễu của một lần đổi seed.
 - Bốn ứng viên liên tiếp (E063, E064, E067, E068) không vượt nhiễu. Với kiến trúc hiện tại, solver đã chạm giới hạn đo được bằng các bộ đề của mình.
 - Không mở E066 và rollout bền vững. Giữ v5.2.1.
+
+## 4. Trần tìm kiếm: cùng engine, tìm kiếm khoảng 4 lần nhiều hơn
+
+`iterations=16000, beam_width=800, rollout_iters=960, rollout_beam=240, time_limit=40` so với champion (4000 / 400 / 320 / 120), mọi nhánh trên Modal ([search_ceiling/](search_ceiling/)).
+
+| Bộ | Cặp | Thắng / thua / hòa | p | ΣΔC2 | ΣΔC3 | Số phần / cận trên | Ngày lâu nhất |
+|---|---|---|---|---|---|---|---|
+| `tune`, một đội | 30 | 17 / 10 / 3 | 0,25 | 0 | +57 (+0,31%) | 0,809 → 0,811 | 5,4 → 12,5 s |
+| G1, N4 (3 × v5.0) | 64 | 33 / 26 / 5 | 0,22 | −5 | +87 (+0,24%) | | ≤ 10,5 s |
+
+- Tìm kiếm nhiều gấp 4 lần chỉ thêm khoảng 0,3% số phần, và không đạt ý nghĩa thống kê ở cả hai bộ. Phần cách cận trên (khoảng 19%) phần lớn là do cận lỏng, không phải do tìm kiếm thiếu.
+- Cộng với mục 3: cả hai trần (biết trước đối thủ, tính toán gấp 4 lần) đều chỉ khoảng 0,2–0,3%. Với kiến trúc hiện tại, solver đã bão hòa.

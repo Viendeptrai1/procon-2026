@@ -1,0 +1,48 @@
+
+Running benchmark on 30 instance(s) of set 'tune' with 1 solver(s)...
+
+  [tune_big] 3/30 runs, 94s elapsed, ~843s left
+  [tune_big] 6/30 runs, 110s elapsed, ~440s left
+  [tune_big] 9/30 runs, 110s elapsed, ~256s left
+  [tune_big] 12/30 runs, 110s elapsed, ~165s left
+  [tune_big] 15/30 runs, 110s elapsed, ~110s left
+  [tune_big] 18/30 runs, 110s elapsed, ~74s left
+  [tune_big] 21/30 runs, 110s elapsed, ~47s left
+  [tune_big] 24/30 runs, 110s elapsed, ~28s left
+  [tune_big] 27/30 runs, 110s elapsed, ~12s left
+  [tune_big] 30/30 runs, 110s elapsed, ~0s left
+| Instance   | Seed   | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| TU_A01     | -      | YES     | 15/15      | 150/150      |        597 |        7.5147 | -       |
+| TU_A02     | -      | YES     | 20/20      | 200/200      |        616 |        7.0366 | -       |
+| TU_A03     | -      | YES     | 15/15      | 150/150      |        784 |       10.2744 | -       |
+| TU_A04     | -      | YES     | 20/20      | 200/200      |        943 |        9.2631 | -       |
+| TU_A05     | -      | YES     | 15/15      | 150/150      |       1165 |       12.2956 | -       |
+| TU_A06     | -      | YES     | 20/20      | 200/200      |        939 |        9.7332 | -       |
+| TU_A07     | -      | YES     | 15/15      | 150/150      |        651 |        7.7159 | -       |
+| TU_A08     | -      | YES     | 20/20      | 200/200      |        685 |        8.1903 | -       |
+| TU_A09     | -      | YES     | 15/15      | 150/150      |        737 |       10.9942 | -       |
+| TU_A10     | -      | YES     | 20/20      | 200/200      |        621 |       11.4379 | -       |
+| TU_A11     | -      | YES     | 15/15      | 150/150      |        941 |       12.3993 | -       |
+| TU_A12     | -      | YES     | 20/20      | 200/200      |       1018 |       11.3533 | -       |
+| TU_A13     | -      | YES     | 15/15      | 150/150      |        734 |        7.9205 | -       |
+| TU_A14     | -      | YES     | 20/20      | 200/200      |        534 |        6.8783 | -       |
+| TU_A15     | -      | YES     | 15/15      | 150/150      |        778 |       10.1554 | -       |
+| TU_A16     | -      | YES     | 20/20      | 200/200      |        712 |        8.8552 | -       |
+| TU_A17     | -      | YES     | 15/15      | 150/150      |        942 |        9.9255 | -       |
+| TU_A18     | -      | YES     | 20/20      | 200/200      |        845 |       12.5274 | -       |
+| TU_B01     | -      | YES     | 16/16      | 112/112      |        287 |        5.0419 | -       |
+| TU_B02     | -      | YES     | 16/16      | 112/112      |        380 |        3.3104 | -       |
+| TU_B03     | -      | YES     | 16/16      | 112/112      |        339 |        4.9544 | -       |
+| TU_B04     | -      | YES     | 16/16      | 112/112      |        327 |        4.9507 | -       |
+| TU_B05     | -      | YES     | 16/16      | 112/112      |        287 |        3.4748 | -       |
+| TU_B06     | -      | YES     | 16/16      | 112/112      |        383 |        4.1572 | -       |
+| TU_B07     | -      | YES     | 16/16      | 112/112      |        339 |        5.4712 | -       |
+| TU_B08     | -      | YES     | 16/16      | 112/112      |        328 |        4.5723 | -       |
+| TU_B09     | -      | YES     | 16/16      | 112/112      |        329 |        5.1622 | -       |
+| TU_B10     | -      | YES     | 16/16      | 112/112      |        391 |        4.5193 | -       |
+| TU_B11     | -      | YES     | 16/16      | 112/112      |        371 |        4.555  | -       |
+| TU_B12     | -      | YES     | 16/16      | 112/112      |        345 |        4.0655 | -       |
+[tune_big] set=tune (ead69be549a6eab6) runs=30 valid=30/30 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.410 git=cb18fcb
+
+Saved experiments/E069_practice_gap/search_ceiling/tune__tune_big.json
