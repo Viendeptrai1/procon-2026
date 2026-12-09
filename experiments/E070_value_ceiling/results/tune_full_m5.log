@@ -1,0 +1,48 @@
+
+Running benchmark on 30 instance(s) of set 'tune' with 1 solver(s)...
+
+  [tune_full_m5] 3/30 runs, 71s elapsed, ~636s left
+  [tune_full_m5] 6/30 runs, 136s elapsed, ~544s left
+  [tune_full_m5] 9/30 runs, 213s elapsed, ~497s left
+  [tune_full_m5] 12/30 runs, 285s elapsed, ~428s left
+  [tune_full_m5] 15/30 runs, 348s elapsed, ~348s left
+  [tune_full_m5] 18/30 runs, 366s elapsed, ~244s left
+  [tune_full_m5] 21/30 runs, 383s elapsed, ~164s left
+  [tune_full_m5] 24/30 runs, 394s elapsed, ~98s left
+  [tune_full_m5] 27/30 runs, 405s elapsed, ~45s left
+  [tune_full_m5] 30/30 runs, 415s elapsed, ~0s left
+| Instance   | Seed   | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| TU_A01     | -      | YES     | 15/15      | 150/150      |        595 |        5.7792 | -       |
+| TU_A02     | -      | YES     | 20/20      | 200/200      |        610 |        6.5914 | -       |
+| TU_A03     | -      | YES     | 15/15      | 150/150      |        785 |        8.6692 | -       |
+| TU_A04     | -      | YES     | 20/20      | 200/200      |        947 |        8.6257 | -       |
+| TU_A05     | -      | YES     | 15/15      | 150/150      |       1161 |       11.8394 | -       |
+| TU_A06     | -      | YES     | 20/20      | 200/200      |        935 |        9.7045 | -       |
+| TU_A07     | -      | YES     | 15/15      | 150/150      |        646 |        6.4294 | -       |
+| TU_A08     | -      | YES     | 20/20      | 200/200      |        683 |        7.5367 | -       |
+| TU_A09     | -      | YES     | 15/15      | 150/150      |        736 |        9.2653 | -       |
+| TU_A10     | -      | YES     | 20/20      | 200/200      |        620 |        8.1119 | -       |
+| TU_A11     | -      | YES     | 15/15      | 150/150      |        938 |        9.6265 | -       |
+| TU_A12     | -      | YES     | 20/20      | 200/200      |       1024 |       10.5867 | -       |
+| TU_A13     | -      | YES     | 15/15      | 150/150      |        733 |        8.0928 | -       |
+| TU_A14     | -      | YES     | 20/20      | 200/200      |        537 |        6.4944 | -       |
+| TU_A15     | -      | YES     | 15/15      | 150/150      |        766 |        8.5258 | -       |
+| TU_A16     | -      | YES     | 20/20      | 200/200      |        720 |        8.387  | -       |
+| TU_A17     | -      | YES     | 15/15      | 150/150      |        945 |        8.5919 | -       |
+| TU_A18     | -      | YES     | 20/20      | 200/200      |        841 |        5.1354 | -       |
+| TU_B01     | -      | YES     | 16/16      | 112/112      |        283 |        1.8688 | -       |
+| TU_B02     | -      | YES     | 16/16      | 112/112      |        381 |        1.4963 | -       |
+| TU_B03     | -      | YES     | 16/16      | 112/112      |        341 |        1.7474 | -       |
+| TU_B04     | -      | YES     | 16/16      | 112/112      |        326 |        1.7294 | -       |
+| TU_B05     | -      | YES     | 16/16      | 112/112      |        288 |        1.5361 | -       |
+| TU_B06     | -      | YES     | 16/16      | 112/112      |        383 |        1.8078 | -       |
+| TU_B07     | -      | YES     | 16/16      | 112/112      |        345 |        2.1268 | -       |
+| TU_B08     | -      | YES     | 16/16      | 112/112      |        328 |        1.9276 | -       |
+| TU_B09     | -      | YES     | 16/16      | 112/112      |        324 |        2      | -       |
+| TU_B10     | -      | YES     | 16/16      | 112/112      |        390 |        1.7417 | -       |
+| TU_B11     | -      | YES     | 16/16      | 112/112      |        370 |        2.0318 | -       |
+| TU_B12     | -      | YES     | 16/16      | 112/112      |        338 |        1.6406 | -       |
+[tune_full_m5] set=tune (ead69be549a6eab6) runs=30 valid=30/30 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.395 git=6012839
+
+Saved experiments/E070_value_ceiling/results/tune__tune_full_m5.json

@@ -1,0 +1,48 @@
+
+Running benchmark on 30 instance(s) of set 'tune' with 1 solver(s)...
+
+  [tune_champ_m5] 3/30 runs, 52s elapsed, ~470s left
+  [tune_champ_m5] 6/30 runs, 105s elapsed, ~421s left
+  [tune_champ_m5] 9/30 runs, 161s elapsed, ~375s left
+  [tune_champ_m5] 12/30 runs, 210s elapsed, ~315s left
+  [tune_champ_m5] 15/30 runs, 261s elapsed, ~261s left
+  [tune_champ_m5] 18/30 runs, 285s elapsed, ~190s left
+  [tune_champ_m5] 21/30 runs, 308s elapsed, ~132s left
+  [tune_champ_m5] 24/30 runs, 323s elapsed, ~81s left
+  [tune_champ_m5] 27/30 runs, 341s elapsed, ~38s left
+  [tune_champ_m5] 30/30 runs, 356s elapsed, ~0s left
+| Instance   | Seed   | Valid   | Distinct   | Cumulative   |   Servings |   Max day (s) | Notes   |
+|------------|--------|---------|------------|--------------|------------|---------------|---------|
+| TU_A01     | -      | YES     | 15/15      | 150/150      |        594 |        4.3018 | -       |
+| TU_A02     | -      | YES     | 20/20      | 200/200      |        621 |        5.3162 | -       |
+| TU_A03     | -      | YES     | 15/15      | 150/150      |        786 |        6.2955 | -       |
+| TU_A04     | -      | YES     | 20/20      | 200/200      |        946 |        5.3385 | -       |
+| TU_A05     | -      | YES     | 15/15      | 150/150      |       1163 |        6.9247 | -       |
+| TU_A06     | -      | YES     | 20/20      | 200/200      |        935 |        6.3665 | -       |
+| TU_A07     | -      | YES     | 15/15      | 150/150      |        649 |        4.3352 | -       |
+| TU_A08     | -      | YES     | 20/20      | 200/200      |        683 |        4.7947 | -       |
+| TU_A09     | -      | YES     | 15/15      | 150/150      |        738 |        6.6429 | -       |
+| TU_A10     | -      | YES     | 20/20      | 200/200      |        620 |        6.5798 | -       |
+| TU_A11     | -      | YES     | 15/15      | 150/150      |        939 |        6.5077 | -       |
+| TU_A12     | -      | YES     | 20/20      | 200/200      |       1026 |        6.3148 | -       |
+| TU_A13     | -      | YES     | 15/15      | 150/150      |        735 |        5.154  | -       |
+| TU_A14     | -      | YES     | 20/20      | 200/200      |        535 |        4.5039 | -       |
+| TU_A15     | -      | YES     | 15/15      | 150/150      |        772 |        5.9754 | -       |
+| TU_A16     | -      | YES     | 20/20      | 200/200      |        719 |        5.1001 | -       |
+| TU_A17     | -      | YES     | 15/15      | 150/150      |        945 |        7.9215 | -       |
+| TU_A18     | -      | YES     | 20/20      | 200/200      |        840 |        7.5513 | -       |
+| TU_B01     | -      | YES     | 16/16      | 112/112      |        285 |        3.1177 | -       |
+| TU_B02     | -      | YES     | 16/16      | 112/112      |        377 |        2.0392 | -       |
+| TU_B03     | -      | YES     | 16/16      | 112/112      |        340 |        2.6996 | -       |
+| TU_B04     | -      | YES     | 16/16      | 112/112      |        326 |        2.3007 | -       |
+| TU_B05     | -      | YES     | 16/16      | 112/112      |        287 |        2.1536 | -       |
+| TU_B06     | -      | YES     | 16/16      | 112/112      |        382 |        2.2551 | -       |
+| TU_B07     | -      | YES     | 16/16      | 112/112      |        339 |        2.7997 | -       |
+| TU_B08     | -      | YES     | 16/16      | 112/112      |        326 |        2.5052 | -       |
+| TU_B09     | -      | YES     | 16/16      | 112/112      |        326 |        3.1563 | -       |
+| TU_B10     | -      | YES     | 16/16      | 112/112      |        390 |        2.3588 | -       |
+| TU_B11     | -      | YES     | 16/16      | 112/112      |        371 |        2.1422 | -       |
+| TU_B12     | -      | YES     | 16/16      | 112/112      |        340 |        2.0557 | -       |
+[tune_champ_m5] set=tune (ead69be549a6eab6) runs=30 valid=30/30 distinct/brands=1.000 cumulative/ceiling=1.000 worst day time/limit=0.231 git=6012839
+
+Saved experiments/E070_value_ceiling/results/tune__tune_champ_m5.json
