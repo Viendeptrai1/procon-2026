@@ -2790,6 +2790,11 @@ struct SearchConfig {
     bool stop_after_brands = false;
     int spread_mode = 0; // 0=normal, 1=Voronoi K-dispersion, 2=K-center corner anchors, 3/4=high-C3 step-Voronoi
     bool multi_team = false;
+    // v5.3-A (E062): end-state archive. When arch_k > 0, run_single_plan also returns up to arch_k plans that tie
+    // the final best on today's (C1, C2) but leave the patrols on a different set of end spots.
+    int arch_k = 0;
+    int arch_slack = 0;                 // keep archive plans with servings >= best - arch_slack
+    std::vector<struct CandidateResult>* arch_out = nullptr;
 };
 
 struct CandidateResult {
@@ -3553,6 +3558,32 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
     // Ruin and Recreate across starts
     RoutePlan best = starts[0];
     ObjTuple best_obj = best.objective();
+    // v5.3-A archive: patrol end-spot signature -> best plan seen with that signature
+    std::unordered_map<uint64_t, std::pair<ObjTuple, RoutePlan>> arch;
+    auto arch_sig = [&](const RoutePlan& rp) -> uint64_t {
+        uint64_t h = 1469598103934665603ULL;
+        for (int p = 0; p < rp.P; ++p) {
+            int e = rp.route[p].empty() ? -1 - rp.start_idx[p] : rp.route[p].back();
+            h ^= (uint64_t)(e + 1000003); h *= 1099511628211ULL;
+        }
+        return h;
+    };
+    auto arch_add = [&](const RoutePlan& rp, const ObjTuple& o) {
+        if (cfg.arch_k <= 0 || !rp.all_feasible()) return;
+        uint64_t h = arch_sig(rp);
+        auto it = arch.find(h);
+        if (it == arch.end()) {
+            if ((int)arch.size() >= 8 * cfg.arch_k) {   // evict the weakest entry
+                auto worst = arch.begin();
+                for (auto jt = arch.begin(); jt != arch.end(); ++jt) if (worst->second.first > jt->second.first) worst = jt;
+                if (!(o > worst->second.first)) return;
+                arch.erase(worst);
+            }
+            arch.emplace(h, std::make_pair(o, rp));
+        } else if (o > it->second.first) {
+            it->second = std::make_pair(o, rp);
+        }
+    };
     int n_starts = (int)starts.size();
     int rounds_per = std::max(1, cfg.iterations / n_starts);
 
@@ -3578,6 +3609,7 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
                 if (diff < 0.0 && u01(rng) < std::exp(diff / temp)) accept = true;
             }
             if (accept) {
+                if (cfg.arch_k > 0 && obj.new_b >= best_obj.new_b && obj.today_b >= best_obj.today_b) arch_add(cand, obj);
                 cur = std::move(cand);
                 cur_obj = obj;
                 if (obj > best_obj) {
@@ -3637,6 +3669,31 @@ static CandidateResult run_single_plan(const Board& B, const DayStateCpp& ds, co
     out.valid = true;
     out.actions = std::move(acts);
     out.sim = std::move(sim);
+    // v5.3-A: materialise the archive (same C1/C2 today, different end signature, servings within slack)
+    if (cfg.arch_k > 0 && cfg.arch_out != nullptr && !arch.empty()) {
+        uint64_t best_sig = arch_sig(best);
+        std::vector<std::pair<ObjTuple, const RoutePlan*>> cand_list;
+        for (const auto& kv : arch) {
+            if (kv.first == best_sig) continue;
+            const ObjTuple& o = kv.second.first;
+            if (o.new_b != best_obj.new_b || o.today_b != best_obj.today_b) continue;
+            if (o.serv < best_obj.serv - cfg.arch_slack) continue;
+            cand_list.push_back({o, &kv.second.second});
+        }
+        std::sort(cand_list.begin(), cand_list.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+        int added = 0;
+        for (const auto& cl : cand_list) {
+            if (added >= cfg.arch_k || std::chrono::steady_clock::now() >= deadline) break;
+            std::vector<std::vector<int>> a2;
+            if (!build_actions(B, ds, *cl.second, refuel_idx, rlegs, a2, cfg.ref_expansions, cfg.multi_team)) continue;
+            SimDayResult s2 = simulate_day(B, ds, a2);
+            if (!s2.valid || s2.new_brands != out.sim.new_brands || s2.today_brands != out.sim.today_brands) continue;
+            CandidateResult cr;
+            cr.valid = true; cr.actions = std::move(a2); cr.sim = std::move(s2); cr.tag = "arch";
+            cfg.arch_out->push_back(std::move(cr));
+            ++added;
+        }
+    }
     return out;
 }
 
@@ -4008,6 +4065,9 @@ static RolloutScore rollout_future(
 }
 
 struct SolverParams {
+    int arch_k = 0;             // v5.3-A: archive plans per Phase-1 job (0 = off, identical to v5.2)
+    int arch_cap = 0;           // v5.3-A: max archive plans added to the rollout pool per day
+    int arch_slack = 0;         // v5.3-A: servings slack vs the job's best plan
     int iterations = 1000;
     int beam_width = 250;
     int rollout_iters = 120;
@@ -4232,6 +4292,15 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
 
     // Run Phase 1 in parallel across worker threads
     std::vector<CandidateResult> results(jobs.size());
+    std::vector<std::vector<CandidateResult>> arch_res(jobs.size());   // v5.3-A
+    if (P.arch_k > 0 && !last_day) {
+        for (size_t j = 0; j < jobs.size(); ++j) {
+            if (jobs[j].stop_after_brands) continue;
+            jobs[j].arch_k = P.arch_k;
+            jobs[j].arch_slack = P.arch_slack;
+            jobs[j].arch_out = &arch_res[j];
+        }
+    }
     {
         std::atomic<size_t> next_job{0};
         int nw = std::min((int)jobs.size(), n_threads);
@@ -4310,6 +4379,38 @@ static CandidateResult solve_day_mt(const Board& B, const DayStateCpp& ds, const
             best_c2 = r.sim.today_brands;
         }
         uniq.push_back(std::move(r));
+    }
+    // v5.3-A: add archive plans whose patrol end positions are not yet in the pool (best first, capped),
+    // so the multi-day rollout can choose where the day ends, not only which plan scores best today.
+    if (P.arch_k > 0 && P.arch_cap > 0 && !uniq.empty()) {
+        auto end_sig = [&](const CandidateResult& c) -> uint64_t {
+            uint64_t h = 1469598103934665603ULL;
+            for (int i = 0; i < B.n_agents; ++i) {
+                if (ds.kind[i] != 0) continue;
+                h ^= (uint64_t)(c.sim.end_pos[i] + 7); h *= 1099511628211ULL;
+            }
+            return h;
+        };
+        std::unordered_map<uint64_t, bool> have_sig;
+        for (const auto& u : uniq) have_sig[end_sig(u)] = true;
+        std::vector<CandidateResult> pool_a;
+        for (auto& v : arch_res) for (auto& c : v) if (c.valid) pool_a.push_back(std::move(c));
+        std::sort(pool_a.begin(), pool_a.end(), [](const CandidateResult& a, const CandidateResult& b) {
+            return std::make_tuple(a.sim.new_brands, a.sim.today_brands, a.sim.servings)
+                 > std::make_tuple(b.sim.new_brands, b.sim.today_brands, b.sim.servings);
+        });
+        int added = 0;
+        for (auto& c : pool_a) {
+            if (added >= P.arch_cap) break;
+            if (c.sim.new_brands != best_c1 || c.sim.today_brands != best_c2) continue;
+            uint64_t sg = end_sig(c);
+            if (have_sig.count(sg)) continue;
+            uint64_t h = hash_actions(c.actions);
+            if (seen_h.count(h)) continue;
+            seen_h[h] = true; have_sig[sg] = true;
+            uniq.push_back(std::move(c));
+            ++added;
+        }
     }
     if (uniq.empty()) {
         // Guaranteed wait fallback
@@ -4838,6 +4939,8 @@ static bool parse_board_and_state(std::istringstream& in, Board& B, DayStateCpp&
         P.val_mode = vmode;
         P.val_alpha = valpha;
         P.val_root = vroot;
+        int ak = 0, ac = 0, asl = 0;
+        if (in >> ak >> ac >> asl) { P.arch_k = ak; P.arch_cap = ac; P.arch_slack = asl; }   // v5.3-A
     }
     P.pass_through = (pt != 0);
     P.use_pool_pack = (pk != 0);

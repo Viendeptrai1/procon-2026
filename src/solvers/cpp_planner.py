@@ -109,6 +109,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         val_alpha: float = 0.0,
         val_root: float = 0.0,
         adaptive_depth: bool = False,
+        arch_k: int = 0,
+        arch_cap: int = 0,
+        arch_slack: int = 0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -139,6 +142,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.val_mode = int(val_mode)
         self.val_alpha = float(val_alpha)
         self.val_root = float(val_root)
+        # v5.3-A (E062): end-state archive for the rollout pool; 0 = off (identical to v5.2)
+        self.arch_k = int(arch_k)
+        self.arch_cap = int(arch_cap)
+        self.arch_slack = int(arch_slack)
         self.adaptive_depth = bool(adaptive_depth)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -193,6 +200,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
             f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}"
         )
+        parts.append(f"{self.arch_k} {self.arch_cap} {self.arch_slack}")
         return ("\n".join(parts) + "\n").encode("ascii")
 
     def _resolve_multi_team(self, day: int, day_state: DayState, board: BoardConfig) -> bool:

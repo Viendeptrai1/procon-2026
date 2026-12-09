@@ -165,3 +165,14 @@ def test_refuel_tail_sabotage_zero_cost_and_valid():
     tot_sab = sum(v[0] for v in sim_sab.road_stays.values())
     assert tot_sab > tot_off
 
+@pytest.mark.parametrize("qname", ["Q1", "Q5"])
+def test_cpp_planner_v53a_archive_valid(qname):
+    """v5.3-A (E062): the end-state archive only adds rollout candidates; plans stay valid with no fallback."""
+    _, board, team = next(x for x in load_set("practice_m28")[0] if x[0] == qname)
+    solver = make_solver("cpp_planner", threads=4, iterations=200, beam_width=60,
+                         rollout_iters=40, rollout_beam=20, rollout_days=2,
+                         pick_mode="central", seed=0, arch_k=2, arch_cap=6, arch_slack=3)
+    res = LabRunner.run_offline(solver, board, team)
+    assert res.valid, f"{qname}: {res.error_message}"
+    assert solver.fallback_days == 0
+    assert len(solver.day_telemetry) == len(board.day_steps)
