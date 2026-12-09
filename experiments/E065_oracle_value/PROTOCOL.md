@@ -30,3 +30,7 @@ Oracle chỉ cho biết **ngày mai**; các ngày sau vẫn phải đoán. Vì v
 ## Lệnh
 
 [run.sh](run.sh): chờ cổng E064, chạy `g1_oracle` và `g3_oracle`, rồi [analyze.py](analyze.py) in VERDICT.
+
+## Sửa thứ tự chạy (2026-12-09, khoảng 11:05, trước khi có kết quả)
+
+Cổng E063 đã rút, nên chính hàng đợi E065 chạy các nhánh champion g1 và g3, với lệnh y hệt `../E063_short_day_boost/run_gate.sh`, và lưu vào `../E063_short_day_boost/results/`. Thứ tự: g1_champ, g1_oracle, g3_champ, g3_oracle. Quy tắc quyết định không đổi.

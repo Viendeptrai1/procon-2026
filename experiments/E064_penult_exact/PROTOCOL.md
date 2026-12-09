@@ -41,3 +41,7 @@ Nếu cả E063 và E064 đều đạt, không gộp hai tham số mà không c�
 ## Lệnh
 
 [run_gate.sh](run_gate.sh): chờ cổng E063 xong, chạy 3 nhánh `penult`, rồi `gate.py` in VERDICT.
+
+## Hoãn (2026-12-09, khoảng 11:05)
+
+Chạy **sau** E065, nếu còn thời gian máy. Chẩn đoán (5 map × 3 seed) cho C2 trung bình +0,2 type mỗi trận so với champion, nằm trong dao động do seed. Khi chạy, cổng giữ nguyên như trên, và nhánh champion của G2 (weak) sẽ chạy cùng lúc.
