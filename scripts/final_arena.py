@@ -82,8 +82,11 @@ def strong(seed: int) -> tuple[str, dict[str, Any]]:
 
 def rival_field(n_teams: int, field: str = "default") -> list[tuple[str, dict[str, Any]]]:
     """n_teams - 1 rivals, about 45% strong (frozen v5.0), 25% medium (E019), 30% weak (greedy_sf).
-    field="weak" (E061 no-harm check): no v5.0 engine, about 25% E019 and the rest greedy_sf."""
+    field="weak" (E061 no-harm check): no v5.0 engine, about 25% E019 and the rest greedy_sf.
+    field="strong" (E062 stress maps): every rival is a frozen v5.0 engine (distinct seeds)."""
     k = n_teams - 1
+    if field == "strong":
+        return [strong(11 + i) for i in range(k)]
     if field == "weak":
         n_med = max(1, round(k * 0.25))
         return [E019] * n_med + [GREEDY] * (k - n_med)
@@ -286,7 +289,7 @@ def main() -> None:
     ap.add_argument("--modal", action="store_true")
     ap.add_argument("--rival-budget", choices=sorted(RIVAL_BUDGET), default="moderate")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--field", choices=["default", "weak"], default="default",
+    ap.add_argument("--field", choices=["default", "weak", "strong"], default="default",
                     help="Rival field: default (v5.0 + E019 + greedy) or weak (E019 + greedy only)")
     ap.add_argument("--fuel-range", type=float, nargs=2, default=[1.0, 3.0], metavar=("LO", "HI"),
                     help="Fuel tank as a multiple of day-1 steps, drawn uniformly (default 1.0 3.0)")
