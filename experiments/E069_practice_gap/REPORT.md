@@ -1,6 +1,6 @@
 # E069: còn dư địa ở đâu sau E063–E068? (chẩn đoán, không đổi champion)
 
-Ngày: 2026-12-09. Máy: Modal (x86-64-v2, 8 nhân) cho mọi số liệu dưới đây, trừ dòng "laptop" ở mục 2. Không gọi server thi.
+Ngày: 2026-12-09. Máy: Modal (x86-64-v2, 8 nhân) cho mọi số liệu dưới đây, trừ dòng "máy M5" ở mục 2. Không gọi server thi.
 
 ## 1. Practice: v5.2.1 đã ngang hoặc hơn đội mạnh nhất đã biết
 
@@ -26,9 +26,9 @@ Cổng G1 của E065/E067 (64 trận N4, 3 × v5.0), cùng champion, cùng map:
 | So sánh | Trận giống hệt | Thắng / thua | ΣΔC2 | ΣΔC3 |
 |---|---|---|---|---|
 | Modal so với Modal (chạy lại, [g1_champ_modal_aa](results/g1_champ_modal_aa.json)) | 64 / 64 | 0 / 0 | 0 | 0 |
-| Modal so với laptop M2 (E063 `g1_champ`) | 2 / 64 | 36 / 24 | +4 | −3 |
+| Modal so với máy M5 (E063 `g1_champ`, 8 luồng) | 2 / 64 | 36 / 24 | +4 | −3 |
 
-- Engine tất định trên cùng một nền tảng. Khác nền tảng (x86 so với ARM) thì phép tính số thực lệch rất nhỏ, đổi một lựa chọn hòa, và trận rẽ sang hướng khác ngay.
+- Engine tất định trên cùng một nền tảng. Khác nền tảng (x86 trên Modal so với ARM trên M5) thì phép tính số thực lệch rất nhỏ, đổi một lựa chọn hòa, và trận rẽ sang hướng khác ngay.
 - Vì vậy mọi thay đổi code, dù không có tác dụng thật, đều giống như đổi seed: thắng/thua chênh nhau cỡ ±12 trên 64 trận là bình thường. Hai nhánh của một cổng phải chạy cùng nền tảng (quy tắc đã có), và cổng phải dựa vào phép kiểm dấu, không dựa vào một con số thắng thua thô.
 
 ## 3. Đọc lại E063–E068 theo mức nhiễu này
@@ -58,5 +58,19 @@ Biết chính xác giao thông của đối thủ ngày hôm sau chỉ đem về
 | `tune`, một đội | 30 | 17 / 10 / 3 | 0,25 | 0 | +57 (+0,31%) | 0,809 → 0,811 | 5,4 → 12,5 s |
 | G1, N4 (3 × v5.0) | 64 | 33 / 26 / 5 | 0,22 | −5 | +87 (+0,24%) | | ≤ 10,5 s |
 
+- Gấp 16 lần (`iterations=64000, beam_width=1600, rollout_iters=1920, rollout_beam=400`, ngày lâu nhất 35,7 s) trên `tune`: 17 / 9 / 4, +47 (+0,26%), số phần / cận trên 0,811. **Không hơn gấp 4 lần**: tìm kiếm đã bão hòa.
 - Tìm kiếm nhiều gấp 4 lần chỉ thêm khoảng 0,3% số phần, và không đạt ý nghĩa thống kê ở cả hai bộ. Phần cách cận trên (khoảng 19%) phần lớn là do cận lỏng, không phải do tìm kiếm thiếu.
 - Cộng với mục 3: cả hai trần (biết trước đối thủ, tính toán gấp 4 lần) đều chỉ khoảng 0,2–0,3%. Với kiến trúc hiện tại, solver đã bão hòa.
+
+## 5. C2 trên map `lean`: không phải điểm yếu so với đối thủ
+
+Hạng C2 trung bình của mình trong 4 đội (2,5 = ngang v5.0), gộp E062 P3, lean_probe và khối T/B của E068 (nhánh champion):
+
+| Kịch bản | Trận | Hạng C2 TB |
+|---|---|---|
+| lean | 72 | 2,51 |
+| jam_short | 32 | 2,48 |
+| worst | 12 | 2,33 |
+| fuel_vlow (ngoài luật) | 12 | 2,75 |
+
+Mức "thua C2" ở E062 P3 là do so với đội **tốt nhất** trong 3 đối thủ trên loại map rất dao động. So theo hạng, mình ngang v5.0.

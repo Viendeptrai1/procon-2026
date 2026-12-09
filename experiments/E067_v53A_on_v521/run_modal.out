@@ -1,0 +1,6 @@
+G1: pairs=64 W/L/T=29/26/9 p=0.394 dC1=+0 dC2=-6 dC3=+42 #1 35->39 unsafe=0 -> FAIL
+    V1_easy   W/L/T=6/7/3 dC3=+3
+    V1_hard   W/L/T=8/5/3 dC3=+3
+    V1_med    W/L/T=11/3/2 dC3=+23
+    V1_vhard  W/L/T=4/11/1 dC3=+13
+VERDICT: REJECT
