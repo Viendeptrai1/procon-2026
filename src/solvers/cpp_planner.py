@@ -111,6 +111,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         adaptive_depth: bool = False,
         last_day_turbo: bool = False,
         adaptive_depth_min_cells: int = 0,
+        short_boost: float = 0.0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -144,6 +145,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.adaptive_depth = bool(adaptive_depth)
         # E061: deeper search pays off only on large maps; 1024 = 32x32. 0 keeps adaptive_depth on every map.
         self.adaptive_depth_min_cells = int(adaptive_depth_min_cells)
+        self.short_boost = float(short_boost)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -156,6 +158,15 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
     def _deep(self, board: BoardConfig) -> bool:
         """adaptive_depth on this board: on every map, or only when width x height >= adaptive_depth_min_cells."""
         return self.adaptive_depth and board.width * board.height >= self.adaptive_depth_min_cells
+
+    def _short_day(self, board: BoardConfig, day: int) -> bool:
+        """E063: short_boost > 0 searches deeper (the adaptive_depth day budget) on a short day and on the day
+        before one, a day being short when its steps <= short_boost x (width + height) (official minimum: 1x)."""
+        if self.short_boost <= 0.0:
+            return False
+        lim = self.short_boost * (board.width + board.height)
+        steps = board.day_steps
+        return steps[day] <= lim or (day + 1 < len(steps) and steps[day + 1] <= lim)
 
     def _serialize_request(
         self,
@@ -335,7 +346,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         is_multi = self._resolve_multi_team(day, day_state, board)
 
         day_sec = float(board.day_seconds[day]) if board.day_seconds else 30.0
-        deep = self._deep(board)
+        deep = self._deep(board) or self._short_day(board, day)
         eff_budget = max(self.budget, 0.42) if deep else self.budget
         time_budget = self.time_limit if self.time_limit is not None else eff_budget * day_sec
 

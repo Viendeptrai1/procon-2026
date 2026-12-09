@@ -276,3 +276,47 @@ def test_adaptive_depth_min_cells_gate_matches_plain_or_deep():
         assert len(gated) == 2
         assert gated == (deep if expect_deep else plain)
         assert gated != (plain if expect_deep else deep)
+
+
+def test_short_boost_deepens_only_short_days_and_the_day_before():
+    """E063: short_boost=1.5 sends the adaptive_depth day request on a short day or the day before one, and the
+    plain v5.2.1 request on other days; agent-type selection always stays plain."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+    from src.core.simulator import HexudonSimulator
+
+    champ = {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True, "threads": 4, "seed": 0}
+
+    def requests_for(board, team, **extra):
+        solver = make_solver("cpp_planner", **champ, **extra)
+        seen = []
+
+        class Spy:
+            def select_types_c(self, req, buf, n):
+                seen.append(bytes(req))
+                return 0
+
+            def solve_day_c(self, req, buf, n):
+                seen.append(bytes(req))
+                return 0
+
+        solver._lib = Spy()
+        types = solver.select_agent_types(board, team.agents)
+        sim = HexudonSimulator(board, team)
+        sim.initialize_match(types)
+        solver.solve_day(0, sim.get_day_state(), board, team)
+        return seen
+
+    _, board, team, _ = make_board("V1_med", 1)   # 20x20: w+h = 40, short when <= 60 steps
+    long_day, short_day = 150, 55
+    for d0, d1, expect_deep in ((long_day, long_day, False), (long_day, short_day, True), (short_day, long_day, True)):
+        board.day_steps = [d0, d1] + [long_day] * (len(board.day_steps) - 2)
+        boost = requests_for(board, team, short_boost=1.5)
+        plain = requests_for(board, team)
+        deep = requests_for(board, team, adaptive_depth=True)
+        assert boost[0] == plain[0]                      # selection untouched
+        assert boost[1] == (deep[1] if expect_deep else plain[1])
+        assert deep[1] != plain[1]
