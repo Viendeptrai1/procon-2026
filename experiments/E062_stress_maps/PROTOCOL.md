@@ -66,3 +66,25 @@ python3 scripts/stress_arena.py --profile V3_med --profile V3_hard --scenario al
 python3 experiments/E062_stress_maps/analyze.py experiments/E062_stress_maps/results/p1_v521.json
 python3 experiments/E062_stress_maps/analyze.py experiments/E062_stress_maps/results/p2_v521.json
 ```
+
+## Bổ sung 2026-12-09 09:15: P3, leo thang tới điểm gãy (viết trước khi chạy P3)
+
+Mục tiêu do người dùng đặt: benchmark tới khi chạm giới hạn của thuật toán. P3 thêm 5 kịch bản (`--scenario escalate`, luôn kèm `base`):
+
+| Kịch bản | Thay đổi |
+|---|---|
+| `fuel_vlow` | fuel = U[0.6, 1.0] × số bước ngày 1 (**dưới** khoảng chính thức) |
+| `steps_min` | Mọi ngày đúng w+h bước (mức tối thiểu chính thức) |
+| `jam_cluster` | `jam` + `spots_cluster` |
+| `lean` | `fuel_low` + `steps_short` + `jam` |
+| `worst` | `fuel_low` + `steps_short` + `jam` + `blobs` + `brands_unique` |
+
+- **P3:** V1_easy, V1_med, V1_hard, V1_vhard × 6 kịch bản × rep 1–3, N4, `--field strong` (72 trận). Cờ W1–W5 như trên.
+- **"Chạm giới hạn"** của một kịch bản: có cờ W1 (không an toàn), **hoặc** có cờ W2 hoặc W3 (tụt hạng, thua C1/C2). Điểm gãy là kịch bản nhẹ nhất có dấu hiệu đó.
+- Nếu cả P3 vẫn không chạm giới hạn, ta tăng số đội đối thủ mạnh (N8 toàn v5.0) trên các kịch bản nặng nhất. Đó là bổ sung kế tiếp, cũng phải ghi ở đây trước khi chạy.
+
+```bash
+python3 scripts/stress_arena.py --profile V1_easy --profile V1_med --profile V1_hard --profile V1_vhard \
+  --scenario escalate --reps 3 --teams 4 --field strong --champion --param threads=8 --jobs 3 \
+  --label p3_v521 --out experiments/E062_stress_maps/results
+```

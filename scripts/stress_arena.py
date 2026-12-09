@@ -55,7 +55,19 @@ SCENARIOS = {
     "start_close":  "starts packed together (spacing 2) instead of >= 9 apart",
     "brands_unique": "brands = spots, stock 2: C1/C2 need every spot, servings small",
     "brands_few":   "brands = max(4, spots / 4): C1/C2 easy, servings decide",
+    # Escalation (P3): beyond the official ranges or several extremes at once, to find the breaking point.
+    "fuel_vlow":    "fuel = U[0.6, 1.0] x day-1 steps (below the official range)",
+    "steps_min":    "every day exactly w+h steps (the official minimum)",
+    "jam_cluster":  "jam + spots_cluster: every team on the same jammed roads",
+    "lean":         "fuel_low + steps_short + jam",
+    "worst":        "fuel_low + steps_short + jam + blobs + brands_unique",
 }
+COMBOS = {
+    "jam_cluster": {"jam", "spots_cluster"},
+    "lean": {"fuel_low", "steps_short", "jam"},
+    "worst": {"fuel_low", "steps_short", "jam", "blobs", "brands_unique"},
+}
+ESCALATION = {"fuel_vlow", "steps_min", "jam_cluster", "lean", "worst"}
 
 
 def _terrain_blobs(rng: random.Random, w: int, h: int, fracs: dict[int, float]) -> list[list[int]]:
@@ -112,21 +124,22 @@ def _place_near(rng: random.Random, grid: HexGrid, pool: list[int], k: int, cent
 def make_stress_board(tag: str, scenario: str, rep: int, n_teams: int | None = None):
     w, h, days, sec, n_spots, n_brands, cap, n_agents, prof_teams, sel_sec, rf, mf, pf = fa.PROFILES[tag]
     n_teams = n_teams or prof_teams
-    rng = random.Random(f"e062:{tag}:{rep}:map:{scenario if scenario in MAP_SCENARIOS else 'base'}")
+    f = COMBOS.get(scenario, {scenario})
+    rng = random.Random(f"e062:{tag}:{rep}:map:{scenario if f & MAP_SCENARIOS else 'base'}")
     def par_rng(what: str) -> random.Random:
         return random.Random(f"e062:{tag}:{rep}:{what}")
     fracs = {ROAD: rf, MOUNTAIN: mf, POND: pf}
-    if scenario == "road_poor":
+    if "road_poor" in f:
         fracs = {ROAD: 0.18, MOUNTAIN: 0.32, POND: pf}
     for _ in range(500):
-        cells = (_terrain_blobs if scenario == "blobs" else _terrain)(rng, w, h, fracs)
+        cells = (_terrain_blobs if "blobs" in f else _terrain)(rng, w, h, fracs)
         grid = HexGrid(w, h, cells)
         plains = [r * w + c for r in range(h) for c in range(w) if cells[r][c] == PLAIN]
         road_adj = [p for p in plains
                     if any(cells[v // w][v % w] == ROAD for _, v in grid.get_all_neighbors(p, True))]
         if len(road_adj) < 2 * n_spots or len(plains) < n_spots + n_agents + 10:
             continue
-        if scenario == "spots_far":
+        if "spots_far" in f:
             corner = rng.choice([0, w - 1, (h - 1) * w, h * w - 1])
             agents = _place_near(rng, grid, plains, n_agents, corner, 3)
             if agents is None:
@@ -136,14 +149,14 @@ def make_stress_board(tag: str, scenario: str, rep: int, n_teams: int | None = N
                 continue
             spot_cells = rng.sample(far, n_spots)
             break
-        if scenario == "spots_cluster":
+        if "spots_cluster" in f:
             center = rng.choice(road_adj)
             near = sorted(road_adj, key=lambda p: (grid.hex_distance(p, center), rng.random()))
             spot_cells = rng.sample(near[: int(1.5 * n_spots)], n_spots)
         else:
             spot_cells = rng.sample(road_adj, n_spots)
         pool = [p for p in plains if p not in set(spot_cells)]
-        if scenario == "start_close":
+        if "start_close" in f:
             agents = _place_near(rng, grid, pool, n_agents, rng.choice(pool), 2)
         else:
             agents = _place_agents(rng, grid, pool, n_agents)
@@ -154,26 +167,29 @@ def make_stress_board(tag: str, scenario: str, rep: int, n_teams: int | None = N
 
     lo, hi = w + h, 4 * (w + h)
     par = par_rng("steps")
-    if scenario == "steps_short":
+    if "steps_min" in f:
+        day_steps = [lo] * days
+    elif "steps_short" in f:
         day_steps = [par.randint(lo, int(1.4 * lo)) for _ in range(days)]
-    elif scenario == "steps_long":
+    elif "steps_long" in f:
         day_steps = [par.randint(3 * lo, hi) for _ in range(days)]
-    elif scenario == "steps_swing":
+    elif "steps_swing" in f:
         day_steps = [par.randint(lo, int(1.4 * lo)) if d % 2 == 0 else par.randint(3 * lo, hi) for d in range(days)]
         par.shuffle(day_steps)
     else:
         day_steps = [par.randint(lo, hi) for _ in range(days)]
     par = par_rng("fuel")
-    fuel_mult = par.uniform(1.0, 1.3) if scenario == "fuel_low" else par.uniform(1.0, 3.0)
+    fuel_mult = (par.uniform(0.6, 1.0) if "fuel_vlow" in f else
+                 par.uniform(1.0, 1.3) if "fuel_low" in f else par.uniform(1.0, 3.0))
     fuel = max(2, int(round(day_steps[0] * fuel_mult)))
     par = par_rng("traffic")
     busy = par.randint(1, 5)
     jam = par.randint(max(2, busy), 10)
-    if scenario == "jam":
+    if "jam" in f:
         busy, jam = 1, 2
-    if scenario == "brands_unique":
+    if "brands_unique" in f:
         n_brands, cap = n_spots, 2
-    elif scenario == "brands_few":
+    elif "brands_few" in f:
         n_brands = max(4, n_spots // 4)
     par = par_rng("brands")
     brands = list(range(1, n_brands + 1)) + [par.randint(1, n_brands) for _ in range(n_spots - n_brands)]
@@ -229,7 +245,8 @@ def main() -> None:
     ap.add_argument("--out")
     args = ap.parse_args()
 
-    scen = sorted(SCENARIOS) if "all" in args.scenario else args.scenario
+    scen = (sorted(set(SCENARIOS) - ESCALATION) if "all" in args.scenario else
+            ["base"] + sorted(ESCALATION) if "escalate" in args.scenario else args.scenario)
     for s in scen:
         if s not in SCENARIOS:
             raise SystemExit(f"unknown scenario {s}")
