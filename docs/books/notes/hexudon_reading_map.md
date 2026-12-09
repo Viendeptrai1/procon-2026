@@ -31,6 +31,26 @@ HEXUDON là tổ hợp của các biến thể sau. Mỗi mục trong survey có
 | VRP có tiếp nhiên liệu hoặc ràng buộc về xe | VRP 4.2 Specificities of Drivers and Vehicles | Giới hạn nhiên liệu, xe tiếp nhiên liệu |
 | Mục tiêu nhiều tầng | VRP 2 Emerging Objectives | Xếp hạng lần lượt theo loại → loại theo ngày → số phần |
 
+## Góc nhìn đối kháng: trận nhiều đội là một trò chơi tắc nghẽn (ghi 2026-12-09)
+
+Kho sách hiện có chỉ nhìn HEXUDON như bài toán tối ưu một đội. Trong trận thật, nó là một **trò chơi nhiều người, đi đồng thời, lặp lại theo ngày**:
+- Mỗi đội giải bài toán định tuyến của riêng mình. Kho udon tính riêng từng đội, nên đối thủ không lấy mất phần của ta ([evidence](../../evidence/2026-10-31_live_match_flow.md)).
+- Các đội chỉ tương tác qua **giao thông**: tổng số bước dừng của mọi đội trên ô đường trong hai ngày trước, chia cho số đội ([rules.md](../../../context/rules.md)). Đây là một **trò chơi tắc nghẽn (congestion game) có độ trễ một ngày**.
+- Giao thông hôm nay được tính từ các ngày trước, nên **đã biết chắc** lúc lập kế hoạch. Phần không chắc chỉ nằm ở các ngày sau, tức trong rollout. E048–E061 cho thấy đây chính là chỗ nghẽn: chọn ứng viên theo một dự đoán giao thông duy nhất thì khớp quá sát dự đoán đó.
+- Mỗi sáng server cho biết vị trí và nhiên liệu cuối ngày của xe mọi đội (`others`, [KOSEN A39](../../evidence/2026-12-08_kosen_source_rules.md)). Mọi đội xuất phát cùng ô, cùng bản đồ, nên các đội mạnh sẽ đi gần giống nhau.
+
+Lý thuyết và kinh nghiệm thi đấu liên quan:
+
+| Chủ đề | Ý chính áp dụng | Nguồn |
+|---|---|---|
+| Congestion game, Rosenthal 1973 | Là potential game: luôn có cân bằng Nash thuần, và chuỗi best response luôn dừng. "Giả định đối thủ đi như ta rồi tối ưu đáp trả" là cách xấp xỉ có cơ sở | [Wikipedia](https://en.wikipedia.org/wiki/Congestion_game), [UPC AGT4](https://www.cs.upc.edu/~mjserna/docencia/agt-miri/26/AGT4-Potential-Games.pdf) |
+| Orienteering cạnh tranh | Có mô hình hoá dạng trò chơi (PCMOP, SPCOG), nhưng ở đó phần thưởng bị chia giữa các đội; HEXUDON không chia phần thưởng, chỉ chia đường | [arXiv 2510.24515](https://arxiv.org/abs/2510.24515v1) |
+| Tối ưu bền vững theo kịch bản | Chọn lời giải tốt trung bình hoặc ít hối tiếc nhất trên vài kịch bản, thay vì tốt nhất trên một kịch bản | [arXiv 1611.09754](https://arxiv.org/pdf/1611.09754) |
+| Bot thi đấu (CodinGame) | Bot top thường dùng beam search và mô phỏng đối thủ bằng chính AI của mình. Giá trị của việc đoán đối thủ thay đổi theo game: lớn khi tương tác mạnh, nhỏ khi tương tác yếu | [Bomberman, arXiv 2203.09608](https://arxiv.org/pdf/2203.09608), [CodinGame blog](https://www.codingame.com/blog/?p=855) |
+| Kaggle Halite / Lux AI | Đội thắng dùng cả luật tay lẫn RL hoặc imitation learning, nhưng cần hàng nghìn ván và GPU | [Lux microRTS, arXiv 2402.08112](https://arxiv.org/abs/2402.08112) |
+
+Hệ quả: trước khi xây mô hình đối thủ, nên đo **giá trị của thông tin hoàn hảo**: nếu biết chính xác giao thông ngày mai thì ta hơn được bao nhiêu? Lợi ích nhỏ thì dừng; lợi ích lớn thì đáng làm mô hình "đối thủ đi như ta".
+
 ## Ánh xạ
 
 | Bài toán con | Đọc | Ghi chú áp dụng |
