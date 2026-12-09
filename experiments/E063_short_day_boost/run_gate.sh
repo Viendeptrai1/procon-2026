@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/../.." || exit 1
 R=experiments/E063_short_day_boost/results
 mkdir -p $R
-while pgrep -f "stress_arena.py.*label p[123]_v521|E063_short_day_boost/probe.py" >/dev/null; do sleep 30; done
+while pgrep -f "stress_arena.py.*label p[123]_v521|E062_stress_maps/run_p3.sh|E063_short_day_boost/probe.py" >/dev/null; do sleep 30; done
 export PYTHONUNBUFFERED=1
 V1="--profile V1_easy --profile V1_med --profile V1_hard --profile V1_vhard"
 COMMON="--champion --param threads=8 --jobs 3 --out $R"
