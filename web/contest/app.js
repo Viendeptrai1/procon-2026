@@ -358,6 +358,8 @@ function renderMasthead() {
   $("railParams").textContent = "Margin " + display(state.margin) + "s · " + display(state.max_threads) + " luồng";
   const champ = state.champion || {};
   $("railSolver").textContent = championName();
+  $("railSolver").style.color = champ.is_champion === false ? "#d9480f" : "";
+  $("railSolver").title = champ.is_champion === false ? "Đang dùng solver thử, không phải Champion" : "";
   $("railCommit").textContent = "commit " + display(champ.commit) + (champ.dirty ? " · ⚠️ chưa commit" : "");
   $("railCommit").style.color = champ.dirty ? "#d9480f" : "";
 }
@@ -463,6 +465,22 @@ function renderPreflightAndSetup() {
     $("noProxy").checked = !!state.env.no_proxy;
     $("skipSsl").checked = state.env.verify_ssl === false;
     $("noProxy").dataset.initialized = "1";
+  }
+  const sel = $("solverSelect");
+  const choices = state.solver_choices || [];
+  if (sel.options.length !== choices.length) {
+    sel.innerHTML = "";
+    for (const c of choices) {
+      const o = document.createElement("option");
+      o.value = c.key;
+      o.textContent = c.label;
+      sel.appendChild(o);
+    }
+    sel.dataset.initialized = "";
+  }
+  if (!sel.dataset.initialized && document.activeElement !== sel && state.solver_key) {
+    sel.value = state.solver_key;
+    sel.dataset.initialized = "1";
   }
   if (!$("marginInput").dataset.initialized && document.activeElement !== $("marginInput")) {
     $("marginInput").value = state.margin ?? 3.0;
@@ -1410,8 +1428,9 @@ $("settingsForm").addEventListener("submit", e => {
   e.preventDefault();
   mutate("settings", {
     margin: Number($("marginInput").value),
-    max_threads: Number($("threadsInput").value)
-  }, "Đã lưu cấu hình margin và số luồng C++.");
+    max_threads: Number($("threadsInput").value),
+    solver: $("solverSelect").value
+  }, "Đã lưu cấu hình solver, margin và số luồng C++.", () => { $("solverSelect").dataset.initialized = ""; });
 });
 
 $("demoForm").addEventListener("submit", e => {

@@ -395,13 +395,13 @@ def test_state_reports_champion_label_commit_and_dirty_flag(tmp_path):
     root = Path(__file__).resolve().parents[1]
     app = contest.Contest(root)
     champ = app.state()["champion"]
-    assert champ["label"] == CHAMPION_LABEL
+    assert CHAMPION_LABEL in champ["label"] and champ["is_champion"] is True
     assert champ["solver"] == CHAMPION[0] and champ["params"] == CHAMPION[1]
     assert champ["commit"]  # the repo is a git checkout
     assert champ["dirty"] in (True, False)
     # Outside a git checkout the dashboard still serves state, without commit information.
     outside = contest.champion_info(tmp_path)
-    assert outside["label"] == CHAMPION_LABEL and outside["commit"] is None
+    assert CHAMPION_LABEL in outside["label"] and outside["commit"] is None
 
 
 def test_connect_rejects_sign_in_without_team_id(tmp_path, monkeypatch):
@@ -427,3 +427,30 @@ def test_signin_keeps_env_team_id_when_response_has_none(monkeypatch):
     monkeypatch.setattr(client.session, "post", lambda *a, **k: response)
     client.signin()
     assert client.token == "jwt" and client.team_id == 77
+
+
+def test_dashboard_solver_choice_drives_the_main_solver_and_is_recorded(tmp_path, monkeypatch):
+    """The dashboard offers champion / v5.2.1 / v5.1 / v5.0; a choice reaches the main solver, v5.0 loads the frozen
+    engine through lib_path, an unknown key is refused, and the state shows which one is selected."""
+    from scripts.run_lab import CHAMPION, SOLVER_CHOICES
+
+    assert list(SOLVER_CHOICES) == ["champion", "v521", "v51", "v50"]
+    assert SOLVER_CHOICES["champion"][1:] == CHAMPION
+    app = contest.Contest(tmp_path)
+    st = app.state()
+    assert st["solver_key"] == "champion" and st["champion"]["is_champion"] is True
+    assert [c["key"] for c in st["solver_choices"]] == list(SOLVER_CHOICES)
+
+    made = []
+    monkeypatch.setattr(contest, "make_solver", lambda name, **kw: made.append((name, kw)) or make_solver("wait"))
+    monkeypatch.setattr("scripts.final_arena.ensure_local_rival_lib", lambda: "/tmp/libhex_engine_v50.dylib")
+    app.configure({"solver": "v51"})
+    st = app.state()
+    assert st["solver_key"] == "v51" and st["champion"]["is_champion"] is False and st["engine"] == "unchecked"
+    contest.make_main("v50")
+    contest.make_main("v521")
+    assert made[0] == ("cpp_planner", {"lib_path": "/tmp/libhex_engine_v50.dylib"})
+    assert made[1] == ("cpp_planner", SOLVER_CHOICES["v521"][2])
+    with pytest.raises(ValueError):
+        app.configure({"solver": "v9"})
+    assert app.solver_key == "v51"

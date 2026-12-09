@@ -15,7 +15,7 @@ from requests import HTTPError, RequestException
 
 import subprocess
 
-from scripts.run_lab import CHAMPION, CHAMPION_LABEL, SAFE
+from scripts.run_lab import CHAMPION, CHAMPION_LABEL, SAFE, SOLVER_CHOICES
 from src.core.models import BoardConfig, TeamConfig
 from src.infra.client import ProconClient
 from src.lab.contest_history import ContestHistory
@@ -237,10 +237,30 @@ def observation(state, team_key=None):
     return out
 
 
-def champion_info(root: Path) -> dict:
+def solver_spec(key: str) -> tuple[str, str, dict]:
+    """(label, solver, constructor params) of a dashboard choice; {"engine": "v50"} becomes the frozen v5.0
+    library's lib_path (built once next to the champion library)."""
+    if key not in SOLVER_CHOICES:
+        raise ValueError(f"Solver không hợp lệ: {key}")
+    label, name, params = SOLVER_CHOICES[key]
+    params = dict(params)
+    if params.pop("engine", None) == "v50":
+        from scripts.final_arena import ensure_local_rival_lib
+        params["lib_path"] = ensure_local_rival_lib()
+    return label, name, params
+
+
+def make_main(key: str):
+    _, name, params = solver_spec(key)
+    return make_solver(name, **params)
+
+
+def champion_info(root: Path, key: str = "champion") -> dict:
     """What the runner will play with: solver, parameters, commit, and whether the code it builds from is
     uncommitted (match_day.md requires a clean tree so the C++ library is built from committed code)."""
-    info = dict(label=CHAMPION_LABEL, solver=CHAMPION[0], params=CHAMPION[1], safe=SAFE[0], commit=None, dirty=None)
+    label, name, params = SOLVER_CHOICES[key]
+    info = dict(label=label, solver=name, params=params, safe=SAFE[0], commit=None, dirty=None, key=key,
+                is_champion=key == "champion")
     try:
         info["commit"] = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
                                         capture_output=True, text=True, timeout=5).stdout.strip() or None
@@ -281,6 +301,7 @@ def row(gid, name):
         selected_teams=None,
         standings=None,
         is_demo=False,
+        solver=None,
     )
 
 
@@ -347,6 +368,7 @@ class Contest:
         self.generation = threading.Event()
         self.running = set()
         self._champion = None
+        self.solver_key = "champion"
 
     def _env_preview(self):
         env = ProconClient()
@@ -403,8 +425,10 @@ class Contest:
             )
         data["history"] = self.history.list_summaries()
         now = time.time()
-        if self._champion is None or now - self._champion[0] > 15.0:
-            self._champion = (now, champion_info(self.root))
+        if self._champion is None or now - self._champion[0] > 15.0 or self._champion[1].get("key") != self.solver_key:
+            self._champion = (now, champion_info(self.root, self.solver_key))
+        data["solver_key"] = self.solver_key
+        data["solver_choices"] = [{"key": k, "label": v[0]} for k, v in SOLVER_CHOICES.items()]
         data["champion"] = self._champion[1]
         return data
 
@@ -414,7 +438,7 @@ class Contest:
             lib = build_and_load_lib()
             # Smoke-verify C symbols are callable and solver can instantiate cleanly.
             _ = (lib.solve_day_c, lib.select_types_c)
-            make_solver(CHAMPION[0], **CHAMPION[1])
+            make_main(self.solver_key)
         except Exception:
             self.engine = "error"
             self.engine_info = None
@@ -425,7 +449,7 @@ class Contest:
             load_ms=elapsed_ms,
             cpu_count=self.cpu_count,
             max_threads=self.max_threads,
-            solver=CHAMPION[0],
+            solver=SOLVER_CHOICES[self.solver_key][0],
         )
         return self.engine_info
 
@@ -443,6 +467,14 @@ class Contest:
                 if not 1 <= mt <= limit:
                     raise ValueError(f"Số luồng C++ phải từ 1 đến {limit}.")
                 self.max_threads = mt
+            if "solver" in payload and payload["solver"] is not None:
+                key = str(payload["solver"])
+                solver_spec(key)  # validates, and builds the v5.0 library if it is missing
+                if key != self.solver_key:
+                    self.solver_key = key
+                    self.engine = "unchecked"
+                    self.engine_info = None
+                    self._champion = None
             if self.engine_info:
                 self.engine_info["max_threads"] = self.max_threads
 
@@ -863,7 +895,12 @@ class Contest:
             else None,
             agent_count=len(config.get("agents") or []),
         )
-        main = make_solver(CHAMPION[0], **CHAMPION[1])
+        solver_key = self.solver_key
+        main = make_main(solver_key)
+        with (folder / "solver.jsonl").open("a") as fh:  # which main solver played (dashboard choice), per start
+            fh.write(json.dumps({"t": time.time(), "key": solver_key, "label": SOLVER_CHOICES[solver_key][0],
+                                 "solver": SOLVER_CHOICES[solver_key][1], "params": SOLVER_CHOICES[solver_key][2]}) + "\n")
+        publish(solver=SOLVER_CHOICES[solver_key][0])
 
         def worker_count():
             with self.lock:

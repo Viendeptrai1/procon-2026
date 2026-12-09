@@ -39,6 +39,17 @@ CHAMPION = ("cpp_planner", {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "
 CHAMPION_LABEL = "cpp_planner v5.2.1"  # shown by the contest dashboard; update together with CHAMPION
 SAFE = ("greedy", {"refuel_policy": "need", "path_metric": "steps_fuel"})
 
+# Main solvers the contest dashboard offers (key -> (label, solver, params)). "champion" always follows CHAMPION;
+# the others pin older versions for machine tests. "v50" runs the frozen v5.0 engine (FROZEN_RIVAL_COMMIT in
+# scripts/final_arena.py) through the current wrapper; "v51" is the v5.1 core on the current engine (value head,
+# final-day turbo and adaptive depth off).
+SOLVER_CHOICES = {
+    "champion": (f"Champion (bản cuối) · {CHAMPION_LABEL}", CHAMPION[0], CHAMPION[1]),
+    "v521": ("v5.2.1", "cpp_planner", {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True}),
+    "v51": ("v5.1", "cpp_planner", {}),
+    "v50": ("v5.0 (engine đóng băng)", "cpp_planner", {"engine": "v50"}),
+}
+
 
 def cmd_test_conn(args):
     print("Testing connection to Procon Server...")

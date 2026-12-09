@@ -192,9 +192,13 @@
             </section>
 
             <section class="panel form-panel">
-              <h2>4. Ngân sách thời gian &amp; Luồng CPU</h2>
+              <h2>4. Solver, ngân sách thời gian &amp; Luồng CPU</h2>
               <p>Khi nhiều câu chạy trùng giờ, luồng C++ tự động chia đều theo công thức <code>max(1, tổng_luồng / số_câu_đang_chạy)</code>.</p>
               <form id="settingsForm" class="settings-grid">
+                <div class="field-group">
+                  <label for="solverSelect">Solver chính</label>
+                  <select id="solverSelect"></select>
+                </div>
                 <div class="field-group">
                   <label for="marginInput">Margin an toàn (giây)</label>
                   <input id="marginInput" type="number" min="0.5" max="15" step="0.5" value="3.0">
