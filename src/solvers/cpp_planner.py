@@ -114,6 +114,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         short_boost: float = 0.0,
         penult_iters: int = 0,
         penult_beam: int = 300,
+        arch_k: int = 0,
+        arch_cap: int = 0,
+        arch_slack: int = 0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -144,6 +147,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.val_mode = int(val_mode)
         self.val_alpha = float(val_alpha)
         self.val_root = float(val_root)
+        # v5.3-A (E062): end-state archive for the rollout pool; 0 = off (identical to v5.2)
+        self.arch_k = int(arch_k)
+        self.arch_cap = int(arch_cap)
+        self.arch_slack = int(arch_slack)
         self.adaptive_depth = bool(adaptive_depth)
         # E061: deeper search pays off only on large maps; 1024 = 32x32. 0 keeps adaptive_depth on every map.
         self.adaptive_depth_min_cells = int(adaptive_depth_min_cells)
@@ -216,14 +223,16 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         rbw = self.rollout_beam if eff_r_beam is None else eff_r_beam
         tail = " 1" if self.last_day_turbo else ""
         exo = self.exo_next if is_multi else None
-        if exo is not None:
-            tail = " 1" if self.last_day_turbo else " 0"   # positional: the EXO line needs the turbo flag first
+        if exo is not None or self.arch_k > 0:
+            tail = " 1" if self.last_day_turbo else " 0"   # positional: tagged blocks need the turbo flag first
         parts.append(
             f"{it} {bw} {rit} {rbw} "
             f"{self.rollout_days} {self.threads} {time_budget:.4f} {self.seed} "
             f"{1 if self.pass_through else 0} {1 if self.use_pool_pack else 0} {self.anneal:.4f} "
             f"{1 if is_multi else 0} {self.val_mode} {self.val_alpha:.4f} {self.val_root:.4f}{tail}"
         )
+        if self.arch_k > 0:
+            parts.append(f"ARCH {self.arch_k} {self.arch_cap} {self.arch_slack}")
         if exo is not None:
             n_teams, loads = exo
             items = [(int(p), int(v)) for p, v in loads.items() if int(v) > 0]

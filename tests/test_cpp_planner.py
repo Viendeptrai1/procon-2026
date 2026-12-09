@@ -436,3 +436,37 @@ def test_run_match_oracle_gives_rivals_actual_stays():
         assert exo is not None and exo[0] == 3
     assert any(exo[1] for _, exo in oracle_seen)
     assert all(exo is None for _, exo in seen[len(oracle_seen):])
+@pytest.mark.parametrize("qname", ["Q1", "Q5"])
+def test_cpp_planner_v53a_archive_valid(qname):
+    """v5.3-A (E062): the end-state archive only adds rollout candidates; plans stay valid with no fallback."""
+    _, board, team = next(x for x in load_set("practice_m28")[0] if x[0] == qname)
+    solver = make_solver("cpp_planner", threads=4, iterations=200, beam_width=60,
+                         rollout_iters=40, rollout_beam=20, rollout_days=2,
+                         pick_mode="central", seed=0, arch_k=2, arch_cap=6, arch_slack=3)
+    res = LabRunner.run_offline(solver, board, team)
+    assert res.valid, f"{qname}: {res.error_message}"
+    assert solver.fallback_days == 0
+    assert len(solver.day_telemetry) == len(board.day_steps)
+
+
+def test_arch_block_follows_turbo_flag_and_is_absent_when_off():
+    """E067 (v5.3-A on v5.2.1): arch_k=0 sends the v5.2.1 request unchanged; arch_k>0 appends a tagged ARCH block
+    after an explicit turbo flag, so the engine never reads the archive numbers as last_day_turbo."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from final_arena import make_board
+
+    _, board, team, _ = make_board("V1_med", 1)
+    champ = {"val_mode": 4, "val_alpha": 1.5, "val_root": 0.15, "last_day_turbo": True, "threads": 4, "seed": 0}
+    args = (board, 1, [0, 0, 0, 1], team.agents, [100] * 4, {}, [], set(), 2.0)
+    plain = make_solver("cpp_planner", **champ)._serialize_request(*args, is_multi=True)
+    off = make_solver("cpp_planner", **champ, arch_k=0, arch_cap=6, arch_slack=3)._serialize_request(*args, is_multi=True)
+    assert off == plain
+    on = make_solver("cpp_planner", **champ, arch_k=2, arch_cap=6, arch_slack=3)._serialize_request(*args, is_multi=True)
+    lines = on.decode().splitlines()
+    assert lines[-1] == "ARCH 2 6 3" and lines[-2].endswith(" 1") and lines[:-1] == plain.decode().splitlines()
+    noturbo = {**champ, "last_day_turbo": False}
+    on0 = make_solver("cpp_planner", **noturbo, arch_k=2, arch_cap=6, arch_slack=3)._serialize_request(*args, is_multi=True)
+    assert on0.decode().splitlines()[-2].endswith(" 0")
