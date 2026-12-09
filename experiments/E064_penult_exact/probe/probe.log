@@ -1,0 +1,15 @@
+ST_V1_vhard_fuel_low_02        penult_s0 #4 ours=32/314/593 rival=32/317/554 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 28] maxD=3.28s
+ST_V1_vhard_fuel_low_02        penult_s1 #4 ours=32/314/594 rival=32/317/556 daily=[30, 32, 32, 32, 32, 32, 32, 31, 32, 29] maxD=3.5s
+ST_V1_vhard_fuel_low_02        penult_s2 #2 ours=32/315/602 rival=32/317/567 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 29] maxD=3.2s
+ST_V1_vhard_base_02            penult_s0 #1 ours=32/316/674 rival=32/315/679 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=3.37s
+ST_V1_vhard_base_02            penult_s1 #4 ours=32/314/673 rival=32/315/676 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 28] maxD=3.81s
+ST_V1_vhard_base_02            penult_s2 #1 ours=32/316/678 rival=32/316/678 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=2.84s
+ST_V1_vhard_start_close_02     penult_s0 #4 ours=32/314/711 rival=32/315/716 daily=[28, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=7.99s
+ST_V1_vhard_start_close_02     penult_s1 #1 ours=32/315/705 rival=32/314/708 daily=[29, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=5.08s
+ST_V1_vhard_start_close_02     penult_s2 #4 ours=32/314/709 rival=32/315/711 daily=[28, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=6.59s
+ST_V1_vhard_spots_far_02       penult_s0 #3 ours=32/313/729 rival=32/314/727 daily=[27, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=5.95s
+ST_V1_vhard_spots_far_02       penult_s1 #3 ours=32/312/727 rival=32/313/718 daily=[27, 32, 32, 32, 32, 32, 32, 32, 32, 29] maxD=5.98s
+ST_V1_vhard_spots_far_02       penult_s2 #1 ours=32/313/728 rival=32/313/724 daily=[27, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=4.72s
+ST_V1_vhard_brands_unique_02   penult_s0 #3 ours=32/316/517 rival=32/317/517 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=2.75s
+ST_V1_vhard_brands_unique_02   penult_s1 #2 ours=32/316/514 rival=32/318/505 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 30] maxD=3.37s
+ST_V1_vhard_brands_unique_02   penult_s2 #3 ours=32/317/517 rival=32/319/516 daily=[30, 32, 32, 32, 32, 32, 32, 32, 32, 31] maxD=2.89s
