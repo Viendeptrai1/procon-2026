@@ -114,6 +114,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         short_boost: float = 0.0,
         penult_iters: int = 0,
         penult_beam: int = 300,
+        jam_self: float = 0.0,
     ):
         """High-throughput multi-threaded C++17 solver.
 
@@ -150,6 +151,7 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         self.short_boost = float(short_boost)
         self.penult_iters = int(penult_iters)
         self.penult_beam = int(penult_beam)
+        self.jam_self = float(jam_self)
         self.last_day_turbo = bool(last_day_turbo)
         self.road_stays: dict[int, list[int]] = {}
         self._detected_multi: bool = False
@@ -165,6 +167,16 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
     def _deep(self, board: BoardConfig) -> bool:
         """adaptive_depth on this board: on every map, or only when width x height >= adaptive_depth_min_cells."""
         return self.adaptive_depth and board.width * board.height >= self.adaptive_depth_min_cells
+
+    def _traffic_mode(self, board: BoardConfig) -> str:
+        """E068: with jam_self > 0, play the v5.0 single-team traffic model ('self') on boards where roads jam at the
+        first visitor (busy <= 1, jammed <= 2) and days are short (median steps <= jam_self x (width + height));
+        E062 showed the v5.1 multi-team machinery losing C2 there. Every other board keeps self.traffic_mode."""
+        if self.jam_self > 0.0 and board.busy_threshold <= 1 and board.jammed_threshold <= 2:
+            steps = sorted(board.day_steps)
+            if steps and steps[len(steps) // 2] <= self.jam_self * (board.width + board.height):
+                return "self"
+        return self.traffic_mode
 
     def _short_day(self, board: BoardConfig, day: int) -> bool:
         """E063: short_boost > 0 searches deeper (the adaptive_depth day budget) on a short day and on the day
@@ -231,9 +243,10 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
         return ("\n".join(parts) + "\n").encode("ascii")
 
     def _resolve_multi_team(self, day: int, day_state: DayState, board: BoardConfig) -> bool:
-        if self.traffic_mode == "multi":
+        mode = self._traffic_mode(board)
+        if mode == "multi":
             return True
-        if self.traffic_mode == "self":
+        if mode == "self":
             return False
         # Self-calibrating 'auto': observable `others` on ANY day immediately flags a live multi-team match
         # (including after a mid-match restart / late join when road_stays is empty); otherwise compare
@@ -317,8 +330,9 @@ class CppRoutePlannerSolver(GreedyBfsSolver):
                 eff_kind_time = min(24.0, max(float(self.kind_time), 0.30 * win_lim))
             else:
                 eff_kind_time = min(float(self.kind_time), max(1.0, 0.35 * win_lim))
-            is_multi_sel = (self.traffic_mode == "multi") or (
-                self.traffic_mode == "auto" and not board.is_practice and board.players > 1
+            mode = self._traffic_mode(board)
+            is_multi_sel = (mode == "multi") or (
+                mode == "auto" and not board.is_practice and board.players > 1
             )
             req = self._serialize_request(
                 board=board,

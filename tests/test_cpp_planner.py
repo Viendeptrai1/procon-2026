@@ -436,3 +436,23 @@ def test_run_match_oracle_gives_rivals_actual_stays():
         assert exo is not None and exo[0] == 3
     assert any(exo[1] for _, exo in oracle_seen)
     assert all(exo is None for _, exo in seen[len(oracle_seen):])
+
+
+def test_jam_self_router_switches_only_jammed_short_boards():
+    """E068: jam_self=1.5 plays traffic_mode='self' only when busy <= 1, jammed <= 2 and the median day is short;
+    otherwise it keeps 'auto' (v5.2.1)."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from stress_arena import make_stress_board
+
+    s = make_solver("cpp_planner", jam_self=1.5)
+    _, lean, _, _ = make_stress_board("V1_med", "lean", 1, 4)
+    _, jam, _, _ = make_stress_board("V1_med", "jam", 1, 4)
+    _, short, _, _ = make_stress_board("V1_med", "steps_short", 1, 4)
+    assert s._traffic_mode(lean) == "self"
+    assert jam.busy_threshold == 1 and s._traffic_mode(jam) == ("self" if sorted(jam.day_steps)[len(jam.day_steps) // 2] <= 60 else "auto")
+    short.busy_threshold, short.jammed_threshold = 2, 3
+    assert s._traffic_mode(short) == "auto"
+    assert make_solver("cpp_planner")._traffic_mode(lean) == "auto"

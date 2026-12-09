@@ -61,13 +61,16 @@ SCENARIOS = {
     "jam_cluster":  "jam + spots_cluster: every team on the same jammed roads",
     "lean":         "fuel_low + steps_short + jam",
     "worst":        "fuel_low + steps_short + jam + blobs + brands_unique",
+    "jam_short":    "jam + steps_short (fuel as base): E068 boundary block",
 }
 COMBOS = {
     "jam_cluster": {"jam", "spots_cluster"},
     "lean": {"fuel_low", "steps_short", "jam"},
     "worst": {"fuel_low", "steps_short", "jam", "blobs", "brands_unique"},
+    "jam_short": {"jam", "steps_short"},
 }
 ESCALATION = {"fuel_vlow", "steps_min", "jam_cluster", "lean", "worst"}
+EXTRA = {"jam_short"}   # not in 'all' nor 'escalate' 
 
 
 def _terrain_blobs(rng: random.Random, w: int, h: int, fracs: dict[int, float]) -> list[list[int]]:
@@ -265,7 +268,7 @@ def main() -> None:
     ap.add_argument("--out")
     args = ap.parse_args()
 
-    scen = (sorted(set(SCENARIOS) - ESCALATION) if "all" in args.scenario else
+    scen = (sorted(set(SCENARIOS) - ESCALATION - EXTRA) if "all" in args.scenario else
             ["base"] + sorted(ESCALATION) if "escalate" in args.scenario else args.scenario)
     for s in scen:
         if s not in SCENARIOS:
