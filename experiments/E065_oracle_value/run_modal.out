@@ -1,0 +1,4 @@
+g1: pairs=64 W/L/T=40/12/12 dC1=+0 dC2=+2 dC3=+103 (+0.28%) #1 35->43
+g3: pairs=8 W/L/T=2/6/0 dC1=+0 dC2=+0 dC3=-27 (-0.46%) #1 4->5
+total: W/L/T=42/18/12 dC1=+0 dC2=+2 dC3=+76 (+0.18%)
+VERDICT: LOW CEILING -> skip E066, robust rollout

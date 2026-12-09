@@ -1,0 +1,10 @@
+Stress arena: 8 matches, seat0=g3_champ_modal cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, field=default, teams=profile, jobs=1
+  ST_V3_med_base_104               N10 F=232 th=2/2 #4 by=C3  ours=18/126/397 rival=18/126/398 bound=-/126/548 valid=True maxD=1.73s wall=67.7s
+  ST_V3_med_base_102               N10 F=508 th=2/6 #1 by=C3  ours=18/126/451 rival=18/126/450 bound=-/126/664 valid=True maxD=1.65s wall=68.7s
+  ST_V3_med_base_101               N10 F=227 th=2/8 #2 by=C3  ours=18/126/512 rival=18/126/513 bound=-/126/616 valid=True maxD=1.46s wall=76.3s
+  ST_V3_med_base_103               N10 F=302 th=4/8 #1 by=C3  ours=18/126/489 rival=18/126/487 bound=-/126/576 valid=True maxD=1.99s wall=81.9s
+  ST_V3_hard_base_103              N10 F=197 th=1/6 #1 by=C3  ours=26/208/861 rival=26/208/856 bound=-/208/1217 valid=True maxD=2.74s wall=173.4s
+  ST_V3_hard_base_101              N10 F=210 th=3/6 #4 by=C3  ours=26/208/915 rival=26/208/917 bound=-/208/1229 valid=True maxD=3.91s wall=186.3s
+  ST_V3_hard_base_104              N10 F=248 th=5/9 #1 by=tie ours=26/208/1046 rival=26/208/1046 bound=-/208/1332 valid=True maxD=3.6s wall=210.9s
+  ST_V3_hard_base_102              N10 F=316 th=5/5 #2 by=C3  ours=26/208/1140 rival=26/208/1141 bound=-/208/1359 valid=True maxD=4.65s wall=222.9s
+done 8 matches in 235s

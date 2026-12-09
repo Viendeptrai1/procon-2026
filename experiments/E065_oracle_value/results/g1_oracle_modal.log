@@ -1,0 +1,66 @@
+Stress arena: 64 matches, seat0=g1_oracle_modal cpp_planner {'val_mode': 4, 'val_alpha': 1.5, 'val_root': 0.15, 'last_day_turbo': True, 'threads': 8, 'seed': 0}, field=strong, teams=4, jobs=1
+  ST_V1_med_base_103               N4 F=199 th=2/10 #1 by=tie ours=16/112/384 rival=16/112/384 bound=-/112/408 valid=True maxD=0.73s wall=20.5s
+  ST_V1_med_base_101               N4 F=211 th=3/8 #1 by=tie ours=16/112/334 rival=16/112/334 bound=-/112/390 valid=True maxD=0.97s wall=22.2s
+  ST_V1_med_base_102               N4 F=158 th=2/3 #1 by=tie ours=16/112/337 rival=16/112/337 bound=-/112/394 valid=True maxD=1.07s wall=23.3s
+  ST_V1_med_base_105               N4 F=101 th=1/9 #2 by=C3  ours=16/112/275 rival=16/112/276 bound=-/112/336 valid=True maxD=1.04s wall=22.4s
+  ST_V1_med_base_106               N4 F=302 th=2/6 #2 by=C3  ours=16/112/333 rival=16/112/334 bound=-/112/401 valid=True maxD=1.11s wall=23.4s
+  ST_V1_med_base_104               N4 F=195 th=4/9 #2 by=C3  ours=16/112/300 rival=16/112/301 bound=-/112/351 valid=True maxD=1.07s wall=24.7s
+  ST_V1_med_base_107               N4 F=324 th=5/6 #1 by=tie ours=16/112/305 rival=16/112/305 bound=-/112/395 valid=True maxD=1.03s wall=23.9s
+  ST_V1_med_base_108               N4 F=194 th=2/6 #1 by=C3  ours=16/112/327 rival=16/112/326 bound=-/112/387 valid=True maxD=0.95s wall=23.2s
+  ST_V1_med_steps_swing_102        N4 F= 73 th=2/3 #2 by=C3  ours=16/112/277 rival=16/112/280 bound=-/112/343 valid=True maxD=0.98s wall=19.6s
+  ST_V1_med_steps_swing_108        N4 F= 64 th=2/6 #1 by=C3  ours=16/112/286 rival=16/112/283 bound=-/112/351 valid=True maxD=0.85s wall=17.6s
+  ST_V1_med_steps_swing_101        N4 F= 79 th=3/8 #1 by=tie ours=16/112/280 rival=16/112/280 bound=-/112/333 valid=True maxD=1.04s wall=20.4s
+  ST_V1_med_steps_swing_104        N4 F=120 th=4/9 #1 by=C3  ours=16/112/279 rival=16/112/278 bound=-/112/325 valid=True maxD=0.95s wall=19.9s
+  ST_V1_med_steps_swing_106        N4 F=383 th=2/6 #3 by=C3  ours=16/112/287 rival=16/112/288 bound=-/112/441 valid=True maxD=0.91s wall=19.7s
+  ST_V1_med_steps_swing_105        N4 F=130 th=1/9 #1 by=C3  ours=16/112/286 rival=16/112/284 bound=-/112/339 valid=True maxD=0.84s wall=20.4s
+  ST_V1_med_steps_swing_103        N4 F=279 th=2/10 #1 by=C3  ours=16/112/280 rival=16/112/279 bound=-/112/352 valid=True maxD=0.83s wall=20.9s
+  ST_V1_med_steps_swing_107        N4 F=367 th=5/6 #1 by=tie ours=16/112/277 rival=16/112/277 bound=-/112/415 valid=True maxD=1.07s wall=20.9s
+  ST_V1_hard_base_102              N4 F= 94 th=4/10 #2 by=C3  ours=24/192/637 rival=24/192/641 bound=-/192/759 valid=True maxD=1.51s wall=42.3s
+  ST_V1_hard_base_104              N4 F=175 th=3/6 #1 by=tie ours=24/192/513 rival=24/192/513 bound=-/192/665 valid=True maxD=1.7s wall=52.1s
+  ST_V1_hard_steps_swing_101       N4 F= 97 th=5/7 #1 by=C3  ours=24/192/548 rival=24/192/545 bound=-/192/649 valid=True maxD=1.84s wall=42.1s
+  ST_V1_hard_base_107              N4 F=219 th=2/9 #1 by=tie ours=24/192/680 rival=24/192/680 bound=-/192/796 valid=True maxD=1.43s wall=52.0s
+  ST_V1_hard_base_101              N4 F=259 th=5/7 #1 by=C3  ours=24/192/580 rival=24/192/579 bound=-/192/672 valid=True maxD=2.09s wall=56.2s
+  ST_V1_hard_steps_swing_102       N4 F=115 th=4/10 #1 by=C3  ours=24/192/554 rival=24/192/553 bound=-/192/683 valid=True maxD=2.13s wall=48.2s
+  ST_V1_easy_base_102              N4 F=236 th=5/5 #1 by=C3  ours=20/120/587 rival=20/120/585 bound=-/120/758 valid=True maxD=2.83s wall=66.6s
+  ST_V1_hard_steps_swing_104       N4 F= 91 th=3/6 #4 by=C3  ours=24/192/511 rival=24/192/516 bound=-/192/641 valid=True maxD=1.89s wall=48.5s
+  ST_V1_hard_steps_swing_107       N4 F=192 th=2/9 #1 by=C3  ours=24/192/545 rival=24/192/530 bound=-/192/692 valid=True maxD=1.59s wall=47.6s
+  ST_V1_hard_base_108              N4 F=162 th=4/7 #2 by=C3  ours=24/192/555 rival=24/192/557 bound=-/192/700 valid=True maxD=2.25s wall=58.3s
+  ST_V1_hard_base_106              N4 F=363 th=2/6 #1 by=C3  ours=24/192/732 rival=24/192/731 bound=-/192/824 valid=True maxD=1.71s wall=60.1s
+  ST_V1_easy_base_104              N4 F=426 th=4/5 #1 by=C3  ours=20/120/567 rival=20/120/563 bound=-/120/800 valid=True maxD=2.49s wall=68.2s
+  ST_V1_hard_base_105              N4 F=387 th=4/10 #1 by=tie ours=24/192/577 rival=24/192/577 bound=-/192/700 valid=True maxD=2.14s wall=60.7s
+  ST_V1_easy_steps_swing_103       N4 F=145 th=3/6 #2 by=C3  ours=20/120/650 rival=20/120/651 bound=-/120/791 valid=True maxD=2.86s wall=57.6s
+  ST_V1_easy_steps_swing_102       N4 F= 86 th=5/5 #3 by=C3  ours=20/120/626 rival=20/120/631 bound=-/120/778 valid=True maxD=2.95s wall=58.2s
+  ST_V1_hard_steps_swing_106       N4 F=387 th=2/6 #4 by=C3  ours=24/192/558 rival=24/192/561 bound=-/192/704 valid=True maxD=2.09s wall=54.6s
+  ST_V1_hard_base_103              N4 F=136 th=4/4 #1 by=tie ours=24/192/546 rival=24/192/546 bound=-/192/692 valid=True maxD=2.4s wall=66.2s
+  ST_V1_hard_steps_swing_108       N4 F=186 th=4/7 #2 by=C3  ours=24/192/523 rival=24/192/525 bound=-/192/668 valid=True maxD=2.06s wall=55.2s
+  ST_V1_easy_steps_swing_104       N4 F=143 th=4/5 #2 by=C3  ours=20/120/597 rival=20/120/598 bound=-/120/761 valid=True maxD=3.09s wall=61.5s
+  ST_V1_hard_steps_swing_105       N4 F=170 th=4/10 #1 by=C3  ours=24/192/507 rival=24/192/505 bound=-/192/629 valid=True maxD=2.34s wall=58.5s
+  ST_V1_hard_steps_swing_103       N4 F=250 th=4/4 #1 by=C3  ours=24/192/538 rival=24/192/534 bound=-/192/640 valid=True maxD=2.44s wall=59.8s
+  ST_V1_easy_base_108              N4 F=252 th=3/10 #1 by=tie ours=20/120/673 rival=20/120/673 bound=-/120/862 valid=True maxD=2.89s wall=76.3s
+  ST_V1_easy_base_107              N4 F=325 th=2/8 #1 by=tie ours=20/120/837 rival=20/120/837 bound=-/120/938 valid=True maxD=3.08s wall=78.5s
+  ST_V1_easy_base_106              N4 F=363 th=5/9 #3 by=C3  ours=20/120/656 rival=20/120/657 bound=-/120/835 valid=True maxD=3.11s wall=78.7s
+  ST_V1_easy_base_105              N4 F=408 th=4/4 #1 by=C3  ours=20/120/769 rival=20/120/766 bound=-/120/916 valid=True maxD=3.01s wall=79.3s
+  ST_V1_easy_base_103              N4 F=389 th=3/6 #1 by=tie ours=20/120/709 rival=20/120/709 bound=-/120/894 valid=True maxD=3.4s wall=81.1s
+  ST_V1_easy_steps_swing_108       N4 F=135 th=3/10 #1 by=C3  ours=20/120/647 rival=20/120/646 bound=-/120/769 valid=True maxD=3.72s wall=68.5s
+  ST_V1_easy_steps_swing_105       N4 F=159 th=4/4 #2 by=C3  ours=20/120/635 rival=20/120/636 bound=-/120/814 valid=True maxD=2.95s wall=69.1s
+  ST_V1_easy_steps_swing_106       N4 F=680 th=5/9 #1 by=C3  ours=20/120/658 rival=20/120/655 bound=-/120/823 valid=True maxD=2.67s wall=70.4s
+  ST_V1_easy_steps_swing_101       N4 F=558 th=3/6 #4 by=C3  ours=20/120/642 rival=20/120/645 bound=-/120/879 valid=True maxD=3.46s wall=71.9s
+  ST_V1_easy_base_101              N4 F=433 th=3/6 #1 by=tie ours=20/120/830 rival=20/120/830 bound=-/120/950 valid=True maxD=3.11s wall=86.4s
+  ST_V1_easy_steps_swing_107       N4 F=453 th=2/8 #2 by=C3  ours=20/120/709 rival=20/120/711 bound=-/120/893 valid=True maxD=3.4s wall=71.7s
+  ST_V1_vhard_base_102             N4 F=139 th=4/10 #1 by=C3  ours=32/320/708 rival=32/320/705 bound=-/320/916 valid=True maxD=2.48s wall=81.5s
+  ST_V1_vhard_base_104             N4 F=179 th=1/2 #1 by=C3  ours=32/320/714 rival=32/320/713 bound=-/320/1120 valid=True maxD=2.06s wall=81.9s
+  ST_V1_vhard_base_105             N4 F=214 th=1/7 #1 by=tie ours=32/320/689 rival=32/320/689 bound=-/320/1056 valid=True maxD=2.11s wall=87.0s
+  ST_V1_vhard_base_108             N4 F=737 th=2/4 #2 by=C3  ours=32/320/692 rival=32/320/695 bound=-/320/980 valid=True maxD=2.28s wall=86.8s
+  ST_V1_vhard_base_107             N4 F=173 th=4/4 #2 by=C3  ours=32/320/830 rival=32/320/832 bound=-/320/1082 valid=True maxD=2.73s wall=88.5s
+  ST_V1_vhard_steps_swing_104      N4 F=301 th=1/2 #1 by=C2  ours=32/314/666 rival=32/313/614 bound=-/320/1024 valid=True maxD=2.29s wall=79.9s
+  ST_V1_vhard_steps_swing_102      N4 F=122 th=4/10 #2 by=C3  ours=32/320/727 rival=32/320/734 bound=-/320/934 valid=True maxD=2.65s wall=81.0s
+  ST_V1_vhard_base_101             N4 F=295 th=4/5 #1 by=C3  ours=32/320/805 rival=32/320/800 bound=-/320/999 valid=True maxD=2.42s wall=92.1s
+  ST_V1_vhard_base_106             N4 F=193 th=3/8 #1 by=C3  ours=32/320/846 rival=32/320/843 bound=-/320/1103 valid=True maxD=3.1s wall=93.3s
+  ST_V1_vhard_steps_swing_101      N4 F=124 th=4/5 #1 by=tie ours=32/320/745 rival=32/320/745 bound=-/320/963 valid=True maxD=3.28s wall=87.2s
+  ST_V1_vhard_base_103             N4 F=384 th=4/9 #1 by=tie ours=32/320/896 rival=32/320/896 bound=-/320/1116 valid=True maxD=2.57s wall=97.7s
+  ST_V1_vhard_steps_swing_105      N4 F=677 th=1/7 #1 by=C2  ours=32/318/682 rival=32/316/677 bound=-/320/1012 valid=True maxD=2.61s wall=87.2s
+  ST_V1_vhard_steps_swing_107      N4 F=160 th=4/4 #3 by=C2  ours=32/316/641 rival=32/317/701 bound=-/320/951 valid=True maxD=3.74s wall=91.6s
+  ST_V1_vhard_steps_swing_108      N4 F=737 th=2/4 #1 by=C3  ours=32/316/669 rival=32/316/604 bound=-/320/952 valid=True maxD=2.96s wall=94.1s
+  ST_V1_vhard_steps_swing_106      N4 F=411 th=3/8 #1 by=C3  ours=32/320/765 rival=32/320/696 bound=-/320/1024 valid=True maxD=3.54s wall=95.0s
+  ST_V1_vhard_steps_swing_103      N4 F=379 th=4/9 #1 by=tie ours=32/320/781 rival=32/320/781 bound=-/320/1016 valid=True maxD=3.21s wall=96.4s
+done 64 matches in 128s
